@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowLeft, Check, Play, Trash2 } from 'lucide-react';
+import { ArrowLeft, Check, Egg, Lock, Play, Sparkles, Trash2 } from 'lucide-react';
 import { ATTRIBUTE_STYLE, ELEMENT_COLOR, MOVES } from '../data/moves';
 import { SPECIES, STARTER_CANDIDATES } from '../data/species';
 import { getEffectiveCost } from '../engine/battleEngine';
@@ -151,11 +151,15 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
             {candidates.map((sp) => {
               const unlocked = meta.unlockedStarters.includes(sp.id);
               const cost = getEffectiveCost(sp, meta);
-              const selected = squad.some((s) => s.speciesId === sp.id);
+              const squadEntry = squad.find((s) => s.speciesId === sp.id);
+              const selected = Boolean(squadEntry);
               const isFocused = focusedId === sp.id;
               const cannotAfford = !selected && (usedCost + cost > BUDGET_LIMIT || squad.length >= 6);
               const attr = ATTRIBUTE_STYLE[sp.attribute];
               const scanPct = meta.scanProgress[sp.id] ?? 0;
+              const unlockedEggMoves = meta.unlockedEggMoves[sp.id] ?? [];
+              const unlockedVariants = meta.unlockedVariants[sp.id] ?? [];
+              const highestVariant = unlockedVariants.length > 0 ? Math.max(...unlockedVariants) : 0;
 
               return (
                 <button
@@ -170,15 +174,34 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
                       : 'bg-[#182438] border-[#2D3F5E] hover:border-slate-500'
                   } ${!unlocked ? 'opacity-65' : cannotAfford ? 'opacity-70' : ''}`}
                 >
-                  <div className="w-full flex items-center justify-between text-[11px] font-mono-nums text-slate-300 mb-1">
+                  <div className="w-full flex items-center justify-between gap-1 text-[11px] font-mono-nums text-slate-300 mb-1">
                     <span>Cost {cost}</span>
-                    {selected && <Check className="w-3.5 h-3.5 text-amber-400" />}
-                    {!unlocked && <span className="text-slate-400">{Math.min(99, scanPct)}%</span>}
+                    <div className="flex items-center gap-1 shrink-0">
+                      {unlocked && unlockedEggMoves.length > 0 && (
+                        <span
+                          title={`${unlockedEggMoves.length}/${sp.eggMoves.length} Egg Move${unlockedEggMoves.length > 1 ? 's' : ''} unlocked`}
+                          className="inline-flex items-center text-sky-400"
+                        >
+                          <Egg className="w-3.5 h-3.5" />
+                        </span>
+                      )}
+                      {unlocked && highestVariant > 0 && (
+                        <span
+                          title={`Variant Tier ${highestVariant} unlocked`}
+                          className="inline-flex items-center text-amber-300"
+                        >
+                          <Sparkles className="w-3.5 h-3.5" />
+                        </span>
+                      )}
+                      {selected && <Check className="w-3.5 h-3.5 text-amber-400" />}
+                      {!unlocked && <span className="text-slate-400">{Math.min(99, scanPct)}%</span>}
+                    </div>
                   </div>
                   <DigimonSprite
                     speciesId={sp.id}
                     size={68}
                     silhouette={!unlocked}
+                    variantTier={squadEntry?.variantTier ?? 0}
                     anim="idle"
                     spriteMode={meta.settings.spriteMode}
                     mirrorBaseUrl={meta.settings.mirrorBaseUrl}
@@ -261,62 +284,130 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
                   </div>
                 )}
 
-                {/* Variant / Egg Move selector if in squad */}
-                {focusedInSquad && (
-                  <div className="mt-4 pt-3 border-t border-[#2D3F5E] space-y-3">
-                    {focusedVariants.length > 1 && (
-                      <div>
-                        <div className="text-xs text-slate-400 mb-1.5">Color Variant (Luck)</div>
-                        <div className="flex gap-1.5">
-                          {focusedVariants.map((vt) => (
-                            <button
-                              key={vt}
-                              onClick={() => updateSquadEntry(focusedSpecies.id, { variantTier: vt })}
-                              className={`px-2.5 py-1 text-xs rounded border transition-colors whitespace-nowrap ${
-                                focusedInSquad.variantTier === vt
-                                  ? 'bg-amber-500 text-slate-950 border-amber-400'
-                                  : 'bg-[#0E1726] text-slate-300 border-[#2D3F5E]'
-                              }`}
-                            >
-                              {vt === 0 ? 'Normal' : `Tier ${vt}`}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {focusedEggMoves.length > 0 && (
-                      <div>
-                        <div className="text-xs text-slate-400 mb-1.5">Egg Move</div>
-                        <div className="flex flex-wrap gap-1.5">
+                {/* Color Variants & Egg Moves (always visible; interactive when in squad) */}
+                <div className="mt-4 pt-3 border-t border-[#2D3F5E] space-y-3">
+                  <div>
+                    <div className="flex items-center justify-between text-xs mb-1.5">
+                      <span className="inline-flex items-center gap-1.5 text-slate-400">
+                        <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                        Color Variants (Luck)
+                      </span>
+                      <span className="font-mono-nums text-[11px] text-amber-300">
+                        {Math.max(0, focusedVariants.length - 1)}/3
+                      </span>
+                    </div>
+                    {focusedInSquad && focusedVariants.length > 1 ? (
+                      <div className="flex flex-wrap gap-1.5">
+                        {focusedVariants.map((vt) => (
                           <button
-                            onClick={() => updateSquadEntry(focusedSpecies.id, { selectedEggMove: undefined })}
-                            className={`px-2.5 py-1 text-xs rounded border whitespace-nowrap ${
-                              !focusedInSquad.selectedEggMove
+                            key={vt}
+                            onClick={() => updateSquadEntry(focusedSpecies.id, { variantTier: vt })}
+                            className={`px-2.5 py-1 text-xs rounded border transition-colors whitespace-nowrap ${
+                              focusedInSquad.variantTier === vt
                                 ? 'bg-amber-500 text-slate-950 border-amber-400'
-                                : 'bg-[#0E1726] text-slate-300 border-[#2D3F5E]'
+                                : 'bg-[#0E1726] text-slate-300 border-[#2D3F5E] hover:border-amber-400/60'
                             }`}
                           >
-                            Default
+                            {vt === 0 ? 'Normal' : `Tier ${vt}`}
                           </button>
-                          {focusedEggMoves.map((mid) => (
-                            <button
-                              key={mid}
-                              onClick={() => updateSquadEntry(focusedSpecies.id, { selectedEggMove: mid })}
-                              className={`px-2.5 py-1 text-xs rounded border whitespace-nowrap ${
-                                focusedInSquad.selectedEggMove === mid
-                                  ? 'bg-amber-500 text-slate-950 border-amber-400'
-                                  : 'bg-[#0E1726] text-slate-300 border-[#2D3F5E]'
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono-nums">
+                        {([1, 2, 3] as VariantTier[]).map((vt) => {
+                          const has = focusedVariants.includes(vt);
+                          return (
+                            <span
+                              key={vt}
+                              className={`inline-flex items-center gap-1 ${
+                                has ? 'text-amber-300' : 'text-slate-500'
                               }`}
                             >
-                              {MOVES[mid]?.name ?? mid}
-                            </button>
-                          ))}
-                        </div>
+                              {has ? (
+                                <Sparkles className="w-3 h-3" />
+                              ) : (
+                                <Lock className="w-3 h-3" />
+                              )}
+                              Tier {vt}
+                            </span>
+                          );
+                        })}
                       </div>
                     )}
                   </div>
-                )}
+
+                  {focusedSpecies.eggMoves.length > 0 && (
+                    <div>
+                      <div className="flex items-center justify-between text-xs mb-1.5">
+                        <span className="inline-flex items-center gap-1.5 text-slate-400">
+                          <Egg className="w-3.5 h-3.5 text-sky-400" />
+                          Egg Moves
+                        </span>
+                        <span className="font-mono-nums text-[11px] text-sky-300">
+                          {focusedEggMoves.length}/{focusedSpecies.eggMoves.length}
+                        </span>
+                      </div>
+                      {focusedInSquad && focusedEggMoves.length > 0 ? (
+                        <div className="space-y-1.5">
+                          <div className="flex flex-wrap gap-1.5">
+                            <button
+                              onClick={() => updateSquadEntry(focusedSpecies.id, { selectedEggMove: undefined })}
+                              className={`px-2.5 py-1 text-xs rounded border whitespace-nowrap ${
+                                !focusedInSquad.selectedEggMove
+                                  ? 'bg-amber-500 text-slate-950 border-amber-400'
+                                  : 'bg-[#0E1726] text-slate-300 border-[#2D3F5E]'
+                              }`}
+                            >
+                              Default
+                            </button>
+                            {focusedEggMoves.map((mid) => (
+                              <button
+                                key={mid}
+                                onClick={() => updateSquadEntry(focusedSpecies.id, { selectedEggMove: mid })}
+                                className={`px-2.5 py-1 text-xs rounded border whitespace-nowrap ${
+                                  focusedInSquad.selectedEggMove === mid
+                                    ? 'bg-amber-500 text-slate-950 border-amber-400'
+                                    : 'bg-[#0E1726] text-slate-300 border-[#2D3F5E] hover:border-sky-400/60'
+                                }`}
+                              >
+                                {MOVES[mid]?.name ?? mid}
+                              </button>
+                            ))}
+                          </div>
+                          {focusedSpecies.eggMoves.some((mid) => !focusedEggMoves.includes(mid)) && (
+                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-500">
+                              {focusedSpecies.eggMoves
+                                .filter((mid) => !focusedEggMoves.includes(mid))
+                                .map((mid) => (
+                                  <span key={mid} className="inline-flex items-center gap-1">
+                                    <Lock className="w-3 h-3" />
+                                    {MOVES[mid]?.name ?? mid}
+                                  </span>
+                                ))}
+                            </div>
+                          )}
+                        </div>
+                      ) : (
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+                          {focusedSpecies.eggMoves.map((mid) => {
+                            const has = focusedEggMoves.includes(mid);
+                            return (
+                              <span
+                                key={mid}
+                                className={`inline-flex items-center gap-1 ${
+                                  has ? 'text-sky-300 font-medium' : 'text-slate-500'
+                                }`}
+                              >
+                                {has ? <Egg className="w-3 h-3" /> : <Lock className="w-3 h-3" />}
+                                {MOVES[mid]?.name ?? mid}
+                              </span>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
               </>
             )}
           </div>
@@ -358,8 +449,17 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
                         />
                         <div className="min-w-0">
                           <div className="text-xs font-semibold text-white truncate">{sp.name}</div>
-                          <div className="text-[11px] text-slate-400 font-mono-nums">
+                          <div className="text-[11px] text-slate-400 font-mono-nums truncate">
                             Cost {getEffectiveCost(sp, meta)} · {sp.attribute}
+                            {entry.variantTier > 0 && (
+                              <span className="text-amber-300"> · T{entry.variantTier}</span>
+                            )}
+                            {entry.selectedEggMove && (
+                              <span className="text-sky-300">
+                                {' '}
+                                · {MOVES[entry.selectedEggMove]?.name ?? entry.selectedEggMove}
+                              </span>
+                            )}
                           </div>
                         </div>
                       </button>
