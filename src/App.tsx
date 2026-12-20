@@ -448,6 +448,8 @@ export default function App() {
           nextDefender.bossShieldsBroken = shieldRes.bossShieldsBroken;
         }
         const effTag = res.effectiveness >= 1.25 ? 'weak' : res.effectiveness <= 0.85 ? 'resist' : 'damage';
+        const isWeakPlus = res.effectiveness >= 1.6;
+        const isResistPlus = res.effectiveness <= 0.65;
         if (shieldRes.shieldBroken) {
           playSfx('shield_break');
           triggerShake('heavy');
@@ -458,15 +460,23 @@ export default function App() {
           msg += ` ${defSp.name}'s barrier shattered!`;
         } else {
           playSfx(res.crit ? 'crit' : res.effectiveness >= 1.25 ? 'weak' : res.effectiveness <= 0.85 ? 'resist' : 'hit');
+          const baseText = res.crit ? `${res.damage}!` : String(res.damage);
+          const popText = isWeakPlus
+            ? `${baseText} Weak+`
+            : isResistPlus
+            ? `${baseText} Resist+`
+            : baseText;
           pushPopup(
             foeSide,
-            res.crit ? `${res.damage}!` : String(res.damage),
+            popText,
             res.crit ? 'crit' : effTag
           );
         }
         if (res.crit) msg += ' Critical hit!';
-        if (res.effectiveness >= 1.25) msg += ' Super effective!';
-        if (res.effectiveness <= 0.85) msg += ' Resisted.';
+        if (isWeakPlus) msg += ' Weak+ (double effective)!';
+        else if (res.effectiveness >= 1.25) msg += ' Super effective!';
+        else if (isResistPlus) msg += ' Resist+ (heavily resisted).';
+        else if (res.effectiveness <= 0.85) msg += ' Resisted.';
         if (res.statusApplied && nextDefender.hp > 0) {
           nextDefender.status = res.statusApplied;
           nextDefender.statusTurns = 3;
@@ -745,6 +755,7 @@ export default function App() {
               scanPctAfter,
               discName: discInfo.name,
               discColor: discInfo.color,
+              capturedMon: !joinedParty ? capturedMon : undefined,
             });
             setEnemyAnim('idle');
             finishWaveVictory(logged, true);
@@ -758,6 +769,45 @@ export default function App() {
       }, 760);
     },
     [appendLog, finishWaveVictory, handleEnemyTurnAfterAction, pushPopup, schedule]
+  );
+
+  const handleSwapCaptured = useCallback(
+    (replaceIdx: number) => {
+      const cur = runRef.current;
+      const incomingRaw = newlyCaptured?.capturedMon;
+      if (!cur || !incomingRaw) return;
+      if (replaceIdx < 0 || replaceIdx >= cur.party.length) return;
+
+      const outgoing = cur.party[replaceIdx];
+      const outSp = SPECIES[outgoing.speciesId];
+      const inSp = SPECIES[incomingRaw.speciesId];
+      const transferredCores = outgoing.heldCores.length > 0 ? [...outgoing.heldCores] : [];
+      const incoming = recalcInstanceVitals(
+        {
+          ...incomingRaw,
+          heldCores: transferredCores,
+        },
+        false
+      );
+      incoming.hp = Math.max(1, Math.min(incoming.maxHp, incomingRaw.hp));
+      incoming.sp = incoming.maxSp;
+
+      const nextParty = [...cur.party];
+      nextParty[replaceIdx] = incoming;
+      const coreNote =
+        transferredCores.length > 0
+          ? ` (moved ${transferredCores.length} held core${transferredCores.length > 1 ? 's' : ''})`
+          : '';
+      const nextRun = appendLog(
+        { ...cur, party: nextParty },
+        `Swapped ${outSp?.name ?? 'Digimon'} out for ${inSp?.name ?? 'Digimon'}${coreNote}.`
+      );
+      runRef.current = nextRun;
+      setRun(nextRun);
+      playSfx('confirm');
+      setNewlyCaptured(null);
+    },
+    [appendLog, newlyCaptured]
   );
 
   const handleUseBagItem = useCallback(
@@ -1125,6 +1175,7 @@ export default function App() {
         scanDiscThrowing={scanDiscThrowing}
         newlyCaptured={newlyCaptured}
         onDismissCaptured={() => setNewlyCaptured(null)}
+        onSwapCaptured={handleSwapCaptured}
         onSelectMove={handleSelectMove}
         onSwitchMon={handleSwitchMon}
         onThrowDisc={handleThrowDisc}

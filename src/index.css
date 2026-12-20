@@ -293,9 +293,13 @@
   animation: dr-capture-pop 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 .anim-capture-ring {
+  transform: translate(-50%, -50%);
+  opacity: 0;
   animation: dr-capture-ring 1.15s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 .anim-capture-ring-delayed {
+  transform: translate(-50%, -50%);
+  opacity: 0;
   animation: dr-capture-ring 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.55s infinite;
 }
 
@@ -705,6 +709,7 @@
 }
 
 .anim-boss-aura {
+  transform: translate(-50%, -50%);
   animation: dr-boss-aura 2.6s ease-in-out infinite;
 }
 .anim-boss-banner {
@@ -888,12 +893,17 @@
   animation: dr-egg-upgrade-flash 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 .anim-hatch-burst {
+  transform: translate(-50%, -50%);
+  opacity: 0;
   animation: dr-hatch-burst 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 .anim-hatch-burst-delayed {
+  transform: translate(-50%, -50%);
+  opacity: 0;
   animation: dr-hatch-burst 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.14s forwards;
 }
 .anim-ray-spin {
+  transform: translate(-50%, -50%);
   animation: dr-ray-spin 11s linear infinite;
 }
 .anim-reveal-pop {

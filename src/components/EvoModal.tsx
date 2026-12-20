@@ -63,9 +63,27 @@ export const EvoModal: React.FC<EvoModalProps> = ({
               customSprites={customSprites}
             />
             <div className="min-w-0">
-              <h2 className="font-display text-xl font-bold text-white truncate">{sp.name}</h2>
+              <h2 className="font-display text-xl font-bold text-white truncate flex items-center gap-1.5">
+                <span className="truncate">{sp.name}</span>
+                {mon.variantTier > 0 && (
+                  <span
+                    className="inline-flex items-center gap-0.5 text-amber-300 font-mono-nums text-sm shrink-0"
+                    title={`Color Variant Tier ${mon.variantTier} (+${mon.variantTier} Team Luck)`}
+                  >
+                    <Sparkles className="w-3.5 h-3.5" />
+                    ★{mon.variantTier}
+                  </span>
+                )}
+              </h2>
               <p className="text-xs text-slate-300 font-mono-nums">
-                Lv.{mon.level} / Apt {mon.aptitude} · Talent +{mon.talentBonus}% · {sp.stage} · {sp.attribute}
+                Lv.{mon.level} / Apt {mon.aptitude} · Talent +{mon.talentBonus}% · {sp.stage} · {sp.attribute} ·{' '}
+                {mon.variantTier > 0 ? (
+                  <span className="text-amber-300">
+                    Variant Tier {mon.variantTier} (+{mon.variantTier} Luck)
+                  </span>
+                ) : (
+                  <span className="text-slate-400">Standard (0 Luck)</span>
+                )}
               </p>
             </div>
           </div>

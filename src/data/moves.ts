@@ -659,6 +659,65 @@ export function getTotalEffectiveness(
   return getAttributeMultiplier(attackerAttr, targetAttr) * getElementMultiplier(moveElement, targetElement);
 }
 
+export type EffectivenessTier = 'weak_plus' | 'weak' | 'mixed' | 'neutral' | 'resist' | 'resist_plus';
+
+export interface EffectivenessInfo {
+  attrMult: number;
+  elemMult: number;
+  total: number;
+  tier: EffectivenessTier;
+  label: string;
+  color: string;
+  tooltip: string;
+}
+
+export function getEffectivenessInfo(
+  moveElement: ElementType,
+  attackerAttr: Attribute,
+  targetElement: ElementType,
+  targetAttr: Attribute
+): EffectivenessInfo {
+  const attrMult = getAttributeMultiplier(attackerAttr, targetAttr);
+  const elemMult = getElementMultiplier(moveElement, targetElement);
+  const total = attrMult * elemMult;
+
+  const attrStrong = attrMult > 1;
+  const attrWeak = attrMult < 1;
+  const elemStrong = elemMult > 1;
+  const elemWeak = elemMult < 1;
+
+  let tier: EffectivenessTier = 'neutral';
+  let label = 'Neutral';
+  let color = '#94a3b8';
+
+  if (attrStrong && elemStrong) {
+    tier = 'weak_plus';
+    label = 'Weak+';
+    color = '#10b981';
+  } else if (attrWeak && elemWeak) {
+    tier = 'resist_plus';
+    label = 'Resist+';
+    color = '#f43f5e';
+  } else if ((attrStrong && elemWeak) || (attrWeak && elemStrong)) {
+    tier = 'mixed';
+    label = 'Mixed';
+    color = '#94a3b8';
+  } else if (attrStrong || elemStrong) {
+    tier = 'weak';
+    label = 'Weak';
+    color = '#10b981';
+  } else if (attrWeak || elemWeak) {
+    tier = 'resist';
+    label = 'Resist';
+    color = '#f43f5e';
+  }
+
+  const fmt = (n: number) => `${Number(n.toFixed(2))}×`;
+  const tooltip = `Attr ${fmt(attrMult)} · Elem ${fmt(elemMult)} = ${fmt(total)}`;
+
+  return { attrMult, elemMult, total, tier, label, color, tooltip };
+}
+
 export const ATTRIBUTE_STYLE: Record<Attribute, { label: string; color: string; short: string }> = {
   Vaccine: { label: 'Vaccine', color: '#10b981', short: 'VAC' },
   Data: { label: 'Data', color: '#38bdf8', short: 'DAT' },

@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { BIOMES } from '../data/biomes';
 import { HELD_CORE_INFO, RARITY_COLORS, SCAN_DISC_INFO } from '../data/items';
-import { ATTRIBUTE_STYLE, ELEMENT_COLOR, getTotalEffectiveness, MOVES } from '../data/moves';
+import { ATTRIBUTE_STYLE, ELEMENT_COLOR, getEffectivenessInfo, MOVES } from '../data/moves';
 import { SPECIES } from '../data/species';
 import {
   calcScanChance,
@@ -61,6 +61,7 @@ interface BattleViewProps {
   scanDiscThrowing: boolean;
   newlyCaptured: CapturedInfo | null;
   onDismissCaptured: () => void;
+  onSwapCaptured: (replaceIdx: number) => void;
   onSelectMove: (move: MoveDef) => void;
   onSwitchMon: (idx: number) => void;
   onThrowDisc: (tier: ScanDiscTier) => void;
@@ -94,6 +95,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
   scanDiscThrowing,
   newlyCaptured,
   onDismissCaptured,
+  onSwapCaptured,
   onSelectMove,
   onSwitchMon,
   onThrowDisc,
@@ -115,6 +117,11 @@ export const BattleView: React.FC<BattleViewProps> = ({
   const [evoIdx, setEvoIdx] = useState<number | null>(null);
   const [showKeyItems, setShowKeyItems] = useState(false);
   const [pendingShopOffer, setPendingShopOffer] = useState<{ offer: ShopOffer; isFree: boolean } | null>(null);
+  const [swapMode, setSwapMode] = useState(false);
+
+  useEffect(() => {
+    setSwapMode(false);
+  }, [newlyCaptured]);
   const [pendingBagHeal, setPendingBagHeal] = useState<'hp_disk' | 'super_hp_disk' | 'sp_disk' | 'revive_disk' | null>(null);
 
   const arenaRef = useRef<HTMLDivElement>(null);
@@ -164,7 +171,14 @@ export const BattleView: React.FC<BattleViewProps> = ({
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (newlyCaptured) {
-        if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          if (swapMode) setSwapMode(false);
+          else onDismissCaptured();
+        } else if (
+          (e.key === 'Enter' || e.key === ' ') &&
+          (newlyCaptured.joinedParty || !newlyCaptured.capturedMon)
+        ) {
           e.preventDefault();
           onDismissCaptured();
         }
@@ -205,7 +219,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [run.phase, run.activeMenu, player, evoIdx, showKeyItems, newlyCaptured, onDismissCaptured, onToggleMute, onCycleSpeed, onSetMenu, onSelectMove]);
+  }, [run.phase, run.activeMenu, player, evoIdx, showKeyItems, newlyCaptured, swapMode, onDismissCaptured, onToggleMute, onCycleSpeed, onSetMenu, onSelectMove]);
 
   const hpPct = (m: DigimonInstance) => Math.max(0, Math.min(100, (m.hp / Math.max(1, m.maxHp)) * 100));
   const spPct = (m: DigimonInstance) => Math.max(0, Math.min(100, (m.sp / Math.max(1, m.maxSp)) * 100));
@@ -762,7 +776,12 @@ export const BattleView: React.FC<BattleViewProps> = ({
                       >
                         <DigimonSprite speciesId={mon.speciesId} size={28} variantTier={mon.variantTier} spriteMode={meta.settings.spriteMode} mirrorBaseUrl={meta.settings.mirrorBaseUrl} customSprites={customSprites} />
                         <div className="min-w-0 leading-tight">
-                          <div className="text-[11px] font-semibold text-white truncate">{mSp.name}</div>
+                          <div className="text-[11px] font-semibold text-white truncate">
+                            {mSp.name}
+                            {mon.variantTier > 0 && (
+                              <span className="ml-1 text-amber-300 font-mono-nums text-[10px]">★{mon.variantTier}</span>
+                            )}
+                          </div>
                           <div className="text-[10px] truncate">
                             <span style={{ color: mAttr.color }}>{mAttr.label}</span>
                             <span className="text-slate-500"> · </span>
@@ -822,12 +841,13 @@ export const BattleView: React.FC<BattleViewProps> = ({
                     const m = MOVES[slot.moveId];
                     if (!m) return null;
                     const cantAfford = m.spCost > player.sp;
-                    const eff =
+                    const effInfo =
                       m.category === 'status'
-                        ? 1
-                        : getTotalEffectiveness(m.element, playerSp.attribute, enemySp.element, enemySp.attribute);
-                    const effLabel = m.category === 'status' ? 'Support' : eff >= 1.25 ? 'Weak' : eff <= 0.85 ? 'Resist' : 'Neutral';
-                    const effColor = m.category === 'status' ? '#38bdf8' : eff >= 1.25 ? '#10b981' : eff <= 0.85 ? '#f43f5e' : '#94a3b8';
+                        ? null
+                        : getEffectivenessInfo(m.element, playerSp.attribute, enemySp.element, enemySp.attribute);
+                    const effLabel = effInfo ? effInfo.label : 'Support';
+                    const effColor = effInfo ? effInfo.color : '#38bdf8';
+                    const effEmphasis = effInfo?.tier === 'weak_plus' || effInfo?.tier === 'resist_plus';
 
                     return (
                       <button
@@ -864,7 +884,13 @@ export const BattleView: React.FC<BattleViewProps> = ({
                             <span style={{ color: ELEMENT_COLOR[m.element] }}>{m.element}</span>
                             {m.category !== 'status' && ` · Pwr ${m.power}`}
                           </span>
-                          <span className="shrink-0" style={{ color: effColor }}>{effLabel}</span>
+                          <span
+                            className={`shrink-0 ${effEmphasis ? 'font-bold' : ''}`}
+                            style={{ color: effColor }}
+                            title={effInfo?.tooltip}
+                          >
+                            {effLabel}
+                          </span>
                         </div>
                       </button>
                     );
@@ -1004,7 +1030,12 @@ export const BattleView: React.FC<BattleViewProps> = ({
                         >
                           <DigimonSprite speciesId={mon.speciesId} size={28} variantTier={mon.variantTier} spriteMode={meta.settings.spriteMode} mirrorBaseUrl={meta.settings.mirrorBaseUrl} customSprites={customSprites} />
                           <div className="min-w-0 leading-tight">
-                            <div className="text-[11px] font-semibold text-white truncate">{mSp.name}</div>
+                            <div className="text-[11px] font-semibold text-white truncate">
+                              {mSp.name}
+                              {mon.variantTier > 0 && (
+                                <span className="ml-1 text-amber-300 font-mono-nums text-[10px]">★{mon.variantTier}</span>
+                              )}
+                            </div>
                             <div className="text-[10px] truncate">
                               <span style={{ color: mAttr.color }}>{mAttr.label}</span>
                               <span className="text-slate-500"> · </span>
@@ -1114,7 +1145,12 @@ export const BattleView: React.FC<BattleViewProps> = ({
                         <DigimonSprite speciesId={mon.speciesId} size={36} variantTier={mon.variantTier} spriteMode={meta.settings.spriteMode} mirrorBaseUrl={meta.settings.mirrorBaseUrl} customSprites={customSprites} />
                         <div className="min-w-0 flex-1">
                           <div className="flex items-baseline justify-between gap-1.5">
-                            <span className="text-xs font-semibold text-white truncate">{mSp.name}</span>
+                            <span className="text-xs font-semibold text-white truncate">
+                              {mSp.name}
+                              {mon.variantTier > 0 && (
+                                <span className="ml-1 text-amber-300 font-mono-nums text-[10px]">★{mon.variantTier}</span>
+                              )}
+                            </span>
                             {sameCoreCount > 0 ? (
                               <span className="text-[10px] font-mono-nums text-violet-300 shrink-0">
                                 Holds ×{sameCoreCount}
@@ -1344,91 +1380,193 @@ export const BattleView: React.FC<BattleViewProps> = ({
       {/* Scan Capture Celebration Modal */}
       {newlyCaptured && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-2 bg-black/80 backdrop-blur-sm">
-          <div className="w-full max-w-sm rounded-xl bg-[#182438] border border-amber-400/70 p-3 text-center shadow-[0_0_48px_rgba(245,158,11,0.28)] anim-capture-pop overflow-hidden">
-            <div className="text-[11px] font-mono-nums uppercase tracking-widest" style={{ color: newlyCaptured.discColor }}>
-              {newlyCaptured.discName} · Scan Complete
-            </div>
-            <h3 className="font-display text-2xl font-bold text-white leading-tight mt-0.5">
-              {newlyCaptured.name}
-              {newlyCaptured.variantTier > 0 && (
-                <span className="ml-1.5 text-amber-300 text-base">★{newlyCaptured.variantTier}</span>
-              )}
-            </h3>
-            <div className="text-[11px] font-mono-nums text-slate-300">
-              Lv.{newlyCaptured.level} · {newlyCaptured.stage} ·{' '}
-              <span style={{ color: ATTRIBUTE_STYLE[newlyCaptured.attribute].color }}>
-                {ATTRIBUTE_STYLE[newlyCaptured.attribute].label}
-              </span>{' '}
-              · <span style={{ color: ELEMENT_COLOR[newlyCaptured.element] }}>{newlyCaptured.element}</span>
-            </div>
+          <div
+            className={`w-full rounded-xl bg-[#182438] border border-amber-400/70 p-3 text-center shadow-[0_0_48px_rgba(245,158,11,0.28)] anim-capture-pop max-h-[92vh] flex flex-col overflow-hidden ${
+              swapMode ? 'max-w-xl' : 'max-w-sm'
+            }`}
+          >
+            {swapMode && newlyCaptured.capturedMon ? (
+              <>
+                <div className="text-[11px] font-mono-nums uppercase tracking-widest text-amber-300 shrink-0">
+                  Party Full (6/6) · Choose Replacement
+                </div>
+                <h3 className="font-display text-lg font-bold text-white leading-tight mt-0.5 shrink-0">
+                  Swap in {newlyCaptured.name}
+                  {newlyCaptured.variantTier > 0 && (
+                    <span className="ml-1.5 text-amber-300 text-sm">★{newlyCaptured.variantTier}</span>
+                  )}
+                </h3>
+                <p className="text-[11px] text-slate-300 mb-2 shrink-0">
+                  Lv.{newlyCaptured.level} · {newlyCaptured.stage} · {ATTRIBUTE_STYLE[newlyCaptured.attribute].label} · {newlyCaptured.element}. Any held cores move to {newlyCaptured.name}.
+                </p>
 
-            {/* Animated spotlight & scan rings */}
-            <div className="relative h-36 flex items-center justify-center my-2">
-              <div
-                className="absolute left-1/2 top-1/2 w-24 h-24 rounded-full border-2 anim-capture-ring pointer-events-none"
-                style={{ borderColor: newlyCaptured.discColor }}
-              />
-              <div
-                className="absolute left-1/2 top-1/2 w-24 h-24 rounded-full border border-amber-300 anim-capture-ring-delayed pointer-events-none"
-              />
-              <div
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 rounded-full blur-2xl opacity-35 pointer-events-none"
-                style={{ backgroundColor: newlyCaptured.discColor }}
-              />
-              <DigimonSprite
-                speciesId={newlyCaptured.speciesId}
-                size={112}
-                variantTier={newlyCaptured.variantTier}
-                spriteMode={meta.settings.spriteMode}
-                mirrorBaseUrl={meta.settings.mirrorBaseUrl}
-                customSprites={customSprites}
-              />
-            </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 min-h-0 flex-1 overflow-y-auto pr-1 text-left">
+                  {run.party.map((mon, idx) => {
+                    const mSp = SPECIES[mon.speciesId] ?? SPECIES.agumon;
+                    const mAttr = ATTRIBUTE_STYLE[mSp.attribute];
+                    return (
+                      <button
+                        key={mon.uid}
+                        onClick={() => onSwapCaptured(idx)}
+                        className="flex items-center gap-2 p-2 rounded-lg bg-[#0E1726] border border-[#2D3F5E] hover:border-amber-400 transition-colors text-left"
+                      >
+                        <DigimonSprite
+                          speciesId={mon.speciesId}
+                          size={44}
+                          variantTier={mon.variantTier}
+                          spriteMode={meta.settings.spriteMode}
+                          mirrorBaseUrl={meta.settings.mirrorBaseUrl}
+                          customSprites={customSprites}
+                        />
+                        <div className="min-w-0 flex-1 leading-tight">
+                          <div className="flex items-baseline justify-between gap-1">
+                            <span className="font-display text-sm font-bold text-white truncate">
+                              {mSp.name}
+                              {mon.variantTier > 0 && (
+                                <span className="ml-1 text-amber-300 font-mono-nums text-[11px]">★{mon.variantTier}</span>
+                              )}
+                            </span>
+                            {idx === run.activeIdx && (
+                              <span className="text-[10px] font-mono-nums text-emerald-300 shrink-0">Active</span>
+                            )}
+                          </div>
+                          <div className="text-[10px] font-mono-nums text-slate-300 truncate">
+                            Lv.{mon.level} · {mSp.stage} · <span style={{ color: mAttr.color }}>{mAttr.label}</span>
+                          </div>
+                          <div className="text-[10px] font-mono-nums text-slate-400 truncate">
+                            HP {mon.hp}/{mon.maxHp} · SP {mon.sp}/{mon.maxSp}
+                          </div>
+                          {mon.heldCores.length > 0 && (
+                            <div className="text-[10px] font-mono-nums text-amber-200/90 truncate">
+                              Cores ×{mon.heldCores.length} (transfers)
+                            </div>
+                          )}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
 
-            <div className="text-xs font-semibold text-emerald-300">
-              {newlyCaptured.joinedParty
-                ? `${newlyCaptured.name} joined your party!`
-                : 'Party full — uploaded to Starter Data!'}
-            </div>
+                <div className="mt-2.5 flex items-center gap-2 shrink-0">
+                  <button
+                    onClick={() => setSwapMode(false)}
+                    className="flex-1 py-2 rounded-lg border border-[#2D3F5E] text-slate-200 text-xs font-semibold hover:border-amber-400 hover:text-white transition-colors"
+                  >
+                    Back
+                  </button>
+                  <button
+                    onClick={onDismissCaptured}
+                    className="flex-1 py-2 rounded-lg bg-[#0E1726] border border-[#2D3F5E] text-slate-200 text-xs font-semibold hover:border-slate-400 hover:text-white transition-colors"
+                  >
+                    Keep Current Party
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="text-[11px] font-mono-nums uppercase tracking-widest" style={{ color: newlyCaptured.discColor }}>
+                  {newlyCaptured.discName} · Scan Complete
+                </div>
+                <h3 className="font-display text-2xl font-bold text-white leading-tight mt-0.5">
+                  {newlyCaptured.name}
+                  {newlyCaptured.variantTier > 0 && (
+                    <span className="ml-1.5 text-amber-300 text-base">★{newlyCaptured.variantTier}</span>
+                  )}
+                </h3>
+                <div className="text-[11px] font-mono-nums text-slate-300">
+                  Lv.{newlyCaptured.level} · {newlyCaptured.stage} ·{' '}
+                  <span style={{ color: ATTRIBUTE_STYLE[newlyCaptured.attribute].color }}>
+                    {ATTRIBUTE_STYLE[newlyCaptured.attribute].label}
+                  </span>{' '}
+                  · <span style={{ color: ELEMENT_COLOR[newlyCaptured.element] }}>{newlyCaptured.element}</span>
+                </div>
 
-            {(newlyCaptured.newStarterUnlocked || newlyCaptured.newVariantUnlocked) && (
-              <div className="mt-1.5 flex items-center justify-center gap-2 text-[11px] font-mono-nums">
-                {newlyCaptured.newStarterUnlocked && (
-                  <span className="text-amber-300 font-semibold">New Starter Unlocked</span>
+                {/* Animated spotlight & scan rings */}
+                <div className="relative h-36 flex items-center justify-center my-2">
+                  <div
+                    className="absolute left-1/2 top-1/2 w-24 h-24 rounded-full border-2 anim-capture-ring pointer-events-none"
+                    style={{ borderColor: newlyCaptured.discColor }}
+                  />
+                  <div
+                    className="absolute left-1/2 top-1/2 w-24 h-24 rounded-full border border-amber-300 anim-capture-ring-delayed pointer-events-none"
+                  />
+                  <div
+                    className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 rounded-full blur-2xl opacity-35 pointer-events-none"
+                    style={{ backgroundColor: newlyCaptured.discColor }}
+                  />
+                  <DigimonSprite
+                    speciesId={newlyCaptured.speciesId}
+                    size={112}
+                    variantTier={newlyCaptured.variantTier}
+                    spriteMode={meta.settings.spriteMode}
+                    mirrorBaseUrl={meta.settings.mirrorBaseUrl}
+                    customSprites={customSprites}
+                  />
+                </div>
+
+                <div className="text-xs font-semibold text-emerald-300">
+                  {newlyCaptured.joinedParty
+                    ? `${newlyCaptured.name} joined your party!`
+                    : 'Party full (6/6) — swap it in or keep your party.'}
+                </div>
+
+                {(newlyCaptured.newStarterUnlocked || newlyCaptured.newVariantUnlocked) && (
+                  <div className="mt-1.5 flex items-center justify-center gap-2 text-[11px] font-mono-nums">
+                    {newlyCaptured.newStarterUnlocked && (
+                      <span className="text-amber-300 font-semibold">New Starter Unlocked</span>
+                    )}
+                    {newlyCaptured.newStarterUnlocked && newlyCaptured.newVariantUnlocked && (
+                      <span className="text-slate-500">·</span>
+                    )}
+                    {newlyCaptured.newVariantUnlocked && (
+                      <span className="text-sky-300 font-semibold">
+                        Variant ★{newlyCaptured.variantTier} Unlocked
+                      </span>
+                    )}
+                  </div>
                 )}
-                {newlyCaptured.newStarterUnlocked && newlyCaptured.newVariantUnlocked && (
-                  <span className="text-slate-500">·</span>
+
+                {/* Scan progress jump */}
+                <div className="mt-2.5 p-2 rounded-lg bg-[#0E1726] border border-[#2D3F5E] text-left">
+                  <div className="flex items-center justify-between text-[10px] font-mono-nums text-slate-300 mb-1">
+                    <span>Scan Data</span>
+                    <span className="text-emerald-300">
+                      {newlyCaptured.scanPctBefore}% → {newlyCaptured.scanPctAfter}%
+                    </span>
+                  </div>
+                  <div className="h-2 rounded-full bg-[#182438] overflow-hidden">
+                    <div
+                      className="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-500"
+                      style={{ width: `${Math.min(100, newlyCaptured.scanPctAfter)}%` }}
+                    />
+                  </div>
+                </div>
+
+                {!newlyCaptured.joinedParty && newlyCaptured.capturedMon ? (
+                  <div className="mt-2.5 flex items-center gap-2">
+                    <button
+                      onClick={() => setSwapMode(true)}
+                      className="flex-1 py-2 rounded-lg bg-amber-500 text-slate-950 font-display font-bold text-sm hover:bg-amber-400 transition-colors"
+                    >
+                      Swap into Party
+                    </button>
+                    <button
+                      onClick={onDismissCaptured}
+                      className="flex-1 py-2 rounded-lg border border-[#2D3F5E] bg-[#0E1726] text-slate-200 font-semibold text-xs hover:border-slate-400 hover:text-white transition-colors"
+                    >
+                      Keep Party
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    onClick={onDismissCaptured}
+                    className="mt-2.5 w-full py-2 rounded-lg bg-amber-500 text-slate-950 font-display font-bold text-sm hover:bg-amber-400 transition-colors"
+                  >
+                    Continue
+                  </button>
                 )}
-                {newlyCaptured.newVariantUnlocked && (
-                  <span className="text-sky-300 font-semibold">
-                    Variant ★{newlyCaptured.variantTier} Unlocked
-                  </span>
-                )}
-              </div>
+              </>
             )}
-
-            {/* Scan progress jump */}
-            <div className="mt-2.5 p-2 rounded-lg bg-[#0E1726] border border-[#2D3F5E] text-left">
-              <div className="flex items-center justify-between text-[10px] font-mono-nums text-slate-300 mb-1">
-                <span>Scan Data</span>
-                <span className="text-emerald-300">
-                  {newlyCaptured.scanPctBefore}% → {newlyCaptured.scanPctAfter}%
-                </span>
-              </div>
-              <div className="h-2 rounded-full bg-[#182438] overflow-hidden">
-                <div
-                  className="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-500"
-                  style={{ width: `${Math.min(100, newlyCaptured.scanPctAfter)}%` }}
-                />
-              </div>
-            </div>
-
-            <button
-              onClick={onDismissCaptured}
-              className="mt-2.5 w-full py-2 rounded-lg bg-amber-500 text-slate-950 font-display font-bold text-sm hover:bg-amber-400 transition-colors"
-            >
-              Continue
-            </button>
           </div>
         </div>
       )}
@@ -1436,14 +1574,17 @@ export const BattleView: React.FC<BattleViewProps> = ({
       {/* Newly Hatched Eggs Banner */}
       {run.newlyHatched.length > 0 && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-2 bg-black/75 backdrop-blur-sm">
-          <div className="w-full max-w-lg rounded-xl bg-[#182438] border border-amber-400/60 p-3">
-            <div className="flex items-center gap-2 text-amber-400 mb-2">
+          <div className="w-full max-w-lg max-h-[90vh] flex flex-col rounded-xl bg-[#182438] border border-amber-400/60 p-3">
+            <div className="flex items-center gap-2 text-amber-400 mb-2 shrink-0">
               <Egg className="w-5 h-5" />
-              <h3 className="font-display text-lg font-bold">Digi-Egg Hatched!</h3>
+              <h3 className="font-display text-lg font-bold">
+                Digi-Egg{run.newlyHatched.length > 1 ? 's' : ''} Hatched! ({run.newlyHatched.length})
+              </h3>
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-1.5 min-h-0 flex-1 overflow-y-auto pr-1">
               {run.newlyHatched.map((h) => {
                 const sp = SPECIES[h.speciesId];
+                if (!sp) return null;
                 return (
                   <div key={h.eggId} className="flex items-center gap-2.5 p-2 rounded-lg bg-[#0E1726] border border-[#2D3F5E]">
                     <DigimonSprite speciesId={sp.id} size={48} variantTier={h.variantTier} spriteMode={meta.settings.spriteMode} mirrorBaseUrl={meta.settings.mirrorBaseUrl} customSprites={customSprites} />
@@ -1463,7 +1604,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
             </div>
             <button
               onClick={onDismissHatched}
-              className="mt-2.5 w-full py-2 rounded-lg bg-amber-500 text-slate-950 font-semibold text-sm hover:bg-amber-400"
+              className="mt-2.5 w-full py-2 rounded-lg bg-amber-500 text-slate-950 font-semibold text-sm hover:bg-amber-400 shrink-0"
             >
               Continue Run
             </button>

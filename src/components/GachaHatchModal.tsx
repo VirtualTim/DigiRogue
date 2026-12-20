@@ -168,8 +168,8 @@ export const GachaHatchModal: React.FC<GachaHatchModalProps> = ({
   if (showSummary) {
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center p-2 bg-black/75 backdrop-blur-sm">
-        <div className="w-full max-w-2xl rounded-xl bg-[#182438] border border-[#2D3F5E] p-3">
-          <div className="flex items-center justify-between mb-2">
+        <div className="w-full max-w-2xl max-h-[90vh] flex flex-col rounded-xl bg-[#182438] border border-[#2D3F5E] p-3">
+          <div className="flex items-center justify-between mb-2 shrink-0">
             <h3 className="font-display text-lg font-bold text-amber-400">
               Digi-Eggs Hatched ({ordered.length})
             </h3>
@@ -177,7 +177,7 @@ export const GachaHatchModal: React.FC<GachaHatchModalProps> = ({
               <X className="w-4 h-4" />
             </button>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[68vh] overflow-y-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 min-h-0 flex-1 overflow-y-auto pr-1">
             {ordered.map((res) => {
               const sp = SPECIES[res.speciesId];
               if (!sp) return null;
@@ -222,7 +222,7 @@ export const GachaHatchModal: React.FC<GachaHatchModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="mt-2.5 w-full py-2 rounded-lg bg-amber-500 text-slate-950 text-sm font-semibold hover:bg-amber-400 transition-colors"
+            className="mt-2.5 w-full py-2 rounded-lg bg-amber-500 text-slate-950 text-sm font-semibold hover:bg-amber-400 transition-colors shrink-0"
           >
             Continue
           </button>

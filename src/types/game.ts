@@ -269,6 +269,7 @@ export interface CapturedInfo {
   scanPctAfter: number;
   discName: string;
   discColor: string;
+  capturedMon?: DigimonInstance;
 }
 
 export type SpriteAnimState =
