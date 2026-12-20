@@ -1,0 +1,112 @@
+import { BiomeDef, BiomeId } from '../types/game';
+import { GAME_BACKGROUNDS } from './assets';
+
+export const BIOMES: Record<BiomeId, BiomeDef> = {
+  file_forest: {
+    id: 'file_forest',
+    name: 'File Forest',
+    subtitle: 'Sunlit canopy of rookie trails',
+    image: GAME_BACKGROUNDS.file_forest,
+    fallbackGradient: 'linear-gradient(180deg, #1b4332 0%, #2d6a4f 52%, #1a2e22 100%)',
+    floorTint: 'rgba(16, 185, 129, 0.2)',
+    ambientElement: 'Plant',
+    nextBiomes: ['amber_canyon', 'frost_server'],
+    wildPools: {
+      'In-Training': ['koromon', 'tsunomon', 'tokomon', 'gigimon', 'sunmon', 'moonmon'],
+      Rookie: ['agumon', 'palmon', 'biyomon', 'tentomon', 'terriermon', 'patamon', 'wormmon'],
+      Champion: ['greymon', 'togemon', 'birdramon', 'kabuterimon', 'stingmon', 'angemon'],
+      Ultimate: ['metalgreymon', 'lilymon', 'garudamon', 'megakabuterimon', 'dinobeemon'],
+      Mega: ['wargreymon', 'rosemon', 'phoenixmon', 'herculeskabuterimon', 'grankuwagamon'],
+    },
+    bossPool: ['herculeskabuterimon', 'rosemon', 'phoenixmon'],
+  },
+  amber_canyon: {
+    id: 'amber_canyon',
+    name: 'Amber Canyon',
+    subtitle: 'Redstone mesas and solar spires',
+    image: GAME_BACKGROUNDS.amber_canyon,
+    fallbackGradient: 'linear-gradient(180deg, #451a03 0%, #92400e 52%, #29180a 100%)',
+    floorTint: 'rgba(245, 158, 11, 0.22)',
+    ambientElement: 'Earth',
+    nextBiomes: ['volcanic_core', 'twilight_citadel'],
+    wildPools: {
+      'In-Training': ['koromon', 'sunmon', 'chibomon', 'dorimon'],
+      Rookie: ['agumon', 'coronamon', 'veemon', 'gaomon', 'guilmon', 'renamon'],
+      Champion: ['geogreymon', 'firamon', 'xvmon', 'gaogamon', 'growlmon', 'kyubimon', 'tyrannomon'],
+      Ultimate: ['rizegreymon', 'flaremon', 'paildramon', 'machgaogamon', 'wargrowlmon', 'taomon'],
+      Mega: ['shinegreymon', 'apollomon', 'imperialdramon', 'miragegaogamon', 'dukemon', 'sakuyamon'],
+    },
+    bossPool: ['apollomon', 'shinegreymonburst', 'imperialdramonfighter'],
+  },
+  frost_server: {
+    id: 'frost_server',
+    name: 'Frost Server',
+    subtitle: 'Frozen cache beneath northern auroras',
+    image: GAME_BACKGROUNDS.frost_server,
+    fallbackGradient: 'linear-gradient(180deg, #0c4a6e 0%, #155e75 50%, #0f172a 100%)',
+    floorTint: 'rgba(56, 189, 248, 0.2)',
+    ambientElement: 'Water',
+    nextBiomes: ['twilight_citadel', 'file_forest'],
+    wildPools: {
+      'In-Training': ['tsunomon', 'moonmon', 'chibomon', 'tokomon'],
+      Rookie: ['gabumon', 'gomamon', 'lunamon', 'dorumon', 'plotmon', 'renamon'],
+      Champion: ['garurumon', 'ikkakumon', 'lekismon', 'icedevimon', 'tailmon', 'dorugamon'],
+      Ultimate: ['weregarurumon', 'zudomon', 'crescemon', 'angewomon', 'dorugreymon'],
+      Mega: ['metalgarurumon', 'vikemon', 'dianamon', 'ophanimon', 'dorugoramon'],
+    },
+    bossPool: ['dianamon', 'metalgarurumon', 'vikemon'],
+  },
+  volcanic_core: {
+    id: 'volcanic_core',
+    name: 'Volcanic Core',
+    subtitle: 'Basalt caldera pulsing with raw magma',
+    image: GAME_BACKGROUNDS.volcanic_core,
+    fallbackGradient: 'linear-gradient(180deg, #1c1917 0%, #7c2d12 52%, #18181b 100%)',
+    floorTint: 'rgba(244, 63, 94, 0.22)',
+    ambientElement: 'Fire',
+    nextBiomes: ['twilight_citadel', 'amber_canyon'],
+    wildPools: {
+      'In-Training': ['gigimon', 'sunmon', 'koromon'],
+      Rookie: ['blackagumon', 'impmon', 'keramon', 'guilmon', 'picodevimon', 'coronamon'],
+      Champion: ['darktyrannomon', 'devimon', 'chrysalimon', 'growlmon', 'greymon', 'firamon'],
+      Ultimate: ['skullgreymon', 'metaltyrannomon', 'infermon', 'vamdemon', 'ladydevimon', 'metalgreymon'],
+      Mega: ['blackwargreymon', 'machinedramon', 'diaboromon', 'beelzebumon', 'megidramon', 'lilithmon'],
+    },
+    bossPool: ['machinedramon', 'beelzebumonblaster', 'zeedmillenniummon'],
+  },
+  twilight_citadel: {
+    id: 'twilight_citadel',
+    name: 'Twilight Citadel',
+    subtitle: 'Where Dawn and Dusk horizons converge',
+    image: GAME_BACKGROUNDS.twilight_citadel,
+    fallbackGradient: 'linear-gradient(180deg, #1e1b4b 0%, #312e81 48%, #78350f 100%)',
+    floorTint: 'rgba(250, 204, 21, 0.18)',
+    ambientElement: 'Light',
+    nextBiomes: ['file_forest', 'frost_server', 'volcanic_core'],
+    wildPools: {
+      'In-Training': ['tokomon', 'sunmon', 'moonmon', 'dorimon'],
+      Rookie: ['patamon', 'plotmon', 'dorumon', 'veemon', 'coronamon', 'lunamon'],
+      Champion: ['angemon', 'tailmon', 'raptordramon', 'vdramon', 'devimon', 'kyubimon'],
+      Ultimate: ['holyangemon', 'angewomon', 'aeroveedramon', 'magnamon', 'crescemon', 'flaremon'],
+      Mega: ['seraphimon', 'ophanimon', 'alphamon', 'omegamon', 'imperialdramonpaladin', 'chronomondm'],
+    },
+    bossPool: ['omegamon', 'alphamon', 'chronomondm', 'grimmon'],
+  },
+};
+
+export const BIOME_ORDER: BiomeId[] = [
+  'file_forest',
+  'amber_canyon',
+  'frost_server',
+  'volcanic_core',
+  'twilight_citadel',
+];
+
+export const RIVAL_TAMERS = [
+  { name: 'Koh', title: 'Light Fang Tamer' },
+  { name: 'Sayo', title: 'Night Crow Tamer' },
+  { name: 'Kaito', title: 'Drift Courier' },
+  { name: 'Mirei', title: 'Data Archivist' },
+  { name: 'Rina', title: 'Circuit Striker' },
+  { name: 'Takuya', title: 'Canyon Scout' },
+];

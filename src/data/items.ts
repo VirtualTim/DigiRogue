@@ -1,0 +1,242 @@
+import { BagState, HeldCoreId, ItemRarity, ScanDiscTier, ShopOffer, VoucherTier } from '../types/game';
+
+export const SCAN_DISC_INFO: Record<ScanDiscTier, { name: string; multiplier: number; description: string; color: string }> = {
+  basic_disc: {
+    name: 'Scan Disc',
+    multiplier: 1.0,
+    description: 'Standard data capture disc for wild Digimon.',
+    color: '#94a3b8',
+  },
+  data_disc: {
+    name: 'Great Disc',
+    multiplier: 1.65,
+    description: 'Tuned frequency scanner with improved capture odds.',
+    color: '#38bdf8',
+  },
+  digi_disc: {
+    name: 'Ultra Disc',
+    multiplier: 2.4,
+    description: 'High-yield scanner built for Champions and Ultimates.',
+    color: '#f59e0b',
+  },
+  master_disc: {
+    name: 'Master Disc',
+    multiplier: 100,
+    description: 'Guaranteed scan capture on any wild Digimon.',
+    color: '#f43f5e',
+  },
+};
+
+export const HELD_CORE_INFO: Record<HeldCoreId, { name: string; description: string; short: string }> = {
+  power_core: {
+    name: 'Power Core',
+    description: '+18% Physical Attack damage per stack.',
+    short: 'ATK+',
+  },
+  guard_core: {
+    name: 'Guard Core',
+    description: '+15% Defense & Resistance per stack.',
+    short: 'DEF+',
+  },
+  mind_core: {
+    name: 'Spirit Core',
+    description: '+18% Special Attack damage per stack.',
+    short: 'INT+',
+  },
+  speed_core: {
+    name: 'Quick Core',
+    description: '+18% Speed per stack.',
+    short: 'SPD+',
+  },
+  exp_chip: {
+    name: 'EXP Chip',
+    description: '+35% EXP gained after battle.',
+    short: 'EXP+',
+  },
+  drain_core: {
+    name: 'Drain Core',
+    description: 'Restores 10% of max HP after each KO.',
+    short: 'HEAL',
+  },
+  luck_charm: {
+    name: 'Data Charm',
+    description: '+2 Team Luck for better shop rarity.',
+    short: 'LCK+',
+  },
+  focus_lens: {
+    name: 'Scope Lens',
+    description: '+12% Critical Hit rate per stack.',
+    short: 'CRT+',
+  },
+};
+
+export const INITIAL_BAG: BagState = {
+  basic_disc: 5,
+  data_disc: 1,
+  digi_disc: 0,
+  master_disc: 0,
+  hp_disk: 2,
+  super_hp_disk: 0,
+  full_hp_disk: 0,
+  sp_disk: 1,
+  revive_disk: 0,
+  sun_crest: 0,
+  moon_crest: 0,
+  holy_ring: 0,
+  dark_core: 0,
+  digi_egg_miracle: 0,
+};
+
+export const RARITY_COLORS: Record<ItemRarity, string> = {
+  common: '#cbd5e1',
+  great: '#38bdf8',
+  ultra: '#f59e0b',
+  rare: '#c084fc',
+  master: '#fb7185',
+};
+
+export const VOUCHER_LABELS: Record<VoucherTier, { name: string; eggs: number; color: string }> = {
+  common: { name: 'Egg Voucher', eggs: 1, color: '#cbd5e1' },
+  plus: { name: 'Voucher Plus', eggs: 5, color: '#38bdf8' },
+  premium: { name: 'Voucher Premium', eggs: 10, color: '#c084fc' },
+  gold: { name: 'Voucher Gold', eggs: 25, color: '#f59e0b' },
+};
+
+interface ShopTemplate {
+  itemId: string;
+  name: string;
+  description: string;
+  baseCost: number;
+  rarity: ItemRarity;
+  category: ShopOffer['category'];
+  weight: number;
+  targetNeeded?: boolean;
+  coreId?: HeldCoreId;
+  voucherTier?: VoucherTier;
+}
+
+const SHOP_POOL: ShopTemplate[] = [
+  { itemId: 'mini_hp_disk', name: 'Mini HP Disk', description: 'Restore 20% HP to one living Digimon.', baseCost: 50, rarity: 'common', category: 'heal', weight: 18, targetNeeded: true },
+  { itemId: 'mini_party_heal', name: 'Recovery Mist', description: 'Restore 20% HP to every living party member.', baseCost: 110, rarity: 'common', category: 'heal', weight: 12 },
+  { itemId: 'hp_disk', name: 'HP Recovery', description: 'Restore 50% HP to one Digimon.', baseCost: 120, rarity: 'common', category: 'heal', weight: 16, targetNeeded: true },
+  { itemId: 'super_hp_disk', name: 'HP Recovery DX', description: 'Restore 100% HP to one Digimon.', baseCost: 260, rarity: 'great', category: 'heal', weight: 11, targetNeeded: true },
+  { itemId: 'sp_disk', name: 'SP Energy', description: 'Restore all SP to one Digimon.', baseCost: 150, rarity: 'common', category: 'heal', weight: 13, targetNeeded: true },
+  { itemId: 'party_heal', name: 'Full Restore Pod', description: 'Heal all party members to full HP & SP.', baseCost: 420, rarity: 'ultra', category: 'heal', weight: 6 },
+  { itemId: 'revive_disk', name: 'Revive Disk', description: 'Revive a fainted partner at 50% HP.', baseCost: 300, rarity: 'great', category: 'heal', weight: 10, targetNeeded: true },
+  { itemId: 'basic_disc_pack', name: 'Scan Disc ×3', description: 'Stock 3 standard Scan Discs.', baseCost: 140, rarity: 'common', category: 'disc', weight: 14 },
+  { itemId: 'data_disc_pack', name: 'Great Disc ×2', description: 'Stock 2 Great Scan Discs.', baseCost: 240, rarity: 'great', category: 'disc', weight: 9 },
+  { itemId: 'digi_disc_pack', name: 'Ultra Disc ×1', description: 'Stock 1 Ultra Scan Disc.', baseCost: 320, rarity: 'ultra', category: 'disc', weight: 5 },
+  { itemId: 'master_disc', name: 'Master Disc', description: 'Guaranteed capture on any wild Digimon.', baseCost: 900, rarity: 'master', category: 'disc', weight: 1.5 },
+  { itemId: 'core_power', name: 'Power Core', description: 'Equip: +18% Physical damage.', baseCost: 380, rarity: 'great', category: 'core', coreId: 'power_core', weight: 5, targetNeeded: true },
+  { itemId: 'core_mind', name: 'Spirit Core', description: 'Equip: +18% Special damage.', baseCost: 380, rarity: 'great', category: 'core', coreId: 'mind_core', weight: 5, targetNeeded: true },
+  { itemId: 'core_guard', name: 'Guard Core', description: 'Equip: +15% Defense & Resistance.', baseCost: 360, rarity: 'great', category: 'core', coreId: 'guard_core', weight: 5, targetNeeded: true },
+  { itemId: 'core_speed', name: 'Quick Core', description: 'Equip: +18% Speed.', baseCost: 360, rarity: 'great', category: 'core', coreId: 'speed_core', weight: 5, targetNeeded: true },
+  { itemId: 'core_drain', name: 'Drain Core', description: 'Equip: Heal 10% HP on every KO.', baseCost: 500, rarity: 'ultra', category: 'core', coreId: 'drain_core', weight: 3.5, targetNeeded: true },
+  { itemId: 'core_exp', name: 'EXP Chip', description: 'Equip: +35% EXP earned.', baseCost: 420, rarity: 'ultra', category: 'core', coreId: 'exp_chip', weight: 4, targetNeeded: true },
+  { itemId: 'core_focus', name: 'Scope Lens', description: 'Equip: +12% Critical Hit rate.', baseCost: 440, rarity: 'ultra', category: 'core', coreId: 'focus_lens', weight: 3.5, targetNeeded: true },
+  { itemId: 'rare_candy', name: 'Rare Meat', description: 'Instantly grant +1 Level to one Digimon.', baseCost: 260, rarity: 'great', category: 'upgrade', weight: 10, targetNeeded: true },
+  { itemId: 'rarer_candy', name: 'Feast Meat', description: 'Instantly grant +1 Level to every party member.', baseCost: 680, rarity: 'master', category: 'upgrade', weight: 2.5 },
+  { itemId: 'exp_share', name: 'EXP Share', description: 'Upgrade: Bench partners gain +10% more EXP (up to 100%).', baseCost: 420, rarity: 'rare', category: 'upgrade', weight: 5 },
+  { itemId: 'exp_all', name: 'EXP All', description: 'Upgrade: Entire party earns +20% bonus EXP per stack.', baseCost: 480, rarity: 'ultra', category: 'upgrade', weight: 4 },
+  { itemId: 'aptitude_up', name: 'Aptitude Chip', description: 'Boost max level cap by +10 and +5% talent bonus.', baseCost: 460, rarity: 'rare', category: 'upgrade', weight: 4, targetNeeded: true },
+  { itemId: 'zone_map', name: 'Zone Map', description: 'Choose your next biome every 10 waves.', baseCost: 350, rarity: 'rare', category: 'upgrade', weight: 6 },
+  { itemId: 'luck_boost', name: 'Shiny Scanner', description: '+2 Team Luck for higher rarity offers.', baseCost: 520, rarity: 'rare', category: 'upgrade', weight: 3 },
+  { itemId: 'sun_crest', name: 'Sun Crest', description: 'Key for Solar / Burst Digivolutions.', baseCost: 480, rarity: 'rare', category: 'evo', weight: 3 },
+  { itemId: 'moon_crest', name: 'Moon Crest', description: 'Key for Lunar / Ice Digivolutions.', baseCost: 480, rarity: 'rare', category: 'evo', weight: 3 },
+  { itemId: 'holy_ring', name: 'Holy Ring', description: 'Key for Celestial / Royal Digivolutions.', baseCost: 520, rarity: 'rare', category: 'evo', weight: 3 },
+  { itemId: 'dark_core', name: 'Dark Core', description: 'Key for Virus / Demon Lord Digivolutions.', baseCost: 520, rarity: 'rare', category: 'evo', weight: 3 },
+  { itemId: 'digi_egg_miracle', name: 'Egg of Miracles', description: 'Armor Digivolve V-mon into Magnamon.', baseCost: 600, rarity: 'master', category: 'evo', weight: 2 },
+  { itemId: 'voucher_common', name: 'Egg Voucher', description: 'Redeem in Digi-Egg Gacha for 1 egg.', baseCost: 340, rarity: 'great', category: 'voucher', voucherTier: 'common', weight: 4 },
+  { itemId: 'voucher_plus', name: 'Voucher Plus (5×)', description: 'Redeem in Digi-Egg Gacha for 5 eggs.', baseCost: 850, rarity: 'rare', category: 'voucher', voucherTier: 'plus', weight: 1.5 },
+];
+
+const RARITY_RANK: Record<ItemRarity, number> = {
+  common: 0,
+  great: 1,
+  ultra: 2,
+  rare: 3,
+  master: 4,
+};
+
+const RARITY_TIERS: ItemRarity[] = ['common', 'great', 'ultra', 'rare', 'master'];
+
+const TIER_WEIGHTS_AT_ZERO_LUCK: Record<ItemRarity, number> = {
+  common: 50,
+  great: 27,
+  ultra: 13,
+  rare: 7.5,
+  master: 2.5,
+};
+
+function pickWeighted<T extends { weight: number }>(list: T[]): T {
+  const total = list.reduce((acc, x) => acc + x.weight, 0);
+  let r = Math.random() * total;
+  for (const entry of list) {
+    r -= entry.weight;
+    if (r <= 0) return entry;
+  }
+  return list[list.length - 1];
+}
+
+export function rollShopOffers(
+  wave: number,
+  teamLuck: number,
+  hasZoneMap: boolean,
+  count = 4,
+  expShareCount = 0,
+  guaranteeMinRarity?: 'great' | 'ultra' | 'rare',
+  hasFainted = false
+): ShopOffer[] {
+  const scale = 1 + Math.floor(wave / 10) * 0.25;
+  const candidates = SHOP_POOL.filter(
+    (item) =>
+      !(item.itemId === 'zone_map' && hasZoneMap) &&
+      !(item.itemId === 'exp_share' && expShareCount >= 4) &&
+      !(item.itemId === 'revive_disk' && !hasFainted)
+  );
+  const picked: ShopOffer[] = [];
+  const used = new Set<string>();
+
+  const getTierWeight = (tier: ItemRarity): number => {
+    const base = TIER_WEIGHTS_AT_ZERO_LUCK[tier];
+    if (tier === 'ultra') return base * (1 + teamLuck * 0.1);
+    if (tier === 'rare') return base * (1 + teamLuck * 0.14);
+    if (tier === 'master') return base * (1 + teamLuck * 0.18);
+    return base;
+  };
+
+  for (let i = 0; i < count; i++) {
+    const available = candidates.filter((c) => !used.has(c.itemId));
+    if (available.length === 0) break;
+
+    const minRank = i === 0 && guaranteeMinRarity ? RARITY_RANK[guaranteeMinRarity] : 0;
+    const eligibleTiers = RARITY_TIERS.filter(
+      (tier) => RARITY_RANK[tier] >= minRank && available.some((c) => c.rarity === tier)
+    );
+
+    let chosen: ShopTemplate;
+    if (eligibleTiers.length > 0) {
+      const rolledTier = pickWeighted(
+        eligibleTiers.map((tier) => ({ tier, weight: getTierWeight(tier) }))
+      ).tier;
+      chosen = pickWeighted(available.filter((c) => c.rarity === rolledTier));
+    } else {
+      chosen = pickWeighted(available);
+    }
+
+    used.add(chosen.itemId);
+    picked.push({
+      id: `offer_${i}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      itemId: chosen.itemId,
+      name: chosen.name,
+      description: chosen.description,
+      cost: Math.round((chosen.baseCost * scale) / 10) * 10,
+      rarity: chosen.rarity,
+      category: chosen.category,
+      targetNeeded: chosen.targetNeeded,
+      coreId: chosen.coreId,
+      voucherTier: chosen.voucherTier,
+    });
+  }
+  return picked;
+}

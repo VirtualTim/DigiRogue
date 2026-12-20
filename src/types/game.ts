@@ -1,0 +1,364 @@
+export type Stage = 'In-Training' | 'Rookie' | 'Champion' | 'Ultimate' | 'Mega';
+
+export type Attribute = 'Vaccine' | 'Data' | 'Virus' | 'Free';
+
+export type ElementType =
+  | 'Fire'
+  | 'Water'
+  | 'Plant'
+  | 'Electric'
+  | 'Wind'
+  | 'Earth'
+  | 'Light'
+  | 'Dark'
+  | 'Steel'
+  | 'Neutral';
+
+export type MoveCategory = 'physical' | 'special' | 'status';
+
+export type StatusEffect = 'burn' | 'poison' | 'paralyze' | 'sleep' | 'freeze' | null;
+
+export interface StatBlock {
+  hp: number;
+  atk: number;
+  def: number;
+  int: number;
+  res: number;
+  spd: number;
+}
+
+export interface MoveDef {
+  id: string;
+  name: string;
+  element: ElementType;
+  category: MoveCategory;
+  power: number;
+  accuracy: number;
+  spCost: number;
+  priority?: number;
+  critBonus?: number;
+  statusChance?: number;
+  statusEffect?: StatusEffect;
+  buff?: Partial<Record<'atk' | 'def' | 'int' | 'res' | 'spd', number>>;
+  buffTarget?: 'self' | 'enemy';
+  healRatio?: number;
+  description: string;
+}
+
+export interface EvolutionRule {
+  targetId: string;
+  minLevel: number;
+  minAptitude?: number;
+  requiredStat?: { stat: keyof StatBlock; value: number };
+  requiresItem?: 'sun_crest' | 'moon_crest' | 'holy_ring' | 'dark_core' | 'digi_egg_miracle';
+  label?: string;
+}
+
+export interface DigimonSpecies {
+  id: string;
+  spriteKey: string;
+  name: string;
+  stage: Stage;
+  attribute: Attribute;
+  element: ElementType;
+  starterCost: number;
+  baseStats: StatBlock;
+  learnset: { level: number; moveId: string }[];
+  eggMoves: string[];
+  evolutions: EvolutionRule[];
+  degenerateTo: string[];
+  isStarterCandidate?: boolean;
+  isBoss?: boolean;
+  primaryColor: string;
+  secondaryColor: string;
+  accentColor: string;
+  lore: string;
+}
+
+export interface StatStages {
+  atk: number;
+  def: number;
+  int: number;
+  res: number;
+  spd: number;
+}
+
+export interface MoveSlot {
+  moveId: string;
+}
+
+export type VariantTier = 0 | 1 | 2 | 3;
+
+export type HeldCoreId =
+  | 'power_core'
+  | 'guard_core'
+  | 'mind_core'
+  | 'speed_core'
+  | 'exp_chip'
+  | 'drain_core'
+  | 'luck_charm'
+  | 'focus_lens';
+
+export interface DigimonInstance {
+  uid: string;
+  speciesId: string;
+  level: number;
+  exp: number;
+  expToNext: number;
+  aptitude: number; // Max level cap (Dawn/Dusk style!)
+  talentBonus: number; // Cumulative permanent % stat boost from Degenerate/Digi-Data
+  hp: number;
+  maxHp: number;
+  sp: number;
+  maxSp: number;
+  moves: MoveSlot[];
+  learnedMoveIds: string[];
+  statStages: StatStages;
+  status: StatusEffect;
+  statusTurns: number;
+  heldCores: HeldCoreId[];
+  variantTier: VariantTier;
+  evoBonusStats: number;
+  isBoss?: boolean;
+  bossShieldsMax?: number;
+  bossShieldsBroken?: number;
+}
+
+export type BiomeId =
+  | 'file_forest'
+  | 'amber_canyon'
+  | 'frost_server'
+  | 'volcanic_core'
+  | 'twilight_citadel';
+
+export interface BiomeDef {
+  id: BiomeId;
+  name: string;
+  subtitle: string;
+  image: string;
+  fallbackGradient: string;
+  floorTint: string;
+  ambientElement: ElementType;
+  nextBiomes: BiomeId[];
+  wildPools: Record<Stage, string[]>;
+  bossPool: string[];
+}
+
+export type ScanDiscTier = 'basic_disc' | 'data_disc' | 'digi_disc' | 'master_disc';
+
+export interface BagState {
+  basic_disc: number;
+  data_disc: number;
+  digi_disc: number;
+  master_disc: number;
+  hp_disk: number;
+  super_hp_disk: number;
+  full_hp_disk: number;
+  sp_disk: number;
+  revive_disk: number;
+  sun_crest: number;
+  moon_crest: number;
+  holy_ring: number;
+  dark_core: number;
+  digi_egg_miracle: number;
+}
+
+export type ShopItemCategory = 'heal' | 'disc' | 'core' | 'evo' | 'voucher' | 'upgrade';
+
+export type ItemRarity = 'common' | 'great' | 'ultra' | 'rare' | 'master';
+
+export interface ShopOffer {
+  id: string;
+  itemId: string;
+  name: string;
+  description: string;
+  cost: number;
+  rarity: ItemRarity;
+  category: ShopItemCategory;
+  targetNeeded?: boolean;
+  coreId?: HeldCoreId;
+  voucherTier?: VoucherTier;
+  sold?: boolean;
+}
+
+export type VoucherTier = 'common' | 'plus' | 'premium' | 'gold';
+
+export type GachaMachine = 'move_up' | 'apex_up' | 'variant_up';
+
+export type EggRarity = 'common' | 'rare' | 'epic' | 'legendary';
+
+export interface EggRecord {
+  id: string;
+  speciesId: string;
+  rarity: EggRarity;
+  machine: GachaMachine;
+  wavesRemaining: number;
+  wavesTotal: number;
+  variantTier: VariantTier;
+  eggMoveId?: string;
+}
+
+export type SpriteSourceMode = 'auto' | 'bundled' | 'mirror' | 'custom' | 'canvas';
+
+export interface MetaSettings {
+  muted: boolean;
+  battleSpeed: 1 | 2 | 4;
+  spriteMode: SpriteSourceMode;
+  mirrorBaseUrl: string;
+}
+
+export interface MetaSave {
+  version: number;
+  unlockedStarters: string[];
+  scanProgress: Record<string, number>; // 0..200+
+  starterCandy: Record<string, number>;
+  costReductions: Record<string, number>;
+  unlockedEggMoves: Record<string, string[]>;
+  unlockedVariants: Record<string, VariantTier[]>;
+  seenSpecies: string[];
+  vouchers: Record<VoucherTier, number>;
+  eggs: EggRecord[];
+  gachaPity: number;
+  bestWaveClassic: number;
+  bestWaveEndless: number;
+  classicClears: number;
+  clearedStarterIds: string[];
+  totalRuns: number;
+  totalScans: number;
+  settings: MetaSettings;
+}
+
+export interface EnemyTamer {
+  name: string;
+  title: string;
+  team: DigimonInstance[];
+  activeIdx: number;
+}
+
+export type BattlePhase =
+  | 'SPAWNING'
+  | 'PLAYER_CHOICE'
+  | 'TURN_EXECUTION'
+  | 'FORCE_SWITCH'
+  | 'WAVE_CLEAR'
+  | 'SHOP'
+  | 'BIOME_SELECT'
+  | 'RUN_END';
+
+export type GameMode = 'classic' | 'endless';
+
+export interface DamagePopup {
+  id: string;
+  target: 'player' | 'enemy';
+  text: string;
+  tone: 'damage' | 'crit' | 'weak' | 'resist' | 'heal' | 'status' | 'miss';
+}
+
+export interface CapturedInfo {
+  speciesId: string;
+  name: string;
+  level: number;
+  stage: string;
+  attribute: Attribute;
+  element: ElementType;
+  variantTier: VariantTier;
+  joinedParty: boolean;
+  newStarterUnlocked: boolean;
+  newVariantUnlocked: boolean;
+  scanPctBefore: number;
+  scanPctAfter: number;
+  discName: string;
+  discColor: string;
+}
+
+export type SpriteAnimState =
+  | 'idle'
+  | 'attack-right'
+  | 'attack-left'
+  | 'cast-right'
+  | 'cast-left'
+  | 'buff'
+  | 'heal'
+  | 'hit'
+  | 'faint'
+  | 'spawn'
+  | 'evo';
+
+export interface MoveVfxEvent {
+  id: string;
+  moveId: string;
+  actor: 'player' | 'enemy';
+  target: 'player' | 'enemy';
+  kind: 'attack' | 'buff' | 'heal' | 'debuff' | 'item_heal';
+  hit: boolean;
+  crit: boolean;
+  speed: number;
+}
+
+export interface RunState {
+  mode: GameMode;
+  wave: number;
+  biomeId: BiomeId;
+  hasZoneMap: boolean;
+  bits: number;
+  luckBonus: number;
+  expShareCount?: number;
+  expAllCount?: number;
+  party: DigimonInstance[];
+  activeIdx: number;
+  enemy: DigimonInstance;
+  enemyTamer: EnemyTamer | null;
+  bag: BagState;
+  shopOffers: ShopOffer[];
+  freeOffers: ShopOffer[];
+  freeRewardClaimed: boolean;
+  rerollCost: number;
+  rerollCount: number;
+  phase: BattlePhase;
+  battleLog: string[];
+  biomeChoices: BiomeId[];
+  pendingEvoUids: string[];
+  newlyHatched: HatchResult[];
+  wavesCleared: number;
+  faintedCount: number;
+  capturedCount: number;
+  victory: boolean;
+  runSummarySaved?: boolean;
+  activeMenu: 'main' | 'moves' | 'bag' | 'switch';
+  pendingHealItem?: string;
+}
+
+export interface HatchResult {
+  eggId: string;
+  speciesId: string;
+  rarity: EggRarity;
+  variantTier: VariantTier;
+  unlockedNew: boolean;
+  eggMoveUnlocked?: string;
+  candyGained: number;
+}
+
+export type AppScreen =
+  | 'TITLE'
+  | 'STARTER_SELECT'
+  | 'BATTLE'
+  | 'GACHA'
+  | 'FIELD_GUIDE'
+  | 'SPRITE_MANAGER';
+
+export interface SpriteManifestEntry {
+  path: string;
+  stage: string;
+  filename: string;
+  remotePath: string;
+}
+
+export interface SpriteManifest {
+  repo: string;
+  branch: string;
+  commit: string;
+  syncedAt: string;
+  source: string;
+  totalFiles: number;
+  entries: Record<string, SpriteManifestEntry>;
+}

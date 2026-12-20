@@ -1,0 +1,1548 @@
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  ArrowLeft,
+  Backpack,
+  Compass,
+  Egg,
+  FastForward,
+  KeyRound,
+  RefreshCw,
+  Repeat,
+  Shield,
+  Sparkles,
+  Swords,
+  Volume2,
+  VolumeX,
+} from 'lucide-react';
+import { BIOMES } from '../data/biomes';
+import { HELD_CORE_INFO, RARITY_COLORS, SCAN_DISC_INFO } from '../data/items';
+import { ATTRIBUTE_STYLE, ELEMENT_COLOR, getTotalEffectiveness, MOVES } from '../data/moves';
+import { SPECIES } from '../data/species';
+import {
+  calcScanChance,
+  calculateTeamLuck,
+  getStageMultiplier,
+  hasAnyAvailableEvo,
+} from '../engine/battleEngine';
+import { VfxShake } from '../data/moveVfx';
+import { CustomSpriteOverride } from '../engine/storage';
+import {
+  BiomeId,
+  CapturedInfo,
+  DamagePopup,
+  DigimonInstance,
+  EvolutionRule,
+  HeldCoreId,
+  MetaSave,
+  MoveDef,
+  MoveVfxEvent,
+  RunState,
+  ScanDiscTier,
+  ShopOffer,
+  SpriteAnimState,
+} from '../types/game';
+import { ArenaAnchor, BattleVfxLayer } from './BattleVfxLayer';
+import { DigimonSprite } from './DigimonSprite';
+import { EvoModal } from './EvoModal';
+import { ItemTypeIcon } from './ItemTypeIcon';
+import { KeyItemsModal } from './KeyItemsModal';
+
+interface BattleViewProps {
+  run: RunState;
+  meta: MetaSave;
+  customSprites: Record<string, CustomSpriteOverride>;
+  playerAnim: SpriteAnimState;
+  enemyAnim: SpriteAnimState;
+  vfxEvents: MoveVfxEvent[];
+  arenaShake: VfxShake;
+  bossBanner: { title: string; subtitle: string; isFinal: boolean } | null;
+  shieldBreakPulse: boolean;
+  popups: DamagePopup[];
+  scanDiscThrowing: boolean;
+  newlyCaptured: CapturedInfo | null;
+  onDismissCaptured: () => void;
+  onSelectMove: (move: MoveDef) => void;
+  onSwitchMon: (idx: number) => void;
+  onThrowDisc: (tier: ScanDiscTier) => void;
+  onUseBagItem: (itemId: 'hp_disk' | 'super_hp_disk' | 'sp_disk' | 'revive_disk', targetIdx: number) => void;
+  onSetMenu: (menu: RunState['activeMenu']) => void;
+  onBuyOffer: (offer: ShopOffer, targetIdx?: number, isFree?: boolean) => void;
+  onRerollShop: () => void;
+  onContinueFromShop: () => void;
+  onSelectBiome: (biomeId: BiomeId) => void;
+  onDigivolve: (partyIdx: number, rule: EvolutionRule) => void;
+  onDegenerate: (partyIdx: number, targetId: string) => void;
+  onReplaceMove: (partyIdx: number, slotIdx: number, moveId: string) => void;
+  onCycleSpeed: () => void;
+  onToggleMute: () => void;
+  onDismissHatched: () => void;
+  onExitToTitle: () => void;
+  onRestartRun: () => void;
+}
+
+export const BattleView: React.FC<BattleViewProps> = ({
+  run,
+  meta,
+  customSprites,
+  playerAnim,
+  enemyAnim,
+  vfxEvents,
+  arenaShake,
+  bossBanner,
+  shieldBreakPulse,
+  popups,
+  scanDiscThrowing,
+  newlyCaptured,
+  onDismissCaptured,
+  onSelectMove,
+  onSwitchMon,
+  onThrowDisc,
+  onUseBagItem,
+  onSetMenu,
+  onBuyOffer,
+  onRerollShop,
+  onContinueFromShop,
+  onSelectBiome,
+  onDigivolve,
+  onDegenerate,
+  onReplaceMove,
+  onCycleSpeed,
+  onToggleMute,
+  onDismissHatched,
+  onExitToTitle,
+  onRestartRun,
+}) => {
+  const [evoIdx, setEvoIdx] = useState<number | null>(null);
+  const [showKeyItems, setShowKeyItems] = useState(false);
+  const [pendingShopOffer, setPendingShopOffer] = useState<{ offer: ShopOffer; isFree: boolean } | null>(null);
+  const [pendingBagHeal, setPendingBagHeal] = useState<'hp_disk' | 'super_hp_disk' | 'sp_disk' | 'revive_disk' | null>(null);
+
+  const arenaRef = useRef<HTMLDivElement>(null);
+  const enemySpriteRef = useRef<HTMLDivElement>(null);
+  const playerSpriteRef = useRef<HTMLDivElement>(null);
+
+  const getSpriteAnchor = useCallback((side: 'player' | 'enemy'): ArenaAnchor => {
+    const arena = arenaRef.current;
+    const node = side === 'player' ? playerSpriteRef.current : enemySpriteRef.current;
+    if (arena && node) {
+      const ar = arena.getBoundingClientRect();
+      const nr = node.getBoundingClientRect();
+      if (ar.width > 0 && ar.height > 0 && nr.width > 0 && nr.height > 0) {
+        return {
+          x: nr.left - ar.left + nr.width / 2,
+          y: nr.top - ar.top + nr.height / 2,
+          w: nr.width,
+          h: nr.height,
+        };
+      }
+    }
+    const w = arena?.clientWidth || 800;
+    const h = arena?.clientHeight || 420;
+    return side === 'player'
+      ? { x: w * 0.22, y: h * 0.72, w: 128, h: 128 }
+      : { x: w * 0.78, y: h * 0.32, w: 120, h: 120 };
+  }, []);
+
+  const shakeClass =
+    arenaShake === 'heavy'
+      ? 'anim-shake-heavy'
+      : arenaShake === 'medium'
+      ? 'anim-shake-medium'
+      : arenaShake === 'light'
+      ? 'anim-shake-light'
+      : '';
+
+  const player = run.party[run.activeIdx];
+  const playerSp = SPECIES[player.speciesId] ?? SPECIES.agumon;
+  const enemy = run.enemy;
+  const enemySp = SPECIES[enemy.speciesId] ?? SPECIES.agumon;
+  const biome = BIOMES[run.biomeId];
+  const teamLuck = calculateTeamLuck(run.party, run.luckBonus);
+  const enemyScanPct = meta.scanProgress[enemy.speciesId] ?? 0;
+
+  // Keyboard shortcuts
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (newlyCaptured) {
+        if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onDismissCaptured();
+        }
+        return;
+      }
+      if (showKeyItems) {
+        if (e.key === 'Escape') setShowKeyItems(false);
+        return;
+      }
+      if (evoIdx !== null) {
+        if (e.key === 'Escape') setEvoIdx(null);
+        return;
+      }
+      if (e.key.toLowerCase() === 'm') {
+        onToggleMute();
+        return;
+      }
+      if (e.key.toLowerCase() === 's') {
+        onCycleSpeed();
+        return;
+      }
+      if (run.phase === 'PLAYER_CHOICE') {
+        if (e.key === 'Escape' || e.key.toLowerCase() === 'x') {
+          onSetMenu('main');
+          setPendingBagHeal(null);
+        } else if (['1', '2', '3', '4'].includes(e.key) && run.activeMenu === 'moves') {
+          const slot = player.moves[Number(e.key) - 1];
+          const move = slot ? MOVES[slot.moveId] : undefined;
+          if (move && move.spCost <= player.sp) onSelectMove(move);
+        } else if (e.key === '1' && run.activeMenu === 'main') {
+          onSetMenu('moves');
+        } else if (e.key === '2' && run.activeMenu === 'main') {
+          onSetMenu('bag');
+        } else if (e.key === '3' && run.activeMenu === 'main') {
+          onSetMenu('switch');
+        }
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [run.phase, run.activeMenu, player, evoIdx, showKeyItems, newlyCaptured, onDismissCaptured, onToggleMute, onCycleSpeed, onSetMenu, onSelectMove]);
+
+  const hpPct = (m: DigimonInstance) => Math.max(0, Math.min(100, (m.hp / Math.max(1, m.maxHp)) * 100));
+  const spPct = (m: DigimonInstance) => Math.max(0, Math.min(100, (m.sp / Math.max(1, m.maxSp)) * 100));
+  const expPct = (m: DigimonInstance) =>
+    m.level >= m.aptitude ? 100 : Math.max(0, Math.min(100, (m.exp / Math.max(1, m.expToNext)) * 100));
+
+  const hpColor = (pct: number) => (pct > 50 ? '#10b981' : pct > 24 ? '#f59e0b' : '#f43f5e');
+
+  const isBusy = run.phase === 'TURN_EXECUTION' || run.phase === 'SPAWNING' || run.phase === 'WAVE_CLEAR';
+  const enemyAttr = ATTRIBUTE_STYLE[enemySp.attribute];
+  const playerAttr = ATTRIBUTE_STYLE[playerSp.attribute];
+
+  const latestLog = run.battleLog[run.battleLog.length - 1] ?? `A wild ${enemySp.name} appeared!`;
+
+  const formatOfferOwnedInfo = (offer: ShopOffer): { text: string; className: string } | null => {
+    if (offer.coreId) {
+      const holders = run.party
+        .map((mon) => {
+          const count = mon.heldCores.filter((c) => c === offer.coreId).length;
+          if (count <= 0) return null;
+          const name = SPECIES[mon.speciesId]?.name ?? mon.speciesId;
+          return count > 1 ? `${name} ×${count}` : name;
+        })
+        .filter((v): v is string => Boolean(v));
+      return holders.length > 0
+        ? { text: `Held by: ${holders.join(', ')}`, className: 'text-violet-300' }
+        : null;
+    }
+
+    switch (offer.itemId) {
+      case 'sun_crest':
+      case 'moon_crest':
+      case 'holy_ring':
+      case 'dark_core':
+      case 'digi_egg_miracle': {
+        const count = run.bag[offer.itemId] ?? 0;
+        return {
+          text: `Owned: ${count}`,
+          className: count > 0 ? 'text-amber-300' : 'text-slate-400',
+        };
+      }
+      case 'exp_share': {
+        const count = run.expShareCount ?? 0;
+        return {
+          text: `Owned: ${count}/4`,
+          className: count > 0 ? 'text-amber-300' : 'text-slate-400',
+        };
+      }
+      case 'exp_all': {
+        const count = run.expAllCount ?? 0;
+        return {
+          text: `Owned: ${count}`,
+          className: count > 0 ? 'text-amber-300' : 'text-slate-400',
+        };
+      }
+      case 'luck_boost': {
+        const count = Math.floor((run.luckBonus ?? 0) / 2);
+        return {
+          text: `Owned: ${count}`,
+          className: count > 0 ? 'text-amber-300' : 'text-slate-400',
+        };
+      }
+      case 'zone_map':
+        return {
+          text: run.hasZoneMap ? 'Owned: 1/1' : 'Owned: 0/1',
+          className: run.hasZoneMap ? 'text-amber-300' : 'text-slate-400',
+        };
+      case 'basic_disc_pack':
+        return { text: `Owned: ${run.bag.basic_disc}`, className: 'text-sky-300' };
+      case 'data_disc_pack':
+        return { text: `Owned: ${run.bag.data_disc}`, className: 'text-sky-300' };
+      case 'digi_disc_pack':
+        return { text: `Owned: ${run.bag.digi_disc}`, className: 'text-sky-300' };
+      case 'master_disc':
+        return {
+          text: `Owned: ${run.bag.master_disc}`,
+          className: run.bag.master_disc > 0 ? 'text-sky-300' : 'text-slate-400',
+        };
+      case 'voucher_common':
+        return { text: `Owned: ${meta.vouchers.common}`, className: 'text-pink-300' };
+      case 'voucher_plus':
+        return { text: `Owned: ${meta.vouchers.plus}`, className: 'text-pink-300' };
+      default:
+        return null;
+    }
+  };
+
+  const formatHeldCoreSummary = (heldCores: HeldCoreId[]): string => {
+    const counts = new Map<HeldCoreId, number>();
+    for (const c of heldCores) {
+      counts.set(c, (counts.get(c) ?? 0) + 1);
+    }
+    return Array.from(counts.entries())
+      .map(([id, n]) => (n > 1 ? `${HELD_CORE_INFO[id].short}×${n}` : HELD_CORE_INFO[id].short))
+      .join(' · ');
+  };
+
+  const getActiveStatStages = (mon: DigimonInstance) => {
+    const labels: { key: keyof DigimonInstance['statStages']; label: string }[] = [
+      { key: 'atk', label: 'ATK' },
+      { key: 'def', label: 'DEF' },
+      { key: 'int', label: 'INT' },
+      { key: 'res', label: 'RES' },
+      { key: 'spd', label: 'SPD' },
+    ];
+    return labels
+      .map(({ key, label }) => {
+        const stage = mon.statStages[key] ?? 0;
+        if (stage === 0) return null;
+        const mult = getStageMultiplier(stage);
+        const pct = Math.round((mult - 1) * 100);
+        return {
+          key,
+          label,
+          stage,
+          pctText: pct > 0 ? `+${pct}%` : `${pct}%`,
+          multText: `${mult.toFixed(2).replace(/\.?0+$/, '')}×`,
+        };
+      })
+      .filter((x): x is NonNullable<typeof x> => Boolean(x));
+  };
+
+  const enemyStages = getActiveStatStages(enemy);
+  const playerStages = getActiveStatStages(player);
+  const isBossEncounter = Boolean(enemy.isBoss || (!run.enemyTamer && run.wave % 10 === 0));
+  const isFinalBossEncounter = isBossEncounter && run.mode === 'classic' && run.wave === 100;
+  const bossShieldsMax = enemy.bossShieldsMax ?? (isBossEncounter ? (isFinalBossEncounter ? 4 : run.wave >= 50 ? 3 : 2) : 0);
+  const bossShieldsBroken = enemy.bossShieldsBroken ?? 0;
+  const unbrokenShields = Math.max(0, bossShieldsMax - 1 - bossShieldsBroken);
+  const enemySpriteSize =
+    (enemySp.stage === 'Mega' ? 148 : enemySp.stage === 'Ultimate' ? 136 : 120) +
+    (isFinalBossEncounter ? 30 : isBossEncounter ? 20 : 0);
+
+  return (
+    <div className="h-screen w-full overflow-hidden flex flex-col bg-[#0E1726] text-slate-100">
+      {/* Slim Top HUD */}
+      <header className="flex items-center justify-between gap-4 px-4 sm:px-6 py-2.5 border-b border-[#2D3F5E] bg-[#182438] shrink-0 z-20">
+        <div className="flex items-center gap-3 min-w-0">
+          <button
+            onClick={onExitToTitle}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#2D3F5E] text-xs font-medium text-slate-200 hover:border-amber-400 transition-colors whitespace-nowrap shrink-0"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            Save & Exit
+          </button>
+          <div className="flex items-center gap-2 text-xs font-mono-nums truncate">
+            <span className="font-display font-bold text-amber-400 text-sm whitespace-nowrap">
+              Wave {run.wave}
+              {run.mode === 'classic' ? '/100' : ''}
+            </span>
+            <span aria-hidden="true" className="text-slate-500">·</span>
+            <span className="text-slate-200 truncate">{biome.name}</span>
+            <span aria-hidden="true" className="text-slate-500 hidden sm:inline">·</span>
+            <span className="text-amber-300 hidden sm:inline">{run.bits} Bits</span>
+            <span aria-hidden="true" className="text-slate-500 hidden md:inline">·</span>
+            <span className="text-sky-300 hidden md:inline">Luck +{teamLuck}</span>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            onClick={() => setShowKeyItems(true)}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#0E1726] border border-[#2D3F5E] text-xs font-medium text-slate-200 hover:border-amber-400 transition-colors whitespace-nowrap"
+          >
+            <KeyRound className="w-3.5 h-3.5 text-amber-400" />
+            Key Items
+          </button>
+          <button
+            onClick={onCycleSpeed}
+            title="Cycle battle speed (S)"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#0E1726] border border-[#2D3F5E] text-xs font-mono-nums text-slate-200 hover:border-amber-400 transition-colors whitespace-nowrap"
+          >
+            <FastForward className="w-3.5 h-3.5 text-amber-400" />
+            {meta.settings.battleSpeed}×
+          </button>
+          <button
+            onClick={onToggleMute}
+            aria-label={meta.settings.muted ? 'Unmute audio' : 'Mute audio'}
+            className="p-1.5 rounded-lg bg-[#0E1726] border border-[#2D3F5E] text-slate-200 hover:border-amber-400 transition-colors"
+          >
+            {meta.settings.muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+          </button>
+        </div>
+      </header>
+
+      {/* Main Arena Stage */}
+      <div ref={arenaRef} className={`relative flex-1 min-h-0 overflow-hidden ${shakeClass}`}>
+        {/* Biome background */}
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{
+            backgroundImage: `url(${biome.image}), ${biome.fallbackGradient}`,
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-[#0E1726]/70" />
+
+        {/* Tamer badge strip if Rival battle */}
+        {run.enemyTamer && (
+          <div className="absolute top-3 left-1/2 -translate-x-1/2 z-10 px-4 py-1 rounded-md bg-[#0E1726]/85 border border-amber-400/50 text-xs font-display text-amber-300 whitespace-nowrap">
+            {run.enemyTamer.title} {run.enemyTamer.name} · {run.enemyTamer.team.filter((t) => t.hp > 0).length}/{run.enemyTamer.team.length} remaining
+          </div>
+        )}
+
+        {/* Boss entrance banner */}
+        {bossBanner && (
+          <div className="pointer-events-none absolute top-14 sm:top-16 left-1/2 z-30 w-[min(92%,460px)] anim-boss-banner">
+            <div
+              className={`px-4 py-2 rounded-lg border-2 text-center backdrop-blur-md shadow-2xl ${
+                bossBanner.isFinal
+                  ? 'bg-[#2a0c18]/92 border-rose-400 shadow-[0_0_32px_rgba(244,63,94,0.45)]'
+                  : 'bg-[#1f1609]/92 border-amber-400 shadow-[0_0_28px_rgba(245,158,11,0.4)]'
+              }`}
+            >
+              <div
+                className={`text-[10px] font-mono-nums uppercase tracking-[0.22em] font-semibold ${
+                  bossBanner.isFinal ? 'text-rose-300' : 'text-amber-300'
+                }`}
+              >
+                {bossBanner.title}
+              </div>
+              <div className="font-display text-lg sm:text-xl font-bold text-white leading-tight mt-0.5">
+                {bossBanner.subtitle}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Enemy HUD plate (top-left) */}
+        <div
+          className={`absolute top-2.5 left-2.5 sm:top-3 sm:left-4 z-10 w-[250px] sm:w-[295px] px-2.5 py-2 rounded-lg bg-[#182438]/92 backdrop-blur-sm ${
+            isFinalBossEncounter
+              ? 'border-2 border-rose-400/90 shadow-[0_0_26px_rgba(244,63,94,0.28)]'
+              : isBossEncounter
+              ? 'border-2 border-amber-400/85 shadow-[0_0_24px_rgba(245,158,11,0.24)]'
+              : 'border border-[#2D3F5E] shadow-xl'
+          }`}
+        >
+          {isBossEncounter && (
+            <div className="flex items-center justify-between gap-2 text-[10px] leading-tight font-mono-nums mb-0.5">
+              <span className={isFinalBossEncounter ? 'text-rose-300 font-semibold uppercase tracking-wider' : 'text-amber-300 font-semibold uppercase tracking-wider'}>
+                {isFinalBossEncounter ? 'Final Boss' : 'Zone Guardian'}
+              </span>
+              {bossShieldsMax > 1 && (
+                <span className="text-slate-200">
+                  {unbrokenShields > 0 ? `${unbrokenShields} Shield${unbrokenShields === 1 ? '' : 's'}` : 'Shields Broken'}
+                </span>
+              )}
+            </div>
+          )}
+          <div className="flex items-baseline justify-between gap-2 leading-tight">
+            <span className="font-display text-sm sm:text-base font-bold text-white truncate">
+              {enemySp.name}
+              {enemy.variantTier > 0 && (
+                <span className="ml-1 text-amber-300 text-xs">★{enemy.variantTier}</span>
+              )}
+            </span>
+            <span className="font-mono-nums text-[11px] text-slate-300 shrink-0">Lv.{enemy.level}</span>
+          </div>
+          <div className="flex items-center gap-1 text-[11px] leading-tight text-slate-300">
+            <span style={{ color: enemyAttr.color }}>{enemyAttr.label}</span>
+            <span aria-hidden="true">·</span>
+            <span style={{ color: ELEMENT_COLOR[enemySp.element] }}>{enemySp.element}</span>
+            <span aria-hidden="true">·</span>
+            <span className="font-mono-nums">Scan {enemyScanPct}%</span>
+            {enemy.status && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="text-amber-300 uppercase font-mono-nums">{enemy.status}</span>
+              </>
+            )}
+          </div>
+          <div className={`relative mt-1 rounded-full bg-[#0E1726] overflow-hidden border ${isBossEncounter ? 'h-2.5 border-amber-300/40' : 'h-2 border-white/10'}`}>
+            <div
+              className="h-full transition-all duration-300"
+              style={{ width: `${hpPct(enemy)}%`, backgroundColor: hpColor(hpPct(enemy)) }}
+            />
+            {isBossEncounter &&
+              bossShieldsMax > 1 &&
+              Array.from({ length: bossShieldsMax - 1 }).map((_, idx) => {
+                const segIdx = idx + 1;
+                const leftPct = (segIdx / bossShieldsMax) * 100;
+                const broken = bossShieldsBroken >= bossShieldsMax - segIdx;
+                return (
+                  <div
+                    key={segIdx}
+                    className={`pointer-events-none absolute top-0 bottom-0 w-[2px] -translate-x-1/2 ${
+                      broken ? 'bg-slate-600/60' : 'bg-amber-200 shadow-[0_0_6px_rgba(253,224,71,0.95)]'
+                    }`}
+                    style={{ left: `${leftPct}%` }}
+                  />
+                );
+              })}
+          </div>
+          <div className="mt-0.5 flex items-center justify-between text-[10px] leading-tight font-mono-nums text-slate-300">
+            <span>HP</span>
+            <span>
+              {enemy.hp}/{enemy.maxHp}
+            </span>
+          </div>
+          {enemyStages.length > 0 && (
+            <div className="mt-1 pt-1 border-t border-white/10 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px] leading-tight font-mono-nums">
+              {enemyStages.map((s, i) => (
+                <React.Fragment key={s.key}>
+                  {i > 0 && <span aria-hidden="true" className="text-slate-600">·</span>}
+                  <span
+                    title={`${s.label} ${s.stage > 0 ? '+' : ''}${s.stage} stage (${s.multText})`}
+                    className={s.stage > 0 ? 'text-emerald-300' : 'text-rose-300'}
+                  >
+                    {s.label} {s.pctText}
+                  </span>
+                </React.Fragment>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Enemy Sprite (upper-right) */}
+        <div className="absolute right-[8%] sm:right-[14%] top-[14%] sm:top-[18%] flex flex-col items-center">
+          <div ref={enemySpriteRef} className="relative flex flex-col items-center">
+            {isBossEncounter && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute left-1/2 top-[58%] rounded-full anim-boss-aura"
+                style={{
+                  width: enemySpriteSize * 1.45,
+                  height: enemySpriteSize * 1.25,
+                  background: isFinalBossEncounter
+                    ? 'radial-gradient(ellipse, rgba(244,63,94,0.42) 0%, rgba(88,28,135,0.28) 46%, transparent 74%)'
+                    : 'radial-gradient(ellipse, rgba(245,158,11,0.34) 0%, rgba(15,23,42,0.36) 48%, transparent 74%)',
+                }}
+              />
+            )}
+            <DigimonSprite
+              key={enemy.uid}
+              speciesId={enemy.speciesId}
+              size={enemySpriteSize}
+              anim={enemyAnim}
+              variantTier={enemy.variantTier}
+              spriteMode={meta.settings.spriteMode}
+              mirrorBaseUrl={meta.settings.mirrorBaseUrl}
+              customSprites={customSprites}
+            />
+            {shieldBreakPulse && (
+              <>
+                <div className="pointer-events-none absolute left-1/2 top-1/2 w-28 h-28 rounded-full border-[4px] border-amber-200 shadow-[0_0_24px_rgba(251,191,36,0.9)] anim-shield-break" />
+                <div className="pointer-events-none absolute left-1/2 top-1/2 w-20 h-20 rounded-full border-2 border-white anim-shield-break" />
+              </>
+            )}
+            <div
+              className="w-36 h-4 -mt-3 rounded-[100%] blur-[1px]"
+              style={{ background: `radial-gradient(ellipse, ${biome.floorTint}, rgba(0,0,0,0.45) 70%)` }}
+            />
+            {scanDiscThrowing && (
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full border-4 border-sky-300 bg-amber-400/80 anim-scan-disc" />
+            )}
+            {popups
+              .filter((p) => p.target === 'enemy')
+              .map((p) => (
+                <div
+                  key={p.id}
+                  className={`absolute -top-4 left-1/2 font-display font-bold text-xl sm:text-2xl whitespace-nowrap anim-dmg-pop drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] ${
+                    p.tone === 'crit'
+                      ? 'text-amber-300'
+                      : p.tone === 'weak'
+                      ? 'text-emerald-300'
+                      : p.tone === 'resist'
+                      ? 'text-slate-300'
+                      : p.tone === 'miss'
+                      ? 'text-sky-200'
+                      : 'text-white'
+                  }`}
+                >
+                  {p.text}
+                </div>
+              ))}
+          </div>
+        </div>
+
+        {/* Player Sprite (lower-left) */}
+        <div className="absolute left-[8%] sm:left-[15%] bottom-[6%] sm:bottom-[10%] flex flex-col items-center">
+          <div ref={playerSpriteRef} className="relative flex flex-col items-center">
+            <DigimonSprite
+              speciesId={player.speciesId}
+              size={playerSp.stage === 'Mega' ? 156 : playerSp.stage === 'Ultimate' ? 142 : 128}
+              flipX
+              anim={playerAnim}
+              variantTier={player.variantTier}
+              spriteMode={meta.settings.spriteMode}
+              mirrorBaseUrl={meta.settings.mirrorBaseUrl}
+              customSprites={customSprites}
+            />
+            <div
+              className="w-40 h-5 -mt-3 rounded-[100%] blur-[1px]"
+              style={{ background: `radial-gradient(ellipse, ${biome.floorTint}, rgba(0,0,0,0.5) 70%)` }}
+            />
+            {popups
+              .filter((p) => p.target === 'player')
+              .map((p) => (
+                <div
+                  key={p.id}
+                  className={`absolute -top-4 left-1/2 font-display font-bold text-xl sm:text-2xl whitespace-nowrap anim-dmg-pop drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] ${
+                    p.tone === 'heal'
+                      ? 'text-emerald-300'
+                      : p.tone === 'crit'
+                      ? 'text-rose-300'
+                      : p.tone === 'status'
+                      ? 'text-amber-300'
+                      : 'text-white'
+                  }`}
+                >
+                  {p.text}
+                </div>
+              ))}
+          </div>
+        </div>
+
+        {/* Unique Per-Move VFX Overlay */}
+        <BattleVfxLayer events={vfxEvents} getAnchor={getSpriteAnchor} />
+
+        {/* Player HUD plate (bottom-right) */}
+        <div className="absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-4 z-10 w-[260px] sm:w-[300px] px-2.5 py-2 rounded-lg bg-[#182438]/92 border border-[#2D3F5E] backdrop-blur-sm shadow-xl">
+          <div className="flex items-baseline justify-between gap-2 leading-tight">
+            <span className="font-display text-sm sm:text-base font-bold text-white truncate">
+              {playerSp.name}
+              {player.variantTier > 0 && (
+                <span className="ml-1 text-amber-300 text-xs">★{player.variantTier}</span>
+              )}
+            </span>
+            <span className="font-mono-nums text-[11px] text-slate-300 shrink-0">
+              Lv.{player.level}/{player.aptitude}
+            </span>
+          </div>
+          <div className="flex items-center gap-1 text-[11px] leading-tight text-slate-300">
+            <span style={{ color: playerAttr.color }}>{playerAttr.label}</span>
+            <span aria-hidden="true">·</span>
+            <span style={{ color: ELEMENT_COLOR[playerSp.element] }}>{playerSp.element}</span>
+            {player.talentBonus > 0 && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="font-mono-nums text-sky-300">+{player.talentBonus}%</span>
+              </>
+            )}
+            {player.status && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="text-rose-300 uppercase font-mono-nums">{player.status}</span>
+              </>
+            )}
+          </div>
+          <div className="mt-1 space-y-1">
+            <div>
+              <div className="h-2 rounded-full bg-[#0E1726] overflow-hidden border border-white/10">
+                <div
+                  className="h-full transition-all duration-300"
+                  style={{ width: `${hpPct(player)}%`, backgroundColor: hpColor(hpPct(player)) }}
+                />
+              </div>
+              <div className="mt-0.5 flex items-center justify-between text-[10px] leading-tight font-mono-nums text-slate-300">
+                <span>HP</span>
+                <span>
+                  {player.hp}/{player.maxHp}
+                </span>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <div>
+                <div className="h-1.5 rounded-full bg-[#0E1726] overflow-hidden">
+                  <div className="h-full bg-sky-400 transition-all" style={{ width: `${spPct(player)}%` }} />
+                </div>
+                <div className="mt-0.5 flex justify-between text-[10px] leading-tight font-mono-nums text-slate-400">
+                  <span>SP</span>
+                  <span>
+                    {player.sp}/{player.maxSp}
+                  </span>
+                </div>
+              </div>
+              <div>
+                <div className="h-1.5 rounded-full bg-[#0E1726] overflow-hidden">
+                  <div className="h-full bg-amber-400 transition-all" style={{ width: `${expPct(player)}%` }} />
+                </div>
+                <div className="mt-0.5 flex justify-between text-[10px] leading-tight font-mono-nums text-slate-400">
+                  <span>EXP</span>
+                  <span>{player.level >= player.aptitude ? 'MAX' : `${Math.round(expPct(player))}%`}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          {(playerStages.length > 0 || player.heldCores.length > 0) && (
+            <div className="mt-1 pt-1 border-t border-white/10 flex flex-col gap-0.5 text-[10px] leading-tight font-mono-nums">
+              {playerStages.length > 0 && (
+                <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+                  {playerStages.map((s, i) => (
+                    <React.Fragment key={s.key}>
+                      {i > 0 && <span aria-hidden="true" className="text-slate-600">·</span>}
+                      <span
+                        title={`${s.label} ${s.stage > 0 ? '+' : ''}${s.stage} stage (${s.multText})`}
+                        className={s.stage > 0 ? 'text-emerald-300' : 'text-rose-300'}
+                      >
+                        {s.label} {s.pctText}
+                      </span>
+                    </React.Fragment>
+                  ))}
+                </div>
+              )}
+              {player.heldCores.length > 0 && (
+                <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-amber-200">
+                  {player.heldCores.map((c, i) => (
+                    <React.Fragment key={`${c}_${i}`}>
+                      {i > 0 && <span aria-hidden="true" className="text-slate-600">·</span>}
+                      <span>{HELD_CORE_INFO[c].short}</span>
+                    </React.Fragment>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Bottom Tactical Command Deck */}
+      <footer className="shrink-0 h-[220px] md:h-[144px] bg-[#182438] border-t border-[#2D3F5E] px-2.5 sm:px-3 py-1.5 z-20 overflow-hidden">
+        <div className="max-w-[1360px] mx-auto h-full min-h-0 grid grid-cols-1 md:grid-cols-[1fr_1.45fr] grid-rows-[64px_1fr] md:grid-rows-1 gap-1.5 md:gap-2.5 items-stretch">
+          {/* Battle narration log */}
+          <div className="px-2.5 py-1.5 rounded-lg bg-[#0E1726] border border-[#2D3F5E] flex flex-col justify-between gap-1 min-h-0 overflow-hidden">
+            <p className="text-xs sm:text-sm font-medium text-white leading-snug line-clamp-2">{latestLog}</p>
+            <div className="space-y-0.5 flex-1 min-h-0 overflow-y-auto text-[10px] leading-tight text-slate-400 border-t border-[#2D3F5E]/60 pt-1">
+              {run.battleLog
+                .slice(-4, -1)
+                .reverse()
+                .map((line, i) => (
+                  <div key={`${i}_${line}`}>{line}</div>
+                ))}
+            </div>
+          </div>
+
+          {/* Interactive Command Grid */}
+          <div className="flex flex-col h-full min-h-0 overflow-y-auto">
+            {run.phase === 'FORCE_SWITCH' ? (
+              <div className="flex flex-col h-full min-h-0 gap-1">
+                <div className="text-[11px] font-semibold text-rose-300 leading-none shrink-0">
+                  {playerSp.name} fainted. Choose the next partner to deploy.
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 sm:grid-rows-2 gap-1 flex-1 min-h-0">
+                  {run.party.map((mon, idx) => {
+                    const mSp = SPECIES[mon.speciesId];
+                    const mAttr = ATTRIBUTE_STYLE[mSp.attribute];
+                    const disabled = mon.hp <= 0 || idx === run.activeIdx;
+                    return (
+                      <button
+                        key={mon.uid}
+                        disabled={disabled}
+                        onClick={() => onSwitchMon(idx)}
+                        className="flex items-center gap-1.5 px-1.5 py-1 rounded-md bg-[#0E1726] border border-[#2D3F5E] hover:border-amber-400 disabled:opacity-40 text-left transition-colors min-h-0"
+                      >
+                        <DigimonSprite speciesId={mon.speciesId} size={28} variantTier={mon.variantTier} spriteMode={meta.settings.spriteMode} mirrorBaseUrl={meta.settings.mirrorBaseUrl} customSprites={customSprites} />
+                        <div className="min-w-0 leading-tight">
+                          <div className="text-[11px] font-semibold text-white truncate">{mSp.name}</div>
+                          <div className="text-[10px] truncate">
+                            <span style={{ color: mAttr.color }}>{mAttr.label}</span>
+                            <span className="text-slate-500"> · </span>
+                            <span style={{ color: ELEMENT_COLOR[mSp.element] }}>{mSp.element}</span>
+                          </div>
+                          <div className="text-[10px] font-mono-nums text-slate-400">
+                            {mon.hp}/{mon.maxHp} HP
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ) : run.activeMenu === 'main' ? (
+              <div className="grid grid-cols-2 grid-rows-2 gap-1.5 h-full">
+                <button
+                  disabled={isBusy}
+                  onClick={() => onSetMenu('moves')}
+                  className="flex items-center justify-center gap-2 px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-display font-bold text-sm sm:text-base hover:bg-amber-400 disabled:opacity-50 transition-colors"
+                >
+                  <Swords className="w-4 h-4 sm:w-5 sm:h-5" />
+                  Fight
+                </button>
+                <button
+                  disabled={isBusy}
+                  onClick={() => onSetMenu('bag')}
+                  className="flex items-center justify-center gap-2 px-2.5 py-1 rounded-lg bg-[#0E1726] border border-[#2D3F5E] text-white font-display font-bold text-sm sm:text-base hover:border-amber-400 disabled:opacity-50 transition-colors"
+                >
+                  <Backpack className="w-4 h-4 sm:w-5 sm:h-5 text-sky-400" />
+                  Bag / Scan
+                </button>
+                <button
+                  disabled={isBusy}
+                  onClick={() => onSetMenu('switch')}
+                  className="flex items-center justify-center gap-2 px-2.5 py-1 rounded-lg bg-[#0E1726] border border-[#2D3F5E] text-white font-display font-bold text-sm sm:text-base hover:border-amber-400 disabled:opacity-50 transition-colors"
+                >
+                  <Repeat className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400" />
+                  Party ({run.party.filter((p) => p.hp > 0).length}/{run.party.length})
+                </button>
+                <button
+                  disabled={isBusy}
+                  onClick={() => setEvoIdx(run.activeIdx)}
+                  className="relative flex items-center justify-center gap-2 px-2.5 py-1 rounded-lg bg-[#0E1726] border border-[#2D3F5E] text-white font-display font-bold text-sm sm:text-base hover:border-emerald-400 disabled:opacity-50 transition-colors"
+                >
+                  <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-amber-300" />
+                  Digivolve
+                  {run.party.some((m) => hasAnyAvailableEvo(m, run.bag)) && (
+                    <span className="text-[11px] font-mono-nums text-emerald-400 ml-0.5">Ready</span>
+                  )}
+                </button>
+              </div>
+            ) : run.activeMenu === 'moves' ? (
+              <div className="flex flex-col h-full min-h-0 gap-1">
+                <div className="grid grid-cols-2 grid-rows-2 gap-1 flex-1 min-h-0">
+                  {player.moves.map((slot, idx) => {
+                    const m = MOVES[slot.moveId];
+                    if (!m) return null;
+                    const cantAfford = m.spCost > player.sp;
+                    const eff =
+                      m.category === 'status'
+                        ? 1
+                        : getTotalEffectiveness(m.element, playerSp.attribute, enemySp.element, enemySp.attribute);
+                    const effLabel = m.category === 'status' ? 'Support' : eff >= 1.25 ? 'Weak' : eff <= 0.85 ? 'Resist' : 'Neutral';
+                    const effColor = m.category === 'status' ? '#38bdf8' : eff >= 1.25 ? '#10b981' : eff <= 0.85 ? '#f43f5e' : '#94a3b8';
+
+                    return (
+                      <button
+                        key={`${slot.moveId}_${idx}`}
+                        disabled={isBusy || cantAfford}
+                        onClick={() => onSelectMove(m)}
+                        className="px-2.5 py-1 rounded-md bg-[#0E1726] border border-[#2D3F5E] hover:border-amber-400 disabled:opacity-40 text-left transition-colors flex flex-col justify-center min-h-0 overflow-hidden"
+                      >
+                        <div className="flex items-center justify-between gap-2 leading-tight shrink-0 w-full">
+                          <span className="inline-flex items-center gap-1.5 min-w-0">
+                            <span
+                              title={m.category === 'physical' ? 'Physical' : m.category === 'special' ? 'Special' : 'Status'}
+                              aria-label={m.category === 'physical' ? 'Physical' : m.category === 'special' ? 'Special' : 'Status'}
+                              className="inline-flex shrink-0"
+                            >
+                              {m.category === 'physical' ? (
+                                <Swords className="w-3.5 h-3.5 text-orange-400" />
+                              ) : m.category === 'special' ? (
+                                <Sparkles className="w-3.5 h-3.5 text-sky-400" />
+                              ) : (
+                                <Shield className="w-3.5 h-3.5 text-emerald-400" />
+                              )}
+                            </span>
+                            <span className="font-display text-sm font-bold text-white truncate">
+                              {m.name}
+                            </span>
+                          </span>
+                          <span className="text-[11px] font-mono-nums text-sky-300 shrink-0">
+                            {m.spCost} SP
+                          </span>
+                        </div>
+                        <div className="flex items-center justify-between gap-2 text-[11px] leading-tight font-mono-nums mt-0.5 shrink-0 w-full">
+                          <span className="truncate">
+                            <span style={{ color: ELEMENT_COLOR[m.element] }}>{m.element}</span>
+                            {m.category !== 'status' && ` · Pwr ${m.power}`}
+                          </span>
+                          <span className="shrink-0" style={{ color: effColor }}>{effLabel}</span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+                <button
+                  onClick={() => onSetMenu('main')}
+                  className="self-start text-[11px] leading-none text-slate-300 hover:text-white underline underline-offset-2 shrink-0"
+                >
+                  Back to commands (Esc)
+                </button>
+              </div>
+            ) : run.activeMenu === 'bag' ? (
+              <div className="flex flex-col h-full min-h-0 gap-1">
+                {pendingBagHeal ? (
+                  <>
+                    <div className="text-[11px] text-amber-300 font-semibold leading-none shrink-0">Select target Digimon:</div>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 sm:grid-rows-2 gap-1 flex-1 min-h-0">
+                      {run.party.map((mon, idx) => {
+                        const mSp = SPECIES[mon.speciesId];
+                        const mAttr = ATTRIBUTE_STYLE[mSp.attribute];
+                        const invalid =
+                          pendingBagHeal === 'revive_disk' ? mon.hp > 0 : mon.hp <= 0;
+                        return (
+                          <button
+                            key={mon.uid}
+                            disabled={invalid}
+                            onClick={() => {
+                              onUseBagItem(pendingBagHeal, idx);
+                              setPendingBagHeal(null);
+                            }}
+                            className="px-2 py-1 rounded-md bg-[#0E1726] border border-[#2D3F5E] hover:border-amber-400 disabled:opacity-40 text-left flex flex-col justify-center leading-tight min-h-0 overflow-hidden"
+                          >
+                            <div className="text-[11px] font-semibold text-white truncate shrink-0 w-full">{mSp.name}</div>
+                            <div className="text-[10px] truncate shrink-0 w-full">
+                              <span style={{ color: mAttr.color }}>{mAttr.label}</span>
+                              <span className="text-slate-500"> · </span>
+                              <span style={{ color: ELEMENT_COLOR[mSp.element] }}>{mSp.element}</span>
+                            </div>
+                            <div className="text-[10px] font-mono-nums text-slate-400 shrink-0 w-full">
+                              HP {mon.hp}/{mon.maxHp} · <span className={pendingBagHeal === 'sp_disk' ? 'text-sky-300' : ''}>SP {mon.sp}/{mon.maxSp}</span>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <button onClick={() => setPendingBagHeal(null)} className="self-start text-[11px] leading-none text-slate-300 underline shrink-0">
+                      Cancel
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 flex-1 min-h-0">
+                      {(['basic_disc', 'data_disc', 'digi_disc', 'master_disc'] as ScanDiscTier[]).map((tier) => {
+                        const count = run.bag[tier];
+                        const info = SCAN_DISC_INFO[tier];
+                        const pct = Math.round(calcScanChance(enemy, tier) * 100);
+                        return (
+                          <button
+                            key={tier}
+                            disabled={isBusy || count <= 0 || Boolean(run.enemyTamer)}
+                            onClick={() => onThrowDisc(tier)}
+                            className="px-2 py-1 rounded-md bg-[#0E1726] border border-[#2D3F5E] hover:border-sky-400 disabled:opacity-40 text-left transition-colors flex flex-col justify-center leading-tight min-h-0 overflow-hidden"
+                          >
+                            <div className="flex items-center gap-1 min-w-0 shrink-0 w-full">
+                              <ItemTypeIcon category="disc" color={info.color} className="w-3 h-3 shrink-0" />
+                              <span className="text-[11px] font-semibold truncate" style={{ color: info.color }}>
+                                {info.name} ×{count}
+                              </span>
+                            </div>
+                            <div className="text-[10px] font-mono-nums text-slate-300 shrink-0 w-full">
+                              {run.enemyTamer ? 'Wild only' : `${pct}% rate`}
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 flex-1 min-h-0">
+                      {(
+                        [
+                          ['hp_disk', 'HP Recovery'],
+                          ['super_hp_disk', 'HP Rec. DX'],
+                          ['sp_disk', 'SP Energy'],
+                          ['revive_disk', 'Revive Disk'],
+                        ] as const
+                      ).map(([id, label]) => (
+                        <button
+                          key={id}
+                          disabled={isBusy || run.bag[id] <= 0}
+                          onClick={() => setPendingBagHeal(id)}
+                          className="px-2 py-1 rounded-md bg-[#0E1726] border border-[#2D3F5E] hover:border-emerald-400 disabled:opacity-40 text-left transition-colors flex flex-col justify-center leading-tight min-h-0 overflow-hidden"
+                        >
+                          <div className="flex items-center gap-1 min-w-0 shrink-0 w-full">
+                            <ItemTypeIcon category="heal" className="w-3 h-3 shrink-0" />
+                            <span className="text-[11px] font-semibold text-white truncate">{label}</span>
+                          </div>
+                          <div className="text-[10px] font-mono-nums text-slate-400 shrink-0 w-full">Owned: {run.bag[id]}</div>
+                        </button>
+                      ))}
+                    </div>
+                    <div className="flex items-center gap-4 shrink-0">
+                      <button
+                        onClick={() => onSetMenu('main')}
+                        className="text-[11px] leading-none text-slate-300 hover:text-white underline underline-offset-2"
+                      >
+                        Back to commands (Esc)
+                      </button>
+                      <button
+                        onClick={() => setShowKeyItems(true)}
+                        className="text-[11px] leading-none text-amber-300 hover:text-amber-200 underline underline-offset-2"
+                      >
+                        View Key Items &amp; Cores
+                      </button>
+                    </div>
+                  </>
+                )}
+              </div>
+            ) : (
+              <div className="flex flex-col h-full min-h-0 gap-1">
+                <div className="grid grid-cols-2 sm:grid-cols-3 sm:grid-rows-2 gap-1 flex-1 min-h-0">
+                  {run.party.map((mon, idx) => {
+                    const mSp = SPECIES[mon.speciesId];
+                    const mAttr = ATTRIBUTE_STYLE[mSp.attribute];
+                    const canEvo = hasAnyAvailableEvo(mon, run.bag);
+                    const isActive = idx === run.activeIdx;
+                    return (
+                      <div
+                        key={mon.uid}
+                        className={`flex items-center justify-between gap-1 px-1.5 py-1 rounded-md border min-h-0 ${
+                          isActive ? 'bg-amber-500/10 border-amber-400/70' : 'bg-[#0E1726] border-[#2D3F5E]'
+                        }`}
+                      >
+                        <button
+                          disabled={isBusy || isActive || mon.hp <= 0}
+                          onClick={() => onSwitchMon(idx)}
+                          className="flex items-center gap-1 min-w-0 flex-1 text-left disabled:opacity-60"
+                        >
+                          <DigimonSprite speciesId={mon.speciesId} size={28} variantTier={mon.variantTier} spriteMode={meta.settings.spriteMode} mirrorBaseUrl={meta.settings.mirrorBaseUrl} customSprites={customSprites} />
+                          <div className="min-w-0 leading-tight">
+                            <div className="text-[11px] font-semibold text-white truncate">{mSp.name}</div>
+                            <div className="text-[10px] truncate">
+                              <span style={{ color: mAttr.color }}>{mAttr.label}</span>
+                              <span className="text-slate-500"> · </span>
+                              <span style={{ color: ELEMENT_COLOR[mSp.element] }}>{mSp.element}</span>
+                            </div>
+                            <div className="text-[10px] font-mono-nums text-slate-400">
+                              Lv.{mon.level} · {mon.hp}/{mon.maxHp}
+                            </div>
+                          </div>
+                        </button>
+                        <button
+                          onClick={() => setEvoIdx(idx)}
+                          className={`px-1.5 py-0.5 rounded text-[10px] font-semibold whitespace-nowrap shrink-0 ${
+                            canEvo
+                              ? 'bg-emerald-500 text-slate-950'
+                              : 'bg-[#182438] text-slate-300 border border-[#2D3F5E]'
+                          }`}
+                        >
+                          Evo
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+                <button
+                  onClick={() => onSetMenu('main')}
+                  className="self-start text-[11px] leading-none text-slate-300 hover:text-white underline underline-offset-2 shrink-0"
+                >
+                  Back to commands (Esc)
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </footer>
+
+      {/* Post-Wave Shop Modal */}
+      {run.phase === 'SHOP' && (
+        <div className="fixed inset-0 z-40 flex items-center justify-center p-2 bg-black/75 backdrop-blur-sm">
+          <div className={`w-full max-w-3xl rounded-xl bg-[#182438] p-3 max-h-[92vh] overflow-y-auto ${run.wave % 10 === 0 ? 'border-2 border-amber-400/75 shadow-[0_0_28px_rgba(245,158,11,0.18)]' : 'border border-[#2D3F5E]'}`}>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div>
+                <h2 className={`font-display text-xl font-bold leading-tight ${run.wave % 10 === 0 ? 'text-amber-300' : 'text-white'}`}>
+                  {run.wave % 10 === 0 ? `Zone Guardian Defeated · Wave ${run.wave}` : `Wave ${run.wave} Cleared`}
+                </h2>
+                <p className="text-xs text-slate-300 font-mono-nums">
+                  Bits: <span className="text-amber-400">{run.bits}</span> · Team Luck: +{teamLuck} · Incubating Eggs: {meta.eggs.length}
+                  {run.wave % 10 === 0 && (
+                    <span className="text-emerald-300"> · Bonus Bits &amp; High-Tier Reward</span>
+                  )}
+                </p>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <button
+                  disabled={run.bits < run.rerollCost}
+                  onClick={onRerollShop}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#0E1726] border border-[#2D3F5E] text-xs font-semibold text-slate-200 hover:border-amber-400 disabled:opacity-40 whitespace-nowrap"
+                >
+                  <RefreshCw className="w-3.5 h-3.5" />
+                  Reroll ({run.rerollCost})
+                </button>
+                <button
+                  onClick={onContinueFromShop}
+                  className="px-4 py-1.5 rounded-lg bg-amber-500 text-slate-950 text-xs font-semibold hover:bg-amber-400 transition-colors whitespace-nowrap"
+                >
+                  Next Wave
+                </button>
+              </div>
+            </div>
+
+            {pendingShopOffer ? (
+              <div className="p-2.5 rounded-lg bg-[#0E1726] border border-amber-400/50 space-y-2">
+                <div className="flex items-center gap-1.5 text-sm font-semibold text-amber-300">
+                  <ItemTypeIcon category={pendingShopOffer.offer.category} itemId={pendingShopOffer.offer.itemId} className="w-4 h-4 shrink-0" />
+                  <span>
+                    Apply {pendingShopOffer.offer.name}{pendingShopOffer.isFree ? ' (Free)' : ''} to which partner?
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-1.5">
+                  {run.party.map((mon, idx) => {
+                    const mSp = SPECIES[mon.speciesId];
+                    const mAttr = ATTRIBUTE_STYLE[mSp.attribute];
+                    const targetCoreId = pendingShopOffer.offer.coreId;
+                    const sameCoreCount = targetCoreId
+                      ? mon.heldCores.filter((c) => c === targetCoreId).length
+                      : 0;
+                    const invalid =
+                      pendingShopOffer.offer.itemId === 'revive_disk'
+                        ? mon.hp > 0
+                        : pendingShopOffer.offer.itemId === 'mini_hp_disk'
+                        ? mon.hp <= 0
+                        : pendingShopOffer.offer.itemId === 'rare_candy'
+                        ? mon.level >= mon.aptitude
+                        : false;
+                    return (
+                      <button
+                        key={mon.uid}
+                        disabled={invalid}
+                        onClick={() => {
+                          onBuyOffer(pendingShopOffer.offer, idx, pendingShopOffer.isFree);
+                          setPendingShopOffer(null);
+                        }}
+                        className={`flex items-center gap-2 p-1.5 rounded-lg bg-[#182438] border hover:border-amber-400 disabled:opacity-40 text-left ${
+                          sameCoreCount > 0 ? 'border-violet-400/75' : 'border-[#2D3F5E]'
+                        }`}
+                      >
+                        <DigimonSprite speciesId={mon.speciesId} size={36} variantTier={mon.variantTier} spriteMode={meta.settings.spriteMode} mirrorBaseUrl={meta.settings.mirrorBaseUrl} customSprites={customSprites} />
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-baseline justify-between gap-1.5">
+                            <span className="text-xs font-semibold text-white truncate">{mSp.name}</span>
+                            {sameCoreCount > 0 ? (
+                              <span className="text-[10px] font-mono-nums text-violet-300 shrink-0">
+                                Holds ×{sameCoreCount}
+                              </span>
+                            ) : (
+                              <span className="text-[10px] font-mono-nums text-slate-400 shrink-0">
+                                Lv.{mon.level}/{mon.aptitude}
+                              </span>
+                            )}
+                          </div>
+                          <div className="text-[10px] truncate">
+                            <span style={{ color: mAttr.color }}>{mAttr.label}</span>
+                            <span className="text-slate-500"> · </span>
+                            <span style={{ color: ELEMENT_COLOR[mSp.element] }}>{mSp.element}</span>
+                            {sameCoreCount > 0 && (
+                              <>
+                                <span className="text-slate-500"> · </span>
+                                <span className="font-mono-nums text-slate-400">Lv.{mon.level}/{mon.aptitude}</span>
+                              </>
+                            )}
+                          </div>
+                          <div className="text-[10px] font-mono-nums text-slate-400 truncate">
+                            HP {mon.hp}/{mon.maxHp} · <span className={pendingShopOffer.offer.itemId === 'sp_disk' ? 'text-sky-300' : ''}>SP {mon.sp}/{mon.maxSp}</span>
+                          </div>
+                          {mon.heldCores.length > 0 && (
+                            <div className="text-[10px] font-mono-nums text-amber-200/90 truncate">
+                              {formatHeldCoreSummary(mon.heldCores)}
+                            </div>
+                          )}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+                <button
+                  onClick={() => setPendingShopOffer(null)}
+                  className="text-xs text-slate-300 underline"
+                >
+                  Cancel selection
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-2.5">
+                {/* Free Post-Wave Reward Row */}
+                {run.freeOffers.length > 0 && (
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-1">
+                      <span className="font-display text-sm font-bold text-emerald-300">
+                        Pick 1 Free Reward
+                      </span>
+                      <span className="text-[11px] font-mono-nums text-slate-400">
+                        {run.freeRewardClaimed ? 'Claimed' : '1 remaining'}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+                      {run.freeOffers.map((offer) => {
+                        const disabled = run.freeRewardClaimed || offer.sold;
+                        const ownedInfo = formatOfferOwnedInfo(offer);
+                        return (
+                          <button
+                            key={offer.id}
+                            disabled={disabled}
+                            onClick={() => {
+                              if (offer.targetNeeded && run.party.length > 1) {
+                                setPendingShopOffer({ offer, isFree: true });
+                              } else {
+                                onBuyOffer(offer, 0, true);
+                              }
+                            }}
+                            className={`p-2 rounded-lg border text-left transition-colors flex flex-col justify-between gap-1 ${
+                              offer.sold
+                                ? 'bg-emerald-500/10 border-emerald-400/60 opacity-80'
+                                : run.freeRewardClaimed
+                                ? 'bg-[#0E1726]/40 border-[#2D3F5E] opacity-35'
+                                : 'bg-[#0E1726] border-emerald-500/50 hover:border-emerald-400'
+                            }`}
+                          >
+                            <div>
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="inline-flex items-center gap-1.5 min-w-0">
+                                  <ItemTypeIcon category={offer.category} itemId={offer.itemId} className="w-3.5 h-3.5 shrink-0" />
+                                  <span className="font-display text-sm font-bold truncate" style={{ color: RARITY_COLORS[offer.rarity] }}>
+                                    {offer.name}
+                                  </span>
+                                </span>
+                                <span className="text-[10px] font-mono-nums text-slate-400 uppercase shrink-0">{offer.rarity}</span>
+                              </div>
+                              <p className="text-xs text-slate-300 mt-0.5 leading-snug">{offer.description}</p>
+                              {ownedInfo && (
+                                <p className={`text-[10px] font-mono-nums mt-0.5 leading-snug truncate ${ownedInfo.className}`}>
+                                  {ownedInfo.text}
+                                </p>
+                              )}
+                            </div>
+                            <div className="text-xs font-mono-nums text-emerald-400 font-semibold">
+                              {offer.sold ? 'Claimed' : 'Free'}
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
+                {/* Bonus Shop (Spend Bits) */}
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <span className="font-display text-sm font-bold text-white">
+                      Bonus Shop
+                    </span>
+                    <span className="text-[11px] font-mono-nums text-slate-400">
+                      Spend Bits for extra items
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                    {run.shopOffers.map((offer) => {
+                      const cannotAfford = run.bits < offer.cost || offer.sold;
+                      const ownedInfo = formatOfferOwnedInfo(offer);
+                      return (
+                        <button
+                          key={offer.id}
+                          disabled={cannotAfford}
+                          onClick={() => {
+                            if (offer.targetNeeded && run.party.length > 1) {
+                              setPendingShopOffer({ offer, isFree: false });
+                            } else {
+                              onBuyOffer(offer, 0, false);
+                            }
+                          }}
+                          className={`p-2 rounded-lg border text-left transition-colors flex flex-col justify-between gap-1 ${
+                            offer.sold
+                              ? 'bg-[#0E1726]/40 border-[#2D3F5E] opacity-40'
+                              : 'bg-[#0E1726] border-[#2D3F5E] hover:border-amber-400 disabled:opacity-45'
+                          }`}
+                        >
+                          <div>
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="inline-flex items-center gap-1.5 min-w-0">
+                                <ItemTypeIcon category={offer.category} itemId={offer.itemId} className="w-3.5 h-3.5 shrink-0" />
+                                <span className="font-display text-sm font-bold truncate" style={{ color: RARITY_COLORS[offer.rarity] }}>
+                                  {offer.name}
+                                </span>
+                              </span>
+                              <span className="text-[11px] font-mono-nums text-slate-400 uppercase shrink-0">{offer.rarity}</span>
+                            </div>
+                            <p className="text-xs text-slate-300 mt-0.5 leading-snug">{offer.description}</p>
+                            {ownedInfo && (
+                              <p className={`text-[10px] font-mono-nums mt-0.5 leading-snug truncate ${ownedInfo.className}`}>
+                                {ownedInfo.text}
+                              </p>
+                            )}
+                          </div>
+                          <div className="text-xs font-mono-nums text-amber-400 font-semibold">
+                            {offer.sold ? 'Purchased' : `${offer.cost} Bits`}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* Quick party evolution strip inside shop */}
+            <div className="mt-2.5 pt-2 border-t border-[#2D3F5E]">
+              <div className="text-xs text-slate-400 mb-1">Manage Party Digivolution & Degenerate</div>
+              <div className="flex flex-wrap gap-1.5">
+                {run.party.map((mon, idx) => {
+                  const mSp = SPECIES[mon.speciesId];
+                  const canEvo = hasAnyAvailableEvo(mon, run.bag);
+                  return (
+                    <button
+                      key={mon.uid}
+                      onClick={() => setEvoIdx(idx)}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs transition-colors ${
+                        canEvo
+                          ? 'bg-emerald-500/15 border-emerald-400 text-emerald-200'
+                          : 'bg-[#0E1726] border-[#2D3F5E] text-slate-200 hover:border-amber-400'
+                      }`}
+                    >
+                      <span>{mSp.name} Lv.{mon.level}</span>
+                      {canEvo && <Sparkles className="w-3.5 h-3.5 text-emerald-400" />}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Biome Selector Modal */}
+      {run.phase === 'BIOME_SELECT' && (
+        <div className="fixed inset-0 z-40 flex items-center justify-center p-2 bg-black/80 backdrop-blur-sm">
+          <div className="w-full max-w-2xl rounded-xl bg-[#182438] border border-[#2D3F5E] p-3">
+            <div className="flex items-center gap-2 mb-0.5">
+              <Compass className="w-5 h-5 text-amber-400" />
+              <h2 className="font-display text-xl font-bold text-white">Choose Next Sector</h2>
+            </div>
+            <p className="text-xs text-slate-400 mb-2">Your Zone Map lets you pick the next Digital World biome.</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {run.biomeChoices.map((bId) => {
+                const b = BIOMES[bId];
+                return (
+                  <button
+                    key={bId}
+                    onClick={() => onSelectBiome(bId)}
+                    className="group relative h-36 rounded-lg overflow-hidden border border-[#2D3F5E] hover:border-amber-400 text-left transition-colors"
+                  >
+                    <div
+                      className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-300"
+                      style={{ backgroundImage: `url(${b.image}), ${b.fallbackGradient}` }}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
+                    <div className="relative h-full p-2.5 flex flex-col justify-end">
+                      <div className="font-display text-lg font-bold text-white">{b.name}</div>
+                      <div className="text-xs text-slate-200">{b.subtitle}</div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Scan Capture Celebration Modal */}
+      {newlyCaptured && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center p-2 bg-black/80 backdrop-blur-sm">
+          <div className="w-full max-w-sm rounded-xl bg-[#182438] border border-amber-400/70 p-3 text-center shadow-[0_0_48px_rgba(245,158,11,0.28)] anim-capture-pop overflow-hidden">
+            <div className="text-[11px] font-mono-nums uppercase tracking-widest" style={{ color: newlyCaptured.discColor }}>
+              {newlyCaptured.discName} · Scan Complete
+            </div>
+            <h3 className="font-display text-2xl font-bold text-white leading-tight mt-0.5">
+              {newlyCaptured.name}
+              {newlyCaptured.variantTier > 0 && (
+                <span className="ml-1.5 text-amber-300 text-base">★{newlyCaptured.variantTier}</span>
+              )}
+            </h3>
+            <div className="text-[11px] font-mono-nums text-slate-300">
+              Lv.{newlyCaptured.level} · {newlyCaptured.stage} ·{' '}
+              <span style={{ color: ATTRIBUTE_STYLE[newlyCaptured.attribute].color }}>
+                {ATTRIBUTE_STYLE[newlyCaptured.attribute].label}
+              </span>{' '}
+              · <span style={{ color: ELEMENT_COLOR[newlyCaptured.element] }}>{newlyCaptured.element}</span>
+            </div>
+
+            {/* Animated spotlight & scan rings */}
+            <div className="relative h-36 flex items-center justify-center my-2">
+              <div
+                className="absolute left-1/2 top-1/2 w-24 h-24 rounded-full border-2 anim-capture-ring pointer-events-none"
+                style={{ borderColor: newlyCaptured.discColor }}
+              />
+              <div
+                className="absolute left-1/2 top-1/2 w-24 h-24 rounded-full border border-amber-300 anim-capture-ring-delayed pointer-events-none"
+              />
+              <div
+                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 rounded-full blur-2xl opacity-35 pointer-events-none"
+                style={{ backgroundColor: newlyCaptured.discColor }}
+              />
+              <DigimonSprite
+                speciesId={newlyCaptured.speciesId}
+                size={112}
+                variantTier={newlyCaptured.variantTier}
+                spriteMode={meta.settings.spriteMode}
+                mirrorBaseUrl={meta.settings.mirrorBaseUrl}
+                customSprites={customSprites}
+              />
+            </div>
+
+            <div className="text-xs font-semibold text-emerald-300">
+              {newlyCaptured.joinedParty
+                ? `${newlyCaptured.name} joined your party!`
+                : 'Party full — uploaded to Starter Data!'}
+            </div>
+
+            {(newlyCaptured.newStarterUnlocked || newlyCaptured.newVariantUnlocked) && (
+              <div className="mt-1.5 flex items-center justify-center gap-2 text-[11px] font-mono-nums">
+                {newlyCaptured.newStarterUnlocked && (
+                  <span className="text-amber-300 font-semibold">New Starter Unlocked</span>
+                )}
+                {newlyCaptured.newStarterUnlocked && newlyCaptured.newVariantUnlocked && (
+                  <span className="text-slate-500">·</span>
+                )}
+                {newlyCaptured.newVariantUnlocked && (
+                  <span className="text-sky-300 font-semibold">
+                    Variant ★{newlyCaptured.variantTier} Unlocked
+                  </span>
+                )}
+              </div>
+            )}
+
+            {/* Scan progress jump */}
+            <div className="mt-2.5 p-2 rounded-lg bg-[#0E1726] border border-[#2D3F5E] text-left">
+              <div className="flex items-center justify-between text-[10px] font-mono-nums text-slate-300 mb-1">
+                <span>Scan Data</span>
+                <span className="text-emerald-300">
+                  {newlyCaptured.scanPctBefore}% → {newlyCaptured.scanPctAfter}%
+                </span>
+              </div>
+              <div className="h-2 rounded-full bg-[#182438] overflow-hidden">
+                <div
+                  className="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-500"
+                  style={{ width: `${Math.min(100, newlyCaptured.scanPctAfter)}%` }}
+                />
+              </div>
+            </div>
+
+            <button
+              onClick={onDismissCaptured}
+              className="mt-2.5 w-full py-2 rounded-lg bg-amber-500 text-slate-950 font-display font-bold text-sm hover:bg-amber-400 transition-colors"
+            >
+              Continue
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Newly Hatched Eggs Banner */}
+      {run.newlyHatched.length > 0 && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-2 bg-black/75 backdrop-blur-sm">
+          <div className="w-full max-w-lg rounded-xl bg-[#182438] border border-amber-400/60 p-3">
+            <div className="flex items-center gap-2 text-amber-400 mb-2">
+              <Egg className="w-5 h-5" />
+              <h3 className="font-display text-lg font-bold">Digi-Egg Hatched!</h3>
+            </div>
+            <div className="space-y-1.5">
+              {run.newlyHatched.map((h) => {
+                const sp = SPECIES[h.speciesId];
+                return (
+                  <div key={h.eggId} className="flex items-center gap-2.5 p-2 rounded-lg bg-[#0E1726] border border-[#2D3F5E]">
+                    <DigimonSprite speciesId={sp.id} size={48} variantTier={h.variantTier} spriteMode={meta.settings.spriteMode} mirrorBaseUrl={meta.settings.mirrorBaseUrl} customSprites={customSprites} />
+                    <div>
+                      <div className="font-display text-sm font-bold text-white">{sp.name}</div>
+                      <div className="text-xs text-slate-300 font-mono-nums">
+                        {h.rarity.toUpperCase()} · +{h.candyGained} Data
+                        {h.unlockedNew ? ' · Unlocked!' : ''}
+                      </div>
+                      {h.eggMoveUnlocked && (
+                        <div className="text-xs text-sky-300">Egg Move: {MOVES[h.eggMoveUnlocked]?.name}</div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <button
+              onClick={onDismissHatched}
+              className="mt-2.5 w-full py-2 rounded-lg bg-amber-500 text-slate-950 font-semibold text-sm hover:bg-amber-400"
+            >
+              Continue Run
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Run End Summary */}
+      {run.phase === 'RUN_END' && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-2 bg-black/80 backdrop-blur-sm">
+          <div className="w-full max-w-md rounded-xl bg-[#182438] border border-[#2D3F5E] p-3 text-center">
+            <Shield className={`w-9 h-9 mx-auto mb-1 ${run.victory ? 'text-amber-400' : 'text-rose-400'}`} />
+            <h2 className="font-display text-2xl font-bold text-white">
+              {run.victory ? 'Digital World Cleared' : 'Run Defeated'}
+            </h2>
+            <p className="text-sm text-slate-300 mt-0.5">
+              Reached Wave {run.wave} in {run.mode === 'classic' ? 'Classic' : 'Endless'} Mode
+            </p>
+            <div className="grid grid-cols-3 gap-2 mt-2.5 pt-2 border-t border-[#2D3F5E] font-mono-nums text-xs">
+              <div>
+                <div className="text-slate-400">Waves</div>
+                <div className="text-white text-base font-bold">{run.wavesCleared}</div>
+              </div>
+              <div>
+                <div className="text-slate-400">Scanned</div>
+                <div className="text-emerald-400 text-base font-bold">{run.capturedCount}</div>
+              </div>
+              <div>
+                <div className="text-slate-400">Bits</div>
+                <div className="text-amber-400 text-base font-bold">{run.bits}</div>
+              </div>
+            </div>
+            <div className="mt-3 flex gap-2">
+              <button
+                onClick={onExitToTitle}
+                className="flex-1 py-2 rounded-lg bg-[#0E1726] border border-[#2D3F5E] text-sm font-semibold text-white hover:border-amber-400"
+              >
+                Title Hub
+              </button>
+              <button
+                onClick={onRestartRun}
+                className="flex-1 py-2 rounded-lg bg-amber-500 text-slate-950 text-sm font-semibold hover:bg-amber-400"
+              >
+                Play Again
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Evolution & Degenerate Modal */}
+      {evoIdx !== null && run.party[evoIdx] && (
+        <EvoModal
+          mon={run.party[evoIdx]}
+          bag={run.bag}
+          meta={meta}
+          customSprites={customSprites}
+          onDigivolve={(rule) => {
+            onDigivolve(evoIdx, rule);
+            setEvoIdx(null);
+          }}
+          onDegenerate={(targetId) => {
+            onDegenerate(evoIdx, targetId);
+            setEvoIdx(null);
+          }}
+          onReplaceMove={(slotIdx, moveId) => onReplaceMove(evoIdx, slotIdx, moveId)}
+          onClose={() => setEvoIdx(null)}
+        />
+      )}
+
+      {/* Key Items & Held Cores Modal */}
+      {showKeyItems && (
+        <KeyItemsModal
+          run={run}
+          meta={meta}
+          customSprites={customSprites}
+          onClose={() => setShowKeyItems(false)}
+        />
+      )}
+    </div>
+  );
+};

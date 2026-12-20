@@ -1,0 +1,137 @@
+type SfxType =
+  | 'cursor'
+  | 'confirm'
+  | 'back'
+  | 'hit'
+  | 'crit'
+  | 'weak'
+  | 'resist'
+  | 'miss'
+  | 'heal'
+  | 'scan'
+  | 'capture'
+  | 'evo'
+  | 'faint'
+  | 'hatch'
+  | 'victory'
+  | 'buy'
+  | 'boss_intro'
+  | 'shield_break';
+
+let ctx: AudioContext | null = null;
+let mutedFlag = false;
+
+export function setAudioMuted(muted: boolean): void {
+  mutedFlag = muted;
+}
+
+function getCtx(): AudioContext | null {
+  if (mutedFlag || typeof window === 'undefined') return null;
+  if (!ctx) {
+    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return null;
+    ctx = new AudioCtx();
+  }
+  if (ctx.state === 'suspended') {
+    ctx.resume().catch(() => {});
+  }
+  return ctx;
+}
+
+function tone(
+  ac: AudioContext,
+  freq: number,
+  endFreq: number,
+  duration: number,
+  type: OscillatorType = 'square',
+  gainPeak = 0.06,
+  delay = 0
+): void {
+  const now = ac.currentTime + delay;
+  const osc = ac.createOscillator();
+  const gain = ac.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, now);
+  if (endFreq !== freq) {
+    osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + duration);
+  }
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.linearRampToValueAtTime(gainPeak, now + 0.01);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+  osc.connect(gain);
+  gain.connect(ac.destination);
+  osc.start(now);
+  osc.stop(now + duration + 0.02);
+}
+
+export function playSfx(sfx: SfxType): void {
+  const ac = getCtx();
+  if (!ac) return;
+
+  switch (sfx) {
+    case 'cursor':
+      tone(ac, 660, 740, 0.045, 'square', 0.035);
+      break;
+    case 'confirm':
+      tone(ac, 520, 780, 0.08, 'triangle', 0.06);
+      break;
+    case 'back':
+      tone(ac, 420, 260, 0.07, 'triangle', 0.05);
+      break;
+    case 'hit':
+      tone(ac, 200, 72, 0.12, 'sawtooth', 0.08);
+      break;
+    case 'weak':
+      tone(ac, 320, 120, 0.11, 'sawtooth', 0.08);
+      tone(ac, 620, 880, 0.12, 'square', 0.05, 0.05);
+      break;
+    case 'crit':
+      tone(ac, 240, 80, 0.16, 'sawtooth', 0.1);
+      tone(ac, 880, 1320, 0.18, 'square', 0.06, 0.04);
+      break;
+    case 'resist':
+      tone(ac, 150, 100, 0.1, 'triangle', 0.06);
+      break;
+    case 'miss':
+      tone(ac, 360, 200, 0.12, 'sine', 0.04);
+      break;
+    case 'heal':
+      tone(ac, 440, 440, 0.08, 'triangle', 0.055, 0);
+      tone(ac, 554, 554, 0.08, 'triangle', 0.055, 0.07);
+      tone(ac, 659, 659, 0.12, 'triangle', 0.06, 0.14);
+      break;
+    case 'scan':
+      tone(ac, 780, 1180, 0.14, 'sine', 0.055, 0);
+      tone(ac, 980, 1380, 0.14, 'sine', 0.05, 0.1);
+      break;
+    case 'capture':
+      [523, 659, 784, 1046].forEach((n, i) => tone(ac, n, n, 0.12, 'square', 0.045, i * 0.08));
+      break;
+    case 'evo':
+      [392, 494, 587, 784, 988, 1175].forEach((n, i) => tone(ac, n, n, 0.16, 'triangle', 0.065, i * 0.09));
+      break;
+    case 'faint':
+      tone(ac, 280, 70, 0.36, 'sawtooth', 0.07);
+      break;
+    case 'hatch':
+      [523, 659, 784, 988, 1046].forEach((n, i) => tone(ac, n, n * 1.01, 0.15, 'triangle', 0.065, i * 0.09));
+      break;
+    case 'victory':
+      [523, 659, 784, 659, 1046].forEach((n, i) => tone(ac, n, n, 0.14, 'square', 0.045, i * 0.085));
+      break;
+    case 'buy':
+      tone(ac, 880, 1175, 0.08, 'triangle', 0.055, 0);
+      tone(ac, 1175, 1568, 0.1, 'triangle', 0.05, 0.06);
+      break;
+    case 'boss_intro':
+      tone(ac, 110, 92, 0.32, 'sawtooth', 0.08, 0);
+      tone(ac, 165, 138, 0.32, 'sawtooth', 0.06, 0.08);
+      tone(ac, 220, 110, 0.48, 'square', 0.05, 0.18);
+      break;
+    case 'shield_break':
+      tone(ac, 520, 140, 0.2, 'sawtooth', 0.09, 0);
+      tone(ac, 1280, 420, 0.16, 'triangle', 0.07, 0.03);
+      tone(ac, 180, 68, 0.26, 'square', 0.06, 0.08);
+      break;
+  }
+}
