@@ -50,9 +50,9 @@ export const EvoModal: React.FC<EvoModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 bg-black/75 backdrop-blur-sm">
-      <div className="w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-xl bg-[#182438] border border-[#2D3F5E] shadow-2xl">
+      <div className="w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-xl bg-[#0D1626] border-2 border-[#228DB8] shadow-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between gap-2 px-3 py-2 border-b border-[#2D3F5E]">
+        <div className="flex items-center justify-between gap-2 px-3 py-2 border-b-2 border-[#228DB8]">
           <div className="flex items-center gap-2 min-w-0">
             <DigimonSprite
               speciesId={mon.speciesId}
@@ -90,7 +90,7 @@ export const EvoModal: React.FC<EvoModalProps> = ({
           <button
             onClick={onClose}
             aria-label="Close modal"
-            className="p-2 rounded-lg border border-[#2D3F5E] text-slate-300 hover:text-white hover:border-amber-400 transition-colors"
+            className="p-2 rounded-lg border-2 border-[#228DB8] text-slate-300 hover:text-white hover:border-cyan-300 transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -98,11 +98,11 @@ export const EvoModal: React.FC<EvoModalProps> = ({
 
         {/* Tab Switch */}
         <div className="flex items-center gap-2 px-3 pt-2">
-          <div className="flex items-center gap-1 p-0.5 bg-[#0E1726] border border-[#2D3F5E] rounded-lg">
+          <div className="flex items-center gap-1 p-0.5 bg-[#070B12] border-2 border-[#228DB8] rounded-lg">
             <button
               onClick={() => setTab('evolve')}
               className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
-                tab === 'evolve' ? 'bg-amber-500 text-slate-950' : 'text-slate-300 hover:text-white'
+                tab === 'evolve' ? 'bg-[#FF7A1A] text-slate-950' : 'text-slate-300 hover:text-white'
               }`}
             >
               Digivolve & Degenerate
@@ -110,7 +110,7 @@ export const EvoModal: React.FC<EvoModalProps> = ({
             <button
               onClick={() => setTab('moves')}
               className={`px-2.5 py-1 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
-                tab === 'moves' ? 'bg-amber-500 text-slate-950' : 'text-slate-300 hover:text-white'
+                tab === 'moves' ? 'bg-[#FF7A1A] text-slate-950' : 'text-slate-300 hover:text-white'
               }`}
             >
               Learned Moves ({mon.learnedMoveIds.length})
@@ -121,7 +121,7 @@ export const EvoModal: React.FC<EvoModalProps> = ({
         {tab === 'evolve' ? (
           <div className="p-3 space-y-3">
             {/* Current Stats strip */}
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-1 px-2 py-1 rounded-lg bg-[#0E1726] border border-[#2D3F5E] font-mono-nums text-xs leading-tight">
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-1 px-2 py-1 rounded-lg bg-[#070B12] border-2 border-[#228DB8] font-mono-nums text-xs leading-tight">
               {Object.entries(stats).map(([k, v]) => {
                 const stageKey = k as keyof DigimonInstance['statStages'];
                 const stage = k === 'hp' ? 0 : mon.statStages[stageKey] ?? 0;
@@ -163,7 +163,7 @@ export const EvoModal: React.FC<EvoModalProps> = ({
                 Digivolve Forward
               </div>
               {sp.evolutions.length === 0 ? (
-                <p className="text-xs text-slate-400 p-2 rounded-lg bg-[#0E1726] border border-[#2D3F5E]">
+                <p className="text-xs text-slate-400 p-2 rounded-lg bg-[#070B12] border-2 border-[#228DB8]">
                   Peak evolution reached. Degenerate to raise Aptitude and unlock even higher stat scaling.
                 </p>
               ) : (
@@ -179,7 +179,7 @@ export const EvoModal: React.FC<EvoModalProps> = ({
                         className={`flex items-center gap-2 p-2 rounded-lg border transition-colors ${
                           eligible
                             ? 'bg-emerald-500/10 border-emerald-500/60'
-                            : 'bg-[#0E1726] border-[#2D3F5E] opacity-85'
+                            : 'bg-[#070B12] border-[#228DB8] opacity-85'
                         }`}
                       >
                         <DigimonSprite
@@ -229,7 +229,7 @@ export const EvoModal: React.FC<EvoModalProps> = ({
                 Returns to an earlier stage at Lv.{Math.max(5, Math.floor(mon.level * 0.55))} while permanently granting <span className="text-sky-300 font-semibold">+14 Aptitude</span>, <span className="text-amber-300 font-semibold">+10% Talent Bonus</span>, and keeping learned moves.
               </p>
               {sp.degenerateTo.length === 0 ? (
-                <p className="text-xs text-slate-400 p-2 rounded-lg bg-[#0E1726] border border-[#2D3F5E]">
+                <p className="text-xs text-slate-400 p-2 rounded-lg bg-[#070B12] border-2 border-[#228DB8]">
                   No earlier stage available for Degenerate.
                 </p>
               ) : (
@@ -240,7 +240,7 @@ export const EvoModal: React.FC<EvoModalProps> = ({
                     return (
                       <div
                         key={targetId}
-                        className="flex items-center gap-2 p-2 rounded-lg bg-[#0E1726] border border-[#2D3F5E]"
+                        className="flex items-center gap-2 p-2 rounded-lg bg-[#070B12] border-2 border-[#228DB8]"
                       >
                         <DigimonSprite
                           speciesId={target.id}
@@ -285,8 +285,8 @@ export const EvoModal: React.FC<EvoModalProps> = ({
                       onClick={() => setSelectedMoveSlot(i)}
                       className={`px-2 py-1 rounded-lg border text-left transition-colors leading-tight ${
                         selectedMoveSlot === i
-                          ? 'bg-amber-500/15 border-amber-400'
-                          : 'bg-[#0E1726] border-[#2D3F5E] hover:border-slate-500'
+                          ? 'bg-[#FF7A1A]/15 border-amber-400'
+                          : 'bg-[#070B12] border-[#228DB8] hover:border-slate-500'
                       }`}
                     >
                       <div className="flex items-center gap-1.5 min-w-0">
@@ -314,7 +314,7 @@ export const EvoModal: React.FC<EvoModalProps> = ({
                       key={moveId}
                       disabled={alreadyEquipped}
                       onClick={() => onReplaceMove(selectedMoveSlot, moveId)}
-                      className="px-2 py-1 rounded-lg bg-[#0E1726] border border-[#2D3F5E] hover:border-amber-400 disabled:opacity-45 disabled:cursor-not-allowed text-left transition-colors leading-tight"
+                      className="px-2 py-1 rounded-lg bg-[#070B12] border-2 border-[#228DB8] hover:border-cyan-300 disabled:opacity-45 disabled:cursor-not-allowed text-left transition-colors leading-tight"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-1.5 min-w-0">

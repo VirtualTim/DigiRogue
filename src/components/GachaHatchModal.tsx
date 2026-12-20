@@ -168,7 +168,7 @@ export const GachaHatchModal: React.FC<GachaHatchModalProps> = ({
   if (showSummary) {
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center p-2 bg-black/75 backdrop-blur-sm">
-        <div className="w-full max-w-2xl max-h-[90vh] flex flex-col rounded-xl bg-[#182438] border border-[#2D3F5E] p-3">
+        <div className="w-full max-w-2xl max-h-[90vh] flex flex-col rounded-xl bg-[#0D1626] border-2 border-[#228DB8] p-3">
           <div className="flex items-center justify-between mb-2 shrink-0">
             <h3 className="font-display text-lg font-bold text-amber-400">
               Digi-Eggs Hatched ({ordered.length})
@@ -185,9 +185,9 @@ export const GachaHatchModal: React.FC<GachaHatchModalProps> = ({
               return (
                 <div
                   key={res.eggId}
-                  className="flex items-center gap-2 p-2 rounded-lg bg-[#0E1726] border"
+                  className="flex items-center gap-2 p-2 rounded-lg bg-[#070B12] border"
                   style={{
-                    borderColor: res.rarity === 'common' ? '#2D3F5E' : st.border,
+                    borderColor: res.rarity === 'common' ? '#228DB8' : st.border,
                     boxShadow: res.rarity === 'legendary' || res.rarity === 'epic' ? `inset 0 0 18px ${st.glow}33` : 'none',
                   }}
                 >
@@ -222,7 +222,7 @@ export const GachaHatchModal: React.FC<GachaHatchModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="mt-2.5 w-full py-2 rounded-lg bg-amber-500 text-slate-950 text-sm font-semibold hover:bg-amber-400 transition-colors shrink-0"
+            className="mt-2.5 w-full py-2 rounded-lg bg-[#FF7A1A] text-slate-950 text-sm font-semibold hover:bg-[#FF9442] transition-colors shrink-0"
           >
             Continue
           </button>
@@ -238,7 +238,7 @@ export const GachaHatchModal: React.FC<GachaHatchModalProps> = ({
   const accentColor = current.variantTier > 0 && phase === 'revealed' ? '#fbbf24' : currentStyle.color;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070d17]/92 backdrop-blur-md overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#04070D]/92 backdrop-blur-md overflow-hidden">
       {flashColor && (
         <div
           key={flashKey}
@@ -250,7 +250,7 @@ export const GachaHatchModal: React.FC<GachaHatchModalProps> = ({
       )}
 
       <div
-        className="relative z-10 w-full max-w-md rounded-2xl bg-[#111c2f] border p-6 text-center overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.8)]"
+        className="relative z-10 w-full max-w-md rounded-2xl bg-[#0A1220] border p-6 text-center overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.8)]"
         style={{
           borderColor: currentStyle.border,
           boxShadow: `0 0 42px ${currentStyle.glow}`,
@@ -433,7 +433,7 @@ export const GachaHatchModal: React.FC<GachaHatchModalProps> = ({
             if (phase === 'shaking') revealNow(current);
             else advance();
           }}
-          className="relative z-20 mt-4 w-full py-2.5 rounded-lg bg-amber-500 text-slate-950 text-sm font-semibold hover:bg-amber-400 transition-colors"
+          className="relative z-20 mt-4 w-full py-2.5 rounded-lg bg-[#FF7A1A] text-slate-950 text-sm font-semibold hover:bg-[#FF9442] transition-colors"
         >
           {phase === 'shaking'
             ? 'Crack Egg'

@@ -90,12 +90,12 @@ export const GachaView: React.FC<GachaViewProps> = ({ meta, customSprites, onUpd
   const readyCount = meta.eggs.filter((e) => e.wavesRemaining <= 0).length;
 
   return (
-    <div className="min-h-screen bg-[#0E1726] text-slate-100 flex flex-col">
-      <header className="flex items-center justify-between gap-4 px-6 py-4 border-b border-[#2D3F5E] bg-[#182438]">
+    <div className="min-h-screen bg-[#070B12] text-slate-100 flex flex-col">
+      <header className="flex items-center justify-between gap-4 px-6 py-4 border-b-2 border-[#228DB8] bg-[#0D1626]">
         <div className="flex items-center gap-4">
           <button
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#2D3F5E] text-xs font-medium text-slate-200 hover:border-amber-400 hover:text-white transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border-2 border-[#228DB8] text-xs font-medium text-slate-200 hover:border-cyan-300 hover:text-white transition-colors whitespace-nowrap"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Back
@@ -123,8 +123,8 @@ export const GachaView: React.FC<GachaViewProps> = ({ meta, customSprites, onUpd
                 }}
                 className={`p-5 rounded-xl border text-left transition-colors ${
                   active
-                    ? 'bg-[#1f2e47] border-amber-400'
-                    : 'bg-[#182438] border-[#2D3F5E] hover:border-slate-500'
+                    ? 'bg-[#13233A] border-amber-400'
+                    : 'bg-[#0D1626] border-[#228DB8] hover:border-slate-500'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -140,7 +140,7 @@ export const GachaView: React.FC<GachaViewProps> = ({ meta, customSprites, onUpd
         </div>
 
         {/* Voucher Pull Controls */}
-        <section className="p-6 rounded-xl bg-[#182438] border border-[#2D3F5E]">
+        <section className="p-6 rounded-xl bg-[#0D1626] border-2 border-[#228DB8]">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <h2 className="font-display text-lg font-bold text-white">Spend Vouchers on {MACHINES.find((m) => m.id === machine)?.name}</h2>
             {lastPulled && (
@@ -156,7 +156,7 @@ export const GachaView: React.FC<GachaViewProps> = ({ meta, customSprites, onUpd
               return (
                 <div
                   key={tier}
-                  className="p-4 rounded-lg bg-[#0E1726] border border-[#2D3F5E] flex flex-col justify-between gap-3"
+                  className="p-4 rounded-lg bg-[#070B12] border-2 border-[#228DB8] flex flex-col justify-between gap-3"
                 >
                   <div>
                     <div className="font-display text-sm font-bold" style={{ color: info.color }}>
@@ -169,7 +169,7 @@ export const GachaView: React.FC<GachaViewProps> = ({ meta, customSprites, onUpd
                   <button
                     disabled={count <= 0}
                     onClick={() => pullEggs(tier)}
-                    className="w-full py-2 rounded-lg bg-amber-500 text-slate-950 text-xs font-semibold hover:bg-amber-400 disabled:opacity-35 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+                    className="w-full py-2 rounded-lg bg-[#FF7A1A] text-slate-950 text-xs font-semibold hover:bg-[#FF9442] disabled:opacity-35 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
                   >
                     Pull {info.eggs}×
                   </button>
@@ -180,7 +180,7 @@ export const GachaView: React.FC<GachaViewProps> = ({ meta, customSprites, onUpd
         </section>
 
         {/* Incubator */}
-        <section className="p-6 rounded-xl bg-[#182438] border border-[#2D3F5E]">
+        <section className="p-6 rounded-xl bg-[#0D1626] border-2 border-[#228DB8]">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div>
               <h2 className="font-display text-lg font-bold text-white">Incubator ({meta.eggs.length})</h2>
@@ -211,7 +211,7 @@ export const GachaView: React.FC<GachaViewProps> = ({ meta, customSprites, onUpd
                 return (
                   <div
                     key={egg.id}
-                    className="p-4 rounded-lg bg-[#0E1726] border border-[#2D3F5E] flex flex-col items-center gap-2"
+                    className="p-4 rounded-lg bg-[#070B12] border-2 border-[#228DB8] flex flex-col items-center gap-2"
                   >
                     <Egg
                       className={`w-10 h-10 ${egg.wavesRemaining <= 0 ? 'anim-egg-wobble' : ''}`}
@@ -220,7 +220,7 @@ export const GachaView: React.FC<GachaViewProps> = ({ meta, customSprites, onUpd
                     <div className="text-xs font-semibold capitalize" style={{ color }}>
                       {egg.rarity} Egg
                     </div>
-                    <div className="w-full h-1.5 rounded-full bg-[#182438] overflow-hidden">
+                    <div className="w-full h-1.5 rounded-full bg-[#0D1626] overflow-hidden">
                       <div className="h-full transition-all" style={{ width: `${progress}%`, backgroundColor: color }} />
                     </div>
                     <div className="text-[11px] font-mono-nums text-slate-400">

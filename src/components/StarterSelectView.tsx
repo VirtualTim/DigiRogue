@@ -86,13 +86,13 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#0E1726] text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-[#070B12] text-slate-100 flex flex-col">
       {/* Top header */}
-      <header className="flex items-center justify-between gap-4 px-6 py-4 border-b border-[#2D3F5E] bg-[#182438]">
+      <header className="flex items-center justify-between gap-4 px-6 py-4 border-b-2 border-[#228DB8] bg-[#0D1626]">
         <div className="flex items-center gap-4 min-w-0">
           <button
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#2D3F5E] text-xs font-medium text-slate-200 hover:border-amber-400 hover:text-white transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border-2 border-[#228DB8] text-xs font-medium text-slate-200 hover:border-cyan-300 hover:text-white transition-colors whitespace-nowrap shrink-0"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Title
@@ -114,14 +114,14 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
         {/* Left: Filter bar + starter grid */}
         <section className="flex flex-col gap-4 min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-1 p-1 bg-[#182438] border border-[#2D3F5E] rounded-lg">
+            <div className="flex flex-wrap items-center gap-1 p-1 bg-[#0D1626] border-2 border-[#228DB8] rounded-lg">
               {(['ALL', 'In-Training', 'Rookie'] as const).map((st) => (
                 <button
                   key={st}
                   onClick={() => setStageFilter(st)}
                   className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                     stageFilter === st
-                      ? 'bg-amber-500 text-slate-950'
+                      ? 'bg-[#FF7A1A] text-slate-950'
                       : 'text-slate-300 hover:text-white'
                   }`}
                 >
@@ -130,14 +130,14 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-1 p-1 bg-[#182438] border border-[#2D3F5E] rounded-lg">
+            <div className="flex flex-wrap items-center gap-1 p-1 bg-[#0D1626] border-2 border-[#228DB8] rounded-lg">
               {(['ALL', 'Vaccine', 'Data', 'Virus', 'Free'] as const).map((at) => (
                 <button
                   key={at}
                   onClick={() => setAttrFilter(at)}
                   className={`px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                     attrFilter === at
-                      ? 'bg-[#2D3F5E] text-white'
+                      ? 'bg-[#228DB8] text-white'
                       : 'text-slate-300 hover:text-white'
                   }`}
                 >
@@ -168,10 +168,10 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
                   onMouseEnter={() => setFocusedId(sp.id)}
                   className={`relative flex flex-col items-center p-3 rounded-lg border text-left transition-colors ${
                     selected
-                      ? 'bg-amber-500/15 border-amber-400'
+                      ? 'bg-[#FF7A1A]/15 border-amber-400'
                       : isFocused
-                      ? 'bg-[#1f2e47] border-slate-400'
-                      : 'bg-[#182438] border-[#2D3F5E] hover:border-slate-500'
+                      ? 'bg-[#13233A] border-slate-400'
+                      : 'bg-[#0D1626] border-[#228DB8] hover:border-slate-500'
                   } ${!unlocked ? 'opacity-65' : cannotAfford ? 'opacity-70' : ''}`}
                 >
                   <div className="w-full flex items-center justify-between gap-1 text-[11px] font-mono-nums text-slate-300 mb-1">
@@ -224,9 +224,9 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
         {/* Right: Inspector + Active Squad */}
         <aside className="flex flex-col gap-4">
           {/* Focused Species Inspector */}
-          <div className="p-5 rounded-lg bg-[#182438] border border-[#2D3F5E]">
+          <div className="p-5 rounded-lg bg-[#0D1626] border-2 border-[#228DB8]">
             <div className="flex items-start gap-4">
-              <div className="shrink-0 w-24 h-24 rounded-lg bg-[#0E1726] border border-[#2D3F5E] flex items-center justify-center">
+              <div className="shrink-0 w-24 h-24 rounded-lg bg-[#070B12] border-2 border-[#228DB8] flex items-center justify-center">
                 <DigimonSprite
                   speciesId={focusedSpecies.id}
                   size={84}
@@ -261,7 +261,7 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
 
             {focusedUnlocked && (
               <>
-                <div className="grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-[#2D3F5E] font-mono-nums text-xs">
+                <div className="grid grid-cols-3 gap-2 mt-4 pt-4 border-t-2 border-[#228DB8] font-mono-nums text-xs">
                   {Object.entries(focusedSpecies.baseStats).map(([k, v]) => (
                     <div key={k} className="flex items-center justify-between text-slate-300">
                       <span className="text-slate-400 uppercase">{k}</span>
@@ -272,7 +272,7 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
 
                 {/* Evolution Preview */}
                 {focusedSpecies.evolutions.length > 0 && (
-                  <div className="mt-4 pt-3 border-t border-[#2D3F5E]">
+                  <div className="mt-4 pt-3 border-t-2 border-[#228DB8]">
                     <div className="text-xs text-slate-400 mb-1.5">Digivolution Branches</div>
                     <div className="flex flex-wrap gap-x-2 gap-y-1 text-xs text-slate-200">
                       {focusedSpecies.evolutions.map((evo) => (
@@ -285,7 +285,7 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
                 )}
 
                 {/* Color Variants & Egg Moves (always visible; interactive when in squad) */}
-                <div className="mt-4 pt-3 border-t border-[#2D3F5E] space-y-3">
+                <div className="mt-4 pt-3 border-t-2 border-[#228DB8] space-y-3">
                   <div>
                     <div className="flex items-center justify-between text-xs mb-1.5">
                       <span className="inline-flex items-center gap-1.5 text-slate-400">
@@ -304,8 +304,8 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
                             onClick={() => updateSquadEntry(focusedSpecies.id, { variantTier: vt })}
                             className={`px-2.5 py-1 text-xs rounded border transition-colors whitespace-nowrap ${
                               focusedInSquad.variantTier === vt
-                                ? 'bg-amber-500 text-slate-950 border-amber-400'
-                                : 'bg-[#0E1726] text-slate-300 border-[#2D3F5E] hover:border-amber-400/60'
+                                ? 'bg-[#FF7A1A] text-slate-950 border-amber-400'
+                                : 'bg-[#070B12] text-slate-300 border-[#228DB8] hover:border-cyan-300/60'
                             }`}
                           >
                             {vt === 0 ? 'Normal' : `Tier ${vt}`}
@@ -354,8 +354,8 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
                               onClick={() => updateSquadEntry(focusedSpecies.id, { selectedEggMove: undefined })}
                               className={`px-2.5 py-1 text-xs rounded border whitespace-nowrap ${
                                 !focusedInSquad.selectedEggMove
-                                  ? 'bg-amber-500 text-slate-950 border-amber-400'
-                                  : 'bg-[#0E1726] text-slate-300 border-[#2D3F5E]'
+                                  ? 'bg-[#FF7A1A] text-slate-950 border-amber-400'
+                                  : 'bg-[#070B12] text-slate-300 border-[#228DB8]'
                               }`}
                             >
                               Default
@@ -366,8 +366,8 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
                                 onClick={() => updateSquadEntry(focusedSpecies.id, { selectedEggMove: mid })}
                                 className={`px-2.5 py-1 text-xs rounded border whitespace-nowrap ${
                                   focusedInSquad.selectedEggMove === mid
-                                    ? 'bg-amber-500 text-slate-950 border-amber-400'
-                                    : 'bg-[#0E1726] text-slate-300 border-[#2D3F5E] hover:border-sky-400/60'
+                                    ? 'bg-[#FF7A1A] text-slate-950 border-amber-400'
+                                    : 'bg-[#070B12] text-slate-300 border-[#228DB8] hover:border-sky-400/60'
                                 }`}
                               >
                                 {MOVES[mid]?.name ?? mid}
@@ -413,7 +413,7 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
           </div>
 
           {/* Squad summary & Mode launch */}
-          <div className="p-5 rounded-lg bg-[#182438] border border-[#2D3F5E] flex flex-col gap-4">
+          <div className="p-5 rounded-lg bg-[#0D1626] border-2 border-[#228DB8] flex flex-col gap-4">
             <div className="flex items-center justify-between">
               <span className="font-display text-sm font-semibold text-white">Selected Squad</span>
               <span className="text-xs font-mono-nums text-amber-400">
@@ -433,7 +433,7 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
                   return (
                     <div
                       key={entry.speciesId}
-                      className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[#0E1726] border border-[#2D3F5E]"
+                      className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[#070B12] border-2 border-[#228DB8]"
                     >
                       <button
                         onClick={() => setFocusedId(entry.speciesId)}
@@ -477,11 +477,11 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
             )}
 
             {/* Mode selector */}
-            <div className="grid grid-cols-2 gap-1 p-1 bg-[#0E1726] border border-[#2D3F5E] rounded-lg">
+            <div className="grid grid-cols-2 gap-1 p-1 bg-[#070B12] border-2 border-[#228DB8] rounded-lg">
               <button
                 onClick={() => setMode('classic')}
                 className={`py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
-                  mode === 'classic' ? 'bg-amber-500 text-slate-950' : 'text-slate-300 hover:text-white'
+                  mode === 'classic' ? 'bg-[#FF7A1A] text-slate-950' : 'text-slate-300 hover:text-white'
                 }`}
               >
                 Classic (100 Waves)
@@ -489,7 +489,7 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
               <button
                 onClick={() => setMode('endless')}
                 className={`py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap ${
-                  mode === 'endless' ? 'bg-amber-500 text-slate-950' : 'text-slate-300 hover:text-white'
+                  mode === 'endless' ? 'bg-[#FF7A1A] text-slate-950' : 'text-slate-300 hover:text-white'
                 }`}
               >
                 Endless
@@ -499,7 +499,7 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
             <button
               disabled={squad.length === 0 || usedCost > BUDGET_LIMIT}
               onClick={() => onStartRun(squad, mode)}
-              className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-lg bg-amber-500 text-slate-950 font-semibold text-sm hover:bg-amber-400 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+              className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-lg bg-[#FF7A1A] text-slate-950 font-semibold text-sm hover:bg-[#FF9442] disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
             >
               <Play className="w-4 h-4 fill-current" />
               Start Run

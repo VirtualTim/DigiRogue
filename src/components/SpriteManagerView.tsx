@@ -117,12 +117,12 @@ export const SpriteManagerView: React.FC<SpriteManagerViewProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#0E1726] text-slate-100 flex flex-col">
-      <header className="flex items-center justify-between gap-4 px-6 py-4 border-b border-[#2D3F5E] bg-[#182438]">
+    <div className="min-h-screen bg-[#070B12] text-slate-100 flex flex-col">
+      <header className="flex items-center justify-between gap-4 px-6 py-4 border-b-2 border-[#228DB8] bg-[#0D1626]">
         <div className="flex items-center gap-4">
           <button
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#2D3F5E] text-xs font-medium text-slate-200 hover:border-amber-400 hover:text-white transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border-2 border-[#228DB8] text-xs font-medium text-slate-200 hover:border-cyan-300 hover:text-white transition-colors whitespace-nowrap"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Back
@@ -139,7 +139,7 @@ export const SpriteManagerView: React.FC<SpriteManagerViewProps> = ({
       <main className="flex-1 max-w-[1200px] w-full mx-auto p-6 grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-6">
         <div className="space-y-6">
           {/* Build-time sync report */}
-          <section className="p-5 rounded-xl bg-[#182438] border border-[#2D3F5E]">
+          <section className="p-5 rounded-xl bg-[#0D1626] border-2 border-[#228DB8]">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h2 className="font-display text-lg font-bold text-white">
@@ -151,7 +151,7 @@ export const SpriteManagerView: React.FC<SpriteManagerViewProps> = ({
               </div>
               <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 pt-4 border-t border-[#2D3F5E] text-xs font-mono-nums">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 pt-4 border-t-2 border-[#228DB8] text-xs font-mono-nums">
               <div>
                 <div className="text-slate-400">Bundled Files</div>
                 <div className="text-white text-base font-semibold">{SPRITE_MANIFEST.totalFiles}</div>
@@ -177,7 +177,7 @@ export const SpriteManagerView: React.FC<SpriteManagerViewProps> = ({
           </section>
 
           {/* Source Mode Selector */}
-          <section className="p-5 rounded-xl bg-[#182438] border border-[#2D3F5E]">
+          <section className="p-5 rounded-xl bg-[#0D1626] border-2 border-[#228DB8]">
             <h2 className="font-display text-base font-bold text-white mb-3">Active Sprite Mode</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {MODES.map((m) => {
@@ -188,8 +188,8 @@ export const SpriteManagerView: React.FC<SpriteManagerViewProps> = ({
                     onClick={() => setMode(m.id)}
                     className={`p-3 rounded-lg border text-left transition-colors ${
                       active
-                        ? 'bg-amber-500/15 border-amber-400'
-                        : 'bg-[#0E1726] border-[#2D3F5E] hover:border-slate-500'
+                        ? 'bg-[#FF7A1A]/15 border-amber-400'
+                        : 'bg-[#070B12] border-[#228DB8] hover:border-slate-500'
                     }`}
                   >
                     <div className="text-xs font-semibold text-white">{m.label}</div>
@@ -201,7 +201,7 @@ export const SpriteManagerView: React.FC<SpriteManagerViewProps> = ({
           </section>
 
           {/* Remote Mirror URL */}
-          <section className="p-5 rounded-xl bg-[#182438] border border-[#2D3F5E]">
+          <section className="p-5 rounded-xl bg-[#0D1626] border-2 border-[#228DB8]">
             <h2 className="font-display text-base font-bold text-white mb-1">Remote Mirror URL</h2>
             <p className="text-xs text-slate-400 mb-3">
               Used when running in mirror mode or if a bundled asset is unavailable.
@@ -211,18 +211,18 @@ export const SpriteManagerView: React.FC<SpriteManagerViewProps> = ({
                 type="text"
                 value={mirrorUrl}
                 onChange={(e) => setMirrorUrl(e.target.value)}
-                className="flex-1 px-3 py-2 rounded-lg bg-[#0E1726] border border-[#2D3F5E] text-xs font-mono-nums text-white focus:outline-none focus:border-amber-400"
+                className="flex-1 px-3 py-2 rounded-lg bg-[#070B12] border-2 border-[#228DB8] text-xs font-mono-nums text-white focus:outline-none focus:border-amber-400"
               />
               <button
                 onClick={saveMirror}
-                className="px-4 py-2 rounded-lg bg-amber-500 text-slate-950 text-xs font-semibold hover:bg-amber-400 transition-colors whitespace-nowrap"
+                className="px-4 py-2 rounded-lg bg-[#FF7A1A] text-slate-950 text-xs font-semibold hover:bg-[#FF9442] transition-colors whitespace-nowrap"
               >
                 Save URL
               </button>
               <button
                 onClick={testMirror}
                 disabled={testing}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[#0E1726] border border-[#2D3F5E] text-xs font-medium text-slate-200 hover:border-amber-400 transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[#070B12] border-2 border-[#228DB8] text-xs font-medium text-slate-200 hover:border-cyan-300 transition-colors whitespace-nowrap"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${testing ? 'animate-spin' : ''}`} />
                 Test
@@ -232,7 +232,7 @@ export const SpriteManagerView: React.FC<SpriteManagerViewProps> = ({
           </section>
 
           {/* Drag-and-drop IndexedDB Importer */}
-          <section className="p-5 rounded-xl bg-[#182438] border border-[#2D3F5E]">
+          <section className="p-5 rounded-xl bg-[#0D1626] border-2 border-[#228DB8]">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               <h2 className="font-display text-base font-bold text-white">Custom Override Importer</h2>
               {customCount > 0 && (
@@ -251,7 +251,7 @@ export const SpriteManagerView: React.FC<SpriteManagerViewProps> = ({
               <select
                 value={manualTarget}
                 onChange={(e) => setManualTarget(e.target.value)}
-                className="px-2.5 py-1.5 rounded bg-[#0E1726] border border-[#2D3F5E] text-xs text-white"
+                className="px-2.5 py-1.5 rounded bg-[#070B12] border-2 border-[#228DB8] text-xs text-white"
               >
                 {SPECIES_LIST.map((s) => (
                   <option key={s.id} value={s.spriteKey}>
@@ -268,7 +268,7 @@ export const SpriteManagerView: React.FC<SpriteManagerViewProps> = ({
                 handleFiles(e.dataTransfer.files);
               }}
               onClick={() => fileRef.current?.click()}
-              className="p-8 rounded-lg border-2 border-dashed border-[#2D3F5E] hover:border-amber-400 bg-[#0E1726]/70 flex flex-col items-center justify-center text-center cursor-pointer transition-colors"
+              className="p-8 rounded-lg border-2 border-dashed border-[#228DB8] hover:border-cyan-300 bg-[#070B12]/70 flex flex-col items-center justify-center text-center cursor-pointer transition-colors"
             >
               <Upload className="w-7 h-7 text-amber-400 mb-2" />
               <div className="text-sm font-medium text-white">
@@ -289,11 +289,11 @@ export const SpriteManagerView: React.FC<SpriteManagerViewProps> = ({
             {uploadStatus && <p className="mt-2 text-xs text-emerald-400">{uploadStatus}</p>}
 
             {customCount > 0 && (
-              <div className="mt-4 pt-3 border-t border-[#2D3F5E] flex flex-wrap gap-2">
+              <div className="mt-4 pt-3 border-t-2 border-[#228DB8] flex flex-wrap gap-2">
                 {Object.values(customSprites).map((ov) => (
                   <div
                     key={ov.speciesKey}
-                    className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#0E1726] border border-[#2D3F5E] text-xs"
+                    className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#070B12] border-2 border-[#228DB8] text-xs"
                   >
                     <span className="text-slate-200">{ov.speciesKey}</span>
                     <button
@@ -314,12 +314,12 @@ export const SpriteManagerView: React.FC<SpriteManagerViewProps> = ({
         </div>
 
         {/* Live 4-State Preview */}
-        <aside className="p-5 rounded-xl bg-[#182438] border border-[#2D3F5E] h-fit sticky top-6">
+        <aside className="p-5 rounded-xl bg-[#0D1626] border-2 border-[#228DB8] h-fit sticky top-6">
           <h2 className="font-display text-base font-bold text-white mb-3">Live Sprite Preview</h2>
           <select
             value={previewId}
             onChange={(e) => setPreviewId(e.target.value)}
-            className="w-full px-3 py-2 rounded-lg bg-[#0E1726] border border-[#2D3F5E] text-xs text-white mb-4"
+            className="w-full px-3 py-2 rounded-lg bg-[#070B12] border-2 border-[#228DB8] text-xs text-white mb-4"
           >
             {SPECIES_LIST.map((s) => (
               <option key={s.id} value={s.id}>
@@ -328,7 +328,7 @@ export const SpriteManagerView: React.FC<SpriteManagerViewProps> = ({
             ))}
           </select>
 
-          <div className="h-52 rounded-lg bg-[#0E1726] border border-[#2D3F5E] flex items-center justify-center mb-4 overflow-hidden">
+          <div className="h-52 rounded-lg bg-[#070B12] border-2 border-[#228DB8] flex items-center justify-center mb-4 overflow-hidden">
             <DigimonSprite
               speciesId={previewId}
               size={128}
@@ -356,8 +356,8 @@ export const SpriteManagerView: React.FC<SpriteManagerViewProps> = ({
                 }}
                 className={`py-2 rounded-lg text-xs font-semibold border transition-colors ${
                   previewAnim === state
-                    ? 'bg-amber-500 text-slate-950 border-amber-400'
-                    : 'bg-[#0E1726] text-slate-200 border-[#2D3F5E] hover:border-slate-500'
+                    ? 'bg-[#FF7A1A] text-slate-950 border-amber-400'
+                    : 'bg-[#070B12] text-slate-200 border-[#228DB8] hover:border-slate-500'
                 }`}
               >
                 {label}

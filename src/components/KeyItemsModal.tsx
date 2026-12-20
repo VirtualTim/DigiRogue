@@ -40,8 +40,8 @@ export const KeyItemsModal: React.FC<KeyItemsModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 bg-black/75 backdrop-blur-sm">
-      <div className="w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-xl bg-[#182438] border border-[#2D3F5E] shadow-2xl">
-        <div className="flex items-center justify-between gap-2 px-3 py-2 border-b border-[#2D3F5E] sticky top-0 bg-[#182438] z-10">
+      <div className="w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-xl bg-[#0D1626] border-2 border-[#228DB8] shadow-2xl">
+        <div className="flex items-center justify-between gap-2 px-3 py-2 border-b-2 border-[#228DB8] sticky top-0 bg-[#0D1626] z-10">
           <div className="flex items-center gap-2">
             <KeyRound className="w-5 h-5 text-amber-400" />
             <h2 className="font-display text-lg font-bold text-white">Key Items &amp; Equipment</h2>
@@ -49,7 +49,7 @@ export const KeyItemsModal: React.FC<KeyItemsModalProps> = ({
           <button
             onClick={onClose}
             aria-label="Close key items"
-            className="p-1.5 rounded-lg border border-[#2D3F5E] text-slate-300 hover:text-white hover:border-amber-400 transition-colors"
+            className="p-1.5 rounded-lg border-2 border-[#228DB8] text-slate-300 hover:text-white hover:border-cyan-300 transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -63,7 +63,7 @@ export const KeyItemsModal: React.FC<KeyItemsModalProps> = ({
               Run Upgrades
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-xs">
-              <div className="p-2 rounded-lg bg-[#0E1726] border border-[#2D3F5E]">
+              <div className="p-2 rounded-lg bg-[#070B12] border-2 border-[#228DB8]">
                 <div className="flex items-center justify-between gap-1">
                   <span className="inline-flex items-center gap-1 min-w-0 font-semibold text-white">
                     <ItemTypeIcon category="upgrade" itemId="zone_map" className="w-3 h-3 shrink-0" />
@@ -75,7 +75,7 @@ export const KeyItemsModal: React.FC<KeyItemsModalProps> = ({
                 </div>
                 <p className="text-[10px] text-slate-400 mt-0.5 leading-snug">Pick biome every 10 waves.</p>
               </div>
-              <div className="p-2 rounded-lg bg-[#0E1726] border border-[#2D3F5E]">
+              <div className="p-2 rounded-lg bg-[#070B12] border-2 border-[#228DB8]">
                 <div className="flex items-center justify-between gap-1">
                   <span className="inline-flex items-center gap-1 min-w-0 font-semibold text-white">
                     <ItemTypeIcon category="upgrade" itemId="luck_boost" className="w-3 h-3 shrink-0" />
@@ -85,7 +85,7 @@ export const KeyItemsModal: React.FC<KeyItemsModalProps> = ({
                 </div>
                 <p className="text-[10px] text-slate-400 mt-0.5 leading-snug">Team Luck +{teamLuck}.</p>
               </div>
-              <div className="p-2 rounded-lg bg-[#0E1726] border border-[#2D3F5E]">
+              <div className="p-2 rounded-lg bg-[#070B12] border-2 border-[#228DB8]">
                 <div className="flex items-center justify-between gap-1">
                   <span className="inline-flex items-center gap-1 min-w-0 font-semibold text-white">
                     <ItemTypeIcon category="upgrade" itemId="exp_share" className="w-3 h-3 shrink-0" />
@@ -97,7 +97,7 @@ export const KeyItemsModal: React.FC<KeyItemsModalProps> = ({
                 </div>
                 <p className="text-[10px] text-slate-400 mt-0.5 leading-snug">Bench share ({run.expShareCount ?? 0}/4).</p>
               </div>
-              <div className="p-2 rounded-lg bg-[#0E1726] border border-[#2D3F5E]">
+              <div className="p-2 rounded-lg bg-[#070B12] border-2 border-[#228DB8]">
                 <div className="flex items-center justify-between gap-1">
                   <span className="inline-flex items-center gap-1 min-w-0 font-semibold text-white">
                     <ItemTypeIcon category="upgrade" itemId="exp_all" className="w-3 h-3 shrink-0" />
@@ -107,7 +107,7 @@ export const KeyItemsModal: React.FC<KeyItemsModalProps> = ({
                 </div>
                 <p className="text-[10px] text-slate-400 mt-0.5 leading-snug">Team EXP ({run.expAllCount ?? 0}×).</p>
               </div>
-              <div className="p-2 rounded-lg bg-[#0E1726] border border-[#2D3F5E]">
+              <div className="p-2 rounded-lg bg-[#070B12] border-2 border-[#228DB8]">
                 <div className="flex items-center justify-between gap-1">
                   <span className="inline-flex items-center gap-1 min-w-0 font-semibold text-white">
                     <ItemTypeIcon category="egg" className="w-3 h-3 shrink-0" />
@@ -137,8 +137,8 @@ export const KeyItemsModal: React.FC<KeyItemsModalProps> = ({
                     key={key.id}
                     className={`p-2 rounded-lg border text-xs ${
                       count > 0
-                        ? 'bg-[#0E1726] border-amber-400/50'
-                        : 'bg-[#0E1726]/50 border-[#2D3F5E] opacity-65'
+                        ? 'bg-[#070B12] border-amber-400/50'
+                        : 'bg-[#070B12]/50 border-[#228DB8] opacity-65'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -167,7 +167,7 @@ export const KeyItemsModal: React.FC<KeyItemsModalProps> = ({
                 return (
                   <div
                     key={mon.uid}
-                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2 rounded-lg bg-[#0E1726] border border-[#2D3F5E]"
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2 rounded-lg bg-[#070B12] border-2 border-[#228DB8]"
                   >
                     <div className="flex items-center gap-2 min-w-0">
                       <DigimonSprite
@@ -211,7 +211,7 @@ export const KeyItemsModal: React.FC<KeyItemsModalProps> = ({
 
           {/* Vouchers & Scan Discs */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <section className="p-2 rounded-lg bg-[#0E1726] border border-[#2D3F5E]">
+            <section className="p-2 rounded-lg bg-[#070B12] border-2 border-[#228DB8]">
               <div className="flex items-center gap-1.5 text-xs font-display font-semibold text-white mb-1">
                 <ItemTypeIcon category="voucher" className="w-3.5 h-3.5 shrink-0" />
                 Digi-Egg Vouchers
@@ -229,7 +229,7 @@ export const KeyItemsModal: React.FC<KeyItemsModalProps> = ({
               </div>
             </section>
 
-            <section className="p-2 rounded-lg bg-[#0E1726] border border-[#2D3F5E]">
+            <section className="p-2 rounded-lg bg-[#070B12] border-2 border-[#228DB8]">
               <div className="flex items-center gap-1.5 text-xs font-display font-semibold text-white mb-1">
                 <ItemTypeIcon category="disc" className="w-3.5 h-3.5 shrink-0" />
                 Scan Discs

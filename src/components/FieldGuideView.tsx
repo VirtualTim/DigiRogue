@@ -69,12 +69,12 @@ export const FieldGuideView: React.FC<FieldGuideViewProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#0E1726] text-slate-100 flex flex-col">
-      <header className="flex flex-wrap items-center justify-between gap-4 px-6 py-4 border-b border-[#2D3F5E] bg-[#182438]">
+    <div className="min-h-screen bg-[#070B12] text-slate-100 flex flex-col">
+      <header className="flex flex-wrap items-center justify-between gap-4 px-6 py-4 border-b-2 border-[#228DB8] bg-[#0D1626]">
         <div className="flex items-center gap-4">
           <button
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#2D3F5E] text-xs font-medium text-slate-200 hover:border-amber-400 hover:text-white transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border-2 border-[#228DB8] text-xs font-medium text-slate-200 hover:border-cyan-300 hover:text-white transition-colors whitespace-nowrap"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Back
@@ -90,14 +90,14 @@ export const FieldGuideView: React.FC<FieldGuideViewProps> = ({
         <div className="flex items-center gap-2">
           <button
             onClick={handleExport}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0E1726] border border-[#2D3F5E] text-xs font-medium text-slate-200 hover:border-amber-400 transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#070B12] border-2 border-[#228DB8] text-xs font-medium text-slate-200 hover:border-cyan-300 transition-colors whitespace-nowrap"
           >
             <Download className="w-3.5 h-3.5" />
             Export Save
           </button>
           <button
             onClick={() => fileRef.current?.click()}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0E1726] border border-[#2D3F5E] text-xs font-medium text-slate-200 hover:border-amber-400 transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#070B12] border-2 border-[#228DB8] text-xs font-medium text-slate-200 hover:border-cyan-300 transition-colors whitespace-nowrap"
           >
             <Upload className="w-3.5 h-3.5" />
             Import Save
@@ -107,7 +107,7 @@ export const FieldGuideView: React.FC<FieldGuideViewProps> = ({
       </header>
 
       {backupMsg && (
-        <div className="px-6 py-2 text-xs text-amber-300 bg-amber-500/10 border-b border-amber-500/30">
+        <div className="px-6 py-2 text-xs text-amber-300 bg-[#FF7A1A]/10 border-b border-amber-500/30">
           {backupMsg}
         </div>
       )}
@@ -120,28 +120,28 @@ export const FieldGuideView: React.FC<FieldGuideViewProps> = ({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search species or element..."
-              className="px-3 py-2 rounded-lg bg-[#182438] border border-[#2D3F5E] text-xs text-white placeholder:text-slate-400 focus:outline-none focus:border-amber-400 w-56"
+              className="px-3 py-2 rounded-lg bg-[#0D1626] border-2 border-[#228DB8] text-xs text-white placeholder:text-slate-400 focus:outline-none focus:border-amber-400 w-56"
             />
-            <div className="flex flex-wrap gap-1 p-1 bg-[#182438] border border-[#2D3F5E] rounded-lg">
+            <div className="flex flex-wrap gap-1 p-1 bg-[#0D1626] border-2 border-[#228DB8] rounded-lg">
               {(['ALL', ...STAGE_ORDER] as const).map((st) => (
                 <button
                   key={st}
                   onClick={() => setStageFilter(st)}
                   className={`px-2.5 py-1 text-xs rounded-md transition-colors whitespace-nowrap ${
-                    stageFilter === st ? 'bg-amber-500 text-slate-950 font-semibold' : 'text-slate-300 hover:text-white'
+                    stageFilter === st ? 'bg-[#FF7A1A] text-slate-950 font-semibold' : 'text-slate-300 hover:text-white'
                   }`}
                 >
                   {st === 'ALL' ? 'All' : st}
                 </button>
               ))}
             </div>
-            <div className="flex flex-wrap gap-1 p-1 bg-[#182438] border border-[#2D3F5E] rounded-lg">
+            <div className="flex flex-wrap gap-1 p-1 bg-[#0D1626] border-2 border-[#228DB8] rounded-lg">
               {(['ALL', 'Vaccine', 'Data', 'Virus', 'Free'] as const).map((at) => (
                 <button
                   key={at}
                   onClick={() => setAttrFilter(at)}
                   className={`px-2.5 py-1 text-xs rounded-md transition-colors whitespace-nowrap ${
-                    attrFilter === at ? 'bg-[#2D3F5E] text-white font-semibold' : 'text-slate-300 hover:text-white'
+                    attrFilter === at ? 'bg-[#228DB8] text-white font-semibold' : 'text-slate-300 hover:text-white'
                   }`}
                 >
                   {at === 'ALL' ? 'All Attr' : at}
@@ -160,8 +160,8 @@ export const FieldGuideView: React.FC<FieldGuideViewProps> = ({
                   onClick={() => setSelectedId(sp.id)}
                   className={`p-3 rounded-lg border flex flex-col items-center transition-colors ${
                     selectedId === sp.id
-                      ? 'bg-[#1f2e47] border-amber-400'
-                      : 'bg-[#182438] border-[#2D3F5E] hover:border-slate-500'
+                      ? 'bg-[#13233A] border-amber-400'
+                      : 'bg-[#0D1626] border-[#228DB8] hover:border-slate-500'
                   }`}
                 >
                   <DigimonSprite
@@ -185,9 +185,9 @@ export const FieldGuideView: React.FC<FieldGuideViewProps> = ({
           </div>
         </section>
 
-        <aside className="p-5 rounded-xl bg-[#182438] border border-[#2D3F5E] h-fit sticky top-6">
+        <aside className="p-5 rounded-xl bg-[#0D1626] border-2 border-[#228DB8] h-fit sticky top-6">
           <div className="flex flex-col items-center text-center">
-            <div className="w-32 h-32 rounded-lg bg-[#0E1726] border border-[#2D3F5E] flex items-center justify-center mb-3">
+            <div className="w-32 h-32 rounded-lg bg-[#070B12] border-2 border-[#228DB8] flex items-center justify-center mb-3">
               <DigimonSprite
                 speciesId={selected.id}
                 size={104}
@@ -206,12 +206,12 @@ export const FieldGuideView: React.FC<FieldGuideViewProps> = ({
             <p className="text-xs text-slate-300 mt-3 leading-relaxed">{selected.lore}</p>
           </div>
 
-          <div className="mt-5 pt-4 border-t border-[#2D3F5E]">
+          <div className="mt-5 pt-4 border-t-2 border-[#228DB8]">
             <div className="flex items-center justify-between text-xs font-mono-nums mb-1.5">
               <span className="text-slate-400">Scan Data</span>
               <span className={scanPct >= 100 ? 'text-emerald-400' : 'text-amber-400'}>{scanPct}%</span>
             </div>
-            <div className="h-2 rounded-full bg-[#0E1726] overflow-hidden">
+            <div className="h-2 rounded-none bg-[#070B12] overflow-hidden">
               <div
                 className="h-full bg-emerald-500 transition-all"
                 style={{ width: `${Math.min(100, scanPct)}%` }}
@@ -219,7 +219,7 @@ export const FieldGuideView: React.FC<FieldGuideViewProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-[#2D3F5E] font-mono-nums text-xs">
+          <div className="grid grid-cols-3 gap-2 mt-4 pt-4 border-t-2 border-[#228DB8] font-mono-nums text-xs">
             {Object.entries(selected.baseStats).map(([k, v]) => (
               <div key={k} className="flex justify-between">
                 <span className="text-slate-400 uppercase">{k}</span>
@@ -229,7 +229,7 @@ export const FieldGuideView: React.FC<FieldGuideViewProps> = ({
           </div>
 
           {selected.evolutions.length > 0 && (
-            <div className="mt-4 pt-4 border-t border-[#2D3F5E]">
+            <div className="mt-4 pt-4 border-t-2 border-[#228DB8]">
               <div className="text-xs text-slate-400 mb-2">Digivolves Into</div>
               <div className="flex flex-wrap gap-2">
                 {selected.evolutions.map((evo) => {
@@ -250,7 +250,7 @@ export const FieldGuideView: React.FC<FieldGuideViewProps> = ({
           )}
 
           {selected.degenerateTo.length > 0 && (
-            <div className="mt-4 pt-4 border-t border-[#2D3F5E]">
+            <div className="mt-4 pt-4 border-t-2 border-[#228DB8]">
               <div className="text-xs text-slate-400 mb-2">Degenerates To</div>
               <div className="flex flex-wrap gap-2">
                 {selected.degenerateTo.map((id) => {

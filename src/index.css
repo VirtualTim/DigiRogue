@@ -1,15 +1,22 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Chakra Petch", system-ui, sans-serif;
-  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-display: "Oxanium", system-ui, sans-serif;
+  --font-sans: "Exo 2", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-digivice-bg: #0e1726;
-  --color-digivice-panel: #182438;
-  --color-digivice-surface: #1f2e47;
-  --color-digivice-border: #2d3f5e;
-  --color-digivice-accent: #f59e0b;
+  --color-digivice-bg: #070b12;
+  --color-digivice-panel: #0d1626;
+  --color-digivice-surface: #13233a;
+  --color-digivice-border: #228db8;
+  --color-digivice-accent: #ff7a1a;
+  --color-digivice-cyan: #22d3ee;
+
+  --radius-sm: 1px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 3px;
+  --radius-2xl: 4px;
 }
 
 @layer base {
@@ -18,8 +25,8 @@
   #root {
     min-height: 100%;
     font-family: var(--font-sans);
-    background-color: #0e1726;
-    color: #f1f5f9;
+    background-color: #070b12;
+    color: #f8fafc;
   }
 
   button,
@@ -962,18 +969,18 @@
   }
 }
 
-/* Subtle scrollbar for tactical lists */
+/* Sharp tactical scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0e1726;
+  background: #070b12;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2d3f5e;
-  border-radius: 3px;
+  background: #1d6f96;
+  border-radius: 1px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #415880;
+  background: #22d3ee;
 }

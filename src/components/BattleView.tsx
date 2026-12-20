@@ -287,8 +287,8 @@ export const BattleView: React.FC<BattleViewProps> = ({
             cx={size / 2}
             cy={size / 2}
             r={r}
-            fill="#0E1726"
-            stroke="#2D3F5E"
+            fill="#070B12"
+            stroke="#164E6B"
             strokeWidth={stroke}
           />
           {clamped > 0 && (
@@ -441,13 +441,13 @@ export const BattleView: React.FC<BattleViewProps> = ({
     (isFinalBossEncounter ? 30 : isBossEncounter ? 20 : 0);
 
   return (
-    <div className="h-screen w-full overflow-hidden flex flex-col bg-[#0E1726] text-slate-100">
+    <div className="h-screen w-full overflow-hidden flex flex-col bg-[#070B12] text-slate-100">
       {/* Slim Top HUD */}
-      <header className="flex items-center justify-between gap-4 px-4 sm:px-6 py-2.5 border-b border-[#2D3F5E] bg-[#182438] shrink-0 z-20">
+      <header className="flex items-center justify-between gap-4 px-4 sm:px-6 py-2.5 border-b-2 border-[#228DB8] bg-[#0D1626] shrink-0 z-20">
         <div className="flex items-center gap-3 min-w-0">
           <button
             onClick={onExitToTitle}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#2D3F5E] text-xs font-medium text-slate-200 hover:border-amber-400 transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border-2 border-[#228DB8] text-xs font-medium text-slate-200 hover:border-cyan-300 transition-colors whitespace-nowrap shrink-0"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Save & Exit
@@ -469,7 +469,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
         <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={() => setShowKeyItems(true)}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#0E1726] border border-[#2D3F5E] text-xs font-medium text-slate-200 hover:border-amber-400 transition-colors whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#070B12] border-2 border-[#228DB8] text-xs font-medium text-slate-200 hover:border-cyan-300 transition-colors whitespace-nowrap"
           >
             <KeyRound className="w-3.5 h-3.5 text-amber-400" />
             Key Items
@@ -478,14 +478,14 @@ export const BattleView: React.FC<BattleViewProps> = ({
             onClick={toggleFullscreen}
             title={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
             aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-            className="p-1.5 rounded-lg bg-[#0E1726] border border-[#2D3F5E] text-slate-200 hover:border-amber-400 transition-colors"
+            className="p-1.5 rounded-lg bg-[#070B12] border-2 border-[#228DB8] text-slate-200 hover:border-cyan-300 transition-colors"
           >
             {isFullscreen ? <Minimize2 className="w-4 h-4 text-amber-400" /> : <Maximize2 className="w-4 h-4" />}
           </button>
           <button
             onClick={onToggleMute}
             aria-label={meta.settings.muted ? 'Unmute audio' : 'Mute audio'}
-            className="p-1.5 rounded-lg bg-[#0E1726] border border-[#2D3F5E] text-slate-200 hover:border-amber-400 transition-colors"
+            className="p-1.5 rounded-lg bg-[#070B12] border-2 border-[#228DB8] text-slate-200 hover:border-cyan-300 transition-colors"
           >
             {meta.settings.muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
           </button>
@@ -501,7 +501,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
             backgroundImage: `url(${biome.image}), ${biome.fallbackGradient}`,
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-[#0E1726]/70" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-[#070B12]/70" />
 
         {/* Boss / Tamer entrance banner */}
         {bossBanner && (
@@ -540,14 +540,14 @@ export const BattleView: React.FC<BattleViewProps> = ({
 
         {/* Enemy HUD plate (top-left) */}
         <div
-          className={`absolute top-2.5 left-2.5 sm:top-3 sm:left-4 z-10 w-[268px] sm:w-[318px] px-2.5 py-2 rounded-lg bg-[#182438]/92 backdrop-blur-sm ${
+          className={`absolute top-2.5 left-2.5 sm:top-3 sm:left-4 z-10 w-[258px] sm:w-[308px] px-1.5 py-1.5 rounded-lg bg-[#0D1626]/92 backdrop-blur-sm ${
             isFinalBossEncounter
               ? 'border-2 border-rose-400/90 shadow-[0_0_26px_rgba(244,63,94,0.28)]'
               : isBossEncounter
               ? 'border-2 border-amber-400/85 shadow-[0_0_24px_rgba(245,158,11,0.24)]'
               : run.enemyTamer
               ? 'border-2 border-sky-400/75 shadow-[0_0_22px_rgba(56,189,248,0.22)]'
-              : 'border border-[#2D3F5E] shadow-xl'
+              : 'border-2 border-[#228DB8] shadow-xl'
           }`}
         >
           {run.enemyTamer && (
@@ -572,7 +572,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
               )}
             </div>
           )}
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             {renderLevelRing(
               enemy.level,
               isBossEncounter ? 100 : enemyScanPct,
@@ -609,7 +609,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
               </div>
               <div className="mt-1 grid grid-cols-[18px_1fr_56px] items-center gap-1.5 text-[10px] leading-none font-mono-nums text-slate-300">
                 <span className="text-slate-400">HP</span>
-                <div className={`relative rounded-full bg-[#0E1726] overflow-hidden border ${isBossEncounter ? 'h-2.5 border-amber-300/40' : 'h-2 border-white/10'}`}>
+                <div className={`relative rounded-none bg-[#070B12] overflow-hidden border ${isBossEncounter ? 'h-2.5 border-amber-300/60' : 'h-2 border-cyan-400/35'}`}>
                   <div
                     className="h-full transition-all duration-300"
                     style={{ width: `${hpPct(enemy)}%`, backgroundColor: hpColor(hpPct(enemy)) }}
@@ -638,7 +638,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
             </div>
           </div>
           {enemyStages.length > 0 && (
-            <div className="mt-1.5 pt-1 border-t border-white/10 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px] leading-tight font-mono-nums">
+            <div className="mt-1.5 pt-1 border-t border-cyan-400/25 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px] leading-tight font-mono-nums">
               {enemyStages.map((s, i) => (
                 <React.Fragment key={s.key}>
                   {i > 0 && <span aria-hidden="true" className="text-slate-600">·</span>}
@@ -655,7 +655,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
         </div>
 
         {/* Enemy Sprite (upper-right) */}
-        <div className="absolute right-[8%] sm:right-[14%] top-[14%] sm:top-[18%] flex flex-col items-center">
+        <div className="absolute right-[4%] sm:right-[9%] top-[14%] sm:top-[18%] flex flex-col items-center">
           <div ref={enemySpriteRef} className="relative flex flex-col items-center">
             {isBossEncounter && (
               <div
@@ -717,7 +717,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
         </div>
 
         {/* Player Sprite (lower-left) */}
-        <div className="absolute left-[8%] sm:left-[15%] bottom-[6%] sm:bottom-[10%] flex flex-col items-center">
+        <div className="absolute left-[4%] sm:left-[9%] bottom-[6%] sm:bottom-[10%] flex flex-col items-center">
           <div ref={playerSpriteRef} className="relative flex flex-col items-center">
             <DigimonSprite
               speciesId={player.speciesId}
@@ -758,8 +758,8 @@ export const BattleView: React.FC<BattleViewProps> = ({
         <BattleVfxLayer events={vfxEvents} getAnchor={getSpriteAnchor} />
 
         {/* Player HUD plate (bottom-right) */}
-        <div className="absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-4 z-10 w-[274px] sm:w-[322px] px-2.5 py-2 rounded-lg bg-[#182438]/92 border border-[#2D3F5E] backdrop-blur-sm shadow-xl">
-          <div className="flex items-center gap-2.5">
+        <div className="absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-4 z-10 w-[264px] sm:w-[312px] px-1.5 py-1.5 rounded-lg bg-[#0D1626]/92 border-2 border-[#228DB8] backdrop-blur-sm shadow-xl">
+          <div className="flex items-center gap-2">
             {renderLevelRing(
               player.level,
               player.level >= player.aptitude ? 100 : expPct(player),
@@ -795,7 +795,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
               <div className="mt-1 space-y-1">
                 <div className="grid grid-cols-[18px_1fr_56px] items-center gap-1.5 text-[10px] leading-none font-mono-nums text-slate-300">
                   <span className="text-slate-400">HP</span>
-                  <div className="h-2 rounded-full bg-[#0E1726] overflow-hidden border border-white/10">
+                  <div className="h-2 rounded-none bg-[#070B12] overflow-hidden border border-cyan-400/35">
                     <div
                       className="h-full transition-all duration-300"
                       style={{ width: `${hpPct(player)}%`, backgroundColor: hpColor(hpPct(player)) }}
@@ -807,7 +807,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                 </div>
                 <div className="grid grid-cols-[18px_1fr_56px] items-center gap-1.5 text-[10px] leading-none font-mono-nums text-slate-300">
                   <span className="text-slate-400">SP</span>
-                  <div className="h-2 rounded-full bg-[#0E1726] overflow-hidden border border-white/10">
+                  <div className="h-2 rounded-none bg-[#070B12] overflow-hidden border border-cyan-400/35">
                     <div
                       className="h-full bg-sky-400 transition-all"
                       style={{ width: `${spPct(player)}%` }}
@@ -821,7 +821,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
             </div>
           </div>
           {(playerStages.length > 0 || player.heldCores.length > 0) && (
-            <div className="mt-1.5 pt-1 border-t border-white/10 flex flex-col gap-0.5 text-[10px] leading-tight font-mono-nums">
+            <div className="mt-1.5 pt-1 border-t border-cyan-400/25 flex flex-col gap-0.5 text-[10px] leading-tight font-mono-nums">
               {playerStages.length > 0 && (
                 <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                   {playerStages.map((s, i) => (
@@ -853,12 +853,12 @@ export const BattleView: React.FC<BattleViewProps> = ({
       </div>
 
       {/* Bottom Tactical Command Deck */}
-      <footer className="shrink-0 h-[220px] md:h-[144px] bg-[#182438] border-t border-[#2D3F5E] px-2.5 sm:px-3 py-1.5 z-20 overflow-hidden">
+      <footer className="shrink-0 h-[220px] md:h-[144px] bg-[#0D1626] border-t-2 border-[#228DB8] px-2.5 sm:px-3 py-1.5 z-20 overflow-hidden">
         <div className="max-w-[1360px] mx-auto h-full min-h-0 grid grid-cols-1 md:grid-cols-[1fr_1.45fr] grid-rows-[64px_1fr] md:grid-rows-1 gap-1.5 md:gap-2.5 items-stretch">
           {/* Battle narration log */}
-          <div className="px-2.5 py-1.5 rounded-lg bg-[#0E1726] border border-[#2D3F5E] flex flex-col justify-between gap-1 min-h-0 overflow-hidden">
+          <div className="px-2.5 py-1.5 rounded-lg bg-[#070B12] border-2 border-[#228DB8] flex flex-col justify-between gap-1 min-h-0 overflow-hidden">
             <p className="text-xs sm:text-sm font-medium text-white leading-snug line-clamp-2">{latestLog}</p>
-            <div className="space-y-0.5 flex-1 min-h-0 overflow-y-auto text-[10px] leading-tight text-slate-400 border-t border-[#2D3F5E]/60 pt-1">
+            <div className="space-y-0.5 flex-1 min-h-0 overflow-y-auto text-[10px] leading-tight text-slate-400 border-t-2 border-[#228DB8]/60 pt-1">
               {run.battleLog
                 .slice(-4, -1)
                 .reverse()
@@ -885,7 +885,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                         key={mon.uid}
                         disabled={disabled}
                         onClick={() => onSwitchMon(idx)}
-                        className="flex items-center gap-1.5 px-1.5 py-1 rounded-md bg-[#0E1726] border border-[#2D3F5E] hover:border-amber-400 disabled:opacity-40 text-left transition-colors min-h-0"
+                        className="flex items-center gap-1.5 px-1.5 py-1 rounded-md bg-[#070B12] border-2 border-[#228DB8] hover:border-cyan-300 disabled:opacity-40 text-left transition-colors min-h-0"
                       >
                         <DigimonSprite speciesId={mon.speciesId} size={28} variantTier={mon.variantTier} spriteMode={meta.settings.spriteMode} mirrorBaseUrl={meta.settings.mirrorBaseUrl} customSprites={customSprites} />
                         <div className="min-w-0 leading-tight">
@@ -914,7 +914,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                 <button
                   disabled={isBusy}
                   onClick={() => onSetMenu('moves')}
-                  className="flex items-center justify-center gap-2 px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-display font-bold text-sm sm:text-base hover:bg-amber-400 disabled:opacity-50 transition-colors"
+                  className="flex items-center justify-center gap-2 px-2.5 py-1 rounded-lg bg-[#FF7A1A] text-slate-950 font-display font-bold text-sm sm:text-base hover:bg-[#FF9442] disabled:opacity-50 transition-colors"
                 >
                   <Swords className="w-4 h-4 sm:w-5 sm:h-5" />
                   Fight
@@ -922,7 +922,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                 <button
                   disabled={isBusy}
                   onClick={() => onSetMenu('bag')}
-                  className="flex items-center justify-center gap-2 px-2.5 py-1 rounded-lg bg-[#0E1726] border border-[#2D3F5E] text-white font-display font-bold text-sm sm:text-base hover:border-amber-400 disabled:opacity-50 transition-colors"
+                  className="flex items-center justify-center gap-2 px-2.5 py-1 rounded-lg bg-[#070B12] border-2 border-[#228DB8] text-white font-display font-bold text-sm sm:text-base hover:border-cyan-300 disabled:opacity-50 transition-colors"
                 >
                   <Backpack className="w-4 h-4 sm:w-5 sm:h-5 text-sky-400" />
                   Bag / Scan
@@ -930,7 +930,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                 <button
                   disabled={isBusy}
                   onClick={() => onSetMenu('switch')}
-                  className="flex items-center justify-center gap-2 px-2.5 py-1 rounded-lg bg-[#0E1726] border border-[#2D3F5E] text-white font-display font-bold text-sm sm:text-base hover:border-amber-400 disabled:opacity-50 transition-colors"
+                  className="flex items-center justify-center gap-2 px-2.5 py-1 rounded-lg bg-[#070B12] border-2 border-[#228DB8] text-white font-display font-bold text-sm sm:text-base hover:border-cyan-300 disabled:opacity-50 transition-colors"
                 >
                   <Repeat className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-400" />
                   Party ({run.party.filter((p) => p.hp > 0).length}/{run.party.length})
@@ -938,7 +938,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                 <button
                   disabled={isBusy}
                   onClick={() => setEvoIdx(run.activeIdx)}
-                  className="relative flex items-center justify-center gap-2 px-2.5 py-1 rounded-lg bg-[#0E1726] border border-[#2D3F5E] text-white font-display font-bold text-sm sm:text-base hover:border-emerald-400 disabled:opacity-50 transition-colors"
+                  className="relative flex items-center justify-center gap-2 px-2.5 py-1 rounded-lg bg-[#070B12] border-2 border-[#228DB8] text-white font-display font-bold text-sm sm:text-base hover:border-emerald-400 disabled:opacity-50 transition-colors"
                 >
                   <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-amber-300" />
                   Digivolve
@@ -967,7 +967,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                         key={`${slot.moveId}_${idx}`}
                         disabled={isBusy || cantAfford}
                         onClick={() => onSelectMove(m)}
-                        className="px-2.5 py-1 rounded-md bg-[#0E1726] border border-[#2D3F5E] hover:border-amber-400 disabled:opacity-40 text-left transition-colors flex flex-col justify-center min-h-0 overflow-hidden"
+                        className="px-2.5 py-1 rounded-md bg-[#070B12] border-2 border-[#228DB8] hover:border-cyan-300 disabled:opacity-40 text-left transition-colors flex flex-col justify-center min-h-0 overflow-hidden"
                       >
                         <div className="flex items-center justify-between gap-2 leading-tight shrink-0 w-full">
                           <span className="inline-flex items-center gap-1.5 min-w-0">
@@ -1035,7 +1035,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                               onUseBagItem(pendingBagHeal, idx);
                               setPendingBagHeal(null);
                             }}
-                            className="px-2 py-1 rounded-md bg-[#0E1726] border border-[#2D3F5E] hover:border-amber-400 disabled:opacity-40 text-left flex flex-col justify-center leading-tight min-h-0 overflow-hidden"
+                            className="px-2 py-1 rounded-md bg-[#070B12] border-2 border-[#228DB8] hover:border-cyan-300 disabled:opacity-40 text-left flex flex-col justify-center leading-tight min-h-0 overflow-hidden"
                           >
                             <div className="text-[11px] font-semibold text-white truncate shrink-0 w-full">{mSp.name}</div>
                             <div className="text-[10px] truncate shrink-0 w-full">
@@ -1066,7 +1066,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                             key={tier}
                             disabled={isBusy || count <= 0 || Boolean(run.enemyTamer)}
                             onClick={() => onThrowDisc(tier)}
-                            className="px-2 py-1 rounded-md bg-[#0E1726] border border-[#2D3F5E] hover:border-sky-400 disabled:opacity-40 text-left transition-colors flex flex-col justify-center leading-tight min-h-0 overflow-hidden"
+                            className="px-2 py-1 rounded-md bg-[#070B12] border-2 border-[#228DB8] hover:border-sky-400 disabled:opacity-40 text-left transition-colors flex flex-col justify-center leading-tight min-h-0 overflow-hidden"
                           >
                             <div className="flex items-center gap-1 min-w-0 shrink-0 w-full">
                               <ItemTypeIcon category="disc" color={info.color} className="w-3 h-3 shrink-0" />
@@ -1094,7 +1094,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                           key={id}
                           disabled={isBusy || run.bag[id] <= 0}
                           onClick={() => setPendingBagHeal(id)}
-                          className="px-2 py-1 rounded-md bg-[#0E1726] border border-[#2D3F5E] hover:border-emerald-400 disabled:opacity-40 text-left transition-colors flex flex-col justify-center leading-tight min-h-0 overflow-hidden"
+                          className="px-2 py-1 rounded-md bg-[#070B12] border-2 border-[#228DB8] hover:border-emerald-400 disabled:opacity-40 text-left transition-colors flex flex-col justify-center leading-tight min-h-0 overflow-hidden"
                         >
                           <div className="flex items-center gap-1 min-w-0 shrink-0 w-full">
                             <ItemTypeIcon category="heal" className="w-3 h-3 shrink-0" />
@@ -1133,7 +1133,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                       <div
                         key={mon.uid}
                         className={`flex items-center justify-between gap-1 px-1.5 py-1 rounded-md border min-h-0 ${
-                          isActive ? 'bg-amber-500/10 border-amber-400/70' : 'bg-[#0E1726] border-[#2D3F5E]'
+                          isActive ? 'bg-[#FF7A1A]/10 border-amber-400/70' : 'bg-[#070B12] border-[#228DB8]'
                         }`}
                       >
                         <button
@@ -1164,7 +1164,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                           className={`px-1.5 py-0.5 rounded text-[10px] font-semibold whitespace-nowrap shrink-0 ${
                             canEvo
                               ? 'bg-emerald-500 text-slate-950'
-                              : 'bg-[#182438] text-slate-300 border border-[#2D3F5E]'
+                              : 'bg-[#0D1626] text-slate-300 border-2 border-[#228DB8]'
                           }`}
                         >
                           Evo
@@ -1188,7 +1188,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
       {/* Post-Wave Shop Modal */}
       {run.phase === 'SHOP' && (
         <div className="fixed inset-0 z-40 flex items-center justify-center p-2 bg-black/75 backdrop-blur-sm">
-          <div className={`w-full max-w-3xl rounded-xl bg-[#182438] p-3 max-h-[92vh] overflow-y-auto ${run.wave % 10 === 0 ? 'border-2 border-amber-400/75 shadow-[0_0_28px_rgba(245,158,11,0.18)]' : 'border border-[#2D3F5E]'}`}>
+          <div className={`w-full max-w-3xl rounded-xl bg-[#0D1626] p-3 max-h-[92vh] overflow-y-auto ${run.wave % 10 === 0 ? 'border-2 border-amber-400/75 shadow-[0_0_28px_rgba(245,158,11,0.18)]' : 'border-2 border-[#228DB8]'}`}>
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
               <div>
                 <h2 className={`font-display text-xl font-bold leading-tight ${run.wave % 10 === 0 ? 'text-amber-300' : 'text-white'}`}>
@@ -1205,14 +1205,14 @@ export const BattleView: React.FC<BattleViewProps> = ({
                 <button
                   disabled={run.bits < run.rerollCost}
                   onClick={onRerollShop}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#0E1726] border border-[#2D3F5E] text-xs font-semibold text-slate-200 hover:border-amber-400 disabled:opacity-40 whitespace-nowrap"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#070B12] border-2 border-[#228DB8] text-xs font-semibold text-slate-200 hover:border-cyan-300 disabled:opacity-40 whitespace-nowrap"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   Reroll ({run.rerollCost})
                 </button>
                 <button
                   onClick={onContinueFromShop}
-                  className="px-4 py-1.5 rounded-lg bg-amber-500 text-slate-950 text-xs font-semibold hover:bg-amber-400 transition-colors whitespace-nowrap"
+                  className="px-4 py-1.5 rounded-lg bg-[#FF7A1A] text-slate-950 text-xs font-semibold hover:bg-[#FF9442] transition-colors whitespace-nowrap"
                 >
                   Next Wave
                 </button>
@@ -1220,7 +1220,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
             </div>
 
             {pendingShopOffer ? (
-              <div className="p-2.5 rounded-lg bg-[#0E1726] border border-amber-400/50 space-y-2">
+              <div className="p-2.5 rounded-lg bg-[#070B12] border border-amber-400/50 space-y-2">
                 <div className="flex items-center gap-1.5 text-sm font-semibold text-amber-300">
                   <ItemTypeIcon category={pendingShopOffer.offer.category} itemId={pendingShopOffer.offer.itemId} className="w-4 h-4 shrink-0" />
                   <span>
@@ -1251,8 +1251,8 @@ export const BattleView: React.FC<BattleViewProps> = ({
                           onBuyOffer(pendingShopOffer.offer, idx, pendingShopOffer.isFree);
                           setPendingShopOffer(null);
                         }}
-                        className={`flex items-center gap-2 p-1.5 rounded-lg bg-[#182438] border hover:border-amber-400 disabled:opacity-40 text-left ${
-                          sameCoreCount > 0 ? 'border-violet-400/75' : 'border-[#2D3F5E]'
+                        className={`flex items-center gap-2 p-1.5 rounded-lg bg-[#0D1626] border hover:border-cyan-300 disabled:opacity-40 text-left ${
+                          sameCoreCount > 0 ? 'border-violet-400/75' : 'border-[#228DB8]'
                         }`}
                       >
                         <DigimonSprite speciesId={mon.speciesId} size={36} variantTier={mon.variantTier} spriteMode={meta.settings.spriteMode} mirrorBaseUrl={meta.settings.mirrorBaseUrl} customSprites={customSprites} />
@@ -1337,8 +1337,8 @@ export const BattleView: React.FC<BattleViewProps> = ({
                               offer.sold
                                 ? 'bg-emerald-500/10 border-emerald-400/60 opacity-80'
                                 : run.freeRewardClaimed
-                                ? 'bg-[#0E1726]/40 border-[#2D3F5E] opacity-35'
-                                : 'bg-[#0E1726] border-emerald-500/50 hover:border-emerald-400'
+                                ? 'bg-[#070B12]/40 border-[#228DB8] opacity-35'
+                                : 'bg-[#070B12] border-emerald-500/50 hover:border-emerald-400'
                             }`}
                           >
                             <div>
@@ -1395,8 +1395,8 @@ export const BattleView: React.FC<BattleViewProps> = ({
                           }}
                           className={`p-2 rounded-lg border text-left transition-colors flex flex-col justify-between gap-1 ${
                             offer.sold
-                              ? 'bg-[#0E1726]/40 border-[#2D3F5E] opacity-40'
-                              : 'bg-[#0E1726] border-[#2D3F5E] hover:border-amber-400 disabled:opacity-45'
+                              ? 'bg-[#070B12]/40 border-[#228DB8] opacity-40'
+                              : 'bg-[#070B12] border-[#228DB8] hover:border-cyan-300 disabled:opacity-45'
                           }`}
                         >
                           <div>
@@ -1428,7 +1428,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
             )}
 
             {/* Quick party evolution strip inside shop */}
-            <div className="mt-2.5 pt-2 border-t border-[#2D3F5E]">
+            <div className="mt-2.5 pt-2 border-t-2 border-[#228DB8]">
               <div className="text-xs text-slate-400 mb-1">Manage Party Digivolution & Degenerate</div>
               <div className="flex flex-wrap gap-1.5">
                 {run.party.map((mon, idx) => {
@@ -1441,7 +1441,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                       className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs transition-colors ${
                         canEvo
                           ? 'bg-emerald-500/15 border-emerald-400 text-emerald-200'
-                          : 'bg-[#0E1726] border-[#2D3F5E] text-slate-200 hover:border-amber-400'
+                          : 'bg-[#070B12] border-[#228DB8] text-slate-200 hover:border-cyan-300'
                       }`}
                     >
                       <span>{mSp.name} Lv.{mon.level}</span>
@@ -1458,7 +1458,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
       {/* Biome Selector Modal */}
       {run.phase === 'BIOME_SELECT' && (
         <div className="fixed inset-0 z-40 flex items-center justify-center p-2 bg-black/80 backdrop-blur-sm">
-          <div className="w-full max-w-2xl rounded-xl bg-[#182438] border border-[#2D3F5E] p-3">
+          <div className="w-full max-w-2xl rounded-xl bg-[#0D1626] border-2 border-[#228DB8] p-3">
             <div className="flex items-center gap-2 mb-0.5">
               <Compass className="w-5 h-5 text-amber-400" />
               <h2 className="font-display text-xl font-bold text-white">Choose Next Sector</h2>
@@ -1471,7 +1471,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                   <button
                     key={bId}
                     onClick={() => onSelectBiome(bId)}
-                    className="group relative h-36 rounded-lg overflow-hidden border border-[#2D3F5E] hover:border-amber-400 text-left transition-colors"
+                    className="group relative h-36 rounded-lg overflow-hidden border-2 border-[#228DB8] hover:border-cyan-300 text-left transition-colors"
                   >
                     <div
                       className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-300"
@@ -1494,7 +1494,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
       {newlyCaptured && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center p-2 bg-black/80 backdrop-blur-sm">
           <div
-            className={`w-full rounded-xl bg-[#182438] border border-amber-400/70 p-3 text-center shadow-[0_0_48px_rgba(245,158,11,0.28)] anim-capture-pop max-h-[92vh] flex flex-col overflow-hidden ${
+            className={`w-full rounded-xl bg-[#0D1626] border border-amber-400/70 p-3 text-center shadow-[0_0_48px_rgba(245,158,11,0.28)] anim-capture-pop max-h-[92vh] flex flex-col overflow-hidden ${
               swapMode ? 'max-w-xl' : 'max-w-sm'
             }`}
           >
@@ -1521,7 +1521,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                       <button
                         key={mon.uid}
                         onClick={() => onSwapCaptured(idx)}
-                        className="flex items-center gap-2 p-2 rounded-lg bg-[#0E1726] border border-[#2D3F5E] hover:border-amber-400 transition-colors text-left"
+                        className="flex items-center gap-2 p-2 rounded-lg bg-[#070B12] border-2 border-[#228DB8] hover:border-cyan-300 transition-colors text-left"
                       >
                         <DigimonSprite
                           speciesId={mon.speciesId}
@@ -1563,13 +1563,13 @@ export const BattleView: React.FC<BattleViewProps> = ({
                 <div className="mt-2.5 flex items-center gap-2 shrink-0">
                   <button
                     onClick={() => setSwapMode(false)}
-                    className="flex-1 py-2 rounded-lg border border-[#2D3F5E] text-slate-200 text-xs font-semibold hover:border-amber-400 hover:text-white transition-colors"
+                    className="flex-1 py-2 rounded-lg border-2 border-[#228DB8] text-slate-200 text-xs font-semibold hover:border-cyan-300 hover:text-white transition-colors"
                   >
                     Back
                   </button>
                   <button
                     onClick={onDismissCaptured}
-                    className="flex-1 py-2 rounded-lg bg-[#0E1726] border border-[#2D3F5E] text-slate-200 text-xs font-semibold hover:border-slate-400 hover:text-white transition-colors"
+                    className="flex-1 py-2 rounded-lg bg-[#070B12] border-2 border-[#228DB8] text-slate-200 text-xs font-semibold hover:border-slate-400 hover:text-white transition-colors"
                   >
                     Keep Current Party
                   </button>
@@ -1640,14 +1640,14 @@ export const BattleView: React.FC<BattleViewProps> = ({
                 )}
 
                 {/* Scan progress jump */}
-                <div className="mt-2.5 p-2 rounded-lg bg-[#0E1726] border border-[#2D3F5E] text-left">
+                <div className="mt-2.5 p-2 rounded-lg bg-[#070B12] border-2 border-[#228DB8] text-left">
                   <div className="flex items-center justify-between text-[10px] font-mono-nums text-slate-300 mb-1">
                     <span>Scan Data</span>
                     <span className="text-emerald-300">
                       {newlyCaptured.scanPctBefore}% → {newlyCaptured.scanPctAfter}%
                     </span>
                   </div>
-                  <div className="h-2 rounded-full bg-[#182438] overflow-hidden">
+                  <div className="h-2 rounded-full bg-[#0D1626] overflow-hidden">
                     <div
                       className="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-500"
                       style={{ width: `${Math.min(100, newlyCaptured.scanPctAfter)}%` }}
@@ -1659,13 +1659,13 @@ export const BattleView: React.FC<BattleViewProps> = ({
                   <div className="mt-2.5 flex items-center gap-2">
                     <button
                       onClick={() => setSwapMode(true)}
-                      className="flex-1 py-2 rounded-lg bg-amber-500 text-slate-950 font-display font-bold text-sm hover:bg-amber-400 transition-colors"
+                      className="flex-1 py-2 rounded-lg bg-[#FF7A1A] text-slate-950 font-display font-bold text-sm hover:bg-[#FF9442] transition-colors"
                     >
                       Swap into Party
                     </button>
                     <button
                       onClick={onDismissCaptured}
-                      className="flex-1 py-2 rounded-lg border border-[#2D3F5E] bg-[#0E1726] text-slate-200 font-semibold text-xs hover:border-slate-400 hover:text-white transition-colors"
+                      className="flex-1 py-2 rounded-lg border-2 border-[#228DB8] bg-[#070B12] text-slate-200 font-semibold text-xs hover:border-slate-400 hover:text-white transition-colors"
                     >
                       Keep Party
                     </button>
@@ -1673,7 +1673,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                 ) : (
                   <button
                     onClick={onDismissCaptured}
-                    className="mt-2.5 w-full py-2 rounded-lg bg-amber-500 text-slate-950 font-display font-bold text-sm hover:bg-amber-400 transition-colors"
+                    className="mt-2.5 w-full py-2 rounded-lg bg-[#FF7A1A] text-slate-950 font-display font-bold text-sm hover:bg-[#FF9442] transition-colors"
                   >
                     Continue
                   </button>
@@ -1687,7 +1687,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
       {/* Newly Hatched Eggs Banner */}
       {run.newlyHatched.length > 0 && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-2 bg-black/75 backdrop-blur-sm">
-          <div className="w-full max-w-lg max-h-[90vh] flex flex-col rounded-xl bg-[#182438] border border-amber-400/60 p-3">
+          <div className="w-full max-w-lg max-h-[90vh] flex flex-col rounded-xl bg-[#0D1626] border border-amber-400/60 p-3">
             <div className="flex items-center gap-2 text-amber-400 mb-2 shrink-0">
               <Egg className="w-5 h-5" />
               <h3 className="font-display text-lg font-bold">
@@ -1699,7 +1699,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                 const sp = SPECIES[h.speciesId];
                 if (!sp) return null;
                 return (
-                  <div key={h.eggId} className="flex items-center gap-2.5 p-2 rounded-lg bg-[#0E1726] border border-[#2D3F5E]">
+                  <div key={h.eggId} className="flex items-center gap-2.5 p-2 rounded-lg bg-[#070B12] border-2 border-[#228DB8]">
                     <DigimonSprite speciesId={sp.id} size={48} variantTier={h.variantTier} spriteMode={meta.settings.spriteMode} mirrorBaseUrl={meta.settings.mirrorBaseUrl} customSprites={customSprites} />
                     <div>
                       <div className="font-display text-sm font-bold text-white">{sp.name}</div>
@@ -1717,7 +1717,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
             </div>
             <button
               onClick={onDismissHatched}
-              className="mt-2.5 w-full py-2 rounded-lg bg-amber-500 text-slate-950 font-semibold text-sm hover:bg-amber-400 shrink-0"
+              className="mt-2.5 w-full py-2 rounded-lg bg-[#FF7A1A] text-slate-950 font-semibold text-sm hover:bg-[#FF9442] shrink-0"
             >
               Continue Run
             </button>
@@ -1728,7 +1728,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
       {/* Run End Summary */}
       {run.phase === 'RUN_END' && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-2 bg-black/80 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-xl bg-[#182438] border border-[#2D3F5E] p-3 text-center">
+          <div className="w-full max-w-md rounded-xl bg-[#0D1626] border-2 border-[#228DB8] p-3 text-center">
             <Shield className={`w-9 h-9 mx-auto mb-1 ${run.victory ? 'text-amber-400' : 'text-rose-400'}`} />
             <h2 className="font-display text-2xl font-bold text-white">
               {run.victory ? 'Digital World Cleared' : 'Run Defeated'}
@@ -1736,7 +1736,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
             <p className="text-sm text-slate-300 mt-0.5">
               Reached Wave {run.wave} in {run.mode === 'classic' ? 'Classic' : 'Endless'} Mode
             </p>
-            <div className="grid grid-cols-3 gap-2 mt-2.5 pt-2 border-t border-[#2D3F5E] font-mono-nums text-xs">
+            <div className="grid grid-cols-3 gap-2 mt-2.5 pt-2 border-t-2 border-[#228DB8] font-mono-nums text-xs">
               <div>
                 <div className="text-slate-400">Waves</div>
                 <div className="text-white text-base font-bold">{run.wavesCleared}</div>
@@ -1753,13 +1753,13 @@ export const BattleView: React.FC<BattleViewProps> = ({
             <div className="mt-3 flex gap-2">
               <button
                 onClick={onExitToTitle}
-                className="flex-1 py-2 rounded-lg bg-[#0E1726] border border-[#2D3F5E] text-sm font-semibold text-white hover:border-amber-400"
+                className="flex-1 py-2 rounded-lg bg-[#070B12] border-2 border-[#228DB8] text-sm font-semibold text-white hover:border-cyan-300"
               >
                 Title Hub
               </button>
               <button
                 onClick={onRestartRun}
-                className="flex-1 py-2 rounded-lg bg-amber-500 text-slate-950 text-sm font-semibold hover:bg-amber-400"
+                className="flex-1 py-2 rounded-lg bg-[#FF7A1A] text-slate-950 text-sm font-semibold hover:bg-[#FF9442]"
               >
                 Play Again
               </button>

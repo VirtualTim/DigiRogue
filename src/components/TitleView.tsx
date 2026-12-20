@@ -35,7 +35,7 @@ export const TitleView: React.FC<TitleViewProps> = ({
   const activeRunLead = activeRun ? SPECIES[activeRun.party[activeRun.activeIdx]?.speciesId] : null;
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden flex flex-col bg-[#0E1726]">
+    <div className="relative min-h-screen w-full overflow-hidden flex flex-col bg-[#070B12]">
       {/* Atmospheric Digital World backdrop */}
       <div
         className="absolute inset-0 bg-cover bg-center"
@@ -44,10 +44,10 @@ export const TitleView: React.FC<TitleViewProps> = ({
           filter: 'brightness(0.72) saturate(1.06)',
         }}
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0E1726]/70 via-[#0E1726]/35 to-[#0E1726]/95" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#070B12]/70 via-[#070B12]/35 to-[#070B12]/95" />
 
       {/* Top minimal bar */}
-      <header className="relative z-10 flex items-center justify-between gap-8 px-6 md:px-10 py-4 border-b border-white/10 bg-[#0E1726]/45 backdrop-blur-sm">
+      <header className="relative z-10 flex items-center justify-between gap-8 px-6 md:px-10 py-4 border-b border-white/10 bg-[#070B12]/45 backdrop-blur-sm">
         <span className="font-display text-xl font-bold tracking-tight text-white whitespace-nowrap shrink-0">
           DigiRogue
         </span>
@@ -75,13 +75,13 @@ export const TitleView: React.FC<TitleViewProps> = ({
           <button
             onClick={onToggleMute}
             aria-label={meta.settings.muted ? 'Unmute audio' : 'Mute audio'}
-            className="p-2 rounded-lg bg-[#182438]/80 border border-[#2D3F5E] text-slate-200 hover:border-amber-400 hover:text-white transition-colors"
+            className="p-2 rounded-lg bg-[#0D1626]/80 border-2 border-[#228DB8] text-slate-200 hover:border-cyan-300 hover:text-white transition-colors"
           >
             {meta.settings.muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
           </button>
           <button
             onClick={onNewRun}
-            className="px-4 py-2 text-xs font-semibold rounded-lg bg-amber-500 text-slate-950 hover:bg-amber-400 transition-colors whitespace-nowrap shrink-0"
+            className="px-4 py-2 text-xs font-semibold rounded-lg bg-[#FF7A1A] text-slate-950 hover:bg-[#FF9442] transition-colors whitespace-nowrap shrink-0"
           >
             New Run
           </button>
@@ -145,7 +145,7 @@ export const TitleView: React.FC<TitleViewProps> = ({
           {activeRun && activeRun.phase !== 'RUN_END' && (
             <button
               onClick={onContinueRun}
-              className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-amber-500 text-slate-950 font-semibold text-sm hover:bg-amber-400 transition-colors whitespace-nowrap shrink-0"
+              className="w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#FF7A1A] text-slate-950 font-semibold text-sm hover:bg-[#FF9442] transition-colors whitespace-nowrap shrink-0"
             >
               <Play className="w-4 h-4 fill-current" />
               Continue Wave {activeRun.wave}
@@ -155,8 +155,8 @@ export const TitleView: React.FC<TitleViewProps> = ({
             onClick={onNewRun}
             className={`w-full sm:w-auto flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-semibold text-sm transition-colors whitespace-nowrap shrink-0 ${
               activeRun && activeRun.phase !== 'RUN_END'
-                ? 'bg-[#182438]/95 border border-[#2D3F5E] text-white hover:border-amber-400'
-                : 'bg-amber-500 text-slate-950 hover:bg-amber-400'
+                ? 'bg-[#0D1626]/95 border-2 border-[#228DB8] text-white hover:border-cyan-300'
+                : 'bg-[#FF7A1A] text-slate-950 hover:bg-[#FF9442]'
             }`}
           >
             <RotateCcw className="w-4 h-4" />
@@ -168,7 +168,7 @@ export const TitleView: React.FC<TitleViewProps> = ({
         <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
           <button
             onClick={onOpenGacha}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#182438]/90 border border-[#2D3F5E] text-slate-100 text-xs font-medium hover:border-amber-400 transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0D1626]/90 border-2 border-[#228DB8] text-slate-100 text-xs font-medium hover:border-cyan-300 transition-colors whitespace-nowrap shrink-0"
           >
             <Egg className="w-3.5 h-3.5 text-amber-400" />
             Digi-Egg Gacha
@@ -176,7 +176,7 @@ export const TitleView: React.FC<TitleViewProps> = ({
           </button>
           <button
             onClick={onOpenFieldGuide}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#182438]/90 border border-[#2D3F5E] text-slate-100 text-xs font-medium hover:border-amber-400 transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0D1626]/90 border-2 border-[#228DB8] text-slate-100 text-xs font-medium hover:border-cyan-300 transition-colors whitespace-nowrap shrink-0"
           >
             <BookOpen className="w-3.5 h-3.5 text-sky-400" />
             Field Guide
@@ -184,7 +184,7 @@ export const TitleView: React.FC<TitleViewProps> = ({
           </button>
           <button
             onClick={onOpenSprites}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#182438]/90 border border-[#2D3F5E] text-slate-100 text-xs font-medium hover:border-amber-400 transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0D1626]/90 border-2 border-[#228DB8] text-slate-100 text-xs font-medium hover:border-cyan-300 transition-colors whitespace-nowrap shrink-0"
           >
             <ImageIcon className="w-3.5 h-3.5 text-emerald-400" />
             Sprite Manager
@@ -210,7 +210,7 @@ export const TitleView: React.FC<TitleViewProps> = ({
         </div>
       </main>
 
-      <footer className="relative z-10 px-6 py-3 border-t border-white/10 bg-[#0E1726]/70 text-center text-xs text-slate-400">
+      <footer className="relative z-10 px-6 py-3 border-t border-white/10 bg-[#070B12]/70 text-center text-xs text-slate-400">
         Sprites bundled from AngelOfHope / E-M-B-E-R archive for noncommercial fan prototype use · Keyboard: Arrows, Enter, Esc, 1–4
       </footer>
     </div>

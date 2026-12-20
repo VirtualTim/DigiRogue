@@ -195,7 +195,7 @@ export const GachaPullModal: React.FC<GachaPullModalProps> = ({
     .map((r) => `${rarityCounts[r]} ${RARITY_STYLE[r].label}`);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070d17]/90 backdrop-blur-md overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#04070D]/90 backdrop-blur-md overflow-hidden">
       {flashColor && (
         <div
           key={flashKey}
@@ -206,7 +206,7 @@ export const GachaPullModal: React.FC<GachaPullModalProps> = ({
         />
       )}
 
-      <div className="relative z-10 w-full max-w-3xl rounded-2xl bg-[#111c2f] border border-[#2D3F5E] shadow-[0_24px_80px_rgba(0,0,0,0.75)] p-5 sm:p-6">
+      <div className="relative z-10 w-full max-w-3xl rounded-2xl bg-[#0A1220] border-2 border-[#228DB8] shadow-[0_24px_80px_rgba(0,0,0,0.75)] p-5 sm:p-6">
         <div className="flex items-center justify-between gap-3 mb-5">
           <div>
             <div className="text-[11px] font-mono-nums uppercase tracking-widest text-amber-400">
@@ -219,7 +219,7 @@ export const GachaPullModal: React.FC<GachaPullModalProps> = ({
           {!done && (
             <button
               onClick={skipAll}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#2D3F5E] text-xs font-medium text-slate-200 hover:border-amber-400 hover:text-white transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border-2 border-[#228DB8] text-xs font-medium text-slate-200 hover:border-cyan-300 hover:text-white transition-colors whitespace-nowrap"
             >
               <FastForward className="w-3.5 h-3.5" />
               Skip
@@ -255,8 +255,8 @@ export const GachaPullModal: React.FC<GachaPullModalProps> = ({
                   isSingle ? 'w-56 h-60 p-6' : 'min-h-[126px] p-3'
                 }`}
                 style={{
-                  borderColor: isHidden ? '#1e2c44' : style.border,
-                  backgroundColor: isHidden ? '#0b1322' : style.bg,
+                  borderColor: isHidden ? '#164E6B' : style.border,
+                  backgroundColor: isHidden ? '#060B14' : style.bg,
                   boxShadow:
                     !isHidden && isHigh
                       ? `0 0 28px ${style.glow}, inset 0 0 24px ${style.glow}`
@@ -347,7 +347,7 @@ export const GachaPullModal: React.FC<GachaPullModalProps> = ({
         </div>
 
         {/* Footer summary + action */}
-        <div className="mt-5 pt-4 border-t border-[#2D3F5E] flex flex-wrap items-center justify-between gap-3">
+        <div className="mt-5 pt-4 border-t-2 border-[#228DB8] flex flex-wrap items-center justify-between gap-3">
           <div className="text-xs font-mono-nums text-slate-300">
             {done ? (
               <>
@@ -364,7 +364,7 @@ export const GachaPullModal: React.FC<GachaPullModalProps> = ({
           <button
             disabled={!done}
             onClick={onClose}
-            className="px-5 py-2 rounded-lg bg-amber-500 text-slate-950 text-xs sm:text-sm font-semibold hover:bg-amber-400 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+            className="px-5 py-2 rounded-lg bg-[#FF7A1A] text-slate-950 text-xs sm:text-sm font-semibold hover:bg-[#FF9442] disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
           >
             Send to Incubator
           </button>

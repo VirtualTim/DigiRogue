@@ -70,7 +70,7 @@ export const EvoRevealModal: React.FC<EvoRevealModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center p-3 bg-[#060c16]/90 backdrop-blur-md overflow-hidden">
+    <div className="fixed inset-0 z-[70] flex items-center justify-center p-3 bg-[#04070D]/90 backdrop-blur-md overflow-hidden">
       {phase === 'revealed' && (
         <div
           key={flashKey}
@@ -82,7 +82,7 @@ export const EvoRevealModal: React.FC<EvoRevealModalProps> = ({
       )}
 
       <div
-        className="relative z-[80] w-full max-w-md max-h-[92vh] flex flex-col rounded-2xl bg-[#111c2f] border p-4 sm:p-5 text-center overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.82)]"
+        className="relative z-[80] w-full max-w-md max-h-[92vh] flex flex-col rounded-2xl bg-[#0A1220] border p-4 sm:p-5 text-center overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.82)]"
         style={{
           borderColor: accent,
           boxShadow: `0 0 46px ${glow}`,
@@ -210,7 +210,7 @@ export const EvoRevealModal: React.FC<EvoRevealModalProps> = ({
         {/* Before → After Stat Column */}
         {phase === 'revealed' ? (
           <div className="relative z-20 min-h-0 flex-1 overflow-y-auto pr-0.5 space-y-2 anim-fade-up">
-            <div className="rounded-xl bg-[#0E1726] border border-[#2D3F5E] px-3 py-2 font-mono-nums text-xs">
+            <div className="rounded-xl bg-[#070B12] border-2 border-[#228DB8] px-3 py-2 font-mono-nums text-xs">
               <div className="space-y-1">
                 {STAT_ROWS.map(({ key, label }) => {
                   const before = info.beforeStats[key];
@@ -219,7 +219,7 @@ export const EvoRevealModal: React.FC<EvoRevealModalProps> = ({
                   return (
                     <div
                       key={key}
-                      className="grid grid-cols-[44px_1fr_54px] items-center gap-2 py-0.5 border-b border-[#1b2942] last:border-b-0"
+                      className="grid grid-cols-[44px_1fr_54px] items-center gap-2 py-0.5 border-b border-[#153A54] last:border-b-0"
                     >
                       <span className="text-left text-slate-400 font-semibold">{label}</span>
                       <div className="flex items-center justify-center gap-1.5">
@@ -257,7 +257,7 @@ export const EvoRevealModal: React.FC<EvoRevealModalProps> = ({
               {(info.fromLevel !== info.toLevel ||
                 info.fromAptitude !== info.toAptitude ||
                 info.fromTalent !== info.toTalent) && (
-                <div className="mt-2 pt-2 border-t border-[#2D3F5E] space-y-1">
+                <div className="mt-2 pt-2 border-t-2 border-[#228DB8] space-y-1">
                   {info.fromLevel !== info.toLevel && (
                     <div className="grid grid-cols-[44px_1fr_54px] items-center gap-2 py-0.5">
                       <span className="text-left text-slate-400 font-semibold">LV</span>
@@ -302,7 +302,7 @@ export const EvoRevealModal: React.FC<EvoRevealModalProps> = ({
             </div>
 
             {info.newMoveIds.length > 0 && (
-              <div className="rounded-lg bg-[#0E1726] border border-sky-500/40 px-3 py-1.5 text-xs text-sky-200 flex items-center justify-center gap-1.5 flex-wrap">
+              <div className="rounded-lg bg-[#070B12] border border-sky-500/40 px-3 py-1.5 text-xs text-sky-200 flex items-center justify-center gap-1.5 flex-wrap">
                 <Sparkles className="w-3.5 h-3.5 text-sky-400 shrink-0" />
                 <span className="text-slate-300">New move{info.newMoveIds.length > 1 ? 's' : ''}:</span>
                 <span className="font-semibold text-white">
@@ -320,7 +320,7 @@ export const EvoRevealModal: React.FC<EvoRevealModalProps> = ({
 
         <button
           onClick={phase === 'charging' ? skipToReveal : onClose}
-          className="relative z-20 mt-3 w-full py-2.5 rounded-lg bg-amber-500 text-slate-950 font-display font-bold text-sm hover:bg-amber-400 transition-colors shrink-0"
+          className="relative z-20 mt-3 w-full py-2.5 rounded-lg bg-[#FF7A1A] text-slate-950 font-display font-bold text-sm hover:bg-[#FF9442] transition-colors shrink-0"
         >
           {phase === 'charging' ? 'Skip' : 'Continue'}
         </button>

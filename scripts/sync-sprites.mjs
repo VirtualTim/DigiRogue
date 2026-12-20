@@ -34,6 +34,15 @@ function getCommitSha() {
   }
 }
 
+function hasCachedStageDirs() {
+  if (!fs.existsSync(cacheDir)) return false;
+  return STAGE_DIRS.some((stage) => {
+    const dir = path.join(cacheDir, stage);
+    if (!fs.existsSync(dir)) return false;
+    return fs.readdirSync(dir).some((f) => /\.(gif|png|webp)$/i.test(f));
+  });
+}
+
 function trySyncRepo() {
   if (fs.existsSync(path.join(cacheDir, '.git'))) {
     // Already cloned locally; keep fast on subsequent dev/build runs unless SYNC_UPDATE=1
@@ -44,6 +53,11 @@ function trySyncRepo() {
         console.warn('[sync-sprites] Update skipped (offline or unavailable):', err.message);
       }
     }
+    return true;
+  }
+
+  if (hasCachedStageDirs()) {
+    // Cache directory has pre-populated sprite folders without .git metadata
     return true;
   }
 
