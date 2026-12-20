@@ -22,6 +22,7 @@ import { SPECIES } from '../data/species';
 import {
   calcScanChance,
   calculateTeamLuck,
+  getEvoItemHints,
   getStageMultiplier,
   hasAnyAvailableEvo,
 } from '../engine/battleEngine';
@@ -193,6 +194,9 @@ export const BattleView: React.FC<BattleViewProps> = ({
   const enemy = run.enemy;
   const enemySp = SPECIES[enemy.speciesId] ?? SPECIES.agumon;
   const biome = BIOMES[run.biomeId];
+  const activeBackdrop = biome.backdrops?.length
+    ? biome.backdrops[(run.wave - 1) % biome.backdrops.length]
+    : undefined;
   const teamLuck = calculateTeamLuck(run.party, run.luckBonus);
   const enemyScanPct = meta.scanProgress[enemy.speciesId] ?? 0;
 
@@ -494,13 +498,23 @@ export const BattleView: React.FC<BattleViewProps> = ({
 
       {/* Main Arena Stage */}
       <div ref={arenaRef} className={`relative flex-1 min-h-0 overflow-hidden ${shakeClass}`}>
-        {/* Biome background */}
+        {/* Biome background (rotates thematic variants each wave) */}
         <div
-          className="absolute inset-0 bg-cover bg-center"
+          className="absolute inset-0 bg-cover transition-[filter,background-image] duration-500"
+          title={activeBackdrop?.label}
           style={{
-            backgroundImage: `url(${biome.image}), ${biome.fallbackGradient}`,
+            backgroundImage: `url(${activeBackdrop?.image ?? biome.image}), ${biome.fallbackGradient}`,
+            backgroundPosition: activeBackdrop?.position ?? 'center',
+            filter: activeBackdrop?.filter,
+            transform: activeBackdrop?.flipX ? 'scaleX(-1)' : undefined,
           }}
         />
+        {activeBackdrop?.tintOverlay && (
+          <div
+            className="pointer-events-none absolute inset-0 transition-opacity duration-500"
+            style={{ background: activeBackdrop.tintOverlay }}
+          />
+        )}
         <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-[#070B12]/70" />
 
         {/* Boss / Tamer entrance banner */}
@@ -1264,13 +1278,9 @@ export const BattleView: React.FC<BattleViewProps> = ({
                                 <span className="ml-1 text-amber-300 font-mono-nums text-[10px]">★{mon.variantTier}</span>
                               )}
                             </span>
-                            {sameCoreCount > 0 ? (
+                            {sameCoreCount > 0 && (
                               <span className="text-[10px] font-mono-nums text-violet-300 shrink-0">
                                 Holds ×{sameCoreCount}
-                              </span>
-                            ) : (
-                              <span className="text-[10px] font-mono-nums text-slate-400 shrink-0">
-                                Lv.{mon.level}/{mon.aptitude}
                               </span>
                             )}
                           </div>
@@ -1278,12 +1288,8 @@ export const BattleView: React.FC<BattleViewProps> = ({
                             <span style={{ color: mAttr.color }}>{mAttr.label}</span>
                             <span className="text-slate-500"> · </span>
                             <span style={{ color: ELEMENT_COLOR[mSp.element] }}>{mSp.element}</span>
-                            {sameCoreCount > 0 && (
-                              <>
-                                <span className="text-slate-500"> · </span>
-                                <span className="font-mono-nums text-slate-400">Lv.{mon.level}/{mon.aptitude}</span>
-                              </>
-                            )}
+                            <span className="text-slate-500"> · </span>
+                            <span className="font-mono-nums text-slate-400">Lv.{mon.level}/{mon.aptitude}</span>
                           </div>
                           <div className="text-[10px] font-mono-nums text-slate-400 truncate">
                             HP {mon.hp}/{mon.maxHp} · <span className={pendingShopOffer.offer.itemId === 'sp_disk' ? 'text-sky-300' : ''}>SP {mon.sp}/{mon.maxSp}</span>
@@ -1322,6 +1328,22 @@ export const BattleView: React.FC<BattleViewProps> = ({
                       {run.freeOffers.map((offer) => {
                         const disabled = run.freeRewardClaimed || offer.sold;
                         const ownedInfo = formatOfferOwnedInfo(offer);
+                        const evoHints = getEvoItemHints(offer.itemId, run.party);
+                        const hasReadyHint = Boolean(evoHints?.some((h) => h.status === 'ready'));
+                        const hasDirectHint = Boolean(evoHints?.some((h) => h.status === 'direct'));
+                        const topHint = evoHints?.[0];
+                        const extraHints = evoHints && evoHints.length > 1 ? evoHints.length - 1 : 0;
+                        const fullHintTitle = evoHints && evoHints.length > 0
+                          ? evoHints
+                              .map((h) =>
+                                h.status === 'ready'
+                                  ? `Ready: ${h.monName} → ${h.targetName}`
+                                  : h.status === 'direct'
+                                  ? `${h.monName} → ${h.targetName} (needs ${h.missingReasons.join(', ')})`
+                                  : `Later: ${h.monName} → ${h.viaName} → ${h.targetName}`
+                              )
+                              .join('\n')
+                          : undefined;
                         return (
                           <button
                             key={offer.id}
@@ -1338,6 +1360,10 @@ export const BattleView: React.FC<BattleViewProps> = ({
                                 ? 'bg-emerald-500/10 border-emerald-400/60 opacity-80'
                                 : run.freeRewardClaimed
                                 ? 'bg-[#070B12]/40 border-[#228DB8] opacity-35'
+                                : hasReadyHint
+                                ? 'bg-emerald-500/10 border-2 border-emerald-400 hover:border-emerald-300 shadow-[0_0_16px_rgba(16,185,129,0.18)]'
+                                : hasDirectHint
+                                ? 'bg-[#0B1B2E] border-2 border-cyan-400/80 hover:border-cyan-300'
                                 : 'bg-[#070B12] border-emerald-500/50 hover:border-emerald-400'
                             }`}
                           >
@@ -1355,6 +1381,28 @@ export const BattleView: React.FC<BattleViewProps> = ({
                               {ownedInfo && (
                                 <p className={`text-[10px] font-mono-nums mt-0.5 leading-snug truncate ${ownedInfo.className}`}>
                                   {ownedInfo.text}
+                                </p>
+                              )}
+                              {evoHints !== null && (
+                                <p
+                                  title={fullHintTitle}
+                                  className={`text-[10px] font-mono-nums mt-0.5 leading-snug truncate ${
+                                    !topHint
+                                      ? 'text-slate-500'
+                                      : topHint.status === 'ready'
+                                      ? 'text-emerald-300 font-semibold'
+                                      : topHint.status === 'direct'
+                                      ? 'text-cyan-300'
+                                      : 'text-violet-300'
+                                  }`}
+                                >
+                                  {!topHint
+                                    ? 'No match in party'
+                                    : topHint.status === 'ready'
+                                    ? `Ready: ${topHint.monName} → ${topHint.targetName}${extraHints > 0 ? ` (+${extraHints})` : ''}`
+                                    : topHint.status === 'direct'
+                                    ? `${topHint.monName} → ${topHint.targetName} (${topHint.missingReasons.join(', ')})${extraHints > 0 ? ` (+${extraHints})` : ''}`
+                                    : `Later (${topHint.monName} line): ${topHint.viaName} → ${topHint.targetName} (Lv.${topHint.minLevel})${extraHints > 0 ? ` (+${extraHints})` : ''}`}
                                 </p>
                               )}
                             </div>
@@ -1382,6 +1430,22 @@ export const BattleView: React.FC<BattleViewProps> = ({
                     {run.shopOffers.map((offer) => {
                       const cannotAfford = run.bits < offer.cost || offer.sold;
                       const ownedInfo = formatOfferOwnedInfo(offer);
+                      const evoHints = getEvoItemHints(offer.itemId, run.party);
+                      const hasReadyHint = Boolean(evoHints?.some((h) => h.status === 'ready'));
+                      const hasDirectHint = Boolean(evoHints?.some((h) => h.status === 'direct'));
+                      const topHint = evoHints?.[0];
+                      const extraHints = evoHints && evoHints.length > 1 ? evoHints.length - 1 : 0;
+                      const fullHintTitle = evoHints && evoHints.length > 0
+                        ? evoHints
+                            .map((h) =>
+                              h.status === 'ready'
+                                ? `Ready: ${h.monName} → ${h.targetName}`
+                                : h.status === 'direct'
+                                ? `${h.monName} → ${h.targetName} (needs ${h.missingReasons.join(', ')})`
+                                : `Later: ${h.monName} → ${h.viaName} → ${h.targetName}`
+                            )
+                            .join('\n')
+                        : undefined;
                       return (
                         <button
                           key={offer.id}
@@ -1396,6 +1460,10 @@ export const BattleView: React.FC<BattleViewProps> = ({
                           className={`p-2 rounded-lg border text-left transition-colors flex flex-col justify-between gap-1 ${
                             offer.sold
                               ? 'bg-[#070B12]/40 border-[#228DB8] opacity-40'
+                              : hasReadyHint
+                              ? 'bg-emerald-500/10 border-2 border-emerald-400 hover:border-emerald-300 shadow-[0_0_16px_rgba(16,185,129,0.18)] disabled:opacity-45'
+                              : hasDirectHint
+                              ? 'bg-[#0B1B2E] border-2 border-cyan-400/80 hover:border-cyan-300 disabled:opacity-45'
                               : 'bg-[#070B12] border-[#228DB8] hover:border-cyan-300 disabled:opacity-45'
                           }`}
                         >
@@ -1413,6 +1481,28 @@ export const BattleView: React.FC<BattleViewProps> = ({
                             {ownedInfo && (
                               <p className={`text-[10px] font-mono-nums mt-0.5 leading-snug truncate ${ownedInfo.className}`}>
                                 {ownedInfo.text}
+                              </p>
+                            )}
+                            {evoHints !== null && (
+                              <p
+                                title={fullHintTitle}
+                                className={`text-[10px] font-mono-nums mt-0.5 leading-snug truncate ${
+                                  !topHint
+                                    ? 'text-slate-500'
+                                    : topHint.status === 'ready'
+                                    ? 'text-emerald-300 font-semibold'
+                                    : topHint.status === 'direct'
+                                    ? 'text-cyan-300'
+                                    : 'text-violet-300'
+                                }`}
+                              >
+                                {!topHint
+                                  ? 'No match in party'
+                                  : topHint.status === 'ready'
+                                  ? `Ready: ${topHint.monName} → ${topHint.targetName}${extraHints > 0 ? ` (+${extraHints})` : ''}`
+                                  : topHint.status === 'direct'
+                                  ? `${topHint.monName} → ${topHint.targetName} (${topHint.missingReasons.join(', ')})${extraHints > 0 ? ` (+${extraHints})` : ''}`
+                                  : `Later (${topHint.monName} line): ${topHint.viaName} → ${topHint.targetName} (Lv.${topHint.minLevel})${extraHints > 0 ? ` (+${extraHints})` : ''}`}
                               </p>
                             )}
                           </div>
@@ -1464,7 +1554,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
               <h2 className="font-display text-xl font-bold text-white">Choose Next Sector</h2>
             </div>
             <p className="text-xs text-slate-400 mb-2">Your Zone Map lets you pick the next Digital World biome.</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div className={`grid grid-cols-1 gap-2 ${run.biomeChoices.length >= 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
               {run.biomeChoices.map((bId) => {
                 const b = BIOMES[bId];
                 return (
@@ -1479,8 +1569,11 @@ export const BattleView: React.FC<BattleViewProps> = ({
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
                     <div className="relative h-full p-2.5 flex flex-col justify-end">
-                      <div className="font-display text-lg font-bold text-white">{b.name}</div>
-                      <div className="text-xs text-slate-200">{b.subtitle}</div>
+                      <div className="text-[10px] font-mono-nums uppercase tracking-wider text-cyan-300">
+                        {b.ambientElement} Sector
+                      </div>
+                      <div className="font-display text-lg font-bold text-white leading-tight">{b.name}</div>
+                      <div className="text-xs text-slate-200 leading-snug">{b.subtitle}</div>
                     </div>
                   </button>
                 );

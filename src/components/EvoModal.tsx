@@ -171,8 +171,36 @@ export const EvoModal: React.FC<EvoModalProps> = ({
                   {sp.evolutions.map((rule) => {
                     const target = SPECIES[rule.targetId];
                     if (!target) return null;
-                    const { eligible, reasons } = checkEvolutionEligible(mon, rule, bag);
+                    const { eligible } = checkEvolutionEligible(mon, rule, bag);
                     const attr = ATTRIBUTE_STYLE[target.attribute];
+                    const itemLabels: Record<NonNullable<EvolutionRule['requiresItem']>, string> = {
+                      sun_crest: 'Sun Crest',
+                      moon_crest: 'Moon Crest',
+                      holy_ring: 'Holy Ring',
+                      dark_core: 'Dark Core',
+                      digi_egg_miracle: 'Egg of Miracles',
+                    };
+                    const reqItems: { label: string; met: boolean }[] = [
+                      { label: `Lv.${rule.minLevel}`, met: mon.level >= rule.minLevel },
+                    ];
+                    if (rule.minAptitude) {
+                      reqItems.push({ label: `Apt ${rule.minAptitude}`, met: mon.aptitude >= rule.minAptitude });
+                    }
+                    if (rule.requiredStat) {
+                      const val = stats[rule.requiredStat.stat];
+                      reqItems.push({
+                        label: `${rule.requiredStat.stat.toUpperCase()} ${rule.requiredStat.value}`,
+                        met: val >= rule.requiredStat.value,
+                      });
+                    }
+                    if (rule.requiresItem) {
+                      const owned = bag[rule.requiresItem] ?? 0;
+                      const label = itemLabels[rule.requiresItem];
+                      reqItems.push({
+                        label: owned > 0 ? `${label} (×${owned})` : label,
+                        met: owned > 0,
+                      });
+                    }
                     return (
                       <div
                         key={`${rule.targetId}_${rule.minLevel}_${rule.requiresItem ?? 'std'}`}
@@ -198,18 +226,25 @@ export const EvoModal: React.FC<EvoModalProps> = ({
                           <div className="text-[11px] text-slate-400">
                             {target.stage} · <span style={{ color: attr.color }}>{attr.label}</span> · {target.element}
                           </div>
-                          {eligible ? (
+                          <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px] font-mono-nums leading-tight">
+                            <span className="text-slate-400">Req:</span>
+                            {reqItems.map((req, idx) => (
+                              <React.Fragment key={req.label}>
+                                {idx > 0 && <span aria-hidden="true" className="text-slate-600">·</span>}
+                                <span className={req.met ? 'text-emerald-300' : 'text-amber-300'}>
+                                  {req.label}
+                                </span>
+                              </React.Fragment>
+                            ))}
+                          </div>
+                          {eligible && (
                             <button
                               onClick={() => onDigivolve(rule)}
-                              className="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-emerald-500 text-slate-950 text-xs font-semibold hover:bg-emerald-400 transition-colors whitespace-nowrap"
+                              className="mt-1.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-emerald-500 text-slate-950 text-xs font-semibold hover:bg-emerald-400 transition-colors whitespace-nowrap"
                             >
                               <Sparkles className="w-3.5 h-3.5" />
-                              Digivolve
+                              {rule.requiresItem ? `Digivolve (uses ${itemLabels[rule.requiresItem]})` : 'Digivolve'}
                             </button>
-                          ) : (
-                            <div className="mt-2 text-[11px] font-mono-nums text-amber-300">
-                              Requires: {reasons.join(' · ')}
-                            </div>
                           )}
                         </div>
                       </div>

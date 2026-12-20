@@ -313,6 +313,132 @@ export function hasAnyAvailableEvo(mon: DigimonInstance, bag: BagState): boolean
   return sp.evolutions.some((r) => checkEvolutionEligible(mon, r, bag).eligible);
 }
 
+export type EvoKeyItemId = 'sun_crest' | 'moon_crest' | 'holy_ring' | 'dark_core' | 'digi_egg_miracle';
+
+const EVO_KEY_ITEM_IDS = new Set<string>([
+  'sun_crest',
+  'moon_crest',
+  'holy_ring',
+  'dark_core',
+  'digi_egg_miracle',
+]);
+
+export function isEvoKeyItem(itemId: string): itemId is EvoKeyItemId {
+  return EVO_KEY_ITEM_IDS.has(itemId);
+}
+
+export interface EvoItemHint {
+  status: 'ready' | 'direct' | 'future';
+  monName: string;
+  targetName: string;
+  viaName?: string;
+  minLevel: number;
+  missingReasons: string[];
+}
+
+export function getEvoItemHints(
+  itemId: string,
+  party: DigimonInstance[]
+): EvoItemHint[] | null {
+  if (!isEvoKeyItem(itemId)) return null;
+
+  const simulatedBag: BagState = {
+    basic_disc: 0,
+    data_disc: 0,
+    digi_disc: 0,
+    master_disc: 0,
+    hp_disk: 0,
+    super_hp_disk: 0,
+    full_hp_disk: 0,
+    sp_disk: 0,
+    revive_disk: 0,
+    sun_crest: 0,
+    moon_crest: 0,
+    holy_ring: 0,
+    dark_core: 0,
+    digi_egg_miracle: 0,
+    [itemId]: 1,
+  };
+
+  const results: EvoItemHint[] = [];
+  const seen = new Map<string, number>();
+
+  const pushUnique = (key: string, hint: EvoItemHint) => {
+    const rank = hint.status === 'ready' ? 0 : hint.status === 'direct' ? 1 : 2;
+    const prevIdx = seen.get(key);
+    if (prevIdx !== undefined) {
+      const prevRank = results[prevIdx].status === 'ready' ? 0 : results[prevIdx].status === 'direct' ? 1 : 2;
+      if (rank < prevRank) results[prevIdx] = hint;
+      return;
+    }
+    seen.set(key, results.length);
+    results.push(hint);
+  };
+
+  for (const mon of party) {
+    const sp = SPECIES[mon.speciesId];
+    if (!sp) continue;
+
+    let foundDirect = false;
+    for (const rule of sp.evolutions) {
+      if (rule.requiresItem !== itemId) continue;
+      const targetSp = SPECIES[rule.targetId];
+      if (!targetSp) continue;
+      foundDirect = true;
+      const check = checkEvolutionEligible(mon, rule, simulatedBag);
+      pushUnique(`${sp.id}:${targetSp.id}`, {
+        status: check.eligible ? 'ready' : 'direct',
+        monName: sp.name,
+        targetName: targetSp.name,
+        minLevel: rule.minLevel,
+        missingReasons: check.reasons,
+      });
+    }
+
+    if (foundDirect) continue;
+
+    // BFS up to 4 hops to find future branches in this partner's line using this key item
+    const visited = new Set<string>([sp.id]);
+    const queue: { id: string; depth: number }[] = sp.evolutions
+      .map((r) => ({ id: r.targetId, depth: 1 }));
+
+    while (queue.length > 0) {
+      const cur = queue.shift()!;
+      if (cur.depth > 4 || visited.has(cur.id)) continue;
+      visited.add(cur.id);
+      const curSp = SPECIES[cur.id];
+      if (!curSp) continue;
+
+      for (const rule of curSp.evolutions) {
+        if (rule.requiresItem === itemId) {
+          const targetSp = SPECIES[rule.targetId];
+          if (targetSp) {
+            pushUnique(`${sp.id}:${targetSp.id}`, {
+              status: 'future',
+              monName: sp.name,
+              viaName: curSp.name,
+              targetName: targetSp.name,
+              minLevel: rule.minLevel,
+              missingReasons: [],
+            });
+          }
+        } else if (cur.depth < 4 && !visited.has(rule.targetId)) {
+          queue.push({ id: rule.targetId, depth: cur.depth + 1 });
+        }
+      }
+    }
+  }
+
+  results.sort((a, b) => {
+    const rank = (h: EvoItemHint) => (h.status === 'ready' ? 0 : h.status === 'direct' ? 1 : 2);
+    const diff = rank(a) - rank(b);
+    if (diff !== 0) return diff;
+    return a.minLevel - b.minLevel;
+  });
+
+  return results;
+}
+
 export function applyDigivolution(mon: DigimonInstance, rule: EvolutionRule, bag: BagState): { mon: DigimonInstance; bag: BagState } {
   const target = SPECIES[rule.targetId];
   if (!target) return { mon, bag };

@@ -3,7 +3,7 @@ import { Compass, Egg, KeyRound, Sparkles, X } from 'lucide-react';
 import { HELD_CORE_INFO, SCAN_DISC_INFO, VOUCHER_LABELS } from '../data/items';
 import { ATTRIBUTE_STYLE, ELEMENT_COLOR } from '../data/moves';
 import { SPECIES } from '../data/species';
-import { calculateTeamLuck } from '../engine/battleEngine';
+import { calculateTeamLuck, getEvoItemHints } from '../engine/battleEngine';
 import { CustomSpriteOverride } from '../engine/storage';
 import { MetaSave, RunState, ScanDiscTier, VoucherTier } from '../types/game';
 import { DigimonSprite } from './DigimonSprite';
@@ -132,6 +132,20 @@ export const KeyItemsModal: React.FC<KeyItemsModalProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5">
               {EVO_KEYS.map((key) => {
                 const count = run.bag[key.id];
+                const hints = getEvoItemHints(key.id, run.party) ?? [];
+                const top = hints[0];
+                const extra = hints.length > 1 ? hints.length - 1 : 0;
+                const fullTitle = hints.length > 0
+                  ? hints
+                      .map((h) =>
+                        h.status === 'ready'
+                          ? `Ready: ${h.monName} → ${h.targetName}`
+                          : h.status === 'direct'
+                          ? `${h.monName} → ${h.targetName} (needs ${h.missingReasons.join(', ')})`
+                          : `Later: ${h.monName} → ${h.viaName} → ${h.targetName}`
+                      )
+                      .join('\n')
+                  : undefined;
                 return (
                   <div
                     key={key.id}
@@ -149,6 +163,26 @@ export const KeyItemsModal: React.FC<KeyItemsModalProps> = ({
                       <span className="font-mono-nums text-slate-200">×{count}</span>
                     </div>
                     <p className="text-[11px] text-slate-400 mt-0.5">{key.desc}</p>
+                    <p
+                      title={fullTitle}
+                      className={`text-[10px] font-mono-nums mt-0.5 leading-snug truncate ${
+                        !top
+                          ? 'text-slate-500'
+                          : top.status === 'ready'
+                          ? 'text-emerald-300 font-semibold'
+                          : top.status === 'direct'
+                          ? 'text-cyan-300'
+                          : 'text-violet-300'
+                      }`}
+                    >
+                      {!top
+                        ? 'No match in party'
+                        : top.status === 'ready'
+                        ? `Ready: ${top.monName} → ${top.targetName}${extra > 0 ? ` (+${extra})` : ''}`
+                        : top.status === 'direct'
+                        ? `${top.monName} → ${top.targetName} (${top.missingReasons.join(', ')})${extra > 0 ? ` (+${extra})` : ''}`
+                        : `Later (${top.monName} line): ${top.viaName} → ${top.targetName} (Lv.${top.minLevel})${extra > 0 ? ` (+${extra})` : ''}`}
+                    </p>
                   </div>
                 );
               })}

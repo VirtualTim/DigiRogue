@@ -129,13 +129,29 @@ export type BiomeId =
   | 'amber_canyon'
   | 'frost_server'
   | 'volcanic_core'
-  | 'twilight_citadel';
+  | 'twilight_citadel'
+  | 'circuit_grid'
+  | 'shadow_abyss'
+  | 'chrome_foundry'
+  | 'sky_archive'
+  | 'deep_net_sea';
+
+export interface BiomeBackdropVariant {
+  id: string;
+  label: string;
+  image: string;
+  filter?: string;
+  position?: string;
+  tintOverlay?: string;
+  flipX?: boolean;
+}
 
 export interface BiomeDef {
   id: BiomeId;
   name: string;
   subtitle: string;
   image: string;
+  backdrops?: BiomeBackdropVariant[];
   fallbackGradient: string;
   floorTint: string;
   ambientElement: ElementType;
