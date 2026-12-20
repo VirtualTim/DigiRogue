@@ -2432,23 +2432,9 @@ export const STARTER_CANDIDATES = SPECIES_LIST.filter(
   (s) => s.isStarterCandidate || s.stage === 'In-Training' || s.stage === 'Rookie'
 );
 
-export const DEFAULT_UNLOCKED_STARTERS = [
-  'agumon',
-  'gabumon',
-  'patamon',
-  'coronamon',
-  'lunamon',
-  'veemon',
-  'guilmon',
-  'terriermon',
-  'renamon',
-  'gaomon',
-  'koromon',
-  'tsunomon',
-  'tokomon',
-  'sunmon',
-  'moonmon',
-];
+export const DEFAULT_UNLOCKED_STARTERS = SPECIES_LIST.filter(
+  (s) => s.stage === 'In-Training'
+).map((s) => s.id);
 
 export const STAGE_MULTIPLIER: Record<DigimonSpecies['stage'], number> = {
   'In-Training': 0.85,

@@ -16,7 +16,13 @@ type SfxType =
   | 'victory'
   | 'buy'
   | 'boss_intro'
-  | 'shield_break';
+  | 'shield_break'
+  | 'gacha_drop'
+  | 'gacha_upgrade'
+  | 'egg_crack'
+  | 'hatch_rare'
+  | 'hatch_epic'
+  | 'hatch_legendary';
 
 let ctx: AudioContext | null = null;
 let mutedFlag = false;
@@ -132,6 +138,33 @@ export function playSfx(sfx: SfxType): void {
       tone(ac, 520, 140, 0.2, 'sawtooth', 0.09, 0);
       tone(ac, 1280, 420, 0.16, 'triangle', 0.07, 0.03);
       tone(ac, 180, 68, 0.26, 'square', 0.06, 0.08);
+      break;
+    case 'gacha_drop':
+      tone(ac, 360, 210, 0.07, 'triangle', 0.055, 0);
+      tone(ac, 520, 660, 0.06, 'sine', 0.035, 0.04);
+      break;
+    case 'gacha_upgrade':
+      tone(ac, 440, 880, 0.14, 'sawtooth', 0.05, 0);
+      tone(ac, 659, 1318, 0.18, 'triangle', 0.065, 0.05);
+      tone(ac, 988, 1568, 0.22, 'sine', 0.055, 0.12);
+      break;
+    case 'egg_crack':
+      tone(ac, 780, 190, 0.07, 'square', 0.055, 0);
+      tone(ac, 1240, 320, 0.06, 'sawtooth', 0.04, 0.025);
+      break;
+    case 'hatch_rare':
+      [523, 659, 784, 1046].forEach((n, i) => tone(ac, n, n * 1.01, 0.16, 'triangle', 0.065, i * 0.07));
+      tone(ac, 1046, 1318, 0.2, 'sine', 0.045, 0.24);
+      break;
+    case 'hatch_epic':
+      [440, 554, 659, 880, 1109, 1318].forEach((n, i) => tone(ac, n, n * 1.01, 0.18, 'triangle', 0.065, i * 0.065));
+      tone(ac, 880, 1760, 0.28, 'sine', 0.04, 0.34);
+      break;
+    case 'hatch_legendary':
+      tone(ac, 261, 523, 0.22, 'sawtooth', 0.045, 0);
+      [523, 659, 784, 1046, 1318, 1568].forEach((n, i) => tone(ac, n, n * 1.01, 0.24, 'triangle', 0.075, 0.08 + i * 0.075));
+      tone(ac, 1046, 1046, 0.45, 'sine', 0.05, 0.52);
+      tone(ac, 1568, 1568, 0.48, 'sine', 0.05, 0.55);
       break;
   }
 }

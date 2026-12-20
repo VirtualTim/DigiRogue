@@ -559,7 +559,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
               style={{ background: `radial-gradient(ellipse, ${biome.floorTint}, rgba(0,0,0,0.45) 70%)` }}
             />
             {scanDiscThrowing && (
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full border-4 border-sky-300 bg-amber-400/80 anim-scan-disc" />
+              <div className="pointer-events-none absolute top-1/2 left-1/2 w-10 h-10 rounded-full border-4 border-sky-300 bg-amber-400/80 anim-scan-disc" />
             )}
             {popups
               .filter((p) => p.target === 'enemy')

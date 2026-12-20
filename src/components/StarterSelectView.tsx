@@ -31,9 +31,14 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
   const [stageFilter, setStageFilter] = useState<'ALL' | Stage>('ALL');
   const [attrFilter, setAttrFilter] = useState<'ALL' | Attribute>('ALL');
   const [mode, setMode] = useState<GameMode>('classic');
-  const [focusedId, setFocusedId] = useState<string>('agumon');
+  const defaultStarterId =
+    (meta.unlockedStarters.includes('koromon') && SPECIES.koromon ? 'koromon' : undefined) ??
+    meta.unlockedStarters.find((id) => Boolean(SPECIES[id])) ??
+    STARTER_CANDIDATES[0]?.id ??
+    'koromon';
+  const [focusedId, setFocusedId] = useState<string>(defaultStarterId);
   const [squad, setSquad] = useState<SelectedStarterConfig[]>([
-    { speciesId: 'agumon', variantTier: 0 },
+    { speciesId: defaultStarterId, variantTier: 0 },
   ]);
 
   const candidates = useMemo(() => {
@@ -54,7 +59,7 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
     return sum + (sp ? getEffectiveCost(sp, meta) : 0);
   }, 0);
 
-  const focusedSpecies = SPECIES[focusedId] ?? SPECIES.agumon;
+  const focusedSpecies = SPECIES[focusedId] ?? SPECIES[defaultStarterId] ?? STARTER_CANDIDATES[0];
   const focusedUnlocked = meta.unlockedStarters.includes(focusedSpecies.id);
   const focusedInSquad = squad.find((s) => s.speciesId === focusedSpecies.id);
   const focusedEggMoves = meta.unlockedEggMoves[focusedSpecies.id] ?? [];

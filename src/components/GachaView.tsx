@@ -1,13 +1,12 @@
 import React, { useState } from 'react';
-import { ArrowLeft, Egg, Sparkles, X } from 'lucide-react';
+import { ArrowLeft, Egg, Sparkles } from 'lucide-react';
 import { VOUCHER_LABELS } from '../data/items';
-import { MOVES } from '../data/moves';
-import { SPECIES } from '../data/species';
 import { applyEggHatch, rollEgg } from '../engine/battleEngine';
 import { playSfx } from '../engine/audio';
 import { CustomSpriteOverride } from '../engine/storage';
-import { EggRarity, GachaMachine, HatchResult, MetaSave, VoucherTier } from '../types/game';
-import { DigimonSprite } from './DigimonSprite';
+import { EggRarity, EggRecord, GachaMachine, HatchResult, MetaSave, VoucherTier } from '../types/game';
+import { GachaHatchModal } from './GachaHatchModal';
+import { GachaPullModal } from './GachaPullModal';
 
 interface GachaViewProps {
   meta: MetaSave;
@@ -32,6 +31,7 @@ const RARITY_COLOR: Record<EggRarity, string> = {
 export const GachaView: React.FC<GachaViewProps> = ({ meta, customSprites, onUpdateMeta, onBack }) => {
   const [machine, setMachine] = useState<GachaMachine>('variant_up');
   const [lastPulled, setLastPulled] = useState<{ rarity: EggRarity; count: number } | null>(null);
+  const [pullReveal, setPullReveal] = useState<{ eggs: EggRecord[]; machineName: string } | null>(null);
   const [hatchModal, setHatchModal] = useState<HatchResult[] | null>(null);
 
   const pullEggs = (tier: VoucherTier) => {
@@ -44,6 +44,7 @@ export const GachaView: React.FC<GachaViewProps> = ({ meta, customSprites, onUpd
       eggs: [...meta.eggs],
     };
 
+    const pulled: EggRecord[] = [];
     let bestRarity: EggRarity = 'common';
     const order: EggRarity[] = ['common', 'rare', 'epic', 'legendary'];
 
@@ -57,6 +58,7 @@ export const GachaView: React.FC<GachaViewProps> = ({ meta, customSprites, onUpd
       const { egg, nextPity } = rollEgg(machine, nextMeta, forcedMin);
       nextMeta.gachaPity = nextPity;
       nextMeta.eggs.push(egg);
+      pulled.push(egg);
       if (order.indexOf(egg.rarity) > order.indexOf(bestRarity)) {
         bestRarity = egg.rarity;
       }
@@ -65,6 +67,10 @@ export const GachaView: React.FC<GachaViewProps> = ({ meta, customSprites, onUpd
     playSfx('confirm');
     onUpdateMeta(nextMeta);
     setLastPulled({ rarity: bestRarity, count });
+    setPullReveal({
+      eggs: pulled,
+      machineName: MACHINES.find((m) => m.id === machine)?.name ?? 'Digi-Egg Gacha',
+    });
   };
 
   const quickHatchReady = () => {
@@ -77,7 +83,6 @@ export const GachaView: React.FC<GachaViewProps> = ({ meta, customSprites, onUpd
       cur = res.meta;
       results.push(res.result);
     }
-    playSfx('hatch');
     onUpdateMeta(cur);
     setHatchModal(results);
   };
@@ -229,62 +234,24 @@ export const GachaView: React.FC<GachaViewProps> = ({ meta, customSprites, onUpd
         </section>
       </main>
 
-      {/* Hatch Reveal Modal */}
+      {/* Animated Pull Reveal Modal */}
+      {pullReveal && (
+        <GachaPullModal
+          eggs={pullReveal.eggs}
+          machineName={pullReveal.machineName}
+          onClose={() => setPullReveal(null)}
+        />
+      )}
+
+      {/* Rarity-Scaled Hatch Reveal Modal */}
       {hatchModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-2 bg-black/75 backdrop-blur-sm">
-          <div className="w-full max-w-2xl rounded-xl bg-[#182438] border border-[#2D3F5E] p-3">
-            <div className="flex items-center justify-between mb-2">
-              <h3 className="font-display text-lg font-bold text-amber-400">Digi-Eggs Hatched</h3>
-              <button onClick={() => setHatchModal(null)} className="p-1 text-slate-300 hover:text-white">
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-[68vh] overflow-y-auto">
-              {hatchModal.map((res) => {
-                const sp = SPECIES[res.speciesId];
-                if (!sp) return null;
-                return (
-                  <div
-                    key={res.eggId}
-                    className="flex items-center gap-2 p-2 rounded-lg bg-[#0E1726] border border-[#2D3F5E]"
-                  >
-                    <DigimonSprite
-                      speciesId={sp.id}
-                      size={52}
-                      variantTier={res.variantTier}
-                      spriteMode={meta.settings.spriteMode}
-                      mirrorBaseUrl={meta.settings.mirrorBaseUrl}
-                      customSprites={customSprites}
-                    />
-                    <div className="min-w-0">
-                      <div className="font-display text-sm font-bold text-white truncate">{sp.name}</div>
-                      <div className="text-[11px] text-slate-300 font-mono-nums">
-                        {res.rarity.toUpperCase()} · +{res.candyGained} Data
-                      </div>
-                      {res.unlockedNew && (
-                        <div className="text-[11px] text-emerald-400">New Starter Unlocked</div>
-                      )}
-                      {res.variantTier > 0 && (
-                        <div className="text-[11px] text-amber-300">Variant Tier {res.variantTier}</div>
-                      )}
-                      {res.eggMoveUnlocked && (
-                        <div className="text-[11px] text-sky-300">
-                          Egg Move: {MOVES[res.eggMoveUnlocked]?.name ?? res.eggMoveUnlocked}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-            <button
-              onClick={() => setHatchModal(null)}
-              className="mt-2.5 w-full py-2 rounded-lg bg-amber-500 text-slate-950 text-sm font-semibold hover:bg-amber-400 transition-colors"
-            >
-              Continue
-            </button>
-          </div>
-        </div>
+        <GachaHatchModal
+          results={hatchModal}
+          spriteMode={meta.settings.spriteMode}
+          mirrorBaseUrl={meta.settings.mirrorBaseUrl}
+          customSprites={customSprites}
+          onClose={() => setHatchModal(null)}
+        />
       )}
     </div>
   );
