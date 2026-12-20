@@ -4,8 +4,9 @@ import {
   Backpack,
   Compass,
   Egg,
-  FastForward,
   KeyRound,
+  Maximize2,
+  Minimize2,
   RefreshCw,
   Repeat,
   Shield,
@@ -130,10 +131,26 @@ export const BattleView: React.FC<BattleViewProps> = ({
   const [showKeyItems, setShowKeyItems] = useState(false);
   const [pendingShopOffer, setPendingShopOffer] = useState<{ offer: ShopOffer; isFree: boolean } | null>(null);
   const [swapMode, setSwapMode] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
 
   useEffect(() => {
     setSwapMode(false);
   }, [newlyCaptured]);
+
+  useEffect(() => {
+    const syncFullscreen = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    syncFullscreen();
+    document.addEventListener('fullscreenchange', syncFullscreen);
+    return () => document.removeEventListener('fullscreenchange', syncFullscreen);
+  }, []);
+
+  const toggleFullscreen = () => {
+    if (document.fullscreenElement) {
+      document.exitFullscreen?.().catch(() => {});
+    } else {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    }
+  };
   const [pendingBagHeal, setPendingBagHeal] = useState<'hp_disk' | 'super_hp_disk' | 'sp_disk' | 'revive_disk' | null>(null);
 
   const arenaRef = useRef<HTMLDivElement>(null);
@@ -246,6 +263,57 @@ export const BattleView: React.FC<BattleViewProps> = ({
     m.level >= m.aptitude ? 100 : Math.max(0, Math.min(100, (m.exp / Math.max(1, m.expToNext)) * 100));
 
   const hpColor = (pct: number) => (pct > 50 ? '#10b981' : pct > 24 ? '#f59e0b' : '#f43f5e');
+
+  const renderLevelRing = (
+    level: number,
+    pct: number,
+    ringColor: string,
+    tooltip?: string
+  ) => {
+    const size = 44;
+    const stroke = 3.5;
+    const r = (size - stroke) / 2;
+    const c = 2 * Math.PI * r;
+    const clamped = Math.max(0, Math.min(100, pct));
+    const dashOffset = c * (1 - clamped / 100);
+    return (
+      <div
+        className="relative shrink-0 flex items-center justify-center"
+        style={{ width: size, height: size }}
+        title={tooltip}
+      >
+        <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="block">
+          <circle
+            cx={size / 2}
+            cy={size / 2}
+            r={r}
+            fill="#0E1726"
+            stroke="#2D3F5E"
+            strokeWidth={stroke}
+          />
+          {clamped > 0 && (
+            <circle
+              cx={size / 2}
+              cy={size / 2}
+              r={r}
+              fill="none"
+              stroke={ringColor}
+              strokeWidth={stroke}
+              strokeLinecap="round"
+              strokeDasharray={c}
+              strokeDashoffset={dashOffset}
+              transform={`rotate(-90 ${size / 2} ${size / 2})`}
+              className="transition-all duration-300"
+            />
+          )}
+        </svg>
+        <div className="absolute inset-0 flex flex-col items-center justify-center leading-none font-mono-nums">
+          <span className="text-[7px] uppercase tracking-wider text-slate-400">Lv</span>
+          <span className="text-sm font-bold text-white mt-[1px]">{level}</span>
+        </div>
+      </div>
+    );
+  };
 
   const isBusy = run.phase === 'TURN_EXECUTION' || run.phase === 'SPAWNING' || run.phase === 'WAVE_CLEAR';
   const enemyAttr = ATTRIBUTE_STYLE[enemySp.attribute];
@@ -407,12 +475,12 @@ export const BattleView: React.FC<BattleViewProps> = ({
             Key Items
           </button>
           <button
-            onClick={onCycleSpeed}
-            title="Cycle battle speed (S)"
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#0E1726] border border-[#2D3F5E] text-xs font-mono-nums text-slate-200 hover:border-amber-400 transition-colors whitespace-nowrap"
+            onClick={toggleFullscreen}
+            title={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+            aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+            className="p-1.5 rounded-lg bg-[#0E1726] border border-[#2D3F5E] text-slate-200 hover:border-amber-400 transition-colors"
           >
-            <FastForward className="w-3.5 h-3.5 text-amber-400" />
-            {meta.settings.battleSpeed}×
+            {isFullscreen ? <Minimize2 className="w-4 h-4 text-amber-400" /> : <Maximize2 className="w-4 h-4" />}
           </button>
           <button
             onClick={onToggleMute}
@@ -434,14 +502,6 @@ export const BattleView: React.FC<BattleViewProps> = ({
           }}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-[#0E1726]/70" />
-
-        {/* Tamer badge strip if Rival battle */}
-        {run.enemyTamer && (
-          <div className="absolute top-3 left-1/2 -translate-x-1/2 z-10 px-4 py-1 rounded-md bg-[#0E1726]/88 border border-sky-400/60 text-xs font-display text-sky-200 whitespace-nowrap shadow-lg">
-            <span className="text-sky-400 font-semibold">Tamer Battle</span> · {run.enemyTamer.title} {run.enemyTamer.name} ·{' '}
-            {run.enemyTamer.team.filter((t) => t.hp > 0).length}/{run.enemyTamer.team.length} left
-          </div>
-        )}
 
         {/* Boss / Tamer entrance banner */}
         {bossBanner && (
@@ -480,16 +540,28 @@ export const BattleView: React.FC<BattleViewProps> = ({
 
         {/* Enemy HUD plate (top-left) */}
         <div
-          className={`absolute top-2.5 left-2.5 sm:top-3 sm:left-4 z-10 w-[250px] sm:w-[295px] px-2.5 py-2 rounded-lg bg-[#182438]/92 backdrop-blur-sm ${
+          className={`absolute top-2.5 left-2.5 sm:top-3 sm:left-4 z-10 w-[268px] sm:w-[318px] px-2.5 py-2 rounded-lg bg-[#182438]/92 backdrop-blur-sm ${
             isFinalBossEncounter
               ? 'border-2 border-rose-400/90 shadow-[0_0_26px_rgba(244,63,94,0.28)]'
               : isBossEncounter
               ? 'border-2 border-amber-400/85 shadow-[0_0_24px_rgba(245,158,11,0.24)]'
+              : run.enemyTamer
+              ? 'border-2 border-sky-400/75 shadow-[0_0_22px_rgba(56,189,248,0.22)]'
               : 'border border-[#2D3F5E] shadow-xl'
           }`}
         >
+          {run.enemyTamer && (
+            <div className="flex items-center justify-between gap-2 text-[10px] leading-tight font-mono-nums mb-1 pb-1 border-b border-sky-400/25">
+              <span className="text-sky-300 font-semibold truncate">
+                {run.enemyTamer.title} {run.enemyTamer.name}
+              </span>
+              <span className="text-slate-200 shrink-0">
+                {run.enemyTamer.team.filter((t) => t.hp > 0).length}/{run.enemyTamer.team.length} left
+              </span>
+            </div>
+          )}
           {isBossEncounter && (
-            <div className="flex items-center justify-between gap-2 text-[10px] leading-tight font-mono-nums mb-0.5">
+            <div className="flex items-center justify-between gap-2 text-[10px] leading-tight font-mono-nums mb-1">
               <span className={isFinalBossEncounter ? 'text-rose-300 font-semibold uppercase tracking-wider' : 'text-amber-300 font-semibold uppercase tracking-wider'}>
                 {isFinalBossEncounter ? 'Final Boss' : 'Zone Guardian'}
               </span>
@@ -500,58 +572,73 @@ export const BattleView: React.FC<BattleViewProps> = ({
               )}
             </div>
           )}
-          <div className="flex items-baseline justify-between gap-2 leading-tight">
-            <span className="font-display text-sm sm:text-base font-bold text-white truncate">
-              {enemySp.name}
-              {enemy.variantTier > 0 && (
-                <span className="ml-1 text-amber-300 text-xs">★{enemy.variantTier}</span>
-              )}
-            </span>
-            <span className="font-mono-nums text-[11px] text-slate-300 shrink-0">Lv.{enemy.level}</span>
-          </div>
-          <div className="flex items-center gap-1 text-[11px] leading-tight text-slate-300">
-            <span style={{ color: enemyAttr.color }}>{enemyAttr.label}</span>
-            <span aria-hidden="true">·</span>
-            <span style={{ color: ELEMENT_COLOR[enemySp.element] }}>{enemySp.element}</span>
-            <span aria-hidden="true">·</span>
-            <span className="font-mono-nums">Scan {enemyScanPct}%</span>
-            {enemy.status && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span className="text-amber-300 uppercase font-mono-nums">{enemy.status}</span>
-              </>
+          <div className="flex items-center gap-2.5">
+            {renderLevelRing(
+              enemy.level,
+              isBossEncounter ? 100 : enemyScanPct,
+              isFinalBossEncounter
+                ? '#fb7185'
+                : isBossEncounter
+                ? '#fbbf24'
+                : enemyScanPct >= 100
+                ? '#34d399'
+                : '#38bdf8',
+              isBossEncounter
+                ? `Lv.${enemy.level}`
+                : `Lv.${enemy.level} · Scan ${Math.min(100, enemyScanPct)}%`
             )}
-          </div>
-          <div className={`relative mt-1 rounded-full bg-[#0E1726] overflow-hidden border ${isBossEncounter ? 'h-2.5 border-amber-300/40' : 'h-2 border-white/10'}`}>
-            <div
-              className="h-full transition-all duration-300"
-              style={{ width: `${hpPct(enemy)}%`, backgroundColor: hpColor(hpPct(enemy)) }}
-            />
-            {isBossEncounter &&
-              bossShieldsMax > 1 &&
-              Array.from({ length: bossShieldsMax - 1 }).map((_, idx) => {
-                const segIdx = idx + 1;
-                const leftPct = (segIdx / bossShieldsMax) * 100;
-                const broken = bossShieldsBroken >= bossShieldsMax - segIdx;
-                return (
+            <div className="min-w-0 flex-1">
+              <div className="font-display text-sm sm:text-base font-bold text-white leading-tight truncate">
+                {enemySp.name}
+                {enemy.variantTier > 0 && (
+                  <span className="ml-1 text-amber-300 text-xs">★{enemy.variantTier}</span>
+                )}
+              </div>
+              <div className="flex items-center gap-1 text-[11px] leading-tight text-slate-300 truncate">
+                <span style={{ color: enemyAttr.color }}>{enemyAttr.label}</span>
+                <span aria-hidden="true">·</span>
+                <span style={{ color: ELEMENT_COLOR[enemySp.element] }}>{enemySp.element}</span>
+                <span aria-hidden="true">·</span>
+                <span className="font-mono-nums">Scan {enemyScanPct}%</span>
+                {enemy.status && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span className="text-amber-300 uppercase font-mono-nums">{enemy.status}</span>
+                  </>
+                )}
+              </div>
+              <div className="mt-1 grid grid-cols-[18px_1fr_56px] items-center gap-1.5 text-[10px] leading-none font-mono-nums text-slate-300">
+                <span className="text-slate-400">HP</span>
+                <div className={`relative rounded-full bg-[#0E1726] overflow-hidden border ${isBossEncounter ? 'h-2.5 border-amber-300/40' : 'h-2 border-white/10'}`}>
                   <div
-                    key={segIdx}
-                    className={`pointer-events-none absolute top-0 bottom-0 w-[2px] -translate-x-1/2 ${
-                      broken ? 'bg-slate-600/60' : 'bg-amber-200 shadow-[0_0_6px_rgba(253,224,71,0.95)]'
-                    }`}
-                    style={{ left: `${leftPct}%` }}
+                    className="h-full transition-all duration-300"
+                    style={{ width: `${hpPct(enemy)}%`, backgroundColor: hpColor(hpPct(enemy)) }}
                   />
-                );
-              })}
-          </div>
-          <div className="mt-0.5 flex items-center justify-between text-[10px] leading-tight font-mono-nums text-slate-300">
-            <span>HP</span>
-            <span>
-              {enemy.hp}/{enemy.maxHp}
-            </span>
+                  {isBossEncounter &&
+                    bossShieldsMax > 1 &&
+                    Array.from({ length: bossShieldsMax - 1 }).map((_, idx) => {
+                      const segIdx = idx + 1;
+                      const leftPct = (segIdx / bossShieldsMax) * 100;
+                      const broken = bossShieldsBroken >= bossShieldsMax - segIdx;
+                      return (
+                        <div
+                          key={segIdx}
+                          className={`pointer-events-none absolute top-0 bottom-0 w-[2px] -translate-x-1/2 ${
+                            broken ? 'bg-slate-600/60' : 'bg-amber-200 shadow-[0_0_6px_rgba(253,224,71,0.95)]'
+                          }`}
+                          style={{ left: `${leftPct}%` }}
+                        />
+                      );
+                    })}
+                </div>
+                <span className="whitespace-nowrap text-right">
+                  {enemy.hp}/{enemy.maxHp}
+                </span>
+              </div>
+            </div>
           </div>
           {enemyStages.length > 0 && (
-            <div className="mt-1 pt-1 border-t border-white/10 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px] leading-tight font-mono-nums">
+            <div className="mt-1.5 pt-1 border-t border-white/10 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px] leading-tight font-mono-nums">
               {enemyStages.map((s, i) => (
                 <React.Fragment key={s.key}>
                   {i > 0 && <span aria-hidden="true" className="text-slate-600">·</span>}
@@ -671,75 +758,70 @@ export const BattleView: React.FC<BattleViewProps> = ({
         <BattleVfxLayer events={vfxEvents} getAnchor={getSpriteAnchor} />
 
         {/* Player HUD plate (bottom-right) */}
-        <div className="absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-4 z-10 w-[260px] sm:w-[300px] px-2.5 py-2 rounded-lg bg-[#182438]/92 border border-[#2D3F5E] backdrop-blur-sm shadow-xl">
-          <div className="flex items-baseline justify-between gap-2 leading-tight">
-            <span className="font-display text-sm sm:text-base font-bold text-white truncate">
-              {playerSp.name}
-              {player.variantTier > 0 && (
-                <span className="ml-1 text-amber-300 text-xs">★{player.variantTier}</span>
-              )}
-            </span>
-            <span className="font-mono-nums text-[11px] text-slate-300 shrink-0">
-              Lv.{player.level}/{player.aptitude}
-            </span>
-          </div>
-          <div className="flex items-center gap-1 text-[11px] leading-tight text-slate-300">
-            <span style={{ color: playerAttr.color }}>{playerAttr.label}</span>
-            <span aria-hidden="true">·</span>
-            <span style={{ color: ELEMENT_COLOR[playerSp.element] }}>{playerSp.element}</span>
-            {player.talentBonus > 0 && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span className="font-mono-nums text-sky-300">+{player.talentBonus}%</span>
-              </>
+        <div className="absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-4 z-10 w-[274px] sm:w-[322px] px-2.5 py-2 rounded-lg bg-[#182438]/92 border border-[#2D3F5E] backdrop-blur-sm shadow-xl">
+          <div className="flex items-center gap-2.5">
+            {renderLevelRing(
+              player.level,
+              player.level >= player.aptitude ? 100 : expPct(player),
+              player.level >= player.aptitude ? '#34d399' : '#fbbf24',
+              player.level >= player.aptitude
+                ? `Lv.${player.level} · EXP MAX`
+                : `Lv.${player.level} · EXP ${Math.round(expPct(player))}%`
             )}
-            {player.status && (
-              <>
+            <div className="min-w-0 flex-1">
+              <div className="font-display text-sm sm:text-base font-bold text-white leading-tight truncate">
+                {playerSp.name}
+                {player.variantTier > 0 && (
+                  <span className="ml-1 text-amber-300 text-xs">★{player.variantTier}</span>
+                )}
+              </div>
+              <div className="flex items-center gap-1 text-[11px] leading-tight text-slate-300 truncate">
+                <span style={{ color: playerAttr.color }}>{playerAttr.label}</span>
                 <span aria-hidden="true">·</span>
-                <span className="text-rose-300 uppercase font-mono-nums">{player.status}</span>
-              </>
-            )}
-          </div>
-          <div className="mt-1 space-y-1">
-            <div>
-              <div className="h-2 rounded-full bg-[#0E1726] overflow-hidden border border-white/10">
-                <div
-                  className="h-full transition-all duration-300"
-                  style={{ width: `${hpPct(player)}%`, backgroundColor: hpColor(hpPct(player)) }}
-                />
+                <span style={{ color: ELEMENT_COLOR[playerSp.element] }}>{playerSp.element}</span>
+                {player.talentBonus > 0 && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-mono-nums text-sky-300">+{player.talentBonus}%</span>
+                  </>
+                )}
+                {player.status && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span className="text-rose-300 uppercase font-mono-nums">{player.status}</span>
+                  </>
+                )}
               </div>
-              <div className="mt-0.5 flex items-center justify-between text-[10px] leading-tight font-mono-nums text-slate-300">
-                <span>HP</span>
-                <span>
-                  {player.hp}/{player.maxHp}
-                </span>
-              </div>
-            </div>
-            <div className="grid grid-cols-2 gap-2">
-              <div>
-                <div className="h-1.5 rounded-full bg-[#0E1726] overflow-hidden">
-                  <div className="h-full bg-sky-400 transition-all" style={{ width: `${spPct(player)}%` }} />
-                </div>
-                <div className="mt-0.5 flex justify-between text-[10px] leading-tight font-mono-nums text-slate-400">
-                  <span>SP</span>
-                  <span>
-                    {player.sp}/{player.maxSp}
+              <div className="mt-1 space-y-1">
+                <div className="grid grid-cols-[18px_1fr_56px] items-center gap-1.5 text-[10px] leading-none font-mono-nums text-slate-300">
+                  <span className="text-slate-400">HP</span>
+                  <div className="h-2 rounded-full bg-[#0E1726] overflow-hidden border border-white/10">
+                    <div
+                      className="h-full transition-all duration-300"
+                      style={{ width: `${hpPct(player)}%`, backgroundColor: hpColor(hpPct(player)) }}
+                    />
+                  </div>
+                  <span className="whitespace-nowrap text-right">
+                    {player.hp}/{player.maxHp}
                   </span>
                 </div>
-              </div>
-              <div>
-                <div className="h-1.5 rounded-full bg-[#0E1726] overflow-hidden">
-                  <div className="h-full bg-amber-400 transition-all" style={{ width: `${expPct(player)}%` }} />
-                </div>
-                <div className="mt-0.5 flex justify-between text-[10px] leading-tight font-mono-nums text-slate-400">
-                  <span>EXP</span>
-                  <span>{player.level >= player.aptitude ? 'MAX' : `${Math.round(expPct(player))}%`}</span>
+                <div className="grid grid-cols-[18px_1fr_56px] items-center gap-1.5 text-[10px] leading-none font-mono-nums text-slate-300">
+                  <span className="text-slate-400">SP</span>
+                  <div className="h-2 rounded-full bg-[#0E1726] overflow-hidden border border-white/10">
+                    <div
+                      className="h-full bg-sky-400 transition-all"
+                      style={{ width: `${spPct(player)}%` }}
+                    />
+                  </div>
+                  <span className="whitespace-nowrap text-right">
+                    {player.sp}/{player.maxSp}
+                  </span>
                 </div>
               </div>
             </div>
           </div>
           {(playerStages.length > 0 || player.heldCores.length > 0) && (
-            <div className="mt-1 pt-1 border-t border-white/10 flex flex-col gap-0.5 text-[10px] leading-tight font-mono-nums">
+            <div className="mt-1.5 pt-1 border-t border-white/10 flex flex-col gap-0.5 text-[10px] leading-tight font-mono-nums">
               {playerStages.length > 0 && (
                 <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                   {playerStages.map((s, i) => (
