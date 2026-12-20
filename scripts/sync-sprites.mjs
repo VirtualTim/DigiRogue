@@ -1,9 +1,10 @@
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { SPRITE_REPO } from '../src/data/spriteRepo.js';
 
-const REPO_URL = 'https://github.com/E-M-B-E-R/digimon-world-ds-dawn-dusk-animated-sprites.git';
-const REPO_WEB_URL = 'https://github.com/E-M-B-E-R/digimon-world-ds-dawn-dusk-animated-sprites';
+const REPO_URL = `https://github.com/${SPRITE_REPO}.git`;
+const REPO_WEB_URL = `https://github.com/${SPRITE_REPO}`;
 const STAGE_DIRS = ['in-training', 'rookie', 'champion', 'ultimate', 'mega', 'unobtainable'];
 
 const rootDir = process.cwd();

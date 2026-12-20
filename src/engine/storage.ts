@@ -1,4 +1,5 @@
 import { DEFAULT_UNLOCKED_STARTERS } from '../data/species';
+import { SPRITE_REPO } from '../data/spriteRepo';
 import { MetaSave, RunState } from '../types/game';
 
 const META_KEY = 'digirogue_meta_v1';
@@ -41,7 +42,7 @@ export function createDefaultMetaSave(): MetaSave {
       muted: false,
       battleSpeed: 1,
       spriteMode: 'auto',
-      mirrorBaseUrl: 'https://raw.githubusercontent.com/E-M-B-E-R/digimon-world-ds-dawn-dusk-animated-sprites/main',
+      mirrorBaseUrl: `https://raw.githubusercontent.com/${SPRITE_REPO}/main`,
     },
   };
 }

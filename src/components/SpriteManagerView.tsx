@@ -1,6 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { ArrowLeft, CheckCircle2, RefreshCw, Trash2, Upload } from 'lucide-react';
 import { SPECIES, SPECIES_LIST } from '../data/species';
+import { SPRITE_REPO } from '../data/spriteRepo';
 import { getManifestCoverage, normalizeSpriteKey, SPRITE_MANIFEST } from '../engine/spriteResolver';
 import {
   clearAllCustomSprites,
@@ -20,7 +21,7 @@ interface SpriteManagerViewProps {
 }
 
 const MODES: { id: SpriteSourceMode; label: string; desc: string }[] = [
-  { id: 'auto', label: 'Auto (Recommended)', desc: 'Custom override → Bundled E-M-B-E-R repo → Mirror URL → Pixel Canvas.' },
+  { id: 'auto', label: 'Auto (Recommended)', desc: `Custom override → Bundled ${SPRITE_REPO.split('/')[0]} repo → Mirror URL → Pixel Canvas.` },
   { id: 'bundled', label: 'Bundled Repo', desc: 'Use only build-time synced animated GIFs.' },
   { id: 'mirror', label: 'Remote Mirror', desc: 'Load directly from the configured GitHub / CDN URL.' },
   { id: 'custom', label: 'Custom Uploads', desc: 'Use your drag-and-dropped IndexedDB sprite files.' },
@@ -146,7 +147,7 @@ export const SpriteManagerView: React.FC<SpriteManagerViewProps> = ({
                   Build-Time Repository Sync
                 </h2>
                 <p className="text-xs text-slate-300 mt-1">
-                  Source: <span className="font-mono-nums text-amber-300">E-M-B-E-R/digimon-world-ds-dawn-dusk-animated-sprites</span>
+                  Source: <span className="font-mono-nums text-amber-300">{SPRITE_REPO}</span>
                 </p>
               </div>
               <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
