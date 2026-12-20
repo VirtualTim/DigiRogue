@@ -206,8 +206,8 @@ export const GachaPullModal: React.FC<GachaPullModalProps> = ({
         />
       )}
 
-      <div className="relative z-10 w-full max-w-3xl rounded-2xl bg-[#0A1220] border-2 border-[#228DB8] shadow-[0_24px_80px_rgba(0,0,0,0.75)] p-5 sm:p-6">
-        <div className="flex items-center justify-between gap-3 mb-5">
+      <div className="relative z-10 w-full max-w-3xl max-h-[90vh] flex flex-col rounded-2xl bg-[#0A1220] border-2 border-[#228DB8] shadow-[0_24px_80px_rgba(0,0,0,0.75)] p-5 sm:p-6">
+        <div className="flex items-center justify-between gap-3 mb-5 shrink-0">
           <div>
             <div className="text-[11px] font-mono-nums uppercase tracking-widest text-amber-400">
               {machineName} · {eggs.length} Egg{eggs.length > 1 ? 's' : ''}
@@ -232,7 +232,7 @@ export const GachaPullModal: React.FC<GachaPullModalProps> = ({
           className={
             isSingle
               ? 'flex items-center justify-center py-6'
-              : `grid gap-3 ${
+              : `grid min-h-0 flex-1 overflow-y-auto pr-1 gap-3 ${
                   eggs.length <= 5
                     ? 'grid-cols-2 sm:grid-cols-5'
                     : 'grid-cols-2 sm:grid-cols-5'
@@ -347,7 +347,7 @@ export const GachaPullModal: React.FC<GachaPullModalProps> = ({
         </div>
 
         {/* Footer summary + action */}
-        <div className="mt-5 pt-4 border-t-2 border-[#228DB8] flex flex-wrap items-center justify-between gap-3">
+        <div className="mt-5 pt-4 border-t-2 border-[#228DB8] flex flex-wrap items-center justify-between gap-3 shrink-0">
           <div className="text-xs font-mono-nums text-slate-300">
             {done ? (
               <>
