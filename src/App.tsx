@@ -44,6 +44,7 @@ import {
   BiomeId,
   DamagePopup,
   EvolutionRule,
+  EvoRevealInfo,
   GameMode,
   HatchResult,
   MetaSave,
@@ -66,11 +67,18 @@ export default function App() {
   const [enemyAnim, setEnemyAnim] = useState<SpriteAnimState>('idle');
   const [vfxEvents, setVfxEvents] = useState<MoveVfxEvent[]>([]);
   const [arenaShake, setArenaShake] = useState<VfxShake>('none');
-  const [bossBanner, setBossBanner] = useState<{ title: string; subtitle: string; isFinal: boolean } | null>(null);
+  const [bossBanner, setBossBanner] = useState<{
+    title: string;
+    subtitle: string;
+    detail?: string;
+    isFinal: boolean;
+    kind?: 'boss' | 'tamer';
+  } | null>(null);
   const [shieldBreakPulse, setShieldBreakPulse] = useState(false);
   const [popups, setPopups] = useState<DamagePopup[]>([]);
   const [scanDiscThrowing, setScanDiscThrowing] = useState(false);
   const [newlyCaptured, setNewlyCaptured] = useState<CapturedInfo | null>(null);
+  const [evoReveal, setEvoReveal] = useState<EvoRevealInfo | null>(null);
 
   const timersRef = useRef<number[]>([]);
   const runRef = useRef<RunState | null>(run);
@@ -1006,9 +1014,21 @@ export default function App() {
       if (isBossWave) {
         playSfx('boss_intro');
         setBossBanner({
+          kind: 'boss',
           title: isFinalBossWave ? 'Final Boss Encounter' : `Zone Guardian · Wave ${nextWave}`,
           subtitle: sp.name,
           isFinal: isFinalBossWave,
+        });
+        const bid = window.setTimeout(() => setBossBanner(null), 2200);
+        timersRef.current.push(bid);
+      } else if (tamer) {
+        playSfx('tamer_intro');
+        setBossBanner({
+          kind: 'tamer',
+          title: `Tamer Challenge · Wave ${nextWave}`,
+          subtitle: `${tamer.title} ${tamer.name}`,
+          detail: `${tamer.team.length} Digimon · Scanning disabled`,
+          isFinal: false,
         });
         const bid = window.setTimeout(() => setBossBanner(null), 2200);
         timersRef.current.push(bid);
@@ -1056,9 +1076,13 @@ export default function App() {
     (partyIdx: number, rule: EvolutionRule) => {
       const cur = runRef.current;
       if (!cur) return;
+      const beforeMon = cur.party[partyIdx];
+      const beforeStats = computeStats(beforeMon);
       const targetSp = SPECIES[rule.targetId];
-      const oldName = SPECIES[cur.party[partyIdx].speciesId].name;
-      const { mon, bag } = applyDigivolution(cur.party[partyIdx], rule, cur.bag);
+      const oldName = SPECIES[beforeMon.speciesId].name;
+      const { mon, bag } = applyDigivolution(beforeMon, rule, cur.bag);
+      const afterStats = computeStats(mon);
+      const newMoveIds = mon.learnedMoveIds.filter((id) => !beforeMon.learnedMoveIds.includes(id));
       const nextParty = [...cur.party];
       nextParty[partyIdx] = mon;
       playSfx('evo');
@@ -1071,6 +1095,21 @@ export default function App() {
         seenSpecies: prev.seenSpecies.includes(rule.targetId) ? prev.seenSpecies : [...prev.seenSpecies, rule.targetId],
       }));
       setRun(appendLog({ ...cur, party: nextParty, bag }, `${oldName} digivolved into ${targetSp.name}!`));
+      setEvoReveal({
+        kind: 'digivolve',
+        fromSpeciesId: beforeMon.speciesId,
+        toSpeciesId: mon.speciesId,
+        variantTier: mon.variantTier,
+        fromLevel: beforeMon.level,
+        toLevel: mon.level,
+        fromAptitude: beforeMon.aptitude,
+        toAptitude: mon.aptitude,
+        fromTalent: beforeMon.talentBonus,
+        toTalent: mon.talentBonus,
+        beforeStats,
+        afterStats,
+        newMoveIds,
+      });
     },
     [appendLog, schedule]
   );
@@ -1079,9 +1118,13 @@ export default function App() {
     (partyIdx: number, targetId: string) => {
       const cur = runRef.current;
       if (!cur) return;
-      const oldName = SPECIES[cur.party[partyIdx].speciesId].name;
+      const beforeMon = cur.party[partyIdx];
+      const beforeStats = computeStats(beforeMon);
+      const oldName = SPECIES[beforeMon.speciesId].name;
       const targetSp = SPECIES[targetId];
-      const nextMon = applyDegenerate(cur.party[partyIdx], targetId);
+      const nextMon = applyDegenerate(beforeMon, targetId);
+      const afterStats = computeStats(nextMon);
+      const newMoveIds = nextMon.learnedMoveIds.filter((id) => !beforeMon.learnedMoveIds.includes(id));
       const nextParty = [...cur.party];
       nextParty[partyIdx] = nextMon;
       playSfx('evo');
@@ -1095,6 +1138,21 @@ export default function App() {
           `${oldName} degenerated to ${targetSp.name}! Aptitude raised to ${nextMon.aptitude}, Talent +${nextMon.talentBonus}%.`
         )
       );
+      setEvoReveal({
+        kind: 'degenerate',
+        fromSpeciesId: beforeMon.speciesId,
+        toSpeciesId: nextMon.speciesId,
+        variantTier: nextMon.variantTier,
+        fromLevel: beforeMon.level,
+        toLevel: nextMon.level,
+        fromAptitude: beforeMon.aptitude,
+        toAptitude: nextMon.aptitude,
+        fromTalent: beforeMon.talentBonus,
+        toTalent: nextMon.talentBonus,
+        beforeStats,
+        afterStats,
+        newMoveIds,
+      });
     },
     [appendLog, schedule]
   );
@@ -1176,6 +1234,8 @@ export default function App() {
         newlyCaptured={newlyCaptured}
         onDismissCaptured={() => setNewlyCaptured(null)}
         onSwapCaptured={handleSwapCaptured}
+        evoReveal={evoReveal}
+        onDismissEvoReveal={() => setEvoReveal(null)}
         onSelectMove={handleSelectMove}
         onSwitchMon={handleSwitchMon}
         onThrowDisc={handleThrowDisc}
@@ -1196,11 +1256,13 @@ export default function App() {
         onDismissHatched={() => setRun((prev) => (prev ? { ...prev, newlyHatched: [] } : prev))}
         onExitToTitle={() => {
           setNewlyCaptured(null);
+          setEvoReveal(null);
           setBossBanner(null);
           setScreen('TITLE');
         }}
         onRestartRun={() => {
           setNewlyCaptured(null);
+          setEvoReveal(null);
           setBossBanner(null);
           setScreen('STARTER_SELECT');
         }}

@@ -32,6 +32,7 @@ import {
   DamagePopup,
   DigimonInstance,
   EvolutionRule,
+  EvoRevealInfo,
   HeldCoreId,
   MetaSave,
   MoveDef,
@@ -44,6 +45,7 @@ import {
 import { ArenaAnchor, BattleVfxLayer } from './BattleVfxLayer';
 import { DigimonSprite } from './DigimonSprite';
 import { EvoModal } from './EvoModal';
+import { EvoRevealModal } from './EvoRevealModal';
 import { ItemTypeIcon } from './ItemTypeIcon';
 import { KeyItemsModal } from './KeyItemsModal';
 
@@ -55,13 +57,21 @@ interface BattleViewProps {
   enemyAnim: SpriteAnimState;
   vfxEvents: MoveVfxEvent[];
   arenaShake: VfxShake;
-  bossBanner: { title: string; subtitle: string; isFinal: boolean } | null;
+  bossBanner: {
+    title: string;
+    subtitle: string;
+    detail?: string;
+    isFinal: boolean;
+    kind?: 'boss' | 'tamer';
+  } | null;
   shieldBreakPulse: boolean;
   popups: DamagePopup[];
   scanDiscThrowing: boolean;
   newlyCaptured: CapturedInfo | null;
   onDismissCaptured: () => void;
   onSwapCaptured: (replaceIdx: number) => void;
+  evoReveal: EvoRevealInfo | null;
+  onDismissEvoReveal: () => void;
   onSelectMove: (move: MoveDef) => void;
   onSwitchMon: (idx: number) => void;
   onThrowDisc: (tier: ScanDiscTier) => void;
@@ -96,6 +106,8 @@ export const BattleView: React.FC<BattleViewProps> = ({
   newlyCaptured,
   onDismissCaptured,
   onSwapCaptured,
+  evoReveal,
+  onDismissEvoReveal,
   onSelectMove,
   onSwitchMon,
   onThrowDisc,
@@ -170,6 +182,13 @@ export const BattleView: React.FC<BattleViewProps> = ({
   // Keyboard shortcuts
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (evoReveal) {
+        if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onDismissEvoReveal();
+        }
+        return;
+      }
       if (newlyCaptured) {
         if (e.key === 'Escape') {
           e.preventDefault();
@@ -219,7 +238,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [run.phase, run.activeMenu, player, evoIdx, showKeyItems, newlyCaptured, swapMode, onDismissCaptured, onToggleMute, onCycleSpeed, onSetMenu, onSelectMove]);
+  }, [run.phase, run.activeMenu, player, evoIdx, showKeyItems, newlyCaptured, swapMode, evoReveal, onDismissEvoReveal, onDismissCaptured, onToggleMute, onCycleSpeed, onSetMenu, onSelectMove]);
 
   const hpPct = (m: DigimonInstance) => Math.max(0, Math.min(100, (m.hp / Math.max(1, m.maxHp)) * 100));
   const spPct = (m: DigimonInstance) => Math.max(0, Math.min(100, (m.sp / Math.max(1, m.maxSp)) * 100));
@@ -418,24 +437,31 @@ export const BattleView: React.FC<BattleViewProps> = ({
 
         {/* Tamer badge strip if Rival battle */}
         {run.enemyTamer && (
-          <div className="absolute top-3 left-1/2 -translate-x-1/2 z-10 px-4 py-1 rounded-md bg-[#0E1726]/85 border border-amber-400/50 text-xs font-display text-amber-300 whitespace-nowrap">
-            {run.enemyTamer.title} {run.enemyTamer.name} · {run.enemyTamer.team.filter((t) => t.hp > 0).length}/{run.enemyTamer.team.length} remaining
+          <div className="absolute top-3 left-1/2 -translate-x-1/2 z-10 px-4 py-1 rounded-md bg-[#0E1726]/88 border border-sky-400/60 text-xs font-display text-sky-200 whitespace-nowrap shadow-lg">
+            <span className="text-sky-400 font-semibold">Tamer Battle</span> · {run.enemyTamer.title} {run.enemyTamer.name} ·{' '}
+            {run.enemyTamer.team.filter((t) => t.hp > 0).length}/{run.enemyTamer.team.length} left
           </div>
         )}
 
-        {/* Boss entrance banner */}
+        {/* Boss / Tamer entrance banner */}
         {bossBanner && (
           <div className="pointer-events-none absolute top-14 sm:top-16 left-1/2 z-30 w-[min(92%,460px)] anim-boss-banner">
             <div
               className={`px-4 py-2 rounded-lg border-2 text-center backdrop-blur-md shadow-2xl ${
                 bossBanner.isFinal
                   ? 'bg-[#2a0c18]/92 border-rose-400 shadow-[0_0_32px_rgba(244,63,94,0.45)]'
+                  : bossBanner.kind === 'tamer'
+                  ? 'bg-[#0a1d2e]/92 border-sky-400 shadow-[0_0_28px_rgba(56,189,248,0.4)]'
                   : 'bg-[#1f1609]/92 border-amber-400 shadow-[0_0_28px_rgba(245,158,11,0.4)]'
               }`}
             >
               <div
                 className={`text-[10px] font-mono-nums uppercase tracking-[0.22em] font-semibold ${
-                  bossBanner.isFinal ? 'text-rose-300' : 'text-amber-300'
+                  bossBanner.isFinal
+                    ? 'text-rose-300'
+                    : bossBanner.kind === 'tamer'
+                    ? 'text-sky-300'
+                    : 'text-amber-300'
                 }`}
               >
                 {bossBanner.title}
@@ -443,6 +469,11 @@ export const BattleView: React.FC<BattleViewProps> = ({
               <div className="font-display text-lg sm:text-xl font-bold text-white leading-tight mt-0.5">
                 {bossBanner.subtitle}
               </div>
+              {bossBanner.detail && (
+                <div className="text-[11px] font-mono-nums text-slate-200 mt-0.5">
+                  {bossBanner.detail}
+                </div>
+              )}
             </div>
           </div>
         )}
@@ -1672,6 +1703,17 @@ export const BattleView: React.FC<BattleViewProps> = ({
           }}
           onReplaceMove={(slotIdx, moveId) => onReplaceMove(evoIdx, slotIdx, moveId)}
           onClose={() => setEvoIdx(null)}
+        />
+      )}
+
+      {/* Digivolve / Degenerate Reveal Modal */}
+      {evoReveal && (
+        <EvoRevealModal
+          info={evoReveal}
+          spriteMode={meta.settings.spriteMode}
+          mirrorBaseUrl={meta.settings.mirrorBaseUrl}
+          customSprites={customSprites}
+          onClose={onDismissEvoReveal}
         />
       )}
 

@@ -916,6 +916,34 @@
   animation: dr-sparkle-float 1.45s ease-out infinite;
 }
 
+@keyframes dr-evo-charge {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+    filter: brightness(1) saturate(1);
+  }
+  30% {
+    transform: scale(1.06) translate3d(-3px, -2px, 0);
+    filter: brightness(2.2) saturate(0.4);
+  }
+  55% {
+    transform: scale(0.95) translate3d(4px, 1px, 0);
+    filter: brightness(3.8) contrast(1.4) saturate(0);
+  }
+  80% {
+    transform: scale(1.18) translate3d(-2px, -4px, 0);
+    filter: brightness(6) contrast(1.8) saturate(0);
+  }
+  100% {
+    transform: scale(1.38) translate3d(0, 0, 0);
+    filter: brightness(9) saturate(0);
+    opacity: 0.25;
+  }
+}
+
+.anim-evo-charge {
+  animation: dr-evo-charge 0.92s cubic-bezier(0.32, 0, 0.2, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .anim-idle,
   .anim-egg-wobble,
@@ -926,6 +954,7 @@
   .anim-sparkle-float,
   .anim-egg-shake-soft,
   .anim-egg-shake-hard,
+  .anim-evo-charge,
   .anim-shake-light,
   .anim-shake-medium,
   .anim-shake-heavy {

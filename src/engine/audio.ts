@@ -16,6 +16,7 @@ type SfxType =
   | 'victory'
   | 'buy'
   | 'boss_intro'
+  | 'tamer_intro'
   | 'shield_break'
   | 'gacha_drop'
   | 'gacha_upgrade'
@@ -133,6 +134,12 @@ export function playSfx(sfx: SfxType): void {
       tone(ac, 110, 92, 0.32, 'sawtooth', 0.08, 0);
       tone(ac, 165, 138, 0.32, 'sawtooth', 0.06, 0.08);
       tone(ac, 220, 110, 0.48, 'square', 0.05, 0.18);
+      break;
+    case 'tamer_intro':
+      tone(ac, 392, 392, 0.09, 'square', 0.045, 0);
+      tone(ac, 523, 523, 0.09, 'square', 0.045, 0.08);
+      tone(ac, 659, 659, 0.11, 'triangle', 0.06, 0.16);
+      tone(ac, 784, 784, 0.24, 'triangle', 0.065, 0.25);
       break;
     case 'shield_break':
       tone(ac, 520, 140, 0.2, 'sawtooth', 0.09, 0);

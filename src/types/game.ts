@@ -272,6 +272,22 @@ export interface CapturedInfo {
   capturedMon?: DigimonInstance;
 }
 
+export interface EvoRevealInfo {
+  kind: 'digivolve' | 'degenerate';
+  fromSpeciesId: string;
+  toSpeciesId: string;
+  variantTier: VariantTier;
+  fromLevel: number;
+  toLevel: number;
+  fromAptitude: number;
+  toAptitude: number;
+  fromTalent: number;
+  toTalent: number;
+  beforeStats: StatBlock;
+  afterStats: StatBlock;
+  newMoveIds: string[];
+}
+
 export type SpriteAnimState =
   | 'idle'
   | 'attack-right'
