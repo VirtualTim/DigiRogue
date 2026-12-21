@@ -689,6 +689,10 @@ export const BattleView: React.FC<BattleViewProps> = ({
               speciesId={enemy.speciesId}
               size={enemySpriteSize}
               anim={enemyAnim}
+              spawnTone={isBossEncounter ? 'rose' : 'amber'}
+              spawnDurationMs={
+                meta.settings.battleSpeed === 4 ? 840 : meta.settings.battleSpeed === 2 ? 1160 : 1560
+              }
               variantTier={enemy.variantTier}
               spriteMode={meta.settings.spriteMode}
               mirrorBaseUrl={meta.settings.mirrorBaseUrl}
@@ -738,6 +742,10 @@ export const BattleView: React.FC<BattleViewProps> = ({
               size={playerSp.stage === 'Mega' ? 156 : playerSp.stage === 'Ultimate' ? 142 : 128}
               flipX
               anim={playerAnim}
+              spawnTone="cyan"
+              spawnDurationMs={
+                meta.settings.battleSpeed === 4 ? 840 : meta.settings.battleSpeed === 2 ? 1160 : 1560
+              }
               variantTier={player.variantTier}
               spriteMode={meta.settings.spriteMode}
               mirrorBaseUrl={meta.settings.mirrorBaseUrl}

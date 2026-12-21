@@ -83,10 +83,44 @@ export default function App() {
   const [evoReveal, setEvoReveal] = useState<EvoRevealInfo | null>(null);
 
   const timersRef = useRef<number[]>([]);
+  const playerSpawnTimerRef = useRef<number | null>(null);
+  const enemySpawnTimerRef = useRef<number | null>(null);
   const runRef = useRef<RunState | null>(run);
   const metaRef = useRef<MetaSave>(meta);
   runRef.current = run;
   metaRef.current = meta;
+
+  const getSpawnDurationMs = useCallback(() => {
+    const speed = metaRef.current.settings.battleSpeed || 1;
+    return speed === 4 ? 840 : speed === 2 ? 1160 : 1560;
+  }, []);
+
+  const triggerPlayerSpawn = useCallback((afterMs?: () => void) => {
+    if (playerSpawnTimerRef.current !== null) {
+      window.clearTimeout(playerSpawnTimerRef.current);
+      playerSpawnTimerRef.current = null;
+    }
+    setPlayerAnim('spawn');
+    const dur = getSpawnDurationMs();
+    playerSpawnTimerRef.current = window.setTimeout(() => {
+      playerSpawnTimerRef.current = null;
+      setPlayerAnim('idle');
+      afterMs?.();
+    }, dur + 30);
+  }, [getSpawnDurationMs]);
+
+  const triggerEnemySpawn = useCallback(() => {
+    if (enemySpawnTimerRef.current !== null) {
+      window.clearTimeout(enemySpawnTimerRef.current);
+      enemySpawnTimerRef.current = null;
+    }
+    setEnemyAnim('spawn');
+    const dur = getSpawnDurationMs();
+    enemySpawnTimerRef.current = window.setTimeout(() => {
+      enemySpawnTimerRef.current = null;
+      setEnemyAnim('idle');
+    }, dur + 30);
+  }, [getSpawnDurationMs]);
 
   const schedule = useCallback((fn: () => void, ms: number) => {
     const speed = metaRef.current.settings.battleSpeed || 1;
@@ -113,6 +147,8 @@ export default function App() {
     refreshCustomSprites();
     return () => {
       timersRef.current.forEach((id) => clearTimeout(id));
+      if (playerSpawnTimerRef.current !== null) clearTimeout(playerSpawnTimerRef.current);
+      if (enemySpawnTimerRef.current !== null) clearTimeout(enemySpawnTimerRef.current);
     };
   }, [refreshCustomSprites]);
 
@@ -228,14 +264,10 @@ export default function App() {
       return { ...prev, totalRuns: prev.totalRuns + 1, seenSpecies: seen };
     });
     setRun(newRun);
-    setPlayerAnim('spawn');
-    setEnemyAnim('spawn');
-    schedule(() => {
-      setPlayerAnim('idle');
-      setEnemyAnim('idle');
-    }, 420);
+    triggerPlayerSpawn();
+    triggerEnemySpawn();
     setScreen('BATTLE');
-  }, [schedule]);
+  }, [triggerEnemySpawn, triggerPlayerSpawn]);
 
   const finishWaveVictory = useCallback((baseRun: RunState, captured = false) => {
     const enemySp = SPECIES[baseRun.enemy.speciesId] ?? SPECIES.agumon;
@@ -538,7 +570,7 @@ export default function App() {
             const chipBonus = 1 + countCore(m, 'exp_chip') * 0.35;
             return grantExp(m, Math.round(midExp * share * chipBonus * expAllMult)).mon;
           });
-          setEnemyAnim('spawn');
+          triggerEnemySpawn();
           setRun(
             appendLog(
               {
@@ -551,13 +583,12 @@ export default function App() {
               `+${midExp} EXP! ${next.enemyTamer.name} sent out ${SPECIES[incoming.speciesId].name}!`
             )
           );
-          schedule(() => setEnemyAnim('idle'), 380);
         } else {
           finishWaveVictory(next, false);
         }
       }, 480);
     },
-    [appendLog, finishWaveVictory, schedule]
+    [appendLog, finishWaveVictory, schedule, triggerEnemySpawn]
   );
 
   const performMoveAnimated = useCallback(
@@ -762,23 +793,19 @@ export default function App() {
       if (!cur || idx === cur.activeIdx || cur.party[idx].hp <= 0) return;
       const incoming = SPECIES[cur.party[idx].speciesId];
       playSfx('confirm');
-      setPlayerAnim('spawn');
       const next: RunState = appendLog(
         { ...cur, activeIdx: idx, activeMenu: 'main' },
         `Sent out ${incoming.name}!`
       );
       if (cur.phase === 'FORCE_SWITCH') {
         setRun({ ...next, phase: 'PLAYER_CHOICE' });
-        schedule(() => setPlayerAnim('idle'), 360);
+        triggerPlayerSpawn();
       } else {
         setRun({ ...next, phase: 'TURN_EXECUTION' });
-        schedule(() => {
-          setPlayerAnim('idle');
-          handleEnemyTurnAfterAction(next);
-        }, 380);
+        triggerPlayerSpawn(() => handleEnemyTurnAfterAction(next));
       }
     },
-    [appendLog, handleEnemyTurnAfterAction, schedule]
+    [appendLog, handleEnemyTurnAfterAction, triggerPlayerSpawn]
   );
 
   const handleThrowDisc = useCallback(
@@ -1082,7 +1109,7 @@ export default function App() {
         ...prev,
         seenSpecies: prev.seenSpecies.includes(enemy.speciesId) ? prev.seenSpecies : [...prev.seenSpecies, enemy.speciesId],
       }));
-      setEnemyAnim('spawn');
+      triggerEnemySpawn();
       if (isBossWave) {
         playSfx('boss_intro');
         setBossBanner({
@@ -1121,9 +1148,8 @@ export default function App() {
             : `Wave ${nextWave} — ${BIOMES[nextBiome].name}: ${tamer ? `${tamer.name} challenged you!` : `A wild ${sp.name} appeared!`}`,
         ],
       });
-      schedule(() => setEnemyAnim('idle'), 380);
     },
-    [schedule]
+    [triggerEnemySpawn]
   );
 
   const handleContinueFromShop = useCallback(() => {
@@ -1348,7 +1374,11 @@ export default function App() {
       activeRun={run}
       customSprites={customSprites}
       onNewRun={() => setScreen('STARTER_SELECT')}
-      onContinueRun={() => setScreen('BATTLE')}
+      onContinueRun={() => {
+        setScreen('BATTLE');
+        triggerPlayerSpawn();
+        triggerEnemySpawn();
+      }}
       onOpenGacha={() => setScreen('GACHA')}
       onOpenFieldGuide={() => setScreen('FIELD_GUIDE')}
       onOpenSprites={() => setScreen('SPRITE_MANAGER')}

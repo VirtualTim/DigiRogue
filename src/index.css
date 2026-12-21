@@ -251,8 +251,179 @@
 .anim-faint {
   animation: dr-faint 0.55s cubic-bezier(0.4, 0, 1, 1) forwards;
 }
+/* Pseudo-wireframe Digimon summon / swap-in VFX */
+.spawn-tone-cyan {
+  --wf-color: #00f0ff;
+  --wf-deep: rgba(4, 24, 38, 0.86);
+  --wf-bright: #ffffff;
+  --wf-glow: rgba(0, 240, 255, 1);
+  --wf-tint: rgba(0, 240, 255, 0.55);
+}
+.spawn-tone-amber {
+  --wf-color: #ff9e2c;
+  --wf-deep: rgba(38, 16, 4, 0.86);
+  --wf-bright: #fff7ed;
+  --wf-glow: rgba(255, 158, 44, 1);
+  --wf-tint: rgba(255, 140, 26, 0.52);
+}
+.spawn-tone-rose {
+  --wf-color: #ff3d68;
+  --wf-deep: rgba(44, 6, 18, 0.88);
+  --wf-bright: #fff1f2;
+  --wf-glow: rgba(255, 61, 104, 1);
+  --wf-tint: rgba(255, 61, 104, 0.55);
+}
+
+@keyframes dr-spawn-solid {
+  0%,
+  28% {
+    clip-path: inset(100% 0 0 0);
+    filter: brightness(2.6) saturate(0.25);
+  }
+  82% {
+    clip-path: inset(0% 0 0 0);
+    filter: brightness(2.1) saturate(0.5);
+  }
+  92% {
+    clip-path: inset(0% 0 0 0);
+    filter: brightness(1.35) saturate(1.1);
+  }
+  100% {
+    clip-path: inset(0% 0 0 0);
+    filter: brightness(1) saturate(1);
+  }
+}
+
+@keyframes dr-spawn-wireframe {
+  0% {
+    clip-path: inset(0% 0 0% 0);
+    opacity: 1;
+    transform: scale(1.04, 0.96);
+  }
+  8% {
+    clip-path: inset(0% 0 0% 0);
+    opacity: 1;
+    transform: scale(1, 1);
+  }
+  14% {
+    opacity: 0.72;
+  }
+  20% {
+    opacity: 1;
+  }
+  28% {
+    clip-path: inset(0% 0 0% 0);
+    opacity: 1;
+  }
+  82% {
+    clip-path: inset(0% 0 100% 0);
+    opacity: 1;
+  }
+  100% {
+    clip-path: inset(0% 0 100% 0);
+    opacity: 0;
+  }
+}
+
+@keyframes dr-spawn-scanline {
+  0%,
+  22% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scaleX(0.55);
+  }
+  28% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scaleX(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translate3d(0, calc(var(--spawn-h, 128px) * -1), 0) scaleX(1);
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: translate3d(0, calc(var(--spawn-h, 128px) * -1), 0) scaleX(0.45);
+  }
+}
+
+@keyframes dr-spawn-bracket {
+  0% {
+    opacity: 0.55;
+    transform: scale(1.16);
+  }
+  16% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  82% {
+    opacity: 0.92;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes dr-spawn-ring {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.45);
+  }
+  16% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+  80% {
+    opacity: 0.95;
+    transform: translateX(-50%) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) scale(1.32);
+  }
+}
+
+@keyframes dr-spawn-spark {
+  0%,
+  20% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.75);
+  }
+  34% {
+    opacity: 1;
+    transform: translate3d(0, -24px, 0) scale(1.15);
+  }
+  84% {
+    opacity: 0.95;
+    transform: translate3d(var(--spark-dx, 0px), -96px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--spark-dx, 0px), -122px, 0) scale(0.35);
+  }
+}
+
 .anim-spawn {
-  animation: dr-spawn-in 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: center bottom;
+}
+.anim-spawn-solid {
+  animation: dr-spawn-solid var(--spawn-dur, 1560ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-spawn-wireframe {
+  animation: dr-spawn-wireframe var(--spawn-dur, 1560ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-spawn-scanline {
+  animation: dr-spawn-scanline var(--spawn-dur, 1560ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-spawn-bracket {
+  animation: dr-spawn-bracket var(--spawn-dur, 1560ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-spawn-ring {
+  animation: dr-spawn-ring var(--spawn-dur, 1560ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-spawn-spark {
+  animation: dr-spawn-spark var(--spawn-dur, 1560ms) cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .anim-dmg-pop {
   animation: dr-dmg-pop 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
