@@ -458,6 +458,13 @@ export function applyDigivolution(mon: DigimonInstance, rule: EvolutionRule, bag
       moves.push({ moveId: l.moveId });
     }
   }
+  // Preserve the existing rule that the target species' first learnset move
+  // is always active, replacing the first slot only when the loadout is full.
+  const sigMove = target.learnset[0]?.moveId;
+  if (sigMove && !moves.some((m) => m.moveId === sigMove)) {
+    if (moves.length < 4) moves.push({ moveId: sigMove });
+    else moves[0] = { moveId: sigMove };
+  }
   const newAptitude = Math.min(99, Math.max(mon.aptitude + 8, target.stage === 'Champion' ? 50 : target.stage === 'Ultimate' ? 68 : 99));
   const updated: DigimonInstance = recalcInstanceVitals(
     {
