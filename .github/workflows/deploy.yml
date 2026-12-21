@@ -26,12 +26,10 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 26
-          #TODO: re-enable after adding package-lock.json
-          #cache: npm
+          cache: npm
 
       - name: Install dependencies
-        #TODO: replace with npm ci after adding package-lock.json
-        run: npm install
+        run: npm ci
 
       - name: Build
         run: npm run build
