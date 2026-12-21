@@ -447,14 +447,16 @@ export function applyDigivolution(mon: DigimonInstance, rule: EvolutionRule, bag
     nextBag[rule.requiresItem] -= 1;
   }
   const learned = new Set(mon.learnedMoveIds);
-  for (const l of target.learnset) {
-    if (l.level <= Math.max(mon.level, rule.minLevel)) learned.add(l.moveId);
-  }
-  const sigMove = target.learnset[0]?.moveId;
   const moves = [...mon.moves];
-  if (sigMove && !moves.some((m) => m.moveId === sigMove)) {
-    if (moves.length < 4) moves.push({ moveId: sigMove });
-    else moves[0] = { moveId: sigMove };
+  const learnLevel = Math.max(mon.level, rule.minLevel);
+  for (const l of target.learnset) {
+    if (l.level > learnLevel) continue;
+    learned.add(l.moveId);
+    // Fill empty active slots with moves learned from the evolved species.
+    // Keep the existing loadout intact when all four slots are already used.
+    if (moves.length < 4 && !moves.some((m) => m.moveId === l.moveId)) {
+      moves.push({ moveId: l.moveId });
+    }
   }
   const newAptitude = Math.min(99, Math.max(mon.aptitude + 8, target.stage === 'Champion' ? 50 : target.stage === 'Ultimate' ? 68 : 99));
   const updated: DigimonInstance = recalcInstanceVitals(
