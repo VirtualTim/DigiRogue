@@ -9,7 +9,7 @@ import { BIOMES } from './data/biomes';
 import { INITIAL_BAG, rollShopOffers, SCAN_DISC_INFO } from './data/items';
 import { MOVES } from './data/moves';
 import { getMoveVfx, VfxShake } from './data/moveVfx';
-import { EGG_GACHA_ONLY_STARTER_IDS, SPECIES } from './data/species';
+import { SPECIES } from './data/species';
 import { playSfx, setAudioMuted } from './engine/audio';
 import {
   applyDamageWithBossShields,
@@ -276,9 +276,8 @@ export default function App() {
     setMeta((prev) => {
       const prevScan = prev.scanProgress[enemySp.id] ?? 0;
       const nextScan = prevScan + scanGain;
-      const canUnlockFromScan = !EGG_GACHA_ONLY_STARTER_IDS.has(enemySp.id);
       const unlockedStarters =
-        canUnlockFromScan && nextScan >= 100 && !prev.unlockedStarters.includes(enemySp.id)
+        nextScan >= 100 && !prev.unlockedStarters.includes(enemySp.id)
           ? [...prev.unlockedStarters, enemySp.id]
           : prev.unlockedStarters;
       const seenSpecies = prev.seenSpecies.includes(enemySp.id)
@@ -732,7 +731,7 @@ export default function App() {
           const prevMeta = metaRef.current;
           const scanPctBefore = prevMeta.scanProgress[sp.id] ?? 0;
           const scanPctAfter = scanPctBefore + 100;
-          const newStarterUnlocked = !EGG_GACHA_ONLY_STARTER_IDS.has(sp.id) && scanPctAfter >= 100 && !prevMeta.unlockedStarters.includes(sp.id);
+          const newStarterUnlocked = scanPctAfter >= 100 && !prevMeta.unlockedStarters.includes(sp.id);
           const newVariantUnlocked =
             cur.enemy.variantTier > 0 && !(prevMeta.unlockedVariants[sp.id] ?? []).includes(cur.enemy.variantTier);
           const discInfo = SCAN_DISC_INFO[tier];
