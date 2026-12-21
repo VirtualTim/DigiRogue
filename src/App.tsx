@@ -680,10 +680,11 @@ export default function App() {
     (state: RunState) => {
       const eMove = chooseEnemyMove(state.enemy, state.party[state.activeIdx]);
       performMoveAnimated(state, 'enemy', eMove, (next, ko, actorFainted) => {
-        if (ko) {
+        if (actorFainted) {
+          if (next.party.some((mon) => mon.hp > 0)) handleEnemyKoSequence(next);
+          else handlePlayerDefeat(next);
+        } else if (ko) {
           handlePlayerDefeat(next);
-        } else if (actorFainted) {
-          handleEnemyKoSequence(next);
         } else {
           setPlayerAnim('idle');
           setEnemyAnim('idle');
@@ -691,7 +692,7 @@ export default function App() {
         }
       });
     },
-    [handlePlayerDefeat, performMoveAnimated]
+    [handleEnemyKoSequence, handlePlayerDefeat, performMoveAnimated]
   );
 
   const handleSelectMove = useCallback(
@@ -723,10 +724,11 @@ export default function App() {
         });
       } else {
         performMoveAnimated(cur, 'enemy', eMove, (afterEnemy, ko, actorFainted) => {
-          if (ko) {
+          if (actorFainted) {
+            if (afterEnemy.party.some((mon) => mon.hp > 0)) handleEnemyKoSequence(afterEnemy);
+            else handlePlayerDefeat(afterEnemy);
+          } else if (ko) {
             handlePlayerDefeat(afterEnemy);
-          } else if (actorFainted) {
-            handleEnemyKoSequence(afterEnemy);
           } else {
             performMoveAnimated(afterEnemy, 'player', move, (afterPlayer, eKo, playerFainted) => {
               if (eKo) {
