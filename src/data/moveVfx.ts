@@ -81,6 +81,44 @@ const DEFAULT_SPEC: MoveVfxSpec = {
   shake: 'light',
 };
 
+
+type MoveVfxPalette = 'Fire' | 'Water' | 'Plant' | 'Electric' | 'Wind' | 'Earth' | 'Light' | 'Dark' | 'Steel';
+
+const MOVE_VFX_PALETTES: Record<MoveVfxPalette, [string, string, string]> = {
+  Fire: ['#f97316', '#b91c1c', '#fef08a'],
+  Water: ['#38bdf8', '#1d4ed8', '#e0f2fe'],
+  Plant: ['#4ade80', '#15803d', '#dcfce7'],
+  Electric: ['#facc15', '#2563eb', '#ffffff'],
+  Wind: ['#5eead4', '#0d9488', '#f0fdfa'],
+  Earth: ['#d97706', '#78350f', '#fde68a'],
+  Light: ['#fde047', '#f59e0b', '#fff7ed'],
+  Dark: ['#a78bfa', '#4c1d95', '#f5d0fe'],
+  Steel: ['#cbd5e1', '#475569', '#e0f2fe'],
+};
+
+function makeMoveVfx(
+  archetype: VfxArchetype,
+  shape: VfxShape,
+  palette: MoveVfxPalette,
+  overrides: Partial<MoveVfxSpec> = {}
+): MoveVfxSpec {
+  const [primary, secondary, accent] = MOVE_VFX_PALETTES[palette];
+  return {
+    archetype,
+    shape,
+    primary,
+    secondary,
+    accent,
+    count: 1,
+    scale: 1,
+    durationMs: 600,
+    impactMs: 240,
+    actorMotion: 'cast',
+    shake: 'light',
+    ...overrides,
+  };
+}
+
 export const MOVE_VFX: Record<string, MoveVfxSpec> = {
   // === STATUS / BUFF / HEAL (self-focused, never attacks!) ===
   power_charge: {
@@ -900,8 +938,97 @@ export const MOVE_VFX: Record<string, MoveVfxSpec> = {
     shake: 'heavy',
     flashTint: 'rgba(232, 121, 249, 0.28)',
   },
+
+  // === MEGA ROSTER SIGNATURE MOVES ===
+  pyramid_power: makeMoveVfx('buff_aura', 'aura', 'Light', { count: 5, durationMs: 680, impactMs: 250, shake: 'none' }),
+  ammit: makeMoveVfx('vortex_nova', 'bat', 'Dark', { count: 4, scale: 1.18, durationMs: 700, impactMs: 270, shake: 'heavy', flashTint: 'rgba(124, 58, 237, 0.2)' }),
+  darkness_zone: makeMoveVfx('vortex_nova', 'vortex', 'Dark', { count: 5, scale: 1.48, durationMs: 780, impactMs: 300, shake: 'heavy', flashTint: 'rgba(76, 29, 149, 0.28)' }),
+  grand_death_big_bang: makeMoveVfx('sky_strike', 'sun', 'Fire', { scale: 1.55, durationMs: 820, impactMs: 330, shake: 'heavy', flashTint: 'rgba(249, 115, 22, 0.28)' }),
+  black_rain: makeMoveVfx('swarm', 'spheres', 'Dark', { count: 7, scale: 1.08, durationMs: 700, impactMs: 280, shake: 'medium' }),
+  ultimate_flare: makeMoveVfx('beam_cannon', 'beam', 'Fire', { scale: 1.36, durationMs: 720, impactMs: 270, shake: 'heavy', flashTint: 'rgba(249, 115, 22, 0.2)' }),
+  lightning_spear: makeMoveVfx('projectile_orb', 'lance', 'Electric', { scale: 1.18, durationMs: 600, impactMs: 250, shake: 'medium' }),
+  heavens_judgment: makeMoveVfx('sky_strike', 'bolt', 'Electric', { count: 3, scale: 1.25, durationMs: 700, impactMs: 280, shake: 'heavy', flashTint: 'rgba(250, 204, 21, 0.18)' }),
+  demons_disaster: makeMoveVfx('multi_strike', 'lance', 'Dark', { count: 4, scale: 1.15, durationMs: 660, impactMs: 230, actorMotion: 'lunge', shake: 'heavy' }),
+  judecca_prison: makeMoveVfx('vortex_nova', 'curse', 'Dark', { count: 4, scale: 1.28, durationMs: 720, impactMs: 280, shake: 'medium' }),
+  god_flame: makeMoveVfx('sky_strike', 'sun', 'Fire', { scale: 1.38, durationMs: 740, impactMs: 300, shake: 'heavy', flashTint: 'rgba(249, 115, 22, 0.22)' }),
+  ultimate_stream: makeMoveVfx('beam_cannon', 'beam', 'Water', { scale: 1.32, durationMs: 700, impactMs: 260, shake: 'heavy' }),
+  death_arrow: makeMoveVfx('swarm', 'lance', 'Dark', { count: 5, scale: 1.02, durationMs: 660, impactMs: 250, shake: 'medium' }),
+  explosion_eye: makeMoveVfx('beam_cannon', 'beam', 'Dark', { scale: 1.2, durationMs: 660, impactMs: 250, shake: 'medium' }),
+  charite: makeMoveVfx('vortex_nova', 'portal', 'Light', { scale: 1.22, durationMs: 700, impactMs: 270, shake: 'heavy', flashTint: 'rgba(253, 224, 71, 0.16)' }),
+  aguichant_levres: makeMoveVfx('projectile_orb', 'spheres', 'Light', { count: 3, scale: 1.06, durationMs: 620, impactMs: 240, shake: 'light' }),
+  atomic_ray: makeMoveVfx('beam_cannon', 'beam', 'Steel', { scale: 1.38, durationMs: 720, impactMs: 270, shake: 'heavy', flashTint: 'rgba(203, 213, 225, 0.18)' }),
+  nail_crusher: makeMoveVfx('lunge_slash', 'claw', 'Earth', { count: 3, scale: 1.16, durationMs: 600, impactMs: 220, actorMotion: 'lunge', shake: 'heavy' }),
+  infinity_arrow: makeMoveVfx('swarm', 'feather', 'Electric', { count: 6, scale: 1.08, durationMs: 680, impactMs: 260, shake: 'medium' }),
+  ocean_love: makeMoveVfx('heal_bloom', 'bubble', 'Water', { count: 8, scale: 1.08, durationMs: 760, impactMs: 260, actorMotion: 'heal', shake: 'none' }),
+  time_unlimited: makeMoveVfx('vortex_nova', 'clock', 'Dark', { count: 3, scale: 1.35, durationMs: 780, impactMs: 300, shake: 'heavy', flashTint: 'rgba(124, 58, 237, 0.2)' }),
+  dimension_destroyer: makeMoveVfx('vortex_nova', 'vortex', 'Dark', { count: 4, scale: 1.42, durationMs: 760, impactMs: 290, shake: 'heavy', flashTint: 'rgba(147, 51, 234, 0.22)' }),
+  trump_sword: makeMoveVfx('swarm', 'blade', 'Dark', { count: 5, scale: 1.08, durationMs: 660, impactMs: 250, shake: 'medium' }),
+  puppet_pummel: makeMoveVfx('rush_impact', 'fist', 'Steel', { scale: 1.12, durationMs: 580, impactMs: 220, actorMotion: 'lunge', shake: 'medium' }),
+  taizoukai_mandala: makeMoveVfx('buff_shield', 'shield', 'Light', { scale: 1.16, durationMs: 760, impactMs: 240, actorMotion: 'buff', shake: 'none' }),
+  megaton_hydro_laser: makeMoveVfx('beam_cannon', 'beam', 'Water', { scale: 1.48, durationMs: 760, impactMs: 280, shake: 'heavy', flashTint: 'rgba(56, 189, 248, 0.2)' }),
+  invincible_sword: makeMoveVfx('lunge_slash', 'blade', 'Light', { count: 3, scale: 1.42, durationMs: 700, impactMs: 240, actorMotion: 'lunge', shake: 'heavy', flashTint: 'rgba(253, 224, 71, 0.18)' }),
+  quo_vadis: makeMoveVfx('sky_strike', 'portal', 'Light', { scale: 1.5, durationMs: 800, impactMs: 310, shake: 'heavy', flashTint: 'rgba(253, 224, 71, 0.24)' }),
+  dark_roar: makeMoveVfx('multi_strike', 'bullet', 'Dark', { count: 4, scale: 1.12, durationMs: 660, impactMs: 230, shake: 'medium' }),
+  gigastick_lance: makeMoveVfx('lunge_slash', 'lance', 'Dark', { scale: 1.22, durationMs: 620, impactMs: 230, actorMotion: 'lunge', shake: 'heavy' }),
+  pandemonium_flame: makeMoveVfx('beam_cannon', 'beam', 'Fire', { count: 2, scale: 1.34, durationMs: 740, impactMs: 270, shake: 'heavy', flashTint: 'rgba(239, 68, 68, 0.22)' }),
+  sorrow_blue: makeMoveVfx('vortex_nova', 'vortex', 'Water', { count: 3, scale: 1.15, durationMs: 700, impactMs: 280, shake: 'medium' }),
+  dominion_blade: makeMoveVfx('lunge_slash', 'blade', 'Wind', { count: 2, scale: 1.16, durationMs: 590, impactMs: 220, actorMotion: 'lunge', shake: 'medium' }),
+  serpent_cure: makeMoveVfx('heal_bloom', 'cross', 'Light', { count: 7, scale: 1.08, durationMs: 740, impactMs: 260, actorMotion: 'heal', shake: 'none' }),
+  serpent_ruin: makeMoveVfx('vortex_nova', 'curse', 'Dark', { count: 4, scale: 1.24, durationMs: 700, impactMs: 270, shake: 'medium' }),
+  justice_kick: makeMoveVfx('rush_impact', 'fist', 'Steel', { scale: 1.18, durationMs: 600, impactMs: 220, actorMotion: 'lunge', shake: 'heavy' }),
+
+  // === ULTIMATE ROSTER SIGNATURE MOVES ===
+  love_serenade: makeMoveVfx('buff_aura', 'aura', 'Dark', { count: 5, durationMs: 680, impactMs: 250, shake: 'none' }),
+  dark_spirits: makeMoveVfx('vortex_nova', 'curse', 'Dark', { count: 4, scale: 1.18, durationMs: 690, impactMs: 260, shake: 'medium' }),
+  erase_claw: makeMoveVfx('lunge_slash', 'claw', 'Steel', { count: 3, scale: 1.18, durationMs: 620, impactMs: 230, actorMotion: 'lunge', shake: 'heavy' }),
+  rapid_fire: makeMoveVfx('multi_strike', 'missile', 'Steel', { count: 5, scale: 1.02, durationMs: 700, impactMs: 220, shake: 'medium' }),
+  golden_triangle: makeMoveVfx('beam_cannon', 'beam', 'Light', { scale: 1.38, durationMs: 720, impactMs: 270, shake: 'heavy', flashTint: 'rgba(253, 224, 71, 0.2)' }),
+  berserk_sword: makeMoveVfx('lunge_slash', 'blade', 'Steel', { count: 2, scale: 1.32, durationMs: 680, impactMs: 240, actorMotion: 'lunge', shake: 'heavy' }),
+  genocide_attack: makeMoveVfx('multi_strike', 'missile', 'Fire', { count: 5, scale: 1.14, durationMs: 720, impactMs: 240, shake: 'heavy', flashTint: 'rgba(249, 115, 22, 0.16)' }),
+  genocide_gear: makeMoveVfx('multi_strike', 'missile', 'Steel', { count: 5, scale: 1.18, durationMs: 740, impactMs: 240, shake: 'heavy', flashTint: 'rgba(203, 213, 225, 0.18)' }),
+  ultimate_slicer: makeMoveVfx('lunge_slash', 'blade', 'Wind', { count: 3, scale: 1.22, durationMs: 620, impactMs: 220, actorMotion: 'lunge', shake: 'heavy' }),
+  energy_bomb: makeMoveVfx('projectile_orb', 'crystal', 'Steel', { scale: 1.12, durationMs: 620, impactMs: 250, shake: 'medium' }),
+  thunder_javelin: makeMoveVfx('projectile_orb', 'lance', 'Electric', { scale: 1.18, durationMs: 620, impactMs: 250, shake: 'medium' }),
+  maelstrom: makeMoveVfx('vortex_nova', 'vortex', 'Water', { count: 4, scale: 1.32, durationMs: 740, impactMs: 290, shake: 'heavy', flashTint: 'rgba(56, 189, 248, 0.16)' }),
+  fire_rocket: makeMoveVfx('rush_impact', 'fist', 'Fire', { scale: 1.08, durationMs: 560, impactMs: 210, actorMotion: 'lunge', shake: 'medium' }),
+  deadly_bomb: makeMoveVfx('projectile_orb', 'fireball', 'Steel', { scale: 1.16, durationMs: 620, impactMs: 250, shake: 'medium' }),
+  beast_king_fist: makeMoveVfx('rush_impact', 'fist', 'Earth', { scale: 1.22, durationMs: 620, impactMs: 230, actorMotion: 'lunge', shake: 'heavy' }),
+  petal_storm: makeMoveVfx('swarm', 'feather', 'Plant', { count: 7, scale: 1.08, durationMs: 700, impactMs: 260, shake: 'medium' }),
+  spider_thread: makeMoveVfx('buff_aura', 'aura', 'Plant', { count: 5, durationMs: 680, impactMs: 250, shake: 'none' }),
+  trash_heap: makeMoveVfx('vortex_nova', 'rock', 'Earth', { count: 5, scale: 1.12, durationMs: 700, impactMs: 270, shake: 'medium' }),
+  depth_charge: makeMoveVfx('vortex_nova', 'bubble', 'Water', { count: 5, scale: 1.18, durationMs: 690, impactMs: 260, shake: 'heavy' }),
+  flame_crusher: makeMoveVfx('rush_impact', 'fist', 'Fire', { scale: 1.18, durationMs: 620, impactMs: 230, actorMotion: 'lunge', shake: 'heavy' }),
+  smiley_bomb: makeMoveVfx('projectile_orb', 'spheres', 'Steel', { scale: 1.12, durationMs: 620, impactMs: 250, shake: 'medium' }),
+  love_attack: makeMoveVfx('swarm', 'spheres', 'Light', { count: 5, scale: 1.06, durationMs: 660, impactMs: 250, shake: 'medium' }),
+  necromagic: makeMoveVfx('vortex_nova', 'curse', 'Dark', { count: 4, scale: 1.2, durationMs: 700, impactMs: 270, shake: 'medium' }),
+  scissor_arm: makeMoveVfx('lunge_slash', 'claw', 'Plant', { count: 3, scale: 1.2, durationMs: 620, impactMs: 230, actorMotion: 'lunge', shake: 'heavy' }),
+  feather_slash: makeMoveVfx('lunge_slash', 'feather', 'Wind', { count: 3, scale: 1.12, durationMs: 600, impactMs: 220, actorMotion: 'lunge', shake: 'medium' }),
+  magic_trick: makeMoveVfx('buff_overclock', 'overclock', 'Light', { count: 4, scale: 1.08, durationMs: 700, impactMs: 240, actorMotion: 'buff', shake: 'none' }),
+  justice_beam: makeMoveVfx('beam_cannon', 'beam', 'Light', { scale: 1.2, durationMs: 660, impactMs: 250, shake: 'medium' }),
+  top_gun: makeMoveVfx('projectile_orb', 'windring', 'Wind', { count: 2, scale: 1.16, durationMs: 620, impactMs: 240, shake: 'medium' }),
+  puya_vaha: makeMoveVfx('sky_strike', 'bolt', 'Electric', { count: 2, scale: 1.34, durationMs: 720, impactMs: 280, shake: 'heavy' }),
+  star_blaster: makeMoveVfx('beam_cannon', 'beam', 'Light', { scale: 1.22, durationMs: 680, impactMs: 250, shake: 'medium' }),
+  tri_horn_attack: makeMoveVfx('rush_impact', 'rock', 'Earth', { count: 3, scale: 1.18, durationMs: 600, impactMs: 220, actorMotion: 'lunge', shake: 'heavy' }),
+  abduction_beam: makeMoveVfx('beam_cannon', 'portal', 'Dark', { scale: 1.2, durationMs: 660, impactMs: 250, shake: 'medium' }),
+  whale_wave: makeMoveVfx('vortex_nova', 'fish', 'Water', { count: 4, scale: 1.26, durationMs: 720, impactMs: 280, shake: 'heavy' }),
+  iron_hammer: makeMoveVfx('rush_impact', 'fist', 'Steel', { scale: 1.12, durationMs: 580, impactMs: 220, actorMotion: 'lunge', shake: 'medium' }),
+  wave_crash: makeMoveVfx('rush_impact', 'fish', 'Water', { scale: 1.2, durationMs: 600, impactMs: 220, actorMotion: 'lunge', shake: 'heavy' }),
+  axe_of_vajra: makeMoveVfx('lunge_slash', 'blade', 'Earth', { count: 2, scale: 1.2, durationMs: 620, impactMs: 230, actorMotion: 'lunge', shake: 'heavy' }),
+  volcanic_blow: makeMoveVfx('rush_impact', 'fist', 'Fire', { scale: 1.22, durationMs: 620, impactMs: 230, actorMotion: 'lunge', shake: 'heavy', flashTint: 'rgba(249, 115, 22, 0.14)' }),
+  x_slash: makeMoveVfx('lunge_slash', 'blade', 'Steel', { count: 2, scale: 1.18, durationMs: 600, impactMs: 220, actorMotion: 'lunge', shake: 'heavy' }),
+  kusanagi: makeMoveVfx('projectile_orb', 'crystal', 'Wind', { scale: 1.18, durationMs: 620, impactMs: 240, shake: 'medium' }),
+  grand_cross: makeMoveVfx('sky_strike', 'cross', 'Light', { scale: 1.2, durationMs: 680, impactMs: 260, shake: 'heavy', flashTint: 'rgba(253, 224, 71, 0.16)' }),
+  crimson_dance: makeMoveVfx('multi_strike', 'blade', 'Dark', { count: 3, scale: 1.16, durationMs: 640, impactMs: 220, actorMotion: 'lunge', shake: 'heavy' }),
+  scorpion_sting: makeMoveVfx('lunge_slash', 'claw', 'Water', { count: 2, scale: 1.08, durationMs: 600, impactMs: 220, actorMotion: 'lunge', shake: 'medium' }),
+  soul_chopper: makeMoveVfx('lunge_slash', 'crescent', 'Dark', { count: 2, scale: 1.2, durationMs: 620, impactMs: 230, actorMotion: 'lunge', shake: 'heavy' }),
+  bird_of_paradise: makeMoveVfx('swarm', 'feather', 'Wind', { count: 6, scale: 1.14, durationMs: 680, impactMs: 260, shake: 'medium' }),
+  metal_star: makeMoveVfx('swarm', 'crystal', 'Steel', { count: 5, scale: 1.02, durationMs: 660, impactMs: 250, shake: 'medium' }),
+  great_wall: makeMoveVfx('buff_shield', 'shield', 'Steel', { scale: 1.18, durationMs: 760, impactMs: 240, actorMotion: 'buff', shake: 'none' }),
 };
 
 export function getMoveVfx(moveId: string): MoveVfxSpec {
+  return MOVE_VFX[moveId] ?? DEFAULT_SPEC;
+}
+(moveId: string): MoveVfxSpec {
   return MOVE_VFX[moveId] ?? DEFAULT_SPEC;
 }
