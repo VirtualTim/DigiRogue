@@ -7,2515 +7,2515 @@
   "totalFiles": 419,
   "entries": {
     "botamon": {
-      "path": "/sprites/digimon/in-training/Botamon.gif",
+      "path": "./sprites/digimon/in-training/Botamon.gif",
       "stage": "in-training",
       "filename": "Botamon.gif",
       "remotePath": "in-training/Botamon.gif"
     },
     "budmon": {
-      "path": "/sprites/digimon/in-training/Budmon.gif",
+      "path": "./sprites/digimon/in-training/Budmon.gif",
       "stage": "in-training",
       "filename": "Budmon.gif",
       "remotePath": "in-training/Budmon.gif"
     },
     "calumon": {
-      "path": "/sprites/digimon/in-training/Calumon.gif",
+      "path": "./sprites/digimon/in-training/Calumon.gif",
       "stage": "in-training",
       "filename": "Calumon.gif",
       "remotePath": "in-training/Calumon.gif"
     },
     "chibomon": {
-      "path": "/sprites/digimon/in-training/Chibomon.gif",
+      "path": "./sprites/digimon/in-training/Chibomon.gif",
       "stage": "in-training",
       "filename": "Chibomon.gif",
       "remotePath": "in-training/Chibomon.gif"
     },
     "chicchimon": {
-      "path": "/sprites/digimon/in-training/Chicchimon.gif",
+      "path": "./sprites/digimon/in-training/Chicchimon.gif",
       "stage": "in-training",
       "filename": "Chicchimon.gif",
       "remotePath": "in-training/Chicchimon.gif"
     },
     "chocomon": {
-      "path": "/sprites/digimon/in-training/Chocomon.gif",
+      "path": "./sprites/digimon/in-training/Chocomon.gif",
       "stage": "in-training",
       "filename": "Chocomon.gif",
       "remotePath": "in-training/Chocomon.gif"
     },
     "dorimon": {
-      "path": "/sprites/digimon/in-training/Dorimon.gif",
+      "path": "./sprites/digimon/in-training/Dorimon.gif",
       "stage": "in-training",
       "filename": "Dorimon.gif",
       "remotePath": "in-training/Dorimon.gif"
     },
     "gigimon": {
-      "path": "/sprites/digimon/in-training/Gigimon.gif",
+      "path": "./sprites/digimon/in-training/Gigimon.gif",
       "stage": "in-training",
       "filename": "Gigimon.gif",
       "remotePath": "in-training/Gigimon.gif"
     },
     "gumymon": {
-      "path": "/sprites/digimon/in-training/Gumymon.gif",
+      "path": "./sprites/digimon/in-training/Gumymon.gif",
       "stage": "in-training",
       "filename": "Gumymon.gif",
       "remotePath": "in-training/Gumymon.gif"
     },
     "kapurimon": {
-      "path": "/sprites/digimon/in-training/Kapurimon.gif",
+      "path": "./sprites/digimon/in-training/Kapurimon.gif",
       "stage": "in-training",
       "filename": "Kapurimon.gif",
       "remotePath": "in-training/Kapurimon.gif"
     },
     "koromon": {
-      "path": "/sprites/digimon/in-training/Koromon.gif",
+      "path": "./sprites/digimon/in-training/Koromon.gif",
       "stage": "in-training",
       "filename": "Koromon.gif",
       "remotePath": "in-training/Koromon.gif"
     },
     "kuramon": {
-      "path": "/sprites/digimon/in-training/Kuramon.gif",
+      "path": "./sprites/digimon/in-training/Kuramon.gif",
       "stage": "in-training",
       "filename": "Kuramon.gif",
       "remotePath": "in-training/Kuramon.gif"
     },
     "minomon": {
-      "path": "/sprites/digimon/in-training/Minomon.gif",
+      "path": "./sprites/digimon/in-training/Minomon.gif",
       "stage": "in-training",
       "filename": "Minomon.gif",
       "remotePath": "in-training/Minomon.gif"
     },
     "moonmon": {
-      "path": "/sprites/digimon/in-training/Moonmon.gif",
+      "path": "./sprites/digimon/in-training/Moonmon.gif",
       "stage": "in-training",
       "filename": "Moonmon.gif",
       "remotePath": "in-training/Moonmon.gif"
     },
     "pagumon": {
-      "path": "/sprites/digimon/in-training/Pagumon.gif",
+      "path": "./sprites/digimon/in-training/Pagumon.gif",
       "stage": "in-training",
       "filename": "Pagumon.gif",
       "remotePath": "in-training/Pagumon.gif"
     },
     "poyomon": {
-      "path": "/sprites/digimon/in-training/Poyomon.gif",
+      "path": "./sprites/digimon/in-training/Poyomon.gif",
       "stage": "in-training",
       "filename": "Poyomon.gif",
       "remotePath": "in-training/Poyomon.gif"
     },
     "puttimon": {
-      "path": "/sprites/digimon/in-training/Puttimon.gif",
+      "path": "./sprites/digimon/in-training/Puttimon.gif",
       "stage": "in-training",
       "filename": "Puttimon.gif",
       "remotePath": "in-training/Puttimon.gif"
     },
     "sunmon": {
-      "path": "/sprites/digimon/in-training/Sunmon.gif",
+      "path": "./sprites/digimon/in-training/Sunmon.gif",
       "stage": "in-training",
       "filename": "Sunmon.gif",
       "remotePath": "in-training/Sunmon.gif"
     },
     "tanemon": {
-      "path": "/sprites/digimon/in-training/Tanemon.gif",
+      "path": "./sprites/digimon/in-training/Tanemon.gif",
       "stage": "in-training",
       "filename": "Tanemon.gif",
       "remotePath": "in-training/Tanemon.gif"
     },
     "tokomon": {
-      "path": "/sprites/digimon/in-training/Tokomon.gif",
+      "path": "./sprites/digimon/in-training/Tokomon.gif",
       "stage": "in-training",
       "filename": "Tokomon.gif",
       "remotePath": "in-training/Tokomon.gif"
     },
     "tsumemon": {
-      "path": "/sprites/digimon/in-training/Tsumemon.gif",
+      "path": "./sprites/digimon/in-training/Tsumemon.gif",
       "stage": "in-training",
       "filename": "Tsumemon.gif",
       "remotePath": "in-training/Tsumemon.gif"
     },
     "tsunomon": {
-      "path": "/sprites/digimon/in-training/Tsunomon.gif",
+      "path": "./sprites/digimon/in-training/Tsunomon.gif",
       "stage": "in-training",
       "filename": "Tsunomon.gif",
       "remotePath": "in-training/Tsunomon.gif"
     },
     "wanyamon": {
-      "path": "/sprites/digimon/in-training/Wanyamon.gif",
+      "path": "./sprites/digimon/in-training/Wanyamon.gif",
       "stage": "in-training",
       "filename": "Wanyamon.gif",
       "remotePath": "in-training/Wanyamon.gif"
     },
     "agumon": {
-      "path": "/sprites/digimon/rookie/Agumon.gif",
+      "path": "./sprites/digimon/rookie/Agumon.gif",
       "stage": "rookie",
       "filename": "Agumon.gif",
       "remotePath": "rookie/Agumon.gif"
     },
     "alraumon": {
-      "path": "/sprites/digimon/rookie/Alraumon.gif",
+      "path": "./sprites/digimon/rookie/Alraumon.gif",
       "stage": "rookie",
       "filename": "Alraumon.gif",
       "remotePath": "rookie/Alraumon.gif"
     },
     "armademon": {
-      "path": "/sprites/digimon/rookie/Armademon.gif",
+      "path": "./sprites/digimon/rookie/Armademon.gif",
       "stage": "rookie",
       "filename": "Armademon.gif",
       "remotePath": "rookie/Armademon.gif"
     },
     "bakumon": {
-      "path": "/sprites/digimon/rookie/Bakumon.gif",
+      "path": "./sprites/digimon/rookie/Bakumon.gif",
       "stage": "rookie",
       "filename": "Bakumon.gif",
       "remotePath": "rookie/Bakumon.gif"
     },
     "bearmon": {
-      "path": "/sprites/digimon/rookie/Bearmon.gif",
+      "path": "./sprites/digimon/rookie/Bearmon.gif",
       "stage": "rookie",
       "filename": "Bearmon.gif",
       "remotePath": "rookie/Bearmon.gif"
     },
     "betamon": {
-      "path": "/sprites/digimon/rookie/Betamon.gif",
+      "path": "./sprites/digimon/rookie/Betamon.gif",
       "stage": "rookie",
       "filename": "Betamon.gif",
       "remotePath": "rookie/Betamon.gif"
     },
     "biyomon": {
-      "path": "/sprites/digimon/rookie/Biyomon.gif",
+      "path": "./sprites/digimon/rookie/Biyomon.gif",
       "stage": "rookie",
       "filename": "Biyomon.gif",
       "remotePath": "rookie/Biyomon.gif"
     },
     "blackagumon": {
-      "path": "/sprites/digimon/rookie/BlackAgumon.gif",
+      "path": "./sprites/digimon/rookie/BlackAgumon.gif",
       "stage": "rookie",
       "filename": "BlackAgumon.gif",
       "remotePath": "rookie/BlackAgumon.gif"
     },
     "candmon": {
-      "path": "/sprites/digimon/rookie/Candmon.gif",
+      "path": "./sprites/digimon/rookie/Candmon.gif",
       "stage": "rookie",
       "filename": "Candmon.gif",
       "remotePath": "rookie/Candmon.gif"
     },
     "coronamon": {
-      "path": "/sprites/digimon/rookie/Coronamon.gif",
+      "path": "./sprites/digimon/rookie/Coronamon.gif",
       "stage": "rookie",
       "filename": "Coronamon.gif",
       "remotePath": "rookie/Coronamon.gif"
     },
     "dokunemon": {
-      "path": "/sprites/digimon/rookie/Dokunemon.gif",
+      "path": "./sprites/digimon/rookie/Dokunemon.gif",
       "stage": "rookie",
       "filename": "Dokunemon.gif",
       "remotePath": "rookie/Dokunemon.gif"
     },
     "dorumon": {
-      "path": "/sprites/digimon/rookie/Dorumon.gif",
+      "path": "./sprites/digimon/rookie/Dorumon.gif",
       "stage": "rookie",
       "filename": "Dorumon.gif",
       "remotePath": "rookie/Dorumon.gif"
     },
     "dotagumon": {
-      "path": "/sprites/digimon/rookie/DotAgumon.gif",
+      "path": "./sprites/digimon/rookie/DotAgumon.gif",
       "stage": "rookie",
       "filename": "DotAgumon.gif",
       "remotePath": "rookie/DotAgumon.gif"
     },
     "dotfalcomon": {
-      "path": "/sprites/digimon/rookie/DotFalcomon.gif",
+      "path": "./sprites/digimon/rookie/DotFalcomon.gif",
       "stage": "rookie",
       "filename": "DotFalcomon.gif",
       "remotePath": "rookie/DotFalcomon.gif"
     },
     "dracmon": {
-      "path": "/sprites/digimon/rookie/Dracmon.gif",
+      "path": "./sprites/digimon/rookie/Dracmon.gif",
       "stage": "rookie",
       "filename": "Dracmon.gif",
       "remotePath": "rookie/Dracmon.gif"
     },
     "falcomon": {
-      "path": "/sprites/digimon/rookie/Falcomon.gif",
+      "path": "./sprites/digimon/rookie/Falcomon.gif",
       "stage": "rookie",
       "filename": "Falcomon.gif",
       "remotePath": "rookie/Falcomon.gif"
     },
     "floramon": {
-      "path": "/sprites/digimon/rookie/Floramon.gif",
+      "path": "./sprites/digimon/rookie/Floramon.gif",
       "stage": "rookie",
       "filename": "Floramon.gif",
       "remotePath": "rookie/Floramon.gif"
     },
     "gabumon": {
-      "path": "/sprites/digimon/rookie/Gabumon.gif",
+      "path": "./sprites/digimon/rookie/Gabumon.gif",
       "stage": "rookie",
       "filename": "Gabumon.gif",
       "remotePath": "rookie/Gabumon.gif"
     },
     "ganimon": {
-      "path": "/sprites/digimon/rookie/Ganimon.gif",
+      "path": "./sprites/digimon/rookie/Ganimon.gif",
       "stage": "rookie",
       "filename": "Ganimon.gif",
       "remotePath": "rookie/Ganimon.gif"
     },
     "gaomon": {
-      "path": "/sprites/digimon/rookie/Gaomon.gif",
+      "path": "./sprites/digimon/rookie/Gaomon.gif",
       "stage": "rookie",
       "filename": "Gaomon.gif",
       "remotePath": "rookie/Gaomon.gif"
     },
     "gizamon": {
-      "path": "/sprites/digimon/rookie/Gizamon.gif",
+      "path": "./sprites/digimon/rookie/Gizamon.gif",
       "stage": "rookie",
       "filename": "Gizamon.gif",
       "remotePath": "rookie/Gizamon.gif"
     },
     "goblimon": {
-      "path": "/sprites/digimon/rookie/Goblimon.gif",
+      "path": "./sprites/digimon/rookie/Goblimon.gif",
       "stage": "rookie",
       "filename": "Goblimon.gif",
       "remotePath": "rookie/Goblimon.gif"
     },
     "gomamon": {
-      "path": "/sprites/digimon/rookie/Gomamon.gif",
+      "path": "./sprites/digimon/rookie/Gomamon.gif",
       "stage": "rookie",
       "filename": "Gomamon.gif",
       "remotePath": "rookie/Gomamon.gif"
     },
     "gotsumon": {
-      "path": "/sprites/digimon/rookie/Gotsumon.gif",
+      "path": "./sprites/digimon/rookie/Gotsumon.gif",
       "stage": "rookie",
       "filename": "Gotsumon.gif",
       "remotePath": "rookie/Gotsumon.gif"
     },
     "guilmon": {
-      "path": "/sprites/digimon/rookie/Guilmon.gif",
+      "path": "./sprites/digimon/rookie/Guilmon.gif",
       "stage": "rookie",
       "filename": "Guilmon.gif",
       "remotePath": "rookie/Guilmon.gif"
     },
     "hagurumon": {
-      "path": "/sprites/digimon/rookie/Hagurumon.gif",
+      "path": "./sprites/digimon/rookie/Hagurumon.gif",
       "stage": "rookie",
       "filename": "Hagurumon.gif",
       "remotePath": "rookie/Hagurumon.gif"
     },
     "hawkmon": {
-      "path": "/sprites/digimon/rookie/Hawkmon.gif",
+      "path": "./sprites/digimon/rookie/Hawkmon.gif",
       "stage": "rookie",
       "filename": "Hawkmon.gif",
       "remotePath": "rookie/Hawkmon.gif"
     },
     "impmon": {
-      "path": "/sprites/digimon/rookie/Impmon.gif",
+      "path": "./sprites/digimon/rookie/Impmon.gif",
       "stage": "rookie",
       "filename": "Impmon.gif",
       "remotePath": "rookie/Impmon.gif"
     },
     "kamemon": {
-      "path": "/sprites/digimon/rookie/Kamemon.gif",
+      "path": "./sprites/digimon/rookie/Kamemon.gif",
       "stage": "rookie",
       "filename": "Kamemon.gif",
       "remotePath": "rookie/Kamemon.gif"
     },
     "keramon": {
-      "path": "/sprites/digimon/rookie/Keramon.gif",
+      "path": "./sprites/digimon/rookie/Keramon.gif",
       "stage": "rookie",
       "filename": "Keramon.gif",
       "remotePath": "rookie/Keramon.gif"
     },
     "kokuwamon": {
-      "path": "/sprites/digimon/rookie/Kokuwamon.gif",
+      "path": "./sprites/digimon/rookie/Kokuwamon.gif",
       "stage": "rookie",
       "filename": "Kokuwamon.gif",
       "remotePath": "rookie/Kokuwamon.gif"
     },
     "kotemon": {
-      "path": "/sprites/digimon/rookie/Kotemon.gif",
+      "path": "./sprites/digimon/rookie/Kotemon.gif",
       "stage": "rookie",
       "filename": "Kotemon.gif",
       "remotePath": "rookie/Kotemon.gif"
     },
     "kudamon": {
-      "path": "/sprites/digimon/rookie/Kudamon.gif",
+      "path": "./sprites/digimon/rookie/Kudamon.gif",
       "stage": "rookie",
       "filename": "Kudamon.gif",
       "remotePath": "rookie/Kudamon.gif"
     },
     "kunemon": {
-      "path": "/sprites/digimon/rookie/Kunemon.gif",
+      "path": "./sprites/digimon/rookie/Kunemon.gif",
       "stage": "rookie",
       "filename": "Kunemon.gif",
       "remotePath": "rookie/Kunemon.gif"
     },
     "lopmon": {
-      "path": "/sprites/digimon/rookie/Lopmon.gif",
+      "path": "./sprites/digimon/rookie/Lopmon.gif",
       "stage": "rookie",
       "filename": "Lopmon.gif",
       "remotePath": "rookie/Lopmon.gif"
     },
     "lunamon": {
-      "path": "/sprites/digimon/rookie/Lunamon.gif",
+      "path": "./sprites/digimon/rookie/Lunamon.gif",
       "stage": "rookie",
       "filename": "Lunamon.gif",
       "remotePath": "rookie/Lunamon.gif"
     },
     "monodramon": {
-      "path": "/sprites/digimon/rookie/Monodramon.gif",
+      "path": "./sprites/digimon/rookie/Monodramon.gif",
       "stage": "rookie",
       "filename": "Monodramon.gif",
       "remotePath": "rookie/Monodramon.gif"
     },
     "muchomon": {
-      "path": "/sprites/digimon/rookie/Muchomon.gif",
+      "path": "./sprites/digimon/rookie/Muchomon.gif",
       "stage": "rookie",
       "filename": "Muchomon.gif",
       "remotePath": "rookie/Muchomon.gif"
     },
     "mushmon": {
-      "path": "/sprites/digimon/rookie/Mushmon.gif",
+      "path": "./sprites/digimon/rookie/Mushmon.gif",
       "stage": "rookie",
       "filename": "Mushmon.gif",
       "remotePath": "rookie/Mushmon.gif"
     },
     "otamamon": {
-      "path": "/sprites/digimon/rookie/Otamamon.gif",
+      "path": "./sprites/digimon/rookie/Otamamon.gif",
       "stage": "rookie",
       "filename": "Otamamon.gif",
       "remotePath": "rookie/Otamamon.gif"
     },
     "palmon": {
-      "path": "/sprites/digimon/rookie/Palmon.gif",
+      "path": "./sprites/digimon/rookie/Palmon.gif",
       "stage": "rookie",
       "filename": "Palmon.gif",
       "remotePath": "rookie/Palmon.gif"
     },
     "patamon": {
-      "path": "/sprites/digimon/rookie/Patamon.gif",
+      "path": "./sprites/digimon/rookie/Patamon.gif",
       "stage": "rookie",
       "filename": "Patamon.gif",
       "remotePath": "rookie/Patamon.gif"
     },
     "pawnchessmonblack": {
-      "path": "/sprites/digimon/rookie/PawnChessmonBlack.gif",
+      "path": "./sprites/digimon/rookie/PawnChessmonBlack.gif",
       "stage": "rookie",
       "filename": "PawnChessmonBlack.gif",
       "remotePath": "rookie/PawnChessmonBlack.gif"
     },
     "pawnchessmonwhite": {
-      "path": "/sprites/digimon/rookie/PawnChessmonWhite.gif",
+      "path": "./sprites/digimon/rookie/PawnChessmonWhite.gif",
       "stage": "rookie",
       "filename": "PawnChessmonWhite.gif",
       "remotePath": "rookie/PawnChessmonWhite.gif"
     },
     "penmon": {
-      "path": "/sprites/digimon/rookie/Penmon.gif",
+      "path": "./sprites/digimon/rookie/Penmon.gif",
       "stage": "rookie",
       "filename": "Penmon.gif",
       "remotePath": "rookie/Penmon.gif"
     },
     "picodevimon": {
-      "path": "/sprites/digimon/rookie/PicoDevimon.gif",
+      "path": "./sprites/digimon/rookie/PicoDevimon.gif",
       "stage": "rookie",
       "filename": "PicoDevimon.gif",
       "remotePath": "rookie/PicoDevimon.gif"
     },
     "plotmon": {
-      "path": "/sprites/digimon/rookie/Plotmon.gif",
+      "path": "./sprites/digimon/rookie/Plotmon.gif",
       "stage": "rookie",
       "filename": "Plotmon.gif",
       "remotePath": "rookie/Plotmon.gif"
     },
     "raramon": {
-      "path": "/sprites/digimon/rookie/Raramon.gif",
+      "path": "./sprites/digimon/rookie/Raramon.gif",
       "stage": "rookie",
       "filename": "Raramon.gif",
       "remotePath": "rookie/Raramon.gif"
     },
     "renamon": {
-      "path": "/sprites/digimon/rookie/Renamon.gif",
+      "path": "./sprites/digimon/rookie/Renamon.gif",
       "stage": "rookie",
       "filename": "Renamon.gif",
       "remotePath": "rookie/Renamon.gif"
     },
     "shakomon": {
-      "path": "/sprites/digimon/rookie/Shakomon.gif",
+      "path": "./sprites/digimon/rookie/Shakomon.gif",
       "stage": "rookie",
       "filename": "Shakomon.gif",
       "remotePath": "rookie/Shakomon.gif"
     },
     "shamamon": {
-      "path": "/sprites/digimon/rookie/Shamamon.gif",
+      "path": "./sprites/digimon/rookie/Shamamon.gif",
       "stage": "rookie",
       "filename": "Shamamon.gif",
       "remotePath": "rookie/Shamamon.gif"
     },
     "snowgoblimon": {
-      "path": "/sprites/digimon/rookie/SnowGoblimon.gif",
+      "path": "./sprites/digimon/rookie/SnowGoblimon.gif",
       "stage": "rookie",
       "filename": "SnowGoblimon.gif",
       "remotePath": "rookie/SnowGoblimon.gif"
     },
     "solarmon": {
-      "path": "/sprites/digimon/rookie/Solarmon.gif",
+      "path": "./sprites/digimon/rookie/Solarmon.gif",
       "stage": "rookie",
       "filename": "Solarmon.gif",
       "remotePath": "rookie/Solarmon.gif"
     },
     "tentomon": {
-      "path": "/sprites/digimon/rookie/Tentomon.gif",
+      "path": "./sprites/digimon/rookie/Tentomon.gif",
       "stage": "rookie",
       "filename": "Tentomon.gif",
       "remotePath": "rookie/Tentomon.gif"
     },
     "terriermon": {
-      "path": "/sprites/digimon/rookie/Terriermon.gif",
+      "path": "./sprites/digimon/rookie/Terriermon.gif",
       "stage": "rookie",
       "filename": "Terriermon.gif",
       "remotePath": "rookie/Terriermon.gif"
     },
     "toyagumon": {
-      "path": "/sprites/digimon/rookie/ToyAgumon.gif",
+      "path": "./sprites/digimon/rookie/ToyAgumon.gif",
       "stage": "rookie",
       "filename": "ToyAgumon.gif",
       "remotePath": "rookie/ToyAgumon.gif"
     },
     "toyagumonblack": {
-      "path": "/sprites/digimon/rookie/ToyAgumonBlack.gif",
+      "path": "./sprites/digimon/rookie/ToyAgumonBlack.gif",
       "stage": "rookie",
       "filename": "ToyAgumonBlack.gif",
       "remotePath": "rookie/ToyAgumonBlack.gif"
     },
     "tsukaimon": {
-      "path": "/sprites/digimon/rookie/Tsukaimon.gif",
+      "path": "./sprites/digimon/rookie/Tsukaimon.gif",
       "stage": "rookie",
       "filename": "Tsukaimon.gif",
       "remotePath": "rookie/Tsukaimon.gif"
     },
     "vmon": {
-      "path": "/sprites/digimon/rookie/V-mon.gif",
+      "path": "./sprites/digimon/rookie/V-mon.gif",
       "stage": "rookie",
       "filename": "V-mon.gif",
       "remotePath": "rookie/V-mon.gif"
     },
     "wormmon": {
-      "path": "/sprites/digimon/rookie/Wormmon.gif",
+      "path": "./sprites/digimon/rookie/Wormmon.gif",
       "stage": "rookie",
       "filename": "Wormmon.gif",
       "remotePath": "rookie/Wormmon.gif"
     },
     "yukiagumon": {
-      "path": "/sprites/digimon/rookie/YukiAgumon.gif",
+      "path": "./sprites/digimon/rookie/YukiAgumon.gif",
       "stage": "rookie",
       "filename": "YukiAgumon.gif",
       "remotePath": "rookie/YukiAgumon.gif"
     },
     "airdramon": {
-      "path": "/sprites/digimon/champion/Airdramon.gif",
+      "path": "./sprites/digimon/champion/Airdramon.gif",
       "stage": "champion",
       "filename": "Airdramon.gif",
       "remotePath": "champion/Airdramon.gif"
     },
     "akatorimon": {
-      "path": "/sprites/digimon/champion/Akatorimon.gif",
+      "path": "./sprites/digimon/champion/Akatorimon.gif",
       "stage": "champion",
       "filename": "Akatorimon.gif",
       "remotePath": "champion/Akatorimon.gif"
     },
     "angemon": {
-      "path": "/sprites/digimon/champion/Angemon.gif",
+      "path": "./sprites/digimon/champion/Angemon.gif",
       "stage": "champion",
       "filename": "Angemon.gif",
       "remotePath": "champion/Angemon.gif"
     },
     "ankylomon": {
-      "path": "/sprites/digimon/champion/Ankylomon.gif",
+      "path": "./sprites/digimon/champion/Ankylomon.gif",
       "stage": "champion",
       "filename": "Ankylomon.gif",
       "remotePath": "champion/Ankylomon.gif"
     },
     "apemon": {
-      "path": "/sprites/digimon/champion/Apemon.gif",
+      "path": "./sprites/digimon/champion/Apemon.gif",
       "stage": "champion",
       "filename": "Apemon.gif",
       "remotePath": "champion/Apemon.gif"
     },
     "aquilamon": {
-      "path": "/sprites/digimon/champion/Aquilamon.gif",
+      "path": "./sprites/digimon/champion/Aquilamon.gif",
       "stage": "champion",
       "filename": "Aquilamon.gif",
       "remotePath": "champion/Aquilamon.gif"
     },
     "bakemon": {
-      "path": "/sprites/digimon/champion/Bakemon.gif",
+      "path": "./sprites/digimon/champion/Bakemon.gif",
       "stage": "champion",
       "filename": "Bakemon.gif",
       "remotePath": "champion/Bakemon.gif"
     },
     "birdramon": {
-      "path": "/sprites/digimon/champion/Birdramon.gif",
+      "path": "./sprites/digimon/champion/Birdramon.gif",
       "stage": "champion",
       "filename": "Birdramon.gif",
       "remotePath": "champion/Birdramon.gif"
     },
     "bombernanimon": {
-      "path": "/sprites/digimon/champion/BomberNanimon.gif",
+      "path": "./sprites/digimon/champion/BomberNanimon.gif",
       "stage": "champion",
       "filename": "BomberNanimon.gif",
       "remotePath": "champion/BomberNanimon.gif"
     },
     "centarumon": {
-      "path": "/sprites/digimon/champion/Centarumon.gif",
+      "path": "./sprites/digimon/champion/Centarumon.gif",
       "stage": "champion",
       "filename": "Centarumon.gif",
       "remotePath": "champion/Centarumon.gif"
     },
     "chrysalimon": {
-      "path": "/sprites/digimon/champion/Chrysalimon.gif",
+      "path": "./sprites/digimon/champion/Chrysalimon.gif",
       "stage": "champion",
       "filename": "Chrysalimon.gif",
       "remotePath": "champion/Chrysalimon.gif"
     },
     "clockmon": {
-      "path": "/sprites/digimon/champion/Clockmon.gif",
+      "path": "./sprites/digimon/champion/Clockmon.gif",
       "stage": "champion",
       "filename": "Clockmon.gif",
       "remotePath": "champion/Clockmon.gif"
     },
     "coelamon": {
-      "path": "/sprites/digimon/champion/Coelamon.gif",
+      "path": "./sprites/digimon/champion/Coelamon.gif",
       "stage": "champion",
       "filename": "Coelamon.gif",
       "remotePath": "champion/Coelamon.gif"
     },
     "darklizardmon": {
-      "path": "/sprites/digimon/champion/DarkLizardmon.gif",
+      "path": "./sprites/digimon/champion/DarkLizardmon.gif",
       "stage": "champion",
       "filename": "DarkLizardmon.gif",
       "remotePath": "champion/DarkLizardmon.gif"
     },
     "darktyrannomon": {
-      "path": "/sprites/digimon/champion/DarkTyrannomon.gif",
+      "path": "./sprites/digimon/champion/DarkTyrannomon.gif",
       "stage": "champion",
       "filename": "DarkTyrannomon.gif",
       "remotePath": "champion/DarkTyrannomon.gif"
     },
     "deputymon": {
-      "path": "/sprites/digimon/champion/Deputymon.gif",
+      "path": "./sprites/digimon/champion/Deputymon.gif",
       "stage": "champion",
       "filename": "Deputymon.gif",
       "remotePath": "champion/Deputymon.gif"
     },
     "devidramon": {
-      "path": "/sprites/digimon/champion/Devidramon.gif",
+      "path": "./sprites/digimon/champion/Devidramon.gif",
       "stage": "champion",
       "filename": "Devidramon.gif",
       "remotePath": "champion/Devidramon.gif"
     },
     "devimon": {
-      "path": "/sprites/digimon/champion/Devimon.gif",
+      "path": "./sprites/digimon/champion/Devimon.gif",
       "stage": "champion",
       "filename": "Devimon.gif",
       "remotePath": "champion/Devimon.gif"
     },
     "diatrymon": {
-      "path": "/sprites/digimon/champion/Diatrymon.gif",
+      "path": "./sprites/digimon/champion/Diatrymon.gif",
       "stage": "champion",
       "filename": "Diatrymon.gif",
       "remotePath": "champion/Diatrymon.gif"
     },
     "dinohumon": {
-      "path": "/sprites/digimon/champion/Dinohumon.gif",
+      "path": "./sprites/digimon/champion/Dinohumon.gif",
       "stage": "champion",
       "filename": "Dinohumon.gif",
       "remotePath": "champion/Dinohumon.gif"
     },
     "dokugumon": {
-      "path": "/sprites/digimon/champion/Dokugumon.gif",
+      "path": "./sprites/digimon/champion/Dokugumon.gif",
       "stage": "champion",
       "filename": "Dokugumon.gif",
       "remotePath": "champion/Dokugumon.gif"
     },
     "dolphmon": {
-      "path": "/sprites/digimon/champion/Dolphmon.gif",
+      "path": "./sprites/digimon/champion/Dolphmon.gif",
       "stage": "champion",
       "filename": "Dolphmon.gif",
       "remotePath": "champion/Dolphmon.gif"
     },
     "dorugamon": {
-      "path": "/sprites/digimon/champion/Dorugamon.gif",
+      "path": "./sprites/digimon/champion/Dorugamon.gif",
       "stage": "champion",
       "filename": "Dorugamon.gif",
       "remotePath": "champion/Dorugamon.gif"
     },
     "drimogemon": {
-      "path": "/sprites/digimon/champion/Drimogemon.gif",
+      "path": "./sprites/digimon/champion/Drimogemon.gif",
       "stage": "champion",
       "filename": "Drimogemon.gif",
       "remotePath": "champion/Drimogemon.gif"
     },
     "ebidramon": {
-      "path": "/sprites/digimon/champion/Ebidramon.gif",
+      "path": "./sprites/digimon/champion/Ebidramon.gif",
       "stage": "champion",
       "filename": "Ebidramon.gif",
       "remotePath": "champion/Ebidramon.gif"
     },
     "evilmon": {
-      "path": "/sprites/digimon/champion/Evilmon.gif",
+      "path": "./sprites/digimon/champion/Evilmon.gif",
       "stage": "champion",
       "filename": "Evilmon.gif",
       "remotePath": "champion/Evilmon.gif"
     },
     "firamon": {
-      "path": "/sprites/digimon/champion/Firamon.gif",
+      "path": "./sprites/digimon/champion/Firamon.gif",
       "stage": "champion",
       "filename": "Firamon.gif",
       "remotePath": "champion/Firamon.gif"
     },
     "flarelizardmon": {
-      "path": "/sprites/digimon/champion/FlareLizardmon.gif",
+      "path": "./sprites/digimon/champion/FlareLizardmon.gif",
       "stage": "champion",
       "filename": "FlareLizardmon.gif",
       "remotePath": "champion/FlareLizardmon.gif"
     },
     "flymon": {
-      "path": "/sprites/digimon/champion/Flymon.gif",
+      "path": "./sprites/digimon/champion/Flymon.gif",
       "stage": "champion",
       "filename": "Flymon.gif",
       "remotePath": "champion/Flymon.gif"
     },
     "frigimon": {
-      "path": "/sprites/digimon/champion/Frigimon.gif",
+      "path": "./sprites/digimon/champion/Frigimon.gif",
       "stage": "champion",
       "filename": "Frigimon.gif",
       "remotePath": "champion/Frigimon.gif"
     },
     "fugamon": {
-      "path": "/sprites/digimon/champion/Fugamon.gif",
+      "path": "./sprites/digimon/champion/Fugamon.gif",
       "stage": "champion",
       "filename": "Fugamon.gif",
       "remotePath": "champion/Fugamon.gif"
     },
     "galgomon": {
-      "path": "/sprites/digimon/champion/Galgomon.gif",
+      "path": "./sprites/digimon/champion/Galgomon.gif",
       "stage": "champion",
       "filename": "Galgomon.gif",
       "remotePath": "champion/Galgomon.gif"
     },
     "gaogamon": {
-      "path": "/sprites/digimon/champion/Gaogamon.gif",
+      "path": "./sprites/digimon/champion/Gaogamon.gif",
       "stage": "champion",
       "filename": "Gaogamon.gif",
       "remotePath": "champion/Gaogamon.gif"
     },
     "garurumon": {
-      "path": "/sprites/digimon/champion/Garurumon.gif",
+      "path": "./sprites/digimon/champion/Garurumon.gif",
       "stage": "champion",
       "filename": "Garurumon.gif",
       "remotePath": "champion/Garurumon.gif"
     },
     "gekomon": {
-      "path": "/sprites/digimon/champion/Gekomon.gif",
+      "path": "./sprites/digimon/champion/Gekomon.gif",
       "stage": "champion",
       "filename": "Gekomon.gif",
       "remotePath": "champion/Gekomon.gif"
     },
     "geogreymon": {
-      "path": "/sprites/digimon/champion/GeoGreymon.gif",
+      "path": "./sprites/digimon/champion/GeoGreymon.gif",
       "stage": "champion",
       "filename": "GeoGreymon.gif",
       "remotePath": "champion/GeoGreymon.gif"
     },
     "geremon": {
-      "path": "/sprites/digimon/champion/Geremon.gif",
+      "path": "./sprites/digimon/champion/Geremon.gif",
       "stage": "champion",
       "filename": "Geremon.gif",
       "remotePath": "champion/Geremon.gif"
     },
     "gesomon": {
-      "path": "/sprites/digimon/champion/Gesomon.gif",
+      "path": "./sprites/digimon/champion/Gesomon.gif",
       "stage": "champion",
       "filename": "Gesomon.gif",
       "remotePath": "champion/Gesomon.gif"
     },
     "golemon": {
-      "path": "/sprites/digimon/champion/Golemon.gif",
+      "path": "./sprites/digimon/champion/Golemon.gif",
       "stage": "champion",
       "filename": "Golemon.gif",
       "remotePath": "champion/Golemon.gif"
     },
     "greymon": {
-      "path": "/sprites/digimon/champion/Greymon.gif",
+      "path": "./sprites/digimon/champion/Greymon.gif",
       "stage": "champion",
       "filename": "Greymon.gif",
       "remotePath": "champion/Greymon.gif"
     },
     "grizzmon": {
-      "path": "/sprites/digimon/champion/Grizzmon.gif",
+      "path": "./sprites/digimon/champion/Grizzmon.gif",
       "stage": "champion",
       "filename": "Grizzmon.gif",
       "remotePath": "champion/Grizzmon.gif"
     },
     "growlmon": {
-      "path": "/sprites/digimon/champion/Growlmon.gif",
+      "path": "./sprites/digimon/champion/Growlmon.gif",
       "stage": "champion",
       "filename": "Growlmon.gif",
       "remotePath": "champion/Growlmon.gif"
     },
     "guadromon": {
-      "path": "/sprites/digimon/champion/Guadromon.gif",
+      "path": "./sprites/digimon/champion/Guadromon.gif",
       "stage": "champion",
       "filename": "Guadromon.gif",
       "remotePath": "champion/Guadromon.gif"
     },
     "gwappamon": {
-      "path": "/sprites/digimon/champion/Gwappamon.gif",
+      "path": "./sprites/digimon/champion/Gwappamon.gif",
       "stage": "champion",
       "filename": "Gwappamon.gif",
       "remotePath": "champion/Gwappamon.gif"
     },
     "hookmon": {
-      "path": "/sprites/digimon/champion/Hookmon.gif",
+      "path": "./sprites/digimon/champion/Hookmon.gif",
       "stage": "champion",
       "filename": "Hookmon.gif",
       "remotePath": "champion/Hookmon.gif"
     },
     "hyogamon": {
-      "path": "/sprites/digimon/champion/Hyogamon.gif",
+      "path": "./sprites/digimon/champion/Hyogamon.gif",
       "stage": "champion",
       "filename": "Hyogamon.gif",
       "remotePath": "champion/Hyogamon.gif"
     },
     "icedevimon": {
-      "path": "/sprites/digimon/champion/IceDevimon.gif",
+      "path": "./sprites/digimon/champion/IceDevimon.gif",
       "stage": "champion",
       "filename": "IceDevimon.gif",
       "remotePath": "champion/IceDevimon.gif"
     },
     "icemon": {
-      "path": "/sprites/digimon/champion/Icemon.gif",
+      "path": "./sprites/digimon/champion/Icemon.gif",
       "stage": "champion",
       "filename": "Icemon.gif",
       "remotePath": "champion/Icemon.gif"
     },
     "igamon": {
-      "path": "/sprites/digimon/champion/Igamon.gif",
+      "path": "./sprites/digimon/champion/Igamon.gif",
       "stage": "champion",
       "filename": "Igamon.gif",
       "remotePath": "champion/Igamon.gif"
     },
     "ikkakumon": {
-      "path": "/sprites/digimon/champion/Ikkakumon.gif",
+      "path": "./sprites/digimon/champion/Ikkakumon.gif",
       "stage": "champion",
       "filename": "Ikkakumon.gif",
       "remotePath": "champion/Ikkakumon.gif"
     },
     "jmojyamon": {
-      "path": "/sprites/digimon/champion/J-Mojyamon.gif",
+      "path": "./sprites/digimon/champion/J-Mojyamon.gif",
       "stage": "champion",
       "filename": "J-Mojyamon.gif",
       "remotePath": "champion/J-Mojyamon.gif"
     },
     "kabuterimon": {
-      "path": "/sprites/digimon/champion/Kabuterimon.gif",
+      "path": "./sprites/digimon/champion/Kabuterimon.gif",
       "stage": "champion",
       "filename": "Kabuterimon.gif",
       "remotePath": "champion/Kabuterimon.gif"
     },
     "karatsukinumemon": {
-      "path": "/sprites/digimon/champion/KaratsukiNumemon.gif",
+      "path": "./sprites/digimon/champion/KaratsukiNumemon.gif",
       "stage": "champion",
       "filename": "KaratsukiNumemon.gif",
       "remotePath": "champion/KaratsukiNumemon.gif"
     },
     "kiwimon": {
-      "path": "/sprites/digimon/champion/Kiwimon.gif",
+      "path": "./sprites/digimon/champion/Kiwimon.gif",
       "stage": "champion",
       "filename": "Kiwimon.gif",
       "remotePath": "champion/Kiwimon.gif"
     },
     "knightchessmonblack": {
-      "path": "/sprites/digimon/champion/KnightChessmonBlack.gif",
+      "path": "./sprites/digimon/champion/KnightChessmonBlack.gif",
       "stage": "champion",
       "filename": "KnightChessmonBlack.gif",
       "remotePath": "champion/KnightChessmonBlack.gif"
     },
     "knightchessmonwhite": {
-      "path": "/sprites/digimon/champion/KnightChessmonWhite.gif",
+      "path": "./sprites/digimon/champion/KnightChessmonWhite.gif",
       "stage": "champion",
       "filename": "KnightChessmonWhite.gif",
       "remotePath": "champion/KnightChessmonWhite.gif"
     },
     "kokatorimon": {
-      "path": "/sprites/digimon/champion/Kokatorimon.gif",
+      "path": "./sprites/digimon/champion/Kokatorimon.gif",
       "stage": "champion",
       "filename": "Kokatorimon.gif",
       "remotePath": "champion/Kokatorimon.gif"
     },
     "kougamon": {
-      "path": "/sprites/digimon/champion/Kougamon.gif",
+      "path": "./sprites/digimon/champion/Kougamon.gif",
       "stage": "champion",
       "filename": "Kougamon.gif",
       "remotePath": "champion/Kougamon.gif"
     },
     "kuwagamon": {
-      "path": "/sprites/digimon/champion/Kuwagamon.gif",
+      "path": "./sprites/digimon/champion/Kuwagamon.gif",
       "stage": "champion",
       "filename": "Kuwagamon.gif",
       "remotePath": "champion/Kuwagamon.gif"
     },
     "kyubimon": {
-      "path": "/sprites/digimon/champion/Kyubimon.gif",
+      "path": "./sprites/digimon/champion/Kyubimon.gif",
       "stage": "champion",
       "filename": "Kyubimon.gif",
       "remotePath": "champion/Kyubimon.gif"
     },
     "lekismon": {
-      "path": "/sprites/digimon/champion/Lekismon.gif",
+      "path": "./sprites/digimon/champion/Lekismon.gif",
       "stage": "champion",
       "filename": "Lekismon.gif",
       "remotePath": "champion/Lekismon.gif"
     },
     "leomon": {
-      "path": "/sprites/digimon/champion/Leomon.gif",
+      "path": "./sprites/digimon/champion/Leomon.gif",
       "stage": "champion",
       "filename": "Leomon.gif",
       "remotePath": "champion/Leomon.gif"
     },
     "leppamon": {
-      "path": "/sprites/digimon/champion/Leppamon.gif",
+      "path": "./sprites/digimon/champion/Leppamon.gif",
       "stage": "champion",
       "filename": "Leppamon.gif",
       "remotePath": "champion/Leppamon.gif"
     },
     "mechanorimon": {
-      "path": "/sprites/digimon/champion/Mechanorimon.gif",
+      "path": "./sprites/digimon/champion/Mechanorimon.gif",
       "stage": "champion",
       "filename": "Mechanorimon.gif",
       "remotePath": "champion/Mechanorimon.gif"
     },
     "minotarumon": {
-      "path": "/sprites/digimon/champion/Minotarumon.gif",
+      "path": "./sprites/digimon/champion/Minotarumon.gif",
       "stage": "champion",
       "filename": "Minotarumon.gif",
       "remotePath": "champion/Minotarumon.gif"
     },
     "mojyamon": {
-      "path": "/sprites/digimon/champion/Mojyamon.gif",
+      "path": "./sprites/digimon/champion/Mojyamon.gif",
       "stage": "champion",
       "filename": "Mojyamon.gif",
       "remotePath": "champion/Mojyamon.gif"
     },
     "monochromon": {
-      "path": "/sprites/digimon/champion/Monochromon.gif",
+      "path": "./sprites/digimon/champion/Monochromon.gif",
       "stage": "champion",
       "filename": "Monochromon.gif",
       "remotePath": "champion/Monochromon.gif"
     },
     "morishellmon": {
-      "path": "/sprites/digimon/champion/MoriShellmon.gif",
+      "path": "./sprites/digimon/champion/MoriShellmon.gif",
       "stage": "champion",
       "filename": "MoriShellmon.gif",
       "remotePath": "champion/MoriShellmon.gif"
     },
     "mudfrigimon": {
-      "path": "/sprites/digimon/champion/MudFrigimon.gif",
+      "path": "./sprites/digimon/champion/MudFrigimon.gif",
       "stage": "champion",
       "filename": "MudFrigimon.gif",
       "remotePath": "champion/MudFrigimon.gif"
     },
     "musyamon": {
-      "path": "/sprites/digimon/champion/Musyamon.gif",
+      "path": "./sprites/digimon/champion/Musyamon.gif",
       "stage": "champion",
       "filename": "Musyamon.gif",
       "remotePath": "champion/Musyamon.gif"
     },
     "nanimon": {
-      "path": "/sprites/digimon/champion/Nanimon.gif",
+      "path": "./sprites/digimon/champion/Nanimon.gif",
       "stage": "champion",
       "filename": "Nanimon.gif",
       "remotePath": "champion/Nanimon.gif"
     },
     "nisedrimogemon": {
-      "path": "/sprites/digimon/champion/NiseDrimogemon.gif",
+      "path": "./sprites/digimon/champion/NiseDrimogemon.gif",
       "stage": "champion",
       "filename": "NiseDrimogemon.gif",
       "remotePath": "champion/NiseDrimogemon.gif"
     },
     "numemon": {
-      "path": "/sprites/digimon/champion/Numemon.gif",
+      "path": "./sprites/digimon/champion/Numemon.gif",
       "stage": "champion",
       "filename": "Numemon.gif",
       "remotePath": "champion/Numemon.gif"
     },
     "octomon": {
-      "path": "/sprites/digimon/champion/Octomon.gif",
+      "path": "./sprites/digimon/champion/Octomon.gif",
       "stage": "champion",
       "filename": "Octomon.gif",
       "remotePath": "champion/Octomon.gif"
     },
     "ogremon": {
-      "path": "/sprites/digimon/champion/Ogremon.gif",
+      "path": "./sprites/digimon/champion/Ogremon.gif",
       "stage": "champion",
       "filename": "Ogremon.gif",
       "remotePath": "champion/Ogremon.gif"
     },
     "omekamon": {
-      "path": "/sprites/digimon/champion/Omekamon.gif",
+      "path": "./sprites/digimon/champion/Omekamon.gif",
       "stage": "champion",
       "filename": "Omekamon.gif",
       "remotePath": "champion/Omekamon.gif"
     },
     "peckmon": {
-      "path": "/sprites/digimon/champion/Peckmon.gif",
+      "path": "./sprites/digimon/champion/Peckmon.gif",
       "stage": "champion",
       "filename": "Peckmon.gif",
       "remotePath": "champion/Peckmon.gif"
     },
     "platinumsukamon": {
-      "path": "/sprites/digimon/champion/PlatinumSukamon.gif",
+      "path": "./sprites/digimon/champion/PlatinumSukamon.gif",
       "stage": "champion",
       "filename": "PlatinumSukamon.gif",
       "remotePath": "champion/PlatinumSukamon.gif"
     },
     "raptordramon": {
-      "path": "/sprites/digimon/champion/Raptordramon.gif",
+      "path": "./sprites/digimon/champion/Raptordramon.gif",
       "stage": "champion",
       "filename": "Raptordramon.gif",
       "remotePath": "champion/Raptordramon.gif"
     },
     "raremon": {
-      "path": "/sprites/digimon/champion/Raremon.gif",
+      "path": "./sprites/digimon/champion/Raremon.gif",
       "stage": "champion",
       "filename": "Raremon.gif",
       "remotePath": "champion/Raremon.gif"
     },
     "redveggiemon": {
-      "path": "/sprites/digimon/champion/RedVeggiemon.gif",
+      "path": "./sprites/digimon/champion/RedVeggiemon.gif",
       "stage": "champion",
       "filename": "RedVeggiemon.gif",
       "remotePath": "champion/RedVeggiemon.gif"
     },
     "roachmon": {
-      "path": "/sprites/digimon/champion/Roachmon.gif",
+      "path": "./sprites/digimon/champion/Roachmon.gif",
       "stage": "champion",
       "filename": "Roachmon.gif",
       "remotePath": "champion/Roachmon.gif"
     },
     "saberdramon": {
-      "path": "/sprites/digimon/champion/Saberdramon.gif",
+      "path": "./sprites/digimon/champion/Saberdramon.gif",
       "stage": "champion",
       "filename": "Saberdramon.gif",
       "remotePath": "champion/Saberdramon.gif"
     },
     "sandyanmamon": {
-      "path": "/sprites/digimon/champion/SandYanmamon.gif",
+      "path": "./sprites/digimon/champion/SandYanmamon.gif",
       "stage": "champion",
       "filename": "SandYanmamon.gif",
       "remotePath": "champion/SandYanmamon.gif"
     },
     "sangloupmon": {
-      "path": "/sprites/digimon/champion/Sangloupmon.gif",
+      "path": "./sprites/digimon/champion/Sangloupmon.gif",
       "stage": "champion",
       "filename": "Sangloupmon.gif",
       "remotePath": "champion/Sangloupmon.gif"
     },
     "seadramon": {
-      "path": "/sprites/digimon/champion/Seadramon.gif",
+      "path": "./sprites/digimon/champion/Seadramon.gif",
       "stage": "champion",
       "filename": "Seadramon.gif",
       "remotePath": "champion/Seadramon.gif"
     },
     "seasarmon": {
-      "path": "/sprites/digimon/champion/Seasarmon.gif",
+      "path": "./sprites/digimon/champion/Seasarmon.gif",
       "stage": "champion",
       "filename": "Seasarmon.gif",
       "remotePath": "champion/Seasarmon.gif"
     },
     "shellmon": {
-      "path": "/sprites/digimon/champion/Shellmon.gif",
+      "path": "./sprites/digimon/champion/Shellmon.gif",
       "stage": "champion",
       "filename": "Shellmon.gif",
       "remotePath": "champion/Shellmon.gif"
     },
     "snimon": {
-      "path": "/sprites/digimon/champion/Snimon.gif",
+      "path": "./sprites/digimon/champion/Snimon.gif",
       "stage": "champion",
       "filename": "Snimon.gif",
       "remotePath": "champion/Snimon.gif"
     },
     "sorcerymon": {
-      "path": "/sprites/digimon/champion/Sorcerymon.gif",
+      "path": "./sprites/digimon/champion/Sorcerymon.gif",
       "stage": "champion",
       "filename": "Sorcerymon.gif",
       "remotePath": "champion/Sorcerymon.gif"
     },
     "starmon": {
-      "path": "/sprites/digimon/champion/Starmon.gif",
+      "path": "./sprites/digimon/champion/Starmon.gif",
       "stage": "champion",
       "filename": "Starmon.gif",
       "remotePath": "champion/Starmon.gif"
     },
     "stingmon": {
-      "path": "/sprites/digimon/champion/Stingmon.gif",
+      "path": "./sprites/digimon/champion/Stingmon.gif",
       "stage": "champion",
       "filename": "Stingmon.gif",
       "remotePath": "champion/Stingmon.gif"
     },
     "sukamon": {
-      "path": "/sprites/digimon/champion/Sukamon.gif",
+      "path": "./sprites/digimon/champion/Sukamon.gif",
       "stage": "champion",
       "filename": "Sukamon.gif",
       "remotePath": "champion/Sukamon.gif"
     },
     "sunflowmon": {
-      "path": "/sprites/digimon/champion/Sunflowmon.gif",
+      "path": "./sprites/digimon/champion/Sunflowmon.gif",
       "stage": "champion",
       "filename": "Sunflowmon.gif",
       "remotePath": "champion/Sunflowmon.gif"
     },
     "tailmon": {
-      "path": "/sprites/digimon/champion/Tailmon.gif",
+      "path": "./sprites/digimon/champion/Tailmon.gif",
       "stage": "champion",
       "filename": "Tailmon.gif",
       "remotePath": "champion/Tailmon.gif"
     },
     "tankmon": {
-      "path": "/sprites/digimon/champion/Tankmon.gif",
+      "path": "./sprites/digimon/champion/Tankmon.gif",
       "stage": "champion",
       "filename": "Tankmon.gif",
       "remotePath": "champion/Tankmon.gif"
     },
     "thundermon": {
-      "path": "/sprites/digimon/champion/Thundermon.gif",
+      "path": "./sprites/digimon/champion/Thundermon.gif",
       "stage": "champion",
       "filename": "Thundermon.gif",
       "remotePath": "champion/Thundermon.gif"
     },
     "togemon": {
-      "path": "/sprites/digimon/champion/Togemon.gif",
+      "path": "./sprites/digimon/champion/Togemon.gif",
       "stage": "champion",
       "filename": "Togemon.gif",
       "remotePath": "champion/Togemon.gif"
     },
     "tortomon": {
-      "path": "/sprites/digimon/champion/Tortomon.gif",
+      "path": "./sprites/digimon/champion/Tortomon.gif",
       "stage": "champion",
       "filename": "Tortomon.gif",
       "remotePath": "champion/Tortomon.gif"
     },
     "unimon": {
-      "path": "/sprites/digimon/champion/Unimon.gif",
+      "path": "./sprites/digimon/champion/Unimon.gif",
       "stage": "champion",
       "filename": "Unimon.gif",
       "remotePath": "champion/Unimon.gif"
     },
     "vdramon": {
-      "path": "/sprites/digimon/champion/V-Dramon.gif",
+      "path": "./sprites/digimon/champion/V-Dramon.gif",
       "stage": "champion",
       "filename": "V-Dramon.gif",
       "remotePath": "champion/V-Dramon.gif"
     },
     "veggiemon": {
-      "path": "/sprites/digimon/champion/Veggiemon.gif",
+      "path": "./sprites/digimon/champion/Veggiemon.gif",
       "stage": "champion",
       "filename": "Veggiemon.gif",
       "remotePath": "champion/Veggiemon.gif"
     },
     "weedmon": {
-      "path": "/sprites/digimon/champion/Weedmon.gif",
+      "path": "./sprites/digimon/champion/Weedmon.gif",
       "stage": "champion",
       "filename": "Weedmon.gif",
       "remotePath": "champion/Weedmon.gif"
     },
     "wendimon": {
-      "path": "/sprites/digimon/champion/Wendimon.gif",
+      "path": "./sprites/digimon/champion/Wendimon.gif",
       "stage": "champion",
       "filename": "Wendimon.gif",
       "remotePath": "champion/Wendimon.gif"
     },
     "wizarmon": {
-      "path": "/sprites/digimon/champion/Wizarmon.gif",
+      "path": "./sprites/digimon/champion/Wizarmon.gif",
       "stage": "champion",
       "filename": "Wizarmon.gif",
       "remotePath": "champion/Wizarmon.gif"
     },
     "woodmon": {
-      "path": "/sprites/digimon/champion/Woodmon.gif",
+      "path": "./sprites/digimon/champion/Woodmon.gif",
       "stage": "champion",
       "filename": "Woodmon.gif",
       "remotePath": "champion/Woodmon.gif"
     },
     "xvmon": {
-      "path": "/sprites/digimon/champion/XV-mon.gif",
+      "path": "./sprites/digimon/champion/XV-mon.gif",
       "stage": "champion",
       "filename": "XV-mon.gif",
       "remotePath": "champion/XV-mon.gif"
     },
     "yanmamon": {
-      "path": "/sprites/digimon/champion/Yanmamon.gif",
+      "path": "./sprites/digimon/champion/Yanmamon.gif",
       "stage": "champion",
       "filename": "Yanmamon.gif",
       "remotePath": "champion/Yanmamon.gif"
     },
     "tyranomon": {
-      "path": "/sprites/digimon/champion/tyranomon.gif",
+      "path": "./sprites/digimon/champion/tyranomon.gif",
       "stage": "champion",
       "filename": "tyranomon.gif",
       "remotePath": "champion/tyranomon.gif"
     },
     "aeroveedramon": {
-      "path": "/sprites/digimon/ultimate/AeroVeedramon.gif",
+      "path": "./sprites/digimon/ultimate/AeroVeedramon.gif",
       "stage": "ultimate",
       "filename": "AeroVeedramon.gif",
       "remotePath": "ultimate/AeroVeedramon.gif"
     },
     "allomon": {
-      "path": "/sprites/digimon/ultimate/Allomon.gif",
+      "path": "./sprites/digimon/ultimate/Allomon.gif",
       "stage": "ultimate",
       "filename": "Allomon.gif",
       "remotePath": "ultimate/Allomon.gif"
     },
     "alturkabuterimonred": {
-      "path": "/sprites/digimon/ultimate/AlturKabuterimonRed.gif",
+      "path": "./sprites/digimon/ultimate/AlturKabuterimonRed.gif",
       "stage": "ultimate",
       "filename": "AlturKabuterimonRed.gif",
       "remotePath": "ultimate/AlturKabuterimonRed.gif"
     },
     "andromon": {
-      "path": "/sprites/digimon/ultimate/Andromon.gif",
+      "path": "./sprites/digimon/ultimate/Andromon.gif",
       "stage": "ultimate",
       "filename": "Andromon.gif",
       "remotePath": "ultimate/Andromon.gif"
     },
     "angewomon": {
-      "path": "/sprites/digimon/ultimate/Angewomon.gif",
+      "path": "./sprites/digimon/ultimate/Angewomon.gif",
       "stage": "ultimate",
       "filename": "Angewomon.gif",
       "remotePath": "ultimate/Angewomon.gif"
     },
     "antiramon": {
-      "path": "/sprites/digimon/ultimate/Antiramon.gif",
+      "path": "./sprites/digimon/ultimate/Antiramon.gif",
       "stage": "ultimate",
       "filename": "Antiramon.gif",
       "remotePath": "ultimate/Antiramon.gif"
     },
     "arachnemon": {
-      "path": "/sprites/digimon/ultimate/Arachnemon.gif",
+      "path": "./sprites/digimon/ultimate/Arachnemon.gif",
       "stage": "ultimate",
       "filename": "Arachnemon.gif",
       "remotePath": "ultimate/Arachnemon.gif"
     },
     "argomonperfect": {
-      "path": "/sprites/digimon/ultimate/ArgomonPerfect.gif",
+      "path": "./sprites/digimon/ultimate/ArgomonPerfect.gif",
       "stage": "ultimate",
       "filename": "ArgomonPerfect.gif",
       "remotePath": "ultimate/ArgomonPerfect.gif"
     },
     "bigmamemon": {
-      "path": "/sprites/digimon/ultimate/BigMamemon.gif",
+      "path": "./sprites/digimon/ultimate/BigMamemon.gif",
       "stage": "ultimate",
       "filename": "BigMamemon.gif",
       "remotePath": "ultimate/BigMamemon.gif"
     },
     "bishopchessmon": {
-      "path": "/sprites/digimon/ultimate/BishopChessmon.gif",
+      "path": "./sprites/digimon/ultimate/BishopChessmon.gif",
       "stage": "ultimate",
       "filename": "BishopChessmon.gif",
       "remotePath": "ultimate/BishopChessmon.gif"
     },
     "blackrapidmon": {
-      "path": "/sprites/digimon/ultimate/BlackRapidmon.gif",
+      "path": "./sprites/digimon/ultimate/BlackRapidmon.gif",
       "stage": "ultimate",
       "filename": "BlackRapidmon.gif",
       "remotePath": "ultimate/BlackRapidmon.gif"
     },
     "blackwargrowlmon": {
-      "path": "/sprites/digimon/ultimate/BlackWarGrowlmon.gif",
+      "path": "./sprites/digimon/ultimate/BlackWarGrowlmon.gif",
       "stage": "ultimate",
       "filename": "BlackWarGrowlmon.gif",
       "remotePath": "ultimate/BlackWarGrowlmon.gif"
     },
     "blossomon": {
-      "path": "/sprites/digimon/ultimate/Blossomon.gif",
+      "path": "./sprites/digimon/ultimate/Blossomon.gif",
       "stage": "ultimate",
       "filename": "Blossomon.gif",
       "remotePath": "ultimate/Blossomon.gif"
     },
     "brachiomon": {
-      "path": "/sprites/digimon/ultimate/Brachiomon.gif",
+      "path": "./sprites/digimon/ultimate/Brachiomon.gif",
       "stage": "ultimate",
       "filename": "Brachiomon.gif",
       "remotePath": "ultimate/Brachiomon.gif"
     },
     "cherrymon": {
-      "path": "/sprites/digimon/ultimate/Cherrymon.gif",
+      "path": "./sprites/digimon/ultimate/Cherrymon.gif",
       "stage": "ultimate",
       "filename": "Cherrymon.gif",
       "remotePath": "ultimate/Cherrymon.gif"
     },
     "chimeramon": {
-      "path": "/sprites/digimon/ultimate/Chimeramon.gif",
+      "path": "./sprites/digimon/ultimate/Chimeramon.gif",
       "stage": "ultimate",
       "filename": "Chimeramon.gif",
       "remotePath": "ultimate/Chimeramon.gif"
     },
     "crescemon": {
-      "path": "/sprites/digimon/ultimate/Crescemon.gif",
+      "path": "./sprites/digimon/ultimate/Crescemon.gif",
       "stage": "ultimate",
       "filename": "Crescemon.gif",
       "remotePath": "ultimate/Crescemon.gif"
     },
     "cyberdramon": {
-      "path": "/sprites/digimon/ultimate/Cyberdramon.gif",
+      "path": "./sprites/digimon/ultimate/Cyberdramon.gif",
       "stage": "ultimate",
       "filename": "Cyberdramon.gif",
       "remotePath": "ultimate/Cyberdramon.gif"
     },
     "deramon": {
-      "path": "/sprites/digimon/ultimate/Deramon.gif",
+      "path": "./sprites/digimon/ultimate/Deramon.gif",
       "stage": "ultimate",
       "filename": "Deramon.gif",
       "remotePath": "ultimate/Deramon.gif"
     },
     "digitamamon": {
-      "path": "/sprites/digimon/ultimate/Digitamamon.gif",
+      "path": "./sprites/digimon/ultimate/Digitamamon.gif",
       "stage": "ultimate",
       "filename": "Digitamamon.gif",
       "remotePath": "ultimate/Digitamamon.gif"
     },
     "dinobeemon": {
-      "path": "/sprites/digimon/ultimate/DinoBeemon.gif",
+      "path": "./sprites/digimon/ultimate/DinoBeemon.gif",
       "stage": "ultimate",
       "filename": "DinoBeemon.gif",
       "remotePath": "ultimate/DinoBeemon.gif"
     },
     "divermon": {
-      "path": "/sprites/digimon/ultimate/Divermon.gif",
+      "path": "./sprites/digimon/ultimate/Divermon.gif",
       "stage": "ultimate",
       "filename": "Divermon.gif",
       "remotePath": "ultimate/Divermon.gif"
     },
     "dorugreymon": {
-      "path": "/sprites/digimon/ultimate/Dorugreymon.gif",
+      "path": "./sprites/digimon/ultimate/Dorugreymon.gif",
       "stage": "ultimate",
       "filename": "Dorugreymon.gif",
       "remotePath": "ultimate/Dorugreymon.gif"
     },
     "dragomon": {
-      "path": "/sprites/digimon/ultimate/Dragomon.gif",
+      "path": "./sprites/digimon/ultimate/Dragomon.gif",
       "stage": "ultimate",
       "filename": "Dragomon.gif",
       "remotePath": "ultimate/Dragomon.gif"
     },
     "etemon": {
-      "path": "/sprites/digimon/ultimate/Etemon.gif",
+      "path": "./sprites/digimon/ultimate/Etemon.gif",
       "stage": "ultimate",
       "filename": "Etemon.gif",
       "remotePath": "ultimate/Etemon.gif"
     },
     "flamedramon": {
-      "path": "/sprites/digimon/ultimate/Flamedramon.gif",
+      "path": "./sprites/digimon/ultimate/Flamedramon.gif",
       "stage": "ultimate",
       "filename": "Flamedramon.gif",
       "remotePath": "ultimate/Flamedramon.gif"
     },
     "flaremon": {
-      "path": "/sprites/digimon/ultimate/Flaremon.gif",
+      "path": "./sprites/digimon/ultimate/Flaremon.gif",
       "stage": "ultimate",
       "filename": "Flaremon.gif",
       "remotePath": "ultimate/Flaremon.gif"
     },
     "garbagemon": {
-      "path": "/sprites/digimon/ultimate/Garbagemon.gif",
+      "path": "./sprites/digimon/ultimate/Garbagemon.gif",
       "stage": "ultimate",
       "filename": "Garbagemon.gif",
       "remotePath": "ultimate/Garbagemon.gif"
     },
     "garudamon": {
-      "path": "/sprites/digimon/ultimate/Garudamon.gif",
+      "path": "./sprites/digimon/ultimate/Garudamon.gif",
       "stage": "ultimate",
       "filename": "Garudamon.gif",
       "remotePath": "ultimate/Garudamon.gif"
     },
     "gigadramon": {
-      "path": "/sprites/digimon/ultimate/Gigadramon.gif",
+      "path": "./sprites/digimon/ultimate/Gigadramon.gif",
       "stage": "ultimate",
       "filename": "Gigadramon.gif",
       "remotePath": "ultimate/Gigadramon.gif"
     },
     "giromon": {
-      "path": "/sprites/digimon/ultimate/Giromon.gif",
+      "path": "./sprites/digimon/ultimate/Giromon.gif",
       "stage": "ultimate",
       "filename": "Giromon.gif",
       "remotePath": "ultimate/Giromon.gif"
     },
     "grappleomon": {
-      "path": "/sprites/digimon/ultimate/GrappLeomon.gif",
+      "path": "./sprites/digimon/ultimate/GrappLeomon.gif",
       "stage": "ultimate",
       "filename": "GrappLeomon.gif",
       "remotePath": "ultimate/GrappLeomon.gif"
     },
     "holyangemon": {
-      "path": "/sprites/digimon/ultimate/HolyAngemon.gif",
+      "path": "./sprites/digimon/ultimate/HolyAngemon.gif",
       "stage": "ultimate",
       "filename": "HolyAngemon.gif",
       "remotePath": "ultimate/HolyAngemon.gif"
     },
     "infermon": {
-      "path": "/sprites/digimon/ultimate/Infermon.gif",
+      "path": "./sprites/digimon/ultimate/Infermon.gif",
       "stage": "ultimate",
       "filename": "Infermon.gif",
       "remotePath": "ultimate/Infermon.gif"
     },
     "kabukimon": {
-      "path": "/sprites/digimon/ultimate/Kabukimon.gif",
+      "path": "./sprites/digimon/ultimate/Kabukimon.gif",
       "stage": "ultimate",
       "filename": "Kabukimon.gif",
       "remotePath": "ultimate/Kabukimon.gif"
     },
     "karatenmon": {
-      "path": "/sprites/digimon/ultimate/Karatenmon.gif",
+      "path": "./sprites/digimon/ultimate/Karatenmon.gif",
       "stage": "ultimate",
       "filename": "Karatenmon.gif",
       "remotePath": "ultimate/Karatenmon.gif"
     },
     "kenkimon": {
-      "path": "/sprites/digimon/ultimate/Kenkimon.gif",
+      "path": "./sprites/digimon/ultimate/Kenkimon.gif",
       "stage": "ultimate",
       "filename": "Kenkimon.gif",
       "remotePath": "ultimate/Kenkimon.gif"
     },
     "knightmon": {
-      "path": "/sprites/digimon/ultimate/Knightmon.gif",
+      "path": "./sprites/digimon/ultimate/Knightmon.gif",
       "stage": "ultimate",
       "filename": "Knightmon.gif",
       "remotePath": "ultimate/Knightmon.gif"
     },
     "kongoumon": {
-      "path": "/sprites/digimon/ultimate/Kongoumon.gif",
+      "path": "./sprites/digimon/ultimate/Kongoumon.gif",
       "stage": "ultimate",
       "filename": "Kongoumon.gif",
       "remotePath": "ultimate/Kongoumon.gif"
     },
     "kyukimon": {
-      "path": "/sprites/digimon/ultimate/Kyukimon.gif",
+      "path": "./sprites/digimon/ultimate/Kyukimon.gif",
       "stage": "ultimate",
       "filename": "Kyukimon.gif",
       "remotePath": "ultimate/Kyukimon.gif"
     },
     "ladydevimon": {
-      "path": "/sprites/digimon/ultimate/LadyDevimon.gif",
+      "path": "./sprites/digimon/ultimate/LadyDevimon.gif",
       "stage": "ultimate",
       "filename": "LadyDevimon.gif",
       "remotePath": "ultimate/LadyDevimon.gif"
     },
     "lilamon": {
-      "path": "/sprites/digimon/ultimate/Lilamon.gif",
+      "path": "./sprites/digimon/ultimate/Lilamon.gif",
       "stage": "ultimate",
       "filename": "Lilamon.gif",
       "remotePath": "ultimate/Lilamon.gif"
     },
     "lilymon": {
-      "path": "/sprites/digimon/ultimate/Lilymon.gif",
+      "path": "./sprites/digimon/ultimate/Lilymon.gif",
       "stage": "ultimate",
       "filename": "Lilymon.gif",
       "remotePath": "ultimate/Lilymon.gif"
     },
     "lucemonfdm": {
-      "path": "/sprites/digimon/ultimate/LucemonFDM.gif",
+      "path": "./sprites/digimon/ultimate/LucemonFDM.gif",
       "stage": "ultimate",
       "filename": "LucemonFDM.gif",
       "remotePath": "ultimate/LucemonFDM.gif"
     },
     "lynxmon": {
-      "path": "/sprites/digimon/ultimate/Lynxmon.gif",
+      "path": "./sprites/digimon/ultimate/Lynxmon.gif",
       "stage": "ultimate",
       "filename": "Lynxmon.gif",
       "remotePath": "ultimate/Lynxmon.gif"
     },
     "machgaogamon": {
-      "path": "/sprites/digimon/ultimate/MachGaogamon.gif",
+      "path": "./sprites/digimon/ultimate/MachGaogamon.gif",
       "stage": "ultimate",
       "filename": "MachGaogamon.gif",
       "remotePath": "ultimate/MachGaogamon.gif"
     },
     "magnamon": {
-      "path": "/sprites/digimon/ultimate/Magnamon.gif",
+      "path": "./sprites/digimon/ultimate/Magnamon.gif",
       "stage": "ultimate",
       "filename": "Magnamon.gif",
       "remotePath": "ultimate/Magnamon.gif"
     },
     "mametyramon": {
-      "path": "/sprites/digimon/ultimate/MameTyramon.gif",
+      "path": "./sprites/digimon/ultimate/MameTyramon.gif",
       "stage": "ultimate",
       "filename": "MameTyramon.gif",
       "remotePath": "ultimate/MameTyramon.gif"
     },
     "mamemon": {
-      "path": "/sprites/digimon/ultimate/Mamemon.gif",
+      "path": "./sprites/digimon/ultimate/Mamemon.gif",
       "stage": "ultimate",
       "filename": "Mamemon.gif",
       "remotePath": "ultimate/Mamemon.gif"
     },
     "mammothmon": {
-      "path": "/sprites/digimon/ultimate/Mammothmon.gif",
+      "path": "./sprites/digimon/ultimate/Mammothmon.gif",
       "stage": "ultimate",
       "filename": "Mammothmon.gif",
       "remotePath": "ultimate/Mammothmon.gif"
     },
     "marinedevimon": {
-      "path": "/sprites/digimon/ultimate/Marinedevimon.gif",
+      "path": "./sprites/digimon/ultimate/Marinedevimon.gif",
       "stage": "ultimate",
       "filename": "Marinedevimon.gif",
       "remotePath": "ultimate/Marinedevimon.gif"
     },
     "matadormon": {
-      "path": "/sprites/digimon/ultimate/Matadormon.gif",
+      "path": "./sprites/digimon/ultimate/Matadormon.gif",
       "stage": "ultimate",
       "filename": "Matadormon.gif",
       "remotePath": "ultimate/Matadormon.gif"
     },
     "megakabuterimonblue": {
-      "path": "/sprites/digimon/ultimate/MegaKabuterimonBlue.gif",
+      "path": "./sprites/digimon/ultimate/MegaKabuterimonBlue.gif",
       "stage": "ultimate",
       "filename": "MegaKabuterimonBlue.gif",
       "remotePath": "ultimate/MegaKabuterimonBlue.gif"
     },
     "megaseadramon": {
-      "path": "/sprites/digimon/ultimate/MegaSeadramon.gif",
+      "path": "./sprites/digimon/ultimate/MegaSeadramon.gif",
       "stage": "ultimate",
       "filename": "MegaSeadramon.gif",
       "remotePath": "ultimate/MegaSeadramon.gif"
     },
     "megadramon": {
-      "path": "/sprites/digimon/ultimate/Megadramon.gif",
+      "path": "./sprites/digimon/ultimate/Megadramon.gif",
       "stage": "ultimate",
       "filename": "Megadramon.gif",
       "remotePath": "ultimate/Megadramon.gif"
     },
     "metalgreymon": {
-      "path": "/sprites/digimon/ultimate/MetalGreymon.gif",
+      "path": "./sprites/digimon/ultimate/MetalGreymon.gif",
       "stage": "ultimate",
       "filename": "MetalGreymon.gif",
       "remotePath": "ultimate/MetalGreymon.gif"
     },
     "metalmamemon": {
-      "path": "/sprites/digimon/ultimate/MetalMamemon.gif",
+      "path": "./sprites/digimon/ultimate/MetalMamemon.gif",
       "stage": "ultimate",
       "filename": "MetalMamemon.gif",
       "remotePath": "ultimate/MetalMamemon.gif"
     },
     "metaltyrannomon": {
-      "path": "/sprites/digimon/ultimate/MetalTyrannomon.gif",
+      "path": "./sprites/digimon/ultimate/MetalTyrannomon.gif",
       "stage": "ultimate",
       "filename": "MetalTyrannomon.gif",
       "remotePath": "ultimate/MetalTyrannomon.gif"
     },
     "meteormon": {
-      "path": "/sprites/digimon/ultimate/Meteormon.gif",
+      "path": "./sprites/digimon/ultimate/Meteormon.gif",
       "stage": "ultimate",
       "filename": "Meteormon.gif",
       "remotePath": "ultimate/Meteormon.gif"
     },
     "monzaemon": {
-      "path": "/sprites/digimon/ultimate/Monzaemon.gif",
+      "path": "./sprites/digimon/ultimate/Monzaemon.gif",
       "stage": "ultimate",
       "filename": "Monzaemon.gif",
       "remotePath": "ultimate/Monzaemon.gif"
     },
     "mummymon": {
-      "path": "/sprites/digimon/ultimate/Mummymon.gif",
+      "path": "./sprites/digimon/ultimate/Mummymon.gif",
       "stage": "ultimate",
       "filename": "Mummymon.gif",
       "remotePath": "ultimate/Mummymon.gif"
     },
     "nanomon": {
-      "path": "/sprites/digimon/ultimate/Nanomon.gif",
+      "path": "./sprites/digimon/ultimate/Nanomon.gif",
       "stage": "ultimate",
       "filename": "Nanomon.gif",
       "remotePath": "ultimate/Nanomon.gif"
     },
     "okuwamon": {
-      "path": "/sprites/digimon/ultimate/Okuwamon.gif",
+      "path": "./sprites/digimon/ultimate/Okuwamon.gif",
       "stage": "ultimate",
       "filename": "Okuwamon.gif",
       "remotePath": "ultimate/Okuwamon.gif"
     },
     "owlmon": {
-      "path": "/sprites/digimon/ultimate/Owlmon.gif",
+      "path": "./sprites/digimon/ultimate/Owlmon.gif",
       "stage": "ultimate",
       "filename": "Owlmon.gif",
       "remotePath": "ultimate/Owlmon.gif"
     },
     "paildramon": {
-      "path": "/sprites/digimon/ultimate/Paildramon.gif",
+      "path": "./sprites/digimon/ultimate/Paildramon.gif",
       "stage": "ultimate",
       "filename": "Paildramon.gif",
       "remotePath": "ultimate/Paildramon.gif"
     },
     "pandamon": {
-      "path": "/sprites/digimon/ultimate/Pandamon.gif",
+      "path": "./sprites/digimon/ultimate/Pandamon.gif",
       "stage": "ultimate",
       "filename": "Pandamon.gif",
       "remotePath": "ultimate/Pandamon.gif"
     },
     "parrotmon": {
-      "path": "/sprites/digimon/ultimate/Parrotmon.gif",
+      "path": "./sprites/digimon/ultimate/Parrotmon.gif",
       "stage": "ultimate",
       "filename": "Parrotmon.gif",
       "remotePath": "ultimate/Parrotmon.gif"
     },
     "phantomon": {
-      "path": "/sprites/digimon/ultimate/Phantomon.gif",
+      "path": "./sprites/digimon/ultimate/Phantomon.gif",
       "stage": "ultimate",
       "filename": "Phantomon.gif",
       "remotePath": "ultimate/Phantomon.gif"
     },
     "pipismon": {
-      "path": "/sprites/digimon/ultimate/Pipismon.gif",
+      "path": "./sprites/digimon/ultimate/Pipismon.gif",
       "stage": "ultimate",
       "filename": "Pipismon.gif",
       "remotePath": "ultimate/Pipismon.gif"
     },
     "piximon": {
-      "path": "/sprites/digimon/ultimate/Piximon.gif",
+      "path": "./sprites/digimon/ultimate/Piximon.gif",
       "stage": "ultimate",
       "filename": "Piximon.gif",
       "remotePath": "ultimate/Piximon.gif"
     },
     "ponchomon": {
-      "path": "/sprites/digimon/ultimate/Ponchomon.gif",
+      "path": "./sprites/digimon/ultimate/Ponchomon.gif",
       "stage": "ultimate",
       "filename": "Ponchomon.gif",
       "remotePath": "ultimate/Ponchomon.gif"
     },
     "prariemon": {
-      "path": "/sprites/digimon/ultimate/Prariemon.gif",
+      "path": "./sprites/digimon/ultimate/Prariemon.gif",
       "stage": "ultimate",
       "filename": "Prariemon.gif",
       "remotePath": "ultimate/Prariemon.gif"
     },
     "qilinmon": {
-      "path": "/sprites/digimon/ultimate/Qilinmon.gif",
+      "path": "./sprites/digimon/ultimate/Qilinmon.gif",
       "stage": "ultimate",
       "filename": "Qilinmon.gif",
       "remotePath": "ultimate/Qilinmon.gif"
     },
     "rapidmon": {
-      "path": "/sprites/digimon/ultimate/Rapidmon.gif",
+      "path": "./sprites/digimon/ultimate/Rapidmon.gif",
       "stage": "ultimate",
       "filename": "Rapidmon.gif",
       "remotePath": "ultimate/Rapidmon.gif"
     },
     "rizegreymon": {
-      "path": "/sprites/digimon/ultimate/RizeGreymon.gif",
+      "path": "./sprites/digimon/ultimate/RizeGreymon.gif",
       "stage": "ultimate",
       "filename": "RizeGreymon.gif",
       "remotePath": "ultimate/RizeGreymon.gif"
     },
     "rookchessmon": {
-      "path": "/sprites/digimon/ultimate/RookChessmon.gif",
+      "path": "./sprites/digimon/ultimate/RookChessmon.gif",
       "stage": "ultimate",
       "filename": "RookChessmon.gif",
       "remotePath": "ultimate/RookChessmon.gif"
     },
     "scorpiomon": {
-      "path": "/sprites/digimon/ultimate/Scorpiomon.gif",
+      "path": "./sprites/digimon/ultimate/Scorpiomon.gif",
       "stage": "ultimate",
       "filename": "Scorpiomon.gif",
       "remotePath": "ultimate/Scorpiomon.gif"
     },
     "seahomon": {
-      "path": "/sprites/digimon/ultimate/Seahomon.gif",
+      "path": "./sprites/digimon/ultimate/Seahomon.gif",
       "stage": "ultimate",
       "filename": "Seahomon.gif",
       "remotePath": "ultimate/Seahomon.gif"
     },
     "shadramon": {
-      "path": "/sprites/digimon/ultimate/Shadramon.gif",
+      "path": "./sprites/digimon/ultimate/Shadramon.gif",
       "stage": "ultimate",
       "filename": "Shadramon.gif",
       "remotePath": "ultimate/Shadramon.gif"
     },
     "shakkoumon": {
-      "path": "/sprites/digimon/ultimate/Shakkoumon.gif",
+      "path": "./sprites/digimon/ultimate/Shakkoumon.gif",
       "stage": "ultimate",
       "filename": "Shakkoumon.gif",
       "remotePath": "ultimate/Shakkoumon.gif"
     },
     "shaujingmon": {
-      "path": "/sprites/digimon/ultimate/Shaujingmon.gif",
+      "path": "./sprites/digimon/ultimate/Shaujingmon.gif",
       "stage": "ultimate",
       "filename": "Shaujingmon.gif",
       "remotePath": "ultimate/Shaujingmon.gif"
     },
     "shogungekomon": {
-      "path": "/sprites/digimon/ultimate/ShogunGekomon.gif",
+      "path": "./sprites/digimon/ultimate/ShogunGekomon.gif",
       "stage": "ultimate",
       "filename": "ShogunGekomon.gif",
       "remotePath": "ultimate/ShogunGekomon.gif"
     },
     "shurimon": {
-      "path": "/sprites/digimon/ultimate/Shurimon.gif",
+      "path": "./sprites/digimon/ultimate/Shurimon.gif",
       "stage": "ultimate",
       "filename": "Shurimon.gif",
       "remotePath": "ultimate/Shurimon.gif"
     },
     "silphymon": {
-      "path": "/sprites/digimon/ultimate/Silphymon.gif",
+      "path": "./sprites/digimon/ultimate/Silphymon.gif",
       "stage": "ultimate",
       "filename": "Silphymon.gif",
       "remotePath": "ultimate/Silphymon.gif"
     },
     "sinduramon": {
-      "path": "/sprites/digimon/ultimate/Sinduramon.gif",
+      "path": "./sprites/digimon/ultimate/Sinduramon.gif",
       "stage": "ultimate",
       "filename": "Sinduramon.gif",
       "remotePath": "ultimate/Sinduramon.gif"
     },
     "skullgreymon": {
-      "path": "/sprites/digimon/ultimate/SkullGreymon.gif",
+      "path": "./sprites/digimon/ultimate/SkullGreymon.gif",
       "stage": "ultimate",
       "filename": "SkullGreymon.gif",
       "remotePath": "ultimate/SkullGreymon.gif"
     },
     "superstarmon": {
-      "path": "/sprites/digimon/ultimate/SuperStarmon.gif",
+      "path": "./sprites/digimon/ultimate/SuperStarmon.gif",
       "stage": "ultimate",
       "filename": "SuperStarmon.gif",
       "remotePath": "ultimate/SuperStarmon.gif"
     },
     "taomon": {
-      "path": "/sprites/digimon/ultimate/Taomon.gif",
+      "path": "./sprites/digimon/ultimate/Taomon.gif",
       "stage": "ultimate",
       "filename": "Taomon.gif",
       "remotePath": "ultimate/Taomon.gif"
     },
     "tekkamon": {
-      "path": "/sprites/digimon/ultimate/Tekkamon.gif",
+      "path": "./sprites/digimon/ultimate/Tekkamon.gif",
       "stage": "ultimate",
       "filename": "Tekkamon.gif",
       "remotePath": "ultimate/Tekkamon.gif"
     },
     "toucanmon": {
-      "path": "/sprites/digimon/ultimate/Toucanmon.gif",
+      "path": "./sprites/digimon/ultimate/Toucanmon.gif",
       "stage": "ultimate",
       "filename": "Toucanmon.gif",
       "remotePath": "ultimate/Toucanmon.gif"
     },
     "triceramon": {
-      "path": "/sprites/digimon/ultimate/Triceramon.gif",
+      "path": "./sprites/digimon/ultimate/Triceramon.gif",
       "stage": "ultimate",
       "filename": "Triceramon.gif",
       "remotePath": "ultimate/Triceramon.gif"
     },
     "tylomon": {
-      "path": "/sprites/digimon/ultimate/Tylomon.gif",
+      "path": "./sprites/digimon/ultimate/Tylomon.gif",
       "stage": "ultimate",
       "filename": "Tylomon.gif",
       "remotePath": "ultimate/Tylomon.gif"
     },
     "vademon": {
-      "path": "/sprites/digimon/ultimate/Vademon.gif",
+      "path": "./sprites/digimon/ultimate/Vademon.gif",
       "stage": "ultimate",
       "filename": "Vademon.gif",
       "remotePath": "ultimate/Vademon.gif"
     },
     "vajramon": {
-      "path": "/sprites/digimon/ultimate/Vajramon.gif",
+      "path": "./sprites/digimon/ultimate/Vajramon.gif",
       "stage": "ultimate",
       "filename": "Vajramon.gif",
       "remotePath": "ultimate/Vajramon.gif"
     },
     "vamdemon": {
-      "path": "/sprites/digimon/ultimate/Vamdemon.gif",
+      "path": "./sprites/digimon/ultimate/Vamdemon.gif",
       "stage": "ultimate",
       "filename": "Vamdemon.gif",
       "remotePath": "ultimate/Vamdemon.gif"
     },
     "vermilimon": {
-      "path": "/sprites/digimon/ultimate/Vermilimon.gif",
+      "path": "./sprites/digimon/ultimate/Vermilimon.gif",
       "stage": "ultimate",
       "filename": "Vermilimon.gif",
       "remotePath": "ultimate/Vermilimon.gif"
     },
     "volcamon": {
-      "path": "/sprites/digimon/ultimate/Volcamon.gif",
+      "path": "./sprites/digimon/ultimate/Volcamon.gif",
       "stage": "ultimate",
       "filename": "Volcamon.gif",
       "remotePath": "ultimate/Volcamon.gif"
     },
     "wargrowlmon": {
-      "path": "/sprites/digimon/ultimate/WarGrowlmon.gif",
+      "path": "./sprites/digimon/ultimate/WarGrowlmon.gif",
       "stage": "ultimate",
       "filename": "WarGrowlmon.gif",
       "remotePath": "ultimate/WarGrowlmon.gif"
     },
     "weregarurumon": {
-      "path": "/sprites/digimon/ultimate/WereGarurumon.gif",
+      "path": "./sprites/digimon/ultimate/WereGarurumon.gif",
       "stage": "ultimate",
       "filename": "WereGarurumon.gif",
       "remotePath": "ultimate/WereGarurumon.gif"
     },
     "weregarurumonblack": {
-      "path": "/sprites/digimon/ultimate/WereGarurumonBlack.gif",
+      "path": "./sprites/digimon/ultimate/WereGarurumonBlack.gif",
       "stage": "ultimate",
       "filename": "WereGarurumonBlack.gif",
       "remotePath": "ultimate/WereGarurumonBlack.gif"
     },
     "whamon": {
-      "path": "/sprites/digimon/ultimate/Whamon.gif",
+      "path": "./sprites/digimon/ultimate/Whamon.gif",
       "stage": "ultimate",
       "filename": "Whamon.gif",
       "remotePath": "ultimate/Whamon.gif"
     },
     "xtyrannomon": {
-      "path": "/sprites/digimon/ultimate/XTyrannomon.gif",
+      "path": "./sprites/digimon/ultimate/XTyrannomon.gif",
       "stage": "ultimate",
       "filename": "XTyrannomon.gif",
       "remotePath": "ultimate/XTyrannomon.gif"
     },
     "yatagaramon": {
-      "path": "/sprites/digimon/ultimate/Yatagaramon.gif",
+      "path": "./sprites/digimon/ultimate/Yatagaramon.gif",
       "stage": "ultimate",
       "filename": "Yatagaramon.gif",
       "remotePath": "ultimate/Yatagaramon.gif"
     },
     "yatagaramonoriginal": {
-      "path": "/sprites/digimon/ultimate/YatagaramonOriginal.gif",
+      "path": "./sprites/digimon/ultimate/YatagaramonOriginal.gif",
       "stage": "ultimate",
       "filename": "YatagaramonOriginal.gif",
       "remotePath": "ultimate/YatagaramonOriginal.gif"
     },
     "zudomon": {
-      "path": "/sprites/digimon/ultimate/Zudomon.gif",
+      "path": "./sprites/digimon/ultimate/Zudomon.gif",
       "stage": "ultimate",
       "filename": "Zudomon.gif",
       "remotePath": "ultimate/Zudomon.gif"
     },
     "alphamon": {
-      "path": "/sprites/digimon/mega/Alphamon.gif",
+      "path": "./sprites/digimon/mega/Alphamon.gif",
       "stage": "mega",
       "filename": "Alphamon.gif",
       "remotePath": "mega/Alphamon.gif"
     },
     "anubismon": {
-      "path": "/sprites/digimon/mega/Anubismon.gif",
+      "path": "./sprites/digimon/mega/Anubismon.gif",
       "stage": "mega",
       "filename": "Anubismon.gif",
       "remotePath": "mega/Anubismon.gif"
     },
     "apocalymon": {
-      "path": "/sprites/digimon/mega/Apocalymon.gif",
+      "path": "./sprites/digimon/mega/Apocalymon.gif",
       "stage": "mega",
       "filename": "Apocalymon.gif",
       "remotePath": "mega/Apocalymon.gif"
     },
     "apollomon": {
-      "path": "/sprites/digimon/mega/Apollomon.gif",
+      "path": "./sprites/digimon/mega/Apollomon.gif",
       "stage": "mega",
       "filename": "Apollomon.gif",
       "remotePath": "mega/Apollomon.gif"
     },
     "argomonultimate": {
-      "path": "/sprites/digimon/mega/ArgomonUltimate.gif",
+      "path": "./sprites/digimon/mega/ArgomonUltimate.gif",
       "stage": "mega",
       "filename": "ArgomonUltimate.gif",
       "remotePath": "mega/ArgomonUltimate.gif"
     },
     "armageddemon": {
-      "path": "/sprites/digimon/mega/Armageddemon.gif",
+      "path": "./sprites/digimon/mega/Armageddemon.gif",
       "stage": "mega",
       "filename": "Armageddemon.gif",
       "remotePath": "mega/Armageddemon.gif"
     },
     "babamon": {
-      "path": "/sprites/digimon/mega/Babamon.gif",
+      "path": "./sprites/digimon/mega/Babamon.gif",
       "stage": "mega",
       "filename": "Babamon.gif",
       "remotePath": "mega/Babamon.gif"
     },
     "bantyoleomon": {
-      "path": "/sprites/digimon/mega/BantyoLeomon.gif",
+      "path": "./sprites/digimon/mega/BantyoLeomon.gif",
       "stage": "mega",
       "filename": "BantyoLeomon.gif",
       "remotePath": "mega/BantyoLeomon.gif"
     },
     "beelzebumon": {
-      "path": "/sprites/digimon/mega/Beelzebumon.gif",
+      "path": "./sprites/digimon/mega/Beelzebumon.gif",
       "stage": "mega",
       "filename": "Beelzebumon.gif",
       "remotePath": "mega/Beelzebumon.gif"
     },
     "beelzebumonblaster": {
-      "path": "/sprites/digimon/mega/BeelzebumonBlaster.gif",
+      "path": "./sprites/digimon/mega/BeelzebumonBlaster.gif",
       "stage": "mega",
       "filename": "BeelzebumonBlaster.gif",
       "remotePath": "mega/BeelzebumonBlaster.gif"
     },
     "belialvamdemon": {
-      "path": "/sprites/digimon/mega/BelialVamdemon.gif",
+      "path": "./sprites/digimon/mega/BelialVamdemon.gif",
       "stage": "mega",
       "filename": "BelialVamdemon.gif",
       "remotePath": "mega/BelialVamdemon.gif"
     },
     "blacksaintgalgomon": {
-      "path": "/sprites/digimon/mega/BlackSaintGalgomon.gif",
+      "path": "./sprites/digimon/mega/BlackSaintGalgomon.gif",
       "stage": "mega",
       "filename": "BlackSaintGalgomon.gif",
       "remotePath": "mega/BlackSaintGalgomon.gif"
     },
     "blackwargreymon": {
-      "path": "/sprites/digimon/mega/BlackWarGreymon.gif",
+      "path": "./sprites/digimon/mega/BlackWarGreymon.gif",
       "stage": "mega",
       "filename": "BlackWarGreymon.gif",
       "remotePath": "mega/BlackWarGreymon.gif"
     },
     "boltmon": {
-      "path": "/sprites/digimon/mega/Boltmon.gif",
+      "path": "./sprites/digimon/mega/Boltmon.gif",
       "stage": "mega",
       "filename": "Boltmon.gif",
       "remotePath": "mega/Boltmon.gif"
     },
     "cannondramon": {
-      "path": "/sprites/digimon/mega/Cannondramon.gif",
+      "path": "./sprites/digimon/mega/Cannondramon.gif",
       "stage": "mega",
       "filename": "Cannondramon.gif",
       "remotePath": "mega/Cannondramon.gif"
     },
     "chaosdukemon": {
-      "path": "/sprites/digimon/mega/ChaosDukemon.gif",
+      "path": "./sprites/digimon/mega/ChaosDukemon.gif",
       "stage": "mega",
       "filename": "ChaosDukemon.gif",
       "remotePath": "mega/ChaosDukemon.gif"
     },
     "chaosmon": {
-      "path": "/sprites/digimon/mega/Chaosmon.gif",
+      "path": "./sprites/digimon/mega/Chaosmon.gif",
       "stage": "mega",
       "filename": "Chaosmon.gif",
       "remotePath": "mega/Chaosmon.gif"
     },
     "cherubimon": {
-      "path": "/sprites/digimon/mega/Cherubimon.gif",
+      "path": "./sprites/digimon/mega/Cherubimon.gif",
       "stage": "mega",
       "filename": "Cherubimon.gif",
       "remotePath": "mega/Cherubimon.gif"
     },
     "cherubimonvirus": {
-      "path": "/sprites/digimon/mega/CherubimonVirus.gif",
+      "path": "./sprites/digimon/mega/CherubimonVirus.gif",
       "stage": "mega",
       "filename": "CherubimonVirus.gif",
       "remotePath": "mega/CherubimonVirus.gif"
     },
     "chronomon": {
-      "path": "/sprites/digimon/mega/Chronomon.gif",
+      "path": "./sprites/digimon/mega/Chronomon.gif",
       "stage": "mega",
       "filename": "Chronomon.gif",
       "remotePath": "mega/Chronomon.gif"
     },
     "creepymon": {
-      "path": "/sprites/digimon/mega/Creepymon.gif",
+      "path": "./sprites/digimon/mega/Creepymon.gif",
       "stage": "mega",
       "filename": "Creepymon.gif",
       "remotePath": "mega/Creepymon.gif"
     },
     "dmgaogamon": {
-      "path": "/sprites/digimon/mega/DMGaogamon.gif",
+      "path": "./sprites/digimon/mega/DMGaogamon.gif",
       "stage": "mega",
       "filename": "DMGaogamon.gif",
       "remotePath": "mega/DMGaogamon.gif"
     },
     "dsgreymon": {
-      "path": "/sprites/digimon/mega/DSGreymon.gif",
+      "path": "./sprites/digimon/mega/DSGreymon.gif",
       "stage": "mega",
       "filename": "DSGreymon.gif",
       "remotePath": "mega/DSGreymon.gif"
     },
     "darkdramon": {
-      "path": "/sprites/digimon/mega/Darkdramon.gif",
+      "path": "./sprites/digimon/mega/Darkdramon.gif",
       "stage": "mega",
       "filename": "Darkdramon.gif",
       "remotePath": "mega/Darkdramon.gif"
     },
     "deathmon": {
-      "path": "/sprites/digimon/mega/Deathmon.gif",
+      "path": "./sprites/digimon/mega/Deathmon.gif",
       "stage": "mega",
       "filename": "Deathmon.gif",
       "remotePath": "mega/Deathmon.gif"
     },
     "deathmonblack": {
-      "path": "/sprites/digimon/mega/DeathmonBlack.gif",
+      "path": "./sprites/digimon/mega/DeathmonBlack.gif",
       "stage": "mega",
       "filename": "DeathmonBlack.gif",
       "remotePath": "mega/DeathmonBlack.gif"
     },
     "devitamon": {
-      "path": "/sprites/digimon/mega/Devitamon.gif",
+      "path": "./sprites/digimon/mega/Devitamon.gif",
       "stage": "mega",
       "filename": "Devitamon.gif",
       "remotePath": "mega/Devitamon.gif"
     },
     "diaboromon": {
-      "path": "/sprites/digimon/mega/Diaboromon.gif",
+      "path": "./sprites/digimon/mega/Diaboromon.gif",
       "stage": "mega",
       "filename": "Diaboromon.gif",
       "remotePath": "mega/Diaboromon.gif"
     },
     "dianamon": {
-      "path": "/sprites/digimon/mega/Dianamon.gif",
+      "path": "./sprites/digimon/mega/Dianamon.gif",
       "stage": "mega",
       "filename": "Dianamon.gif",
       "remotePath": "mega/Dianamon.gif"
     },
     "dorugoramon": {
-      "path": "/sprites/digimon/mega/Dorugoramon.gif",
+      "path": "./sprites/digimon/mega/Dorugoramon.gif",
       "stage": "mega",
       "filename": "Dorugoramon.gif",
       "remotePath": "mega/Dorugoramon.gif"
     },
     "duftmon1": {
-      "path": "/sprites/digimon/mega/Duftmon-1.gif",
+      "path": "./sprites/digimon/mega/Duftmon-1.gif",
       "stage": "mega",
       "filename": "Duftmon-1.gif",
       "remotePath": "mega/Duftmon-1.gif"
     },
     "dukemon": {
-      "path": "/sprites/digimon/mega/Dukemon.gif",
+      "path": "./sprites/digimon/mega/Dukemon.gif",
       "stage": "mega",
       "filename": "Dukemon.gif",
       "remotePath": "mega/Dukemon.gif"
     },
     "dukemoncm": {
-      "path": "/sprites/digimon/mega/DukemonCM.gif",
+      "path": "./sprites/digimon/mega/DukemonCM.gif",
       "stage": "mega",
       "filename": "DukemonCM.gif",
       "remotePath": "mega/DukemonCM.gif"
     },
     "eaglemon": {
-      "path": "/sprites/digimon/mega/Eaglemon.gif",
+      "path": "./sprites/digimon/mega/Eaglemon.gif",
       "stage": "mega",
       "filename": "Eaglemon.gif",
       "remotePath": "mega/Eaglemon.gif"
     },
     "ebemon": {
-      "path": "/sprites/digimon/mega/Ebemon.gif",
+      "path": "./sprites/digimon/mega/Ebemon.gif",
       "stage": "mega",
       "filename": "Ebemon.gif",
       "remotePath": "mega/Ebemon.gif"
     },
     "galfmon": {
-      "path": "/sprites/digimon/mega/Galfmon.gif",
+      "path": "./sprites/digimon/mega/Galfmon.gif",
       "stage": "mega",
       "filename": "Galfmon.gif",
       "remotePath": "mega/Galfmon.gif"
     },
     "gigaseadramon": {
-      "path": "/sprites/digimon/mega/GigaSeadramon.gif",
+      "path": "./sprites/digimon/mega/GigaSeadramon.gif",
       "stage": "mega",
       "filename": "GigaSeadramon.gif",
       "remotePath": "mega/GigaSeadramon.gif"
     },
     "goldramon": {
-      "path": "/sprites/digimon/mega/Goldramon.gif",
+      "path": "./sprites/digimon/mega/Goldramon.gif",
       "stage": "mega",
       "filename": "Goldramon.gif",
       "remotePath": "mega/Goldramon.gif"
     },
     "grankuwagamon": {
-      "path": "/sprites/digimon/mega/GranKuwagamon.gif",
+      "path": "./sprites/digimon/mega/GranKuwagamon.gif",
       "stage": "mega",
       "filename": "GranKuwagamon.gif",
       "remotePath": "mega/GranKuwagamon.gif"
     },
     "gryphonmon": {
-      "path": "/sprites/digimon/mega/Gryphonmon.gif",
+      "path": "./sprites/digimon/mega/Gryphonmon.gif",
       "stage": "mega",
       "filename": "Gryphonmon.gif",
       "remotePath": "mega/Gryphonmon.gif"
     },
     "herculeskabuterimon": {
-      "path": "/sprites/digimon/mega/HerculesKabuterimon.gif",
+      "path": "./sprites/digimon/mega/HerculesKabuterimon.gif",
       "stage": "mega",
       "filename": "HerculesKabuterimon.gif",
       "remotePath": "mega/HerculesKabuterimon.gif"
     },
     "hiandromon": {
-      "path": "/sprites/digimon/mega/HiAndromon.gif",
+      "path": "./sprites/digimon/mega/HiAndromon.gif",
       "stage": "mega",
       "filename": "HiAndromon.gif",
       "remotePath": "mega/HiAndromon.gif"
     },
     "imperialdramon": {
-      "path": "/sprites/digimon/mega/Imperialdramon.gif",
+      "path": "./sprites/digimon/mega/Imperialdramon.gif",
       "stage": "mega",
       "filename": "Imperialdramon.gif",
       "remotePath": "mega/Imperialdramon.gif"
     },
     "imperialdramondmblack": {
-      "path": "/sprites/digimon/mega/ImperialdramonDMBlack.gif",
+      "path": "./sprites/digimon/mega/ImperialdramonDMBlack.gif",
       "stage": "mega",
       "filename": "ImperialdramonDMBlack.gif",
       "remotePath": "mega/ImperialdramonDMBlack.gif"
     },
     "imperialdramonfighter": {
-      "path": "/sprites/digimon/mega/ImperialdramonFighter.gif",
+      "path": "./sprites/digimon/mega/ImperialdramonFighter.gif",
       "stage": "mega",
       "filename": "ImperialdramonFighter.gif",
       "remotePath": "mega/ImperialdramonFighter.gif"
     },
     "imperialdramonpaladin": {
-      "path": "/sprites/digimon/mega/ImperialdramonPaladin.gif",
+      "path": "./sprites/digimon/mega/ImperialdramonPaladin.gif",
       "stage": "mega",
       "filename": "ImperialdramonPaladin.gif",
       "remotePath": "mega/ImperialdramonPaladin.gif"
     },
     "jijimon": {
-      "path": "/sprites/digimon/mega/Jijimon.gif",
+      "path": "./sprites/digimon/mega/Jijimon.gif",
       "stage": "mega",
       "filename": "Jijimon.gif",
       "remotePath": "mega/Jijimon.gif"
     },
     "jumbogamemon": {
-      "path": "/sprites/digimon/mega/JumboGamemon.gif",
+      "path": "./sprites/digimon/mega/JumboGamemon.gif",
       "stage": "mega",
       "filename": "JumboGamemon.gif",
       "remotePath": "mega/JumboGamemon.gif"
     },
     "justimon": {
-      "path": "/sprites/digimon/mega/Justimon.gif",
+      "path": "./sprites/digimon/mega/Justimon.gif",
       "stage": "mega",
       "filename": "Justimon.gif",
       "remotePath": "mega/Justimon.gif"
     },
     "kingchessmon": {
-      "path": "/sprites/digimon/mega/KingChessmon.gif",
+      "path": "./sprites/digimon/mega/KingChessmon.gif",
       "stage": "mega",
       "filename": "KingChessmon.gif",
       "remotePath": "mega/KingChessmon.gif"
     },
     "kuzuhamon": {
-      "path": "/sprites/digimon/mega/Kuzuhamon.gif",
+      "path": "./sprites/digimon/mega/Kuzuhamon.gif",
       "stage": "mega",
       "filename": "Kuzuhamon.gif",
       "remotePath": "mega/Kuzuhamon.gif"
     },
     "lampmon": {
-      "path": "/sprites/digimon/mega/Lampmon.gif",
+      "path": "./sprites/digimon/mega/Lampmon.gif",
       "stage": "mega",
       "filename": "Lampmon.gif",
       "remotePath": "mega/Lampmon.gif"
     },
     "lilithmon": {
-      "path": "/sprites/digimon/mega/Lilithmon.gif",
+      "path": "./sprites/digimon/mega/Lilithmon.gif",
       "stage": "mega",
       "filename": "Lilithmon.gif",
       "remotePath": "mega/Lilithmon.gif"
     },
     "lotusmon": {
-      "path": "/sprites/digimon/mega/Lotusmon.gif",
+      "path": "./sprites/digimon/mega/Lotusmon.gif",
       "stage": "mega",
       "filename": "Lotusmon.gif",
       "remotePath": "mega/Lotusmon.gif"
     },
     "machinedramon": {
-      "path": "/sprites/digimon/mega/Machinedramon.gif",
+      "path": "./sprites/digimon/mega/Machinedramon.gif",
       "stage": "mega",
       "filename": "Machinedramon.gif",
       "remotePath": "mega/Machinedramon.gif"
     },
     "magnadramon": {
-      "path": "/sprites/digimon/mega/Magnadramon.gif",
+      "path": "./sprites/digimon/mega/Magnadramon.gif",
       "stage": "mega",
       "filename": "Magnadramon.gif",
       "remotePath": "mega/Magnadramon.gif"
     },
     "marineangemon": {
-      "path": "/sprites/digimon/mega/MarineAngemon.gif",
+      "path": "./sprites/digimon/mega/MarineAngemon.gif",
       "stage": "mega",
       "filename": "MarineAngemon.gif",
       "remotePath": "mega/MarineAngemon.gif"
     },
     "megidramon": {
-      "path": "/sprites/digimon/mega/Megidramon.gif",
+      "path": "./sprites/digimon/mega/Megidramon.gif",
       "stage": "mega",
       "filename": "Megidramon.gif",
       "remotePath": "mega/Megidramon.gif"
     },
     "metaletemon": {
-      "path": "/sprites/digimon/mega/MetalEtemon.gif",
+      "path": "./sprites/digimon/mega/MetalEtemon.gif",
       "stage": "mega",
       "filename": "MetalEtemon.gif",
       "remotePath": "mega/MetalEtemon.gif"
     },
     "metalgarurumon": {
-      "path": "/sprites/digimon/mega/MetalGarurumon.gif",
+      "path": "./sprites/digimon/mega/MetalGarurumon.gif",
       "stage": "mega",
       "filename": "MetalGarurumon.gif",
       "remotePath": "mega/MetalGarurumon.gif"
     },
     "metalseadramon": {
-      "path": "/sprites/digimon/mega/MetalSeadramon.gif",
+      "path": "./sprites/digimon/mega/MetalSeadramon.gif",
       "stage": "mega",
       "filename": "MetalSeadramon.gif",
       "remotePath": "mega/MetalSeadramon.gif"
     },
     "milleniummon": {
-      "path": "/sprites/digimon/mega/Milleniummon.gif",
+      "path": "./sprites/digimon/mega/Milleniummon.gif",
       "stage": "mega",
       "filename": "Milleniummon.gif",
       "remotePath": "mega/Milleniummon.gif"
     },
     "minervamon": {
-      "path": "/sprites/digimon/mega/Minervamon.gif",
+      "path": "./sprites/digimon/mega/Minervamon.gif",
       "stage": "mega",
       "filename": "Minervamon.gif",
       "remotePath": "mega/Minervamon.gif"
     },
     "miragegaogamon": {
-      "path": "/sprites/digimon/mega/MirageGaogamon.gif",
+      "path": "./sprites/digimon/mega/MirageGaogamon.gif",
       "stage": "mega",
       "filename": "MirageGaogamon.gif",
       "remotePath": "mega/MirageGaogamon.gif"
     },
     "miragegaogamonburst": {
-      "path": "/sprites/digimon/mega/MirageGaogamonBurst.gif",
+      "path": "./sprites/digimon/mega/MirageGaogamonBurst.gif",
       "stage": "mega",
       "filename": "MirageGaogamonBurst.gif",
       "remotePath": "mega/MirageGaogamonBurst.gif"
     },
     "moonmilleniummon": {
-      "path": "/sprites/digimon/mega/MoonMilleniummon.gif",
+      "path": "./sprites/digimon/mega/MoonMilleniummon.gif",
       "stage": "mega",
       "filename": "MoonMilleniummon.gif",
       "remotePath": "mega/MoonMilleniummon.gif"
     },
     "neptunmon": {
-      "path": "/sprites/digimon/mega/Neptunmon.gif",
+      "path": "./sprites/digimon/mega/Neptunmon.gif",
       "stage": "mega",
       "filename": "Neptunmon.gif",
       "remotePath": "mega/Neptunmon.gif"
     },
     "omegamon": {
-      "path": "/sprites/digimon/mega/Omegamon.gif",
+      "path": "./sprites/digimon/mega/Omegamon.gif",
       "stage": "mega",
       "filename": "Omegamon.gif",
       "remotePath": "mega/Omegamon.gif"
     },
     "ophanimon": {
-      "path": "/sprites/digimon/mega/Ophanimon.gif",
+      "path": "./sprites/digimon/mega/Ophanimon.gif",
       "stage": "mega",
       "filename": "Ophanimon.gif",
       "remotePath": "mega/Ophanimon.gif"
     },
     "parasimon": {
-      "path": "/sprites/digimon/mega/Parasimon.gif",
+      "path": "./sprites/digimon/mega/Parasimon.gif",
       "stage": "mega",
       "filename": "Parasimon.gif",
       "remotePath": "mega/Parasimon.gif"
     },
     "pharaohmon": {
-      "path": "/sprites/digimon/mega/Pharaohmon.gif",
+      "path": "./sprites/digimon/mega/Pharaohmon.gif",
       "stage": "mega",
       "filename": "Pharaohmon.gif",
       "remotePath": "mega/Pharaohmon.gif"
     },
     "phoenixmon": {
-      "path": "/sprites/digimon/mega/Phoenixmon.gif",
+      "path": "./sprites/digimon/mega/Phoenixmon.gif",
       "stage": "mega",
       "filename": "Phoenixmon.gif",
       "remotePath": "mega/Phoenixmon.gif"
     },
     "piedmon": {
-      "path": "/sprites/digimon/mega/Piedmon.gif",
+      "path": "./sprites/digimon/mega/Piedmon.gif",
       "stage": "mega",
       "filename": "Piedmon.gif",
       "remotePath": "mega/Piedmon.gif"
     },
     "plesiomon": {
-      "path": "/sprites/digimon/mega/Plesiomon.gif",
+      "path": "./sprites/digimon/mega/Plesiomon.gif",
       "stage": "mega",
       "filename": "Plesiomon.gif",
       "remotePath": "mega/Plesiomon.gif"
     },
     "princemamemon": {
-      "path": "/sprites/digimon/mega/PrinceMamemon.gif",
+      "path": "./sprites/digimon/mega/PrinceMamemon.gif",
       "stage": "mega",
       "filename": "PrinceMamemon.gif",
       "remotePath": "mega/PrinceMamemon.gif"
     },
     "pukumon": {
-      "path": "/sprites/digimon/mega/Pukumon.gif",
+      "path": "./sprites/digimon/mega/Pukumon.gif",
       "stage": "mega",
       "filename": "Pukumon.gif",
       "remotePath": "mega/Pukumon.gif"
     },
     "puppetmon": {
-      "path": "/sprites/digimon/mega/Puppetmon.gif",
+      "path": "./sprites/digimon/mega/Puppetmon.gif",
       "stage": "mega",
       "filename": "Puppetmon.gif",
       "remotePath": "mega/Puppetmon.gif"
     },
     "queenchessmon": {
-      "path": "/sprites/digimon/mega/QueenChessmon.gif",
+      "path": "./sprites/digimon/mega/QueenChessmon.gif",
       "stage": "mega",
       "filename": "QueenChessmon.gif",
       "remotePath": "mega/QueenChessmon.gif"
     },
     "ravemon": {
-      "path": "/sprites/digimon/mega/Ravemon.gif",
+      "path": "./sprites/digimon/mega/Ravemon.gif",
       "stage": "mega",
       "filename": "Ravemon.gif",
       "remotePath": "mega/Ravemon.gif"
     },
     "ravemonburst": {
-      "path": "/sprites/digimon/mega/RavemonBurst.gif",
+      "path": "./sprites/digimon/mega/RavemonBurst.gif",
       "stage": "mega",
       "filename": "RavemonBurst.gif",
       "remotePath": "mega/RavemonBurst.gif"
     },
     "rosemon": {
-      "path": "/sprites/digimon/mega/Rosemon.gif",
+      "path": "./sprites/digimon/mega/Rosemon.gif",
       "stage": "mega",
       "filename": "Rosemon.gif",
       "remotePath": "mega/Rosemon.gif"
     },
     "rosemonburst": {
-      "path": "/sprites/digimon/mega/RosemonBurst.gif",
+      "path": "./sprites/digimon/mega/RosemonBurst.gif",
       "stage": "mega",
       "filename": "RosemonBurst.gif",
       "remotePath": "mega/RosemonBurst.gif"
     },
     "saberleomon": {
-      "path": "/sprites/digimon/mega/SaberLeomon.gif",
+      "path": "./sprites/digimon/mega/SaberLeomon.gif",
       "stage": "mega",
       "filename": "SaberLeomon.gif",
       "remotePath": "mega/SaberLeomon.gif"
     },
     "saintgalgomon": {
-      "path": "/sprites/digimon/mega/SaintGalgomon.gif",
+      "path": "./sprites/digimon/mega/SaintGalgomon.gif",
       "stage": "mega",
       "filename": "SaintGalgomon.gif",
       "remotePath": "mega/SaintGalgomon.gif"
     },
     "sakuyamon": {
-      "path": "/sprites/digimon/mega/Sakuyamon.gif",
+      "path": "./sprites/digimon/mega/Sakuyamon.gif",
       "stage": "mega",
       "filename": "Sakuyamon.gif",
       "remotePath": "mega/Sakuyamon.gif"
     },
     "seraphimon": {
-      "path": "/sprites/digimon/mega/Seraphimon.gif",
+      "path": "./sprites/digimon/mega/Seraphimon.gif",
       "stage": "mega",
       "filename": "Seraphimon.gif",
       "remotePath": "mega/Seraphimon.gif"
     },
     "shinegreymon": {
-      "path": "/sprites/digimon/mega/ShineGreymon.gif",
+      "path": "./sprites/digimon/mega/ShineGreymon.gif",
       "stage": "mega",
       "filename": "ShineGreymon.gif",
       "remotePath": "mega/ShineGreymon.gif"
     },
     "shinegreymonburst": {
-      "path": "/sprites/digimon/mega/ShineGreymonBurst.gif",
+      "path": "./sprites/digimon/mega/ShineGreymonBurst.gif",
       "stage": "mega",
       "filename": "ShineGreymonBurst.gif",
       "remotePath": "mega/ShineGreymonBurst.gif"
     },
     "shinegreymonruin": {
-      "path": "/sprites/digimon/mega/ShineGreymonRuin.gif",
+      "path": "./sprites/digimon/mega/ShineGreymonRuin.gif",
       "stage": "mega",
       "filename": "ShineGreymonRuin.gif",
       "remotePath": "mega/ShineGreymonRuin.gif"
     },
     "skullmammon": {
-      "path": "/sprites/digimon/mega/SkullMammon.gif",
+      "path": "./sprites/digimon/mega/SkullMammon.gif",
       "stage": "mega",
       "filename": "SkullMammon.gif",
       "remotePath": "mega/SkullMammon.gif"
     },
     "slashangemon": {
-      "path": "/sprites/digimon/mega/SlashAngemon.gif",
+      "path": "./sprites/digimon/mega/SlashAngemon.gif",
       "stage": "mega",
       "filename": "SlashAngemon.gif",
       "remotePath": "mega/SlashAngemon.gif"
     },
     "sleipmon": {
-      "path": "/sprites/digimon/mega/Sleipmon.gif",
+      "path": "./sprites/digimon/mega/Sleipmon.gif",
       "stage": "mega",
       "filename": "Sleipmon.gif",
       "remotePath": "mega/Sleipmon.gif"
     },
     "susanoomon": {
-      "path": "/sprites/digimon/mega/Susanoomon.gif",
+      "path": "./sprites/digimon/mega/Susanoomon.gif",
       "stage": "mega",
       "filename": "Susanoomon.gif",
       "remotePath": "mega/Susanoomon.gif"
     },
     "valkyrimon": {
-      "path": "/sprites/digimon/mega/Valkyrimon.gif",
+      "path": "./sprites/digimon/mega/Valkyrimon.gif",
       "stage": "mega",
       "filename": "Valkyrimon.gif",
       "remotePath": "mega/Valkyrimon.gif"
     },
     "varodurumon": {
-      "path": "/sprites/digimon/mega/Varodurumon.gif",
+      "path": "./sprites/digimon/mega/Varodurumon.gif",
       "stage": "mega",
       "filename": "Varodurumon.gif",
       "remotePath": "mega/Varodurumon.gif"
     },
     "venommyotismon": {
-      "path": "/sprites/digimon/mega/VenomMyotismon.gif",
+      "path": "./sprites/digimon/mega/VenomMyotismon.gif",
       "stage": "mega",
       "filename": "VenomMyotismon.gif",
       "remotePath": "mega/VenomMyotismon.gif"
     },
     "vikemon": {
-      "path": "/sprites/digimon/mega/Vikemon.gif",
+      "path": "./sprites/digimon/mega/Vikemon.gif",
       "stage": "mega",
       "filename": "Vikemon.gif",
       "remotePath": "mega/Vikemon.gif"
     },
     "wargreymon": {
-      "path": "/sprites/digimon/mega/WarGreymon.gif",
+      "path": "./sprites/digimon/mega/WarGreymon.gif",
       "stage": "mega",
       "filename": "WarGreymon.gif",
       "remotePath": "mega/WarGreymon.gif"
     },
     "zanbamon": {
-      "path": "/sprites/digimon/mega/Zanbamon.gif",
+      "path": "./sprites/digimon/mega/Zanbamon.gif",
       "stage": "mega",
       "filename": "Zanbamon.gif",
       "remotePath": "mega/Zanbamon.gif"
     },
     "zeedmillenniummon": {
-      "path": "/sprites/digimon/mega/ZeedMillenniummon.gif",
+      "path": "./sprites/digimon/mega/ZeedMillenniummon.gif",
       "stage": "mega",
       "filename": "ZeedMillenniummon.gif",
       "remotePath": "mega/ZeedMillenniummon.gif"
     },
     "baihumon": {
-      "path": "/sprites/digimon/unobtainable/Baihumon.gif",
+      "path": "./sprites/digimon/unobtainable/Baihumon.gif",
       "stage": "unobtainable",
       "filename": "Baihumon.gif",
       "remotePath": "unobtainable/Baihumon.gif"
     },
     "barbamon": {
-      "path": "/sprites/digimon/unobtainable/Barbamon.gif",
+      "path": "./sprites/digimon/unobtainable/Barbamon.gif",
       "stage": "unobtainable",
       "filename": "Barbamon.gif",
       "remotePath": "unobtainable/Barbamon.gif"
     },
     "belphemon": {
-      "path": "/sprites/digimon/unobtainable/Belphemon.gif",
+      "path": "./sprites/digimon/unobtainable/Belphemon.gif",
       "stage": "unobtainable",
       "filename": "Belphemon.gif",
       "remotePath": "unobtainable/Belphemon.gif"
     },
     "chaosdukemoncore": {
-      "path": "/sprites/digimon/unobtainable/ChaosDukemonCore.gif",
+      "path": "./sprites/digimon/unobtainable/ChaosDukemonCore.gif",
       "stage": "unobtainable",
       "filename": "ChaosDukemonCore.gif",
       "remotePath": "unobtainable/ChaosDukemonCore.gif"
     },
     "chaosgrimmon": {
-      "path": "/sprites/digimon/unobtainable/ChaosGrimmon.gif",
+      "path": "./sprites/digimon/unobtainable/ChaosGrimmon.gif",
       "stage": "unobtainable",
       "filename": "ChaosGrimmon.gif",
       "remotePath": "unobtainable/ChaosGrimmon.gif"
     },
     "chronomondm": {
-      "path": "/sprites/digimon/unobtainable/ChronomonDM.gif",
+      "path": "./sprites/digimon/unobtainable/ChronomonDM.gif",
       "stage": "unobtainable",
       "filename": "ChronomonDM.gif",
       "remotePath": "unobtainable/ChronomonDM.gif"
     },
     "daemon": {
-      "path": "/sprites/digimon/unobtainable/Daemon.gif",
+      "path": "./sprites/digimon/unobtainable/Daemon.gif",
       "stage": "unobtainable",
       "filename": "Daemon.gif",
       "remotePath": "unobtainable/Daemon.gif"
     },
     "exogrimmon": {
-      "path": "/sprites/digimon/unobtainable/ExoGrimmon.gif",
+      "path": "./sprites/digimon/unobtainable/ExoGrimmon.gif",
       "stage": "unobtainable",
       "filename": "ExoGrimmon.gif",
       "remotePath": "unobtainable/ExoGrimmon.gif"
     },
     "gaiomon": {
-      "path": "/sprites/digimon/unobtainable/Gaiomon.gif",
+      "path": "./sprites/digimon/unobtainable/Gaiomon.gif",
       "stage": "unobtainable",
       "filename": "Gaiomon.gif",
       "remotePath": "unobtainable/Gaiomon.gif"
     },
     "grandracmon": {
-      "path": "/sprites/digimon/unobtainable/GranDracmon.gif",
+      "path": "./sprites/digimon/unobtainable/GranDracmon.gif",
       "stage": "unobtainable",
       "filename": "GranDracmon.gif",
       "remotePath": "unobtainable/GranDracmon.gif"
     },
     "granlocomon": {
-      "path": "/sprites/digimon/unobtainable/GranLocomon.gif",
+      "path": "./sprites/digimon/unobtainable/GranLocomon.gif",
       "stage": "unobtainable",
       "filename": "GranLocomon.gif",
       "remotePath": "unobtainable/GranLocomon.gif"
     },
     "grimmon": {
-      "path": "/sprites/digimon/unobtainable/Grimmon.gif",
+      "path": "./sprites/digimon/unobtainable/Grimmon.gif",
       "stage": "unobtainable",
       "filename": "Grimmon.gif",
       "remotePath": "unobtainable/Grimmon.gif"
     },
     "leviamon": {
-      "path": "/sprites/digimon/unobtainable/Leviamon.gif",
+      "path": "./sprites/digimon/unobtainable/Leviamon.gif",
       "stage": "unobtainable",
       "filename": "Leviamon.gif",
       "remotePath": "unobtainable/Leviamon.gif"
     },
     "merukimon": {
-      "path": "/sprites/digimon/unobtainable/Merukimon.gif",
+      "path": "./sprites/digimon/unobtainable/Merukimon.gif",
       "stage": "unobtainable",
       "filename": "Merukimon.gif",
       "remotePath": "unobtainable/Merukimon.gif"
     },
     "ophanimoncore": {
-      "path": "/sprites/digimon/unobtainable/OphanimonCore.gif",
+      "path": "./sprites/digimon/unobtainable/OphanimonCore.gif",
       "stage": "unobtainable",
       "filename": "OphanimonCore.gif",
       "remotePath": "unobtainable/OphanimonCore.gif"
     },
     "quinglongmon": {
-      "path": "/sprites/digimon/unobtainable/QuingLongmon.gif",
+      "path": "./sprites/digimon/unobtainable/QuingLongmon.gif",
       "stage": "unobtainable",
       "filename": "QuingLongmon.gif",
       "remotePath": "unobtainable/QuingLongmon.gif"
     },
     "skullbarukimon": {
-      "path": "/sprites/digimon/unobtainable/SkullBarukimon.gif",
+      "path": "./sprites/digimon/unobtainable/SkullBarukimon.gif",
       "stage": "unobtainable",
       "filename": "SkullBarukimon.gif",
       "remotePath": "unobtainable/SkullBarukimon.gif"
     },
     "spinomon": {
-      "path": "/sprites/digimon/unobtainable/Spinomon.gif",
+      "path": "./sprites/digimon/unobtainable/Spinomon.gif",
       "stage": "unobtainable",
       "filename": "Spinomon.gif",
       "remotePath": "unobtainable/Spinomon.gif"
     },
     "waruseadramon": {
-      "path": "/sprites/digimon/unobtainable/WaruSeadramon.gif",
+      "path": "./sprites/digimon/unobtainable/WaruSeadramon.gif",
       "stage": "unobtainable",
       "filename": "WaruSeadramon.gif",
       "remotePath": "unobtainable/WaruSeadramon.gif"
     },
     "xuanwumon": {
-      "path": "/sprites/digimon/unobtainable/Xuanwumon.gif",
+      "path": "./sprites/digimon/unobtainable/Xuanwumon.gif",
       "stage": "unobtainable",
       "filename": "Xuanwumon.gif",
       "remotePath": "unobtainable/Xuanwumon.gif"
     },
     "zhuqiaomon": {
-      "path": "/sprites/digimon/unobtainable/Zhuqiaomon.gif",
+      "path": "./sprites/digimon/unobtainable/Zhuqiaomon.gif",
       "stage": "unobtainable",
       "filename": "Zhuqiaomon.gif",
       "remotePath": "unobtainable/Zhuqiaomon.gif"
