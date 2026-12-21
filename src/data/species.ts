@@ -8567,23 +8567,6 @@ export const DEFAULT_UNLOCKED_STARTERS = [
   'wanyamon',
 ];
 
-// These species can join the starter roster only by hatching their Digi-Egg.
-// They may still appear in biomes and be scanned/captured normally.
-export const EGG_GACHA_ONLY_STARTER_IDS = new Set<string>([
-  'botamon',
-  'budmon',
-  'calumon',
-  'chicchimon',
-  'chocomon',
-  'kapurimon',
-  'kuramon',
-  'minomon',
-  'pagumon',
-  'poyomon',
-  'puttimon',
-  'tanemon',
-  'tsumemon',
-]);
 
 export const STAGE_MULTIPLIER: Record<DigimonSpecies['stage'], number> = {
   'In-Training': 0.85,
