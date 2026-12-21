@@ -487,6 +487,13 @@ export default function App() {
         else if (res.effectiveness >= 1.25) msg += ' Super effective!';
         else if (isResistPlus) msg += ' Resist+ (heavily resisted).';
         else if (res.effectiveness <= 0.85) msg += ' Resisted.';
+        // Being hit wakes a sleeping Digimon before its next action.
+        // Only successful damaging moves reach this branch; misses do not wake the target.
+        if (nextDefender.status === 'sleep') {
+          nextDefender.status = null;
+          nextDefender.statusTurns = 0;
+          msg += ` ${defSp.name} woke up!`;
+        }
         if (res.statusApplied && nextDefender.hp > 0) {
           nextDefender.status = res.statusApplied;
           nextDefender.statusTurns = 3;
