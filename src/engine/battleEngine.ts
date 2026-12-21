@@ -251,6 +251,67 @@ export function resolveMove(
   };
 }
 
+
+export interface StatusActionCheck {
+  canAct: boolean;
+  reason?: 'paralyze' | 'sleep' | 'freeze';
+}
+
+/** Determines whether a status condition prevents this Digimon from taking its action. */
+export function checkStatusAction(mon: DigimonInstance): StatusActionCheck {
+  if (!mon.status || mon.statusTurns <= 0) return { canAct: true };
+
+  switch (mon.status) {
+    case 'sleep':
+    case 'freeze':
+      return { canAct: false, reason: mon.status };
+    case 'paralyze':
+      return Math.random() < 0.25 ? { canAct: false, reason: 'paralyze' } : { canAct: true };
+    default:
+      return { canAct: true };
+  }
+}
+
+export interface StatusEndTurnResult {
+  mon: DigimonInstance;
+  damage: number;
+  expired: boolean;
+}
+
+/**
+ * Applies residual damage and advances the affected Digimon's status duration.
+ * Burn deals 1/16 max HP and poison deals 1/8 max HP after its action.
+ */
+export function processStatusEndOfTurn(mon: DigimonInstance): StatusEndTurnResult {
+  if (!mon.status) return { mon, damage: 0, expired: false };
+
+  if (mon.statusTurns <= 0) {
+    return {
+      mon: { ...mon, status: null, statusTurns: 0 },
+      damage: 0,
+      expired: true,
+    };
+  }
+
+  const status = mon.status;
+  const residualRatio = status === 'burn' ? 1 / 16 : status === 'poison' ? 1 / 8 : 0;
+  const requestedDamage = residualRatio > 0 ? Math.max(1, Math.floor(mon.maxHp * residualRatio)) : 0;
+  const damage = Math.min(mon.hp, requestedDamage);
+  const statusTurns = mon.statusTurns - 1;
+  const expired = statusTurns <= 0;
+
+  return {
+    mon: {
+      ...mon,
+      hp: Math.max(0, mon.hp - damage),
+      status: expired ? null : status,
+      statusTurns: expired ? 0 : statusTurns,
+    },
+    damage,
+    expired,
+  };
+}
+
 export function chooseEnemyMove(enemy: DigimonInstance, target: DigimonInstance): MoveDef {
   const usable = enemy.moves
     .map((m) => MOVES[m.moveId])
