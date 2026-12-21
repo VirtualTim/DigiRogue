@@ -9,7 +9,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: 'Vaccine',
     element: 'Fire',
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 62, atk: 54, def: 46, int: 46, res: 40, spd: 46 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -42,7 +42,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: 'Virus',
     element: 'Fire',
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 60, atk: 58, def: 44, int: 48, res: 38, spd: 48 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -70,7 +70,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: 'Data',
     element: 'Water',
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 60, atk: 50, def: 48, int: 50, res: 46, spd: 52 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -101,7 +101,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: 'Data',
     element: 'Wind',
-    starterCost: 2,
+    starterCost: 3,
     baseStats: { hp: 56, atk: 44, def: 42, int: 54, res: 54, spd: 56 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -131,7 +131,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: 'Free',
     element: 'Wind',
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 62, atk: 54, def: 46, int: 42, res: 42, spd: 56 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -162,7 +162,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: 'Virus',
     element: 'Fire',
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 64, atk: 58, def: 46, int: 50, res: 40, spd: 46 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -188,7 +188,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: 'Vaccine',
     element: 'Wind',
-    starterCost: 2,
+    starterCost: 3,
     baseStats: { hp: 58, atk: 48, def: 44, int: 48, res: 44, spd: 58 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -214,7 +214,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: 'Data',
     element: 'Light',
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 56, atk: 52, def: 42, int: 58, res: 48, spd: 62 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -240,7 +240,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: 'Vaccine',
     element: 'Fire',
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 62, atk: 56, def: 45, int: 54, res: 44, spd: 52 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -266,7 +266,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: 'Data',
     element: 'Water',
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 60, atk: 44, def: 44, int: 58, res: 54, spd: 54 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -290,7 +290,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: 'Data',
     element: 'Steel',
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 58, atk: 54, def: 44, int: 42, res: 42, spd: 60 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -318,7 +318,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: 'Data',
     element: 'Steel',
-    starterCost: 4,
+    starterCost: 5,
     baseStats: { hp: 64, atk: 56, def: 50, int: 50, res: 46, spd: 52 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -356,7 +356,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: 'Virus',
     element: 'Dark',
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 56, atk: 50, def: 40, int: 58, res: 44, spd: 58 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -390,7 +390,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: 'Vaccine',
     element: 'Light',
-    starterCost: 2,
+    starterCost: 3,
     baseStats: { hp: 58, atk: 42, def: 46, int: 52, res: 54, spd: 50 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -419,7 +419,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: 'Vaccine',
     element: 'Fire',
-    starterCost: 2,
+    starterCost: 3,
     baseStats: { hp: 56, atk: 48, def: 42, int: 50, res: 42, spd: 56 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -451,7 +451,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: 'Vaccine',
     element: 'Electric',
-    starterCost: 2,
+    starterCost: 3,
     baseStats: { hp: 58, atk: 44, def: 52, int: 52, res: 48, spd: 48 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -482,7 +482,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: 'Data',
     element: 'Plant',
-    starterCost: 2,
+    starterCost: 3,
     baseStats: { hp: 60, atk: 48, def: 44, int: 50, res: 48, spd: 46 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -514,7 +514,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: 'Vaccine',
     element: 'Water',
-    starterCost: 2,
+    starterCost: 3,
     baseStats: { hp: 64, atk: 50, def: 48, int: 46, res: 46, spd: 48 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -551,7 +551,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: 'Free',
     element: 'Plant',
-    starterCost: 2,
+    starterCost: 3,
     baseStats: { hp: 56, atk: 46, def: 44, int: 44, res: 46, spd: 50 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -578,7 +578,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: 'Virus',
     element: 'Dark',
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 54, atk: 54, def: 38, int: 58, res: 42, spd: 60 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -605,7 +605,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: 'Virus',
     element: 'Dark',
-    starterCost: 2,
+    starterCost: 3,
     baseStats: { hp: 54, atk: 46, def: 40, int: 54, res: 46, spd: 56 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -632,7 +632,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Data",
     element: "Plant",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 48, atk: 47, def: 46, int: 50, res: 48, spd: 49 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -655,7 +655,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Free",
     element: "Earth",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 50, atk: 49, def: 50, int: 49, res: 48, spd: 49 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -678,7 +678,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Vaccine",
     element: "Light",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 49, atk: 48, def: 48, int: 54, res: 51, spd: 52 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -701,7 +701,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Data",
     element: "Earth",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 51, atk: 55, def: 50, int: 51, res: 48, spd: 54 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -724,7 +724,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Data",
     element: "Water",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 53, atk: 51, def: 51, int: 54, res: 54, spd: 53 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -754,7 +754,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Data",
     element: "Fire",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 48, atk: 47, def: 47, int: 51, res: 49, spd: 50 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -777,7 +777,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Virus",
     element: "Plant",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 48, atk: 50, def: 47, int: 51, res: 48, spd: 55 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -800,7 +800,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Vaccine",
     element: "Fire",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 50, atk: 54, def: 49, int: 51, res: 48, spd: 54 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -823,7 +823,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Vaccine",
     element: "Wind",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 50, atk: 51, def: 48, int: 53, res: 50, spd: 61 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -846,7 +846,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Virus",
     element: "Dark",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 47, atk: 49, def: 46, int: 49, res: 46, spd: 52 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -874,7 +874,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Vaccine",
     element: "Wind",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 48, atk: 49, def: 47, int: 50, res: 48, spd: 54 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -901,7 +901,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Data",
     element: "Plant",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 50, atk: 48, def: 48, int: 54, res: 51, spd: 52 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -930,7 +930,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Virus",
     element: "Water",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 53, atk: 51, def: 53, int: 51, res: 51, spd: 51 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -959,7 +959,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Virus",
     element: "Water",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 53, atk: 51, def: 51, int: 54, res: 54, spd: 54 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -987,7 +987,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Virus",
     element: "Earth",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 48, atk: 51, def: 47, int: 49, res: 47, spd: 51 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -1014,7 +1014,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Data",
     element: "Earth",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 51, atk: 49, def: 51, int: 50, res: 49, spd: 50 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -1043,7 +1043,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Data",
     element: "Steel",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 50, atk: 51, def: 48, int: 54, res: 50, spd: 54 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -1071,7 +1071,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Free",
     element: "Wind",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 50, atk: 51, def: 48, int: 54, res: 50, spd: 61 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -1094,7 +1094,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Data",
     element: "Water",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 49, atk: 48, def: 48, int: 49, res: 47, spd: 49 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -1122,7 +1122,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Virus",
     element: "Electric",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 48, atk: 50, def: 47, int: 50, res: 47, spd: 55 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -1145,7 +1145,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Data",
     element: "Steel",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 49, atk: 52, def: 47, int: 51, res: 48, spd: 57 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -1172,7 +1172,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Vaccine",
     element: "Light",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 50, atk: 53, def: 48, int: 52, res: 48, spd: 60 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -1199,7 +1199,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Virus",
     element: "Plant",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 51, atk: 53, def: 49, int: 54, res: 50, spd: 61 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -1222,7 +1222,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Data",
     element: "Dark",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 48, atk: 50, def: 47, int: 49, res: 47, spd: 53 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -1251,7 +1251,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Vaccine",
     element: "Wind",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 49, atk: 51, def: 47, int: 50, res: 48, spd: 56 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -1274,7 +1274,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Data",
     element: "Fire",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 50, atk: 50, def: 48, int: 52, res: 49, spd: 59 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -1305,7 +1305,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Virus",
     element: "Plant",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 51, atk: 49, def: 49, int: 58, res: 54, spd: 54 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -1331,7 +1331,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Data",
     element: "Water",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 48, atk: 47, def: 46, int: 51, res: 49, spd: 50 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -1360,7 +1360,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Virus",
     element: "Dark",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 50, atk: 49, def: 51, int: 50, res: 49, spd: 49 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -1383,7 +1383,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Vaccine",
     element: "Light",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 52, atk: 50, def: 52, int: 51, res: 50, spd: 50 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -1406,7 +1406,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Data",
     element: "Water",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 52, atk: 51, def: 50, int: 53, res: 53, spd: 53 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -1434,7 +1434,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Data",
     element: "Plant",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 48, atk: 47, def: 46, int: 50, res: 48, spd: 49 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -1457,7 +1457,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Data",
     element: "Water",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 50, atk: 49, def: 50, int: 49, res: 48, spd: 49 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -1485,7 +1485,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Virus",
     element: "Earth",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 50, atk: 53, def: 49, int: 50, res: 47, spd: 53 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -1512,7 +1512,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Virus",
     element: "Water",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 51, atk: 55, def: 50, int: 51, res: 48, spd: 54 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -1542,7 +1542,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Vaccine",
     element: "Fire",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 51, atk: 52, def: 49, int: 56, res: 52, spd: 56 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -1568,7 +1568,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Vaccine",
     element: "Steel",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 49, atk: 48, def: 49, int: 49, res: 48, spd: 49 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -1598,7 +1598,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Virus",
     element: "Steel",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 51, atk: 49, def: 51, int: 50, res: 49, spd: 49 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -1621,7 +1621,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Virus",
     element: "Dark",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 49, atk: 50, def: 48, int: 52, res: 49, spd: 58 },
     learnset: [
       { level: 1, moveId: 'tackle' },
@@ -1652,7 +1652,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Rookie',
     attribute: "Vaccine",
     element: "Water",
-    starterCost: 3,
+    starterCost: 4,
     baseStats: { hp: 51, atk: 56, def: 50, int: 52, res: 49, spd: 55 },
     learnset: [
       { level: 1, moveId: 'tackle' },

@@ -9,7 +9,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: 'Vaccine',
     element: 'Fire',
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 90, atk: 84, def: 72, int: 70, res: 60, spd: 66 },
     learnset: [
       { level: 1, moveId: 'pepper_breath' },
@@ -35,7 +35,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: 'Vaccine',
     element: 'Fire',
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 88, atk: 90, def: 68, int: 74, res: 58, spd: 70 },
     learnset: [
       { level: 1, moveId: 'mega_flame' },
@@ -57,7 +57,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: 'Virus',
     element: 'Dark',
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 92, atk: 88, def: 70, int: 66, res: 56, spd: 64 },
     learnset: [
       { level: 1, moveId: 'mega_flame' },
@@ -82,7 +82,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: 'Data',
     element: 'Fire',
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 94, atk: 80, def: 76, int: 62, res: 60, spd: 62 },
     learnset: [
       { level: 1, moveId: 'mega_flame' },
@@ -104,7 +104,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: 'Vaccine',
     element: 'Water',
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 86, atk: 76, def: 68, int: 76, res: 68, spd: 82 },
     learnset: [
       { level: 1, moveId: 'blue_blaster' },
@@ -129,7 +129,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: 'Vaccine',
     element: 'Light',
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 80, atk: 72, def: 62, int: 86, res: 82, spd: 78 },
     learnset: [
       { level: 1, moveId: 'hand_of_fate' },
@@ -151,7 +151,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: 'Vaccine',
     element: 'Wind',
-    starterCost: 4,
+    starterCost: 5,
     baseStats: { hp: 82, atk: 70, def: 64, int: 74, res: 70, spd: 84 },
     learnset: [
       { level: 1, moveId: 'air_shot' },
@@ -172,7 +172,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: 'Free',
     element: 'Wind',
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 88, atk: 86, def: 68, int: 66, res: 62, spd: 80 },
     learnset: [
       { level: 1, moveId: 'gale_slash' },
@@ -197,7 +197,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: 'Vaccine',
     element: 'Wind',
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 90, atk: 88, def: 72, int: 70, res: 64, spd: 82 },
     learnset: [
       { level: 1, moveId: 'mega_flame' },
@@ -218,7 +218,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: 'Virus',
     element: 'Fire',
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 92, atk: 90, def: 70, int: 76, res: 62, spd: 68 },
     learnset: [
       { level: 1, moveId: 'pyro_sphere' },
@@ -240,7 +240,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: 'Vaccine',
     element: 'Steel',
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 86, atk: 84, def: 68, int: 66, res: 62, spd: 76 },
     learnset: [
       { level: 1, moveId: 'bunny_blast' },
@@ -262,7 +262,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: 'Data',
     element: 'Light',
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 80, atk: 70, def: 62, int: 88, res: 76, spd: 86 },
     learnset: [
       { level: 1, moveId: 'diamond_storm' },
@@ -284,7 +284,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: 'Vaccine',
     element: 'Fire',
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 88, atk: 82, def: 68, int: 80, res: 66, spd: 78 },
     learnset: [
       { level: 1, moveId: 'corona_flame' },
@@ -306,7 +306,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: 'Data',
     element: 'Water',
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 84, atk: 68, def: 66, int: 86, res: 76, spd: 82 },
     learnset: [
       { level: 1, moveId: 'lunar_claw' },
@@ -328,7 +328,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: 'Data',
     element: 'Steel',
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 86, atk: 84, def: 68, int: 68, res: 62, spd: 84 },
     learnset: [
       { level: 1, moveId: 'double_backhand' },
@@ -349,7 +349,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: 'Data',
     element: 'Steel',
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 92, atk: 84, def: 78, int: 74, res: 68, spd: 72 },
     learnset: [
       { level: 1, moveId: 'metal_claw' },
@@ -371,7 +371,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: 'Vaccine',
     element: 'Steel',
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 86, atk: 86, def: 74, int: 72, res: 66, spd: 84 },
     learnset: [
       { level: 1, moveId: 'metal_claw' },
@@ -392,7 +392,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: 'Virus',
     element: 'Dark',
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 84, atk: 82, def: 66, int: 80, res: 68, spd: 76 },
     learnset: [
       { level: 1, moveId: 'touch_of_evil' },
@@ -416,7 +416,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: 'Virus',
     element: 'Water',
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 86, atk: 78, def: 70, int: 82, res: 72, spd: 72 },
     learnset: [
       { level: 1, moveId: 'ice_arrow' },
@@ -437,7 +437,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: 'Vaccine',
     element: 'Light',
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 78, atk: 76, def: 64, int: 82, res: 78, spd: 84 },
     learnset: [
       { level: 1, moveId: 'metal_claw' },
@@ -462,7 +462,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: 'Vaccine',
     element: 'Fire',
-    starterCost: 4,
+    starterCost: 5,
     baseStats: { hp: 84, atk: 72, def: 64, int: 82, res: 66, spd: 82 },
     learnset: [{ level: 1, moveId: 'meteor_wing' }, { level: 18, moveId: 'air_shot' }],
     eggMoves: ['sol_blaster'],
@@ -480,7 +480,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: 'Vaccine',
     element: 'Electric',
-    starterCost: 4,
+    starterCost: 5,
     baseStats: { hp: 86, atk: 74, def: 80, int: 78, res: 70, spd: 68 },
     learnset: [{ level: 1, moveId: 'mega_blaster' }, { level: 18, moveId: 'guard_stance' }],
     eggMoves: ['giga_blaster'],
@@ -498,7 +498,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: 'Data',
     element: 'Plant',
-    starterCost: 4,
+    starterCost: 5,
     baseStats: { hp: 92, atk: 82, def: 78, int: 68, res: 72, spd: 58 },
     learnset: [{ level: 1, moveId: 'poison_ivy' }, { level: 18, moveId: 'thorn_spray' }],
     eggMoves: ['thorn_whip'],
@@ -516,7 +516,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: 'Vaccine',
     element: 'Water',
-    starterCost: 4,
+    starterCost: 5,
     baseStats: { hp: 94, atk: 80, def: 76, int: 72, res: 68, spd: 64 },
     learnset: [{ level: 1, moveId: 'ice_arrow' }, { level: 18, moveId: 'guard_stance' }],
     eggMoves: ['cocytus_breath'],
@@ -534,7 +534,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: 'Free',
     element: 'Plant',
-    starterCost: 4,
+    starterCost: 5,
     baseStats: { hp: 82, atk: 86, def: 66, int: 70, res: 64, spd: 86 },
     learnset: [{ level: 1, moveId: 'poison_ivy' }, { level: 18, moveId: 'shadow_wing' }],
     eggMoves: ['thorn_whip'],
@@ -555,7 +555,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: 'Virus',
     element: 'Dark',
-    starterCost: 4,
+    starterCost: 5,
     baseStats: { hp: 84, atk: 76, def: 78, int: 82, res: 76, spd: 68 },
     learnset: [{ level: 1, moveId: 'touch_of_evil' }, { level: 18, moveId: 'guard_stance' }],
     eggMoves: ['catastrophe_cannon'],
@@ -573,7 +573,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Vaccine",
     element: "Wind",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 75, atk: 75, def: 67, int: 72, res: 68, spd: 85 },
     learnset: [
       { level: 1, moveId: "air_shot" },
@@ -596,7 +596,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Data",
     element: "Wind",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 76, atk: 75, def: 68, int: 73, res: 69, spd: 88 },
     learnset: [
       { level: 1, moveId: "air_shot" },
@@ -619,7 +619,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Vaccine",
     element: "Earth",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 84, atk: 78, def: 82, int: 69, res: 72, spd: 71 },
     learnset: [
       { level: 1, moveId: "rock_fist" },
@@ -642,7 +642,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Earth",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 81, atk: 90, def: 76, int: 70, res: 68, spd: 78 },
     learnset: [
       { level: 1, moveId: "rock_fist" },
@@ -665,7 +665,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Vaccine",
     element: "Wind",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 75, atk: 75, def: 68, int: 73, res: 68, spd: 86 },
     learnset: [
       { level: 1, moveId: "air_shot" },
@@ -688,7 +688,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Dark",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 77, atk: 73, def: 69, int: 82, res: 76, spd: 75 },
     learnset: [
       { level: 1, moveId: "touch_of_evil" },
@@ -711,7 +711,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Fire",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 79, atk: 78, def: 70, int: 80, res: 73, spd: 79 },
     learnset: [
       { level: 1, moveId: "pepper_breath" },
@@ -734,7 +734,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Vaccine",
     element: "Steel",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 80, atk: 80, def: 70, int: 82, res: 74, spd: 80 },
     learnset: [
       { level: 1, moveId: "metal_claw" },
@@ -757,7 +757,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Data",
     element: "Electric",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 77, atk: 72, def: 69, int: 81, res: 75, spd: 74 },
     learnset: [
       { level: 1, moveId: "super_shocker" },
@@ -780,7 +780,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Data",
     element: "Water",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 81, atk: 76, def: 72, int: 75, res: 76, spd: 75 },
     learnset: [
       { level: 1, moveId: "blue_blaster" },
@@ -803,7 +803,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Dark",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 81, atk: 90, def: 76, int: 70, res: 68, spd: 77 },
     learnset: [
       { level: 1, moveId: "touch_of_evil" },
@@ -826,7 +826,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Data",
     element: "Steel",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 77, atk: 76, def: 68, int: 77, res: 70, spd: 76 },
     learnset: [
       { level: 1, moveId: "metal_claw" },
@@ -849,7 +849,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Dark",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 79, atk: 86, def: 74, int: 69, res: 67, spd: 76 },
     learnset: [
       { level: 1, moveId: "touch_of_evil" },
@@ -872,7 +872,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Data",
     element: "Wind",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 77, atk: 77, def: 69, int: 75, res: 70, spd: 90 },
     learnset: [
       { level: 1, moveId: "air_shot" },
@@ -898,7 +898,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Data",
     element: "Earth",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 81, atk: 91, def: 76, int: 71, res: 68, spd: 78 },
     learnset: [
       { level: 1, moveId: "rock_fist" },
@@ -921,7 +921,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Plant",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 76, atk: 77, def: 69, int: 73, res: 68, spd: 84 },
     learnset: [
       { level: 1, moveId: "poison_ivy" },
@@ -944,7 +944,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Vaccine",
     element: "Water",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 80, atk: 76, def: 72, int: 75, res: 76, spd: 75 },
     learnset: [
       { level: 1, moveId: "blue_blaster" },
@@ -967,7 +967,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Data",
     element: "Earth",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 81, atk: 90, def: 75, int: 70, res: 68, spd: 77 },
     learnset: [
       { level: 1, moveId: "rock_fist" },
@@ -990,7 +990,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Water",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 78, atk: 75, def: 71, int: 73, res: 73, spd: 73 },
     learnset: [
       { level: 1, moveId: "blue_blaster" },
@@ -1013,7 +1013,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Dark",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 77, atk: 81, def: 68, int: 71, res: 67, spd: 86 },
     learnset: [
       { level: 1, moveId: "touch_of_evil" },
@@ -1036,7 +1036,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Fire",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 80, atk: 89, def: 75, int: 69, res: 67, spd: 77 },
     learnset: [
       { level: 1, moveId: "pepper_breath" },
@@ -1059,7 +1059,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Plant",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 78, atk: 80, def: 70, int: 76, res: 71, spd: 89 },
     learnset: [
       { level: 1, moveId: "poison_ivy" },
@@ -1082,7 +1082,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Vaccine",
     element: "Water",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 82, atk: 76, def: 79, int: 69, res: 70, spd: 70 },
     learnset: [
       { level: 1, moveId: "blue_blaster" },
@@ -1105,7 +1105,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Fire",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 80, atk: 87, def: 74, int: 69, res: 67, spd: 76 },
     learnset: [
       { level: 1, moveId: "pepper_breath" },
@@ -1128,7 +1128,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Data",
     element: "Water",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 78, atk: 73, def: 70, int: 85, res: 78, spd: 76 },
     learnset: [
       { level: 1, moveId: "blue_blaster" },
@@ -1151,7 +1151,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Earth",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 77, atk: 76, def: 68, int: 76, res: 70, spd: 75 },
     learnset: [
       { level: 1, moveId: "rock_fist" },
@@ -1174,7 +1174,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Water",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 80, atk: 75, def: 71, int: 74, res: 75, spd: 74 },
     learnset: [
       { level: 1, moveId: "blue_blaster" },
@@ -1197,7 +1197,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Earth",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 84, atk: 78, def: 82, int: 69, res: 72, spd: 71 },
     learnset: [
       { level: 1, moveId: "rock_fist" },
@@ -1220,7 +1220,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Vaccine",
     element: "Earth",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 81, atk: 90, def: 76, int: 70, res: 68, spd: 78 },
     learnset: [
       { level: 1, moveId: "rock_fist" },
@@ -1243,7 +1243,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Vaccine",
     element: "Steel",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 82, atk: 76, def: 79, int: 68, res: 70, spd: 70 },
     learnset: [
       { level: 1, moveId: "metal_claw" },
@@ -1266,7 +1266,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Data",
     element: "Water",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 80, atk: 76, def: 72, int: 75, res: 75, spd: 74 },
     learnset: [
       { level: 1, moveId: "blue_blaster" },
@@ -1289,7 +1289,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Free",
     element: "Water",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 80, atk: 89, def: 75, int: 70, res: 68, spd: 77 },
     learnset: [
       { level: 1, moveId: "blue_blaster" },
@@ -1312,7 +1312,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Water",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 82, atk: 91, def: 76, int: 71, res: 68, spd: 78 },
     learnset: [
       { level: 1, moveId: "blue_blaster" },
@@ -1335,7 +1335,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Data",
     element: "Water",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 82, atk: 77, def: 80, int: 69, res: 70, spd: 70 },
     learnset: [
       { level: 1, moveId: "blue_blaster" },
@@ -1358,7 +1358,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Data",
     element: "Dark",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 78, atk: 82, def: 69, int: 71, res: 68, spd: 87 },
     learnset: [
       { level: 1, moveId: "touch_of_evil" },
@@ -1381,7 +1381,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Data",
     element: "Earth",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 81, atk: 90, def: 76, int: 70, res: 68, spd: 77 },
     learnset: [
       { level: 1, moveId: "rock_fist" },
@@ -1404,7 +1404,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Earth",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 82, atk: 76, def: 79, int: 68, res: 70, spd: 69 },
     learnset: [
       { level: 1, moveId: "rock_fist" },
@@ -1427,7 +1427,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Data",
     element: "Wind",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 76, atk: 76, def: 68, int: 74, res: 69, spd: 88 },
     learnset: [
       { level: 1, moveId: "air_shot" },
@@ -1450,7 +1450,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Dark",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 85, atk: 78, def: 82, int: 70, res: 72, spd: 71 },
     learnset: [
       { level: 1, moveId: "touch_of_evil" },
@@ -1473,7 +1473,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Vaccine",
     element: "Light",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 86, atk: 79, def: 85, int: 70, res: 73, spd: 72 },
     learnset: [
       { level: 1, moveId: "hand_of_fate" },
@@ -1496,7 +1496,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Earth",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 77, atk: 76, def: 69, int: 78, res: 71, spd: 76 },
     learnset: [
       { level: 1, moveId: "rock_fist" },
@@ -1519,7 +1519,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Dark",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 77, atk: 82, def: 69, int: 71, res: 68, spd: 87 },
     learnset: [
       { level: 1, moveId: "touch_of_evil" },
@@ -1542,7 +1542,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Plant",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 81, atk: 90, def: 75, int: 70, res: 68, spd: 77 },
     learnset: [
       { level: 1, moveId: "poison_ivy" },
@@ -1565,7 +1565,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Vaccine",
     element: "Light",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 78, atk: 84, def: 73, int: 68, res: 66, spd: 74 },
     learnset: [
       { level: 1, moveId: "hand_of_fate" },
@@ -1588,7 +1588,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Data",
     element: "Light",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 77, atk: 81, def: 68, int: 71, res: 67, spd: 86 },
     learnset: [
       { level: 1, moveId: "hand_of_fate" },
@@ -1611,7 +1611,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Data",
     element: "Steel",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 85, atk: 78, def: 82, int: 69, res: 72, spd: 71 },
     learnset: [
       { level: 1, moveId: "metal_claw" },
@@ -1634,7 +1634,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Earth",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 81, atk: 91, def: 76, int: 70, res: 68, spd: 78 },
     learnset: [
       { level: 1, moveId: "rock_fist" },
@@ -1657,7 +1657,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Data",
     element: "Water",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 78, atk: 85, def: 73, int: 69, res: 66, spd: 75 },
     learnset: [
       { level: 1, moveId: "blue_blaster" },
@@ -1680,7 +1680,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Vaccine",
     element: "Fire",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 84, atk: 77, def: 81, int: 69, res: 71, spd: 71 },
     learnset: [
       { level: 1, moveId: "pepper_breath" },
@@ -1703,7 +1703,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Data",
     element: "Water",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 85, atk: 79, def: 83, int: 70, res: 72, spd: 71 },
     learnset: [
       { level: 1, moveId: "blue_blaster" },
@@ -1726,7 +1726,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Data",
     element: "Earth",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 81, atk: 76, def: 78, int: 68, res: 70, spd: 69 },
     learnset: [
       { level: 1, moveId: "rock_fist" },
@@ -1749,7 +1749,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Dark",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 77, atk: 81, def: 68, int: 71, res: 67, spd: 85 },
     learnset: [
       { level: 1, moveId: "touch_of_evil" },
@@ -1772,7 +1772,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Free",
     element: "Earth",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 78, atk: 78, def: 69, int: 80, res: 73, spd: 78 },
     learnset: [
       { level: 1, moveId: "rock_fist" },
@@ -1795,7 +1795,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Earth",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 81, atk: 90, def: 76, int: 70, res: 68, spd: 78 },
     learnset: [
       { level: 1, moveId: "rock_fist" },
@@ -1818,7 +1818,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Earth",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 82, atk: 76, def: 79, int: 68, res: 70, spd: 70 },
     learnset: [
       { level: 1, moveId: "rock_fist" },
@@ -1841,7 +1841,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Water",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 80, atk: 76, def: 72, int: 75, res: 75, spd: 74 },
     learnset: [
       { level: 1, moveId: "blue_blaster" },
@@ -1864,7 +1864,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Dark",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 80, atk: 89, def: 75, int: 70, res: 68, spd: 77 },
     learnset: [
       { level: 1, moveId: "touch_of_evil" },
@@ -1887,7 +1887,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Data",
     element: "Steel",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 79, atk: 74, def: 70, int: 86, res: 79, spd: 78 },
     learnset: [
       { level: 1, moveId: "metal_claw" },
@@ -1910,7 +1910,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Data",
     element: "Wind",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 76, atk: 75, def: 68, int: 73, res: 69, spd: 87 },
     learnset: [
       { level: 1, moveId: "air_shot" },
@@ -1933,7 +1933,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Steel",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 84, atk: 78, def: 82, int: 69, res: 72, spd: 70 },
     learnset: [
       { level: 1, moveId: "metal_claw" },
@@ -1956,7 +1956,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Dark",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 78, atk: 73, def: 70, int: 85, res: 79, spd: 77 },
     learnset: [
       { level: 1, moveId: "touch_of_evil" },
@@ -1979,7 +1979,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Plant",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 78, atk: 85, def: 73, int: 68, res: 66, spd: 74 },
     learnset: [
       { level: 1, moveId: "poison_ivy" },
@@ -2002,7 +2002,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Plant",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 76, atk: 78, def: 69, int: 74, res: 69, spd: 85 },
     learnset: [
       { level: 1, moveId: "poison_ivy" },
@@ -2025,7 +2025,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Dark",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 77, atk: 77, def: 69, int: 75, res: 70, spd: 90 },
     learnset: [
       { level: 1, moveId: "touch_of_evil" },
@@ -2048,7 +2048,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Earth",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 78, atk: 80, def: 70, int: 76, res: 71, spd: 90 },
     learnset: [
       { level: 1, moveId: "rock_fist" },
@@ -2071,7 +2071,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Dark",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 77, atk: 80, def: 68, int: 70, res: 67, spd: 85 },
     learnset: [
       { level: 1, moveId: "touch_of_evil" },
@@ -2094,7 +2094,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Data",
     element: "Water",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 80, atk: 76, def: 72, int: 75, res: 76, spd: 75 },
     learnset: [
       { level: 1, moveId: "blue_blaster" },
@@ -2117,7 +2117,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Vaccine",
     element: "Light",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 78, atk: 84, def: 69, int: 72, res: 69, spd: 89 },
     learnset: [
       { level: 1, moveId: "hand_of_fate" },
@@ -2140,7 +2140,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Data",
     element: "Water",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 81, atk: 76, def: 78, int: 68, res: 70, spd: 70 },
     learnset: [
       { level: 1, moveId: "blue_blaster" },
@@ -2163,7 +2163,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Plant",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 77, atk: 81, def: 68, int: 71, res: 67, spd: 86 },
     learnset: [
       { level: 1, moveId: "poison_ivy" },
@@ -2186,7 +2186,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Data",
     element: "Light",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 78, atk: 73, def: 69, int: 84, res: 77, spd: 76 },
     learnset: [
       { level: 1, moveId: "hand_of_fate" },
@@ -2209,7 +2209,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Vaccine",
     element: "Light",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 79, atk: 79, def: 70, int: 82, res: 74, spd: 80 },
     learnset: [
       { level: 1, moveId: "hand_of_fate" },
@@ -2232,7 +2232,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Earth",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 78, atk: 85, def: 73, int: 69, res: 66, spd: 75 },
     learnset: [
       { level: 1, moveId: "rock_fist" },
@@ -2255,7 +2255,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Data",
     element: "Plant",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 77, atk: 73, def: 69, int: 83, res: 76, spd: 75 },
     learnset: [
       { level: 1, moveId: "poison_ivy" },
@@ -2278,7 +2278,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Steel",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 85, atk: 79, def: 83, int: 70, res: 72, spd: 71 },
     learnset: [
       { level: 1, moveId: "metal_claw" },
@@ -2301,7 +2301,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Data",
     element: "Electric",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 77, atk: 76, def: 68, int: 76, res: 70, spd: 75 },
     learnset: [
       { level: 1, moveId: "super_shocker" },
@@ -2324,7 +2324,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Vaccine",
     element: "Water",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 83, atk: 77, def: 80, int: 68, res: 71, spd: 70 },
     learnset: [
       { level: 1, moveId: "blue_blaster" },
@@ -2347,7 +2347,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Plant",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 80, atk: 88, def: 75, int: 69, res: 67, spd: 77 },
     learnset: [
       { level: 1, moveId: "poison_ivy" },
@@ -2370,7 +2370,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Plant",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 79, atk: 73, def: 70, int: 85, res: 79, spd: 77 },
     learnset: [
       { level: 1, moveId: "poison_ivy" },
@@ -2393,7 +2393,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Dark",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 78, atk: 85, def: 73, int: 68, res: 66, spd: 75 },
     learnset: [
       { level: 1, moveId: "touch_of_evil" },
@@ -2416,7 +2416,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Data",
     element: "Dark",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 77, atk: 73, def: 69, int: 82, res: 76, spd: 75 },
     learnset: [
       { level: 1, moveId: "touch_of_evil" },
@@ -2439,7 +2439,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Plant",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 85, atk: 78, def: 83, int: 70, res: 72, spd: 71 },
     learnset: [
       { level: 1, moveId: "poison_ivy" },
@@ -2462,7 +2462,7 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     stage: 'Champion',
     attribute: "Virus",
     element: "Wind",
-    starterCost: 5,
+    starterCost: 6,
     baseStats: { hp: 78, atk: 80, def: 71, int: 76, res: 71, spd: 90 },
     learnset: [
       { level: 1, moveId: "air_shot" },

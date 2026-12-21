@@ -640,7 +640,8 @@ export function grantLevels(mon: DigimonInstance, levels = 1): { mon: DigimonIns
 }
 
 function pickStageForWave(wave: number): Stage {
-  if (wave <= 4) return Math.random() < 0.3 ? 'In-Training' : 'Rookie';
+  if (wave <= 2) return Math.random() < 0.7 ? 'In-Training' : 'Rookie';
+  if (wave <= 4) return Math.random() < 0.35 ? 'In-Training' : 'Rookie';
   if (wave <= 12) return 'Rookie';
   if (wave <= 24) return Math.random() < 0.72 ? 'Champion' : 'Rookie';
   if (wave <= 38) return Math.random() < 0.7 ? 'Ultimate' : 'Champion';
@@ -722,9 +723,9 @@ export function spawnWaveEncounter(
   const baseLevel =
     mode === 'classic'
       ? wave <= 20
-        ? Math.max(3, Math.round(3 + wave * 0.75 + (isMajorBoss ? 2 : 0)))
+        ? Math.max(1, Math.round(1 + (wave - 1) * 0.9 + (isMajorBoss ? 2 : 0)))
         : Math.min(97, Math.round(18 + (wave - 20) * 0.98 + (isMajorBoss ? 2 : 0)))
-      : Math.max(3, Math.round(3 + wave * 0.72 + (isMajorBoss ? 2 : 0)));
+      : Math.max(1, Math.round(1 + (wave - 1) * 0.78 + (isMajorBoss ? 2 : 0)));
   // Put boss checks ahead of early-game wave caps so Wave 10 properly feels like a miniboss
   const scaleFactor =
     isFinalBoss ? 1.38 :
@@ -803,12 +804,12 @@ export function rollEgg(machine: GachaMachine, meta: MetaSave, forcedMinRarity?:
 
   const pool =
     rarity === 'legendary'
-      ? SPECIES_LIST.filter((s) => s.isBoss || (s.stage === 'Mega' && s.starterCost >= 9))
+      ? SPECIES_LIST.filter((s) => s.isBoss || (s.stage === 'Mega' && s.starterCost >= 10))
       : rarity === 'epic'
-      ? SPECIES_LIST.filter((s) => s.stage === 'Rookie' && s.starterCost >= 3)
+      ? SPECIES_LIST.filter((s) => s.stage === 'Rookie' && s.starterCost >= 4)
       : rarity === 'rare'
       ? SPECIES_LIST.filter((s) => s.stage === 'Rookie')
-      : SPECIES_LIST.filter((s) => s.stage === 'In-Training' || (s.stage === 'Rookie' && s.starterCost <= 2));
+      : SPECIES_LIST.filter((s) => s.stage === 'In-Training' || (s.stage === 'Rookie' && s.starterCost <= 3));
 
   const chosen = pool[Math.floor(Math.random() * pool.length)] ?? SPECIES.agumon;
   const variantRoll = Math.random();
