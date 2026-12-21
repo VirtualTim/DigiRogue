@@ -835,7 +835,7 @@ export const MOVES: Record<string, MoveDef> = {
     accuracy: 100,
     spCost: 15,
     healRatio: 0.45,
-    description: 'Restores 45% of the user's maximum HP with healing bubbles.',
+    description: "Restores 45% of the user's maximum HP with healing bubbles.",
   },
   time_unlimited: {
     id: 'time_unlimited',
