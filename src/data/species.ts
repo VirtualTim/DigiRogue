@@ -910,7 +910,7 @@ export const SPECIES: Record<string, DigimonSpecies> = {
     primaryColor: "#b45309",
     secondaryColor: "#78350f",
     accentColor: "#fde68a",
-    lore: "A earth-aligned defensive armored fighter with potential to grow into a powerful Champion.",
+    lore: "An earth-aligned defensive armored fighter with potential to grow into a powerful Champion.",
   },
   bakumon: {
     id: "bakumon",
@@ -956,7 +956,7 @@ export const SPECIES: Record<string, DigimonSpecies> = {
     primaryColor: "#b45309",
     secondaryColor: "#78350f",
     accentColor: "#fde68a",
-    lore: "A earth-aligned powerful brawler with potential to grow into a powerful Champion.",
+    lore: "An earth-aligned powerful brawler with potential to grow into a powerful Champion.",
   },
   betamon: {
     id: "betamon",
@@ -1209,7 +1209,7 @@ export const SPECIES: Record<string, DigimonSpecies> = {
     primaryColor: "#b45309",
     secondaryColor: "#78350f",
     accentColor: "#fde68a",
-    lore: "A earth-aligned powerful brawler with potential to grow into a powerful Champion.",
+    lore: "An earth-aligned powerful brawler with potential to grow into a powerful Champion.",
   },
   gotsumon: {
     id: "gotsumon",
@@ -1232,7 +1232,7 @@ export const SPECIES: Record<string, DigimonSpecies> = {
     primaryColor: "#b45309",
     secondaryColor: "#78350f",
     accentColor: "#fde68a",
-    lore: "A earth-aligned defensive armored fighter with potential to grow into a powerful Champion.",
+    lore: "An earth-aligned defensive armored fighter with potential to grow into a powerful Champion.",
   },
   hagurumon: {
     id: "hagurumon",
@@ -1324,7 +1324,7 @@ export const SPECIES: Record<string, DigimonSpecies> = {
     primaryColor: "#facc15",
     secondaryColor: "#7c3aed",
     accentColor: "#fef9c3",
-    lore: "A electric-aligned quick close-range fighter with potential to grow into a powerful Champion.",
+    lore: "An electric-aligned quick close-range fighter with potential to grow into a powerful Champion.",
   },
   kotemon: {
     id: "kotemon",
@@ -1646,7 +1646,7 @@ export const SPECIES: Record<string, DigimonSpecies> = {
     primaryColor: "#b45309",
     secondaryColor: "#78350f",
     accentColor: "#fde68a",
-    lore: "A earth-aligned powerful brawler with potential to grow into a powerful Champion.",
+    lore: "An earth-aligned powerful brawler with potential to grow into a powerful Champion.",
   },
   snowgoblimon: {
     id: "snowgoblimon",
@@ -2421,7 +2421,7 @@ export const SPECIES: Record<string, DigimonSpecies> = {
     primaryColor: "#b45309",
     secondaryColor: "#78350f",
     accentColor: "#fde68a",
-    lore: "A earth-aligned armored defensive fighter that protects its territory with disciplined signature attacks.",
+    lore: "An earth-aligned armored defensive fighter that protects its territory with disciplined signature attacks.",
   },
   apemon: {
     id: "apemon",
@@ -2444,7 +2444,7 @@ export const SPECIES: Record<string, DigimonSpecies> = {
     primaryColor: "#b45309",
     secondaryColor: "#78350f",
     accentColor: "#fde68a",
-    lore: "A earth-aligned close-range power fighter that protects its territory with disciplined signature attacks.",
+    lore: "An earth-aligned close-range power fighter that protects its territory with disciplined signature attacks.",
   },
   aquilamon: {
     id: "aquilamon",
@@ -2559,7 +2559,7 @@ export const SPECIES: Record<string, DigimonSpecies> = {
     primaryColor: "#facc15",
     secondaryColor: "#7c3aed",
     accentColor: "#fef9c3",
-    lore: "A electric-aligned ranged technique specialist that protects its territory with disciplined signature attacks.",
+    lore: "An electric-aligned ranged technique specialist that protects its territory with disciplined signature attacks.",
   },
   coelamon: {
     id: "coelamon",
@@ -2697,7 +2697,7 @@ export const SPECIES: Record<string, DigimonSpecies> = {
     primaryColor: "#b45309",
     secondaryColor: "#78350f",
     accentColor: "#fde68a",
-    lore: "A earth-aligned close-range power fighter that protects its territory with disciplined signature attacks.",
+    lore: "An earth-aligned close-range power fighter that protects its territory with disciplined signature attacks.",
   },
   dokugumon: {
     id: "dokugumon",
@@ -2766,7 +2766,7 @@ export const SPECIES: Record<string, DigimonSpecies> = {
     primaryColor: "#b45309",
     secondaryColor: "#78350f",
     accentColor: "#fde68a",
-    lore: "A earth-aligned close-range power fighter that protects its territory with disciplined signature attacks.",
+    lore: "An earth-aligned close-range power fighter that protects its territory with disciplined signature attacks.",
   },
   ebidramon: {
     id: "ebidramon",
@@ -2950,7 +2950,7 @@ export const SPECIES: Record<string, DigimonSpecies> = {
     primaryColor: "#b45309",
     secondaryColor: "#78350f",
     accentColor: "#fde68a",
-    lore: "A earth-aligned long-range attacker that protects its territory with disciplined signature attacks.",
+    lore: "An earth-aligned long-range attacker that protects its territory with disciplined signature attacks.",
   },
   gesomon: {
     id: "gesomon",
@@ -2996,7 +2996,7 @@ export const SPECIES: Record<string, DigimonSpecies> = {
     primaryColor: "#b45309",
     secondaryColor: "#78350f",
     accentColor: "#fde68a",
-    lore: "A earth-aligned armored defensive fighter that protects its territory with disciplined signature attacks.",
+    lore: "An earth-aligned armored defensive fighter that protects its territory with disciplined signature attacks.",
   },
   grizzmon: {
     id: "grizzmon",
@@ -3019,7 +3019,7 @@ export const SPECIES: Record<string, DigimonSpecies> = {
     primaryColor: "#b45309",
     secondaryColor: "#78350f",
     accentColor: "#fde68a",
-    lore: "A earth-aligned close-range power fighter that protects its territory with disciplined signature attacks.",
+    lore: "An earth-aligned close-range power fighter that protects its territory with disciplined signature attacks.",
   },
   guadromon: {
     id: "guadromon",
@@ -3180,7 +3180,7 @@ export const SPECIES: Record<string, DigimonSpecies> = {
     primaryColor: "#b45309",
     secondaryColor: "#78350f",
     accentColor: "#fde68a",
-    lore: "A earth-aligned close-range power fighter that protects its territory with disciplined signature attacks.",
+    lore: "An earth-aligned close-range power fighter that protects its territory with disciplined signature attacks.",
   },
   karatsukinumemon: {
     id: "karatsukinumemon",
@@ -3203,7 +3203,7 @@ export const SPECIES: Record<string, DigimonSpecies> = {
     primaryColor: "#b45309",
     secondaryColor: "#78350f",
     accentColor: "#fde68a",
-    lore: "A earth-aligned armored defensive fighter that protects its territory with disciplined signature attacks.",
+    lore: "An earth-aligned armored defensive fighter that protects its territory with disciplined signature attacks.",
   },
   kiwimon: {
     id: "kiwimon",
@@ -3295,7 +3295,7 @@ export const SPECIES: Record<string, DigimonSpecies> = {
     primaryColor: "#b45309",
     secondaryColor: "#78350f",
     accentColor: "#fde68a",
-    lore: "A earth-aligned long-range attacker that protects its territory with disciplined signature attacks.",
+    lore: "An earth-aligned long-range attacker that protects its territory with disciplined signature attacks.",
   },
   kougamon: {
     id: "kougamon",
@@ -3433,7 +3433,7 @@ export const SPECIES: Record<string, DigimonSpecies> = {
     primaryColor: "#b45309",
     secondaryColor: "#78350f",
     accentColor: "#fde68a",
-    lore: "A earth-aligned close-range power fighter that protects its territory with disciplined signature attacks.",
+    lore: "An earth-aligned close-range power fighter that protects its territory with disciplined signature attacks.",
   },
   mojyamon: {
     id: "mojyamon",
@@ -3525,7 +3525,7 @@ export const SPECIES: Record<string, DigimonSpecies> = {
     primaryColor: "#b45309",
     secondaryColor: "#78350f",
     accentColor: "#fde68a",
-    lore: "A earth-aligned armored defensive fighter that protects its territory with disciplined signature attacks.",
+    lore: "An earth-aligned armored defensive fighter that protects its territory with disciplined signature attacks.",
   },
   musyamon: {
     id: "musyamon",
@@ -3571,7 +3571,7 @@ export const SPECIES: Record<string, DigimonSpecies> = {
     primaryColor: "#b45309",
     secondaryColor: "#78350f",
     accentColor: "#fde68a",
-    lore: "A earth-aligned long-range attacker that protects its territory with disciplined signature attacks.",
+    lore: "An earth-aligned long-range attacker that protects its territory with disciplined signature attacks.",
   },
   nisedrimogemon: {
     id: "nisedrimogemon",
@@ -3594,7 +3594,7 @@ export const SPECIES: Record<string, DigimonSpecies> = {
     primaryColor: "#b45309",
     secondaryColor: "#78350f",
     accentColor: "#fde68a",
-    lore: "A earth-aligned close-range power fighter that protects its territory with disciplined signature attacks.",
+    lore: "An earth-aligned close-range power fighter that protects its territory with disciplined signature attacks.",
   },
   numemon: {
     id: "numemon",
@@ -3617,7 +3617,7 @@ export const SPECIES: Record<string, DigimonSpecies> = {
     primaryColor: "#b45309",
     secondaryColor: "#78350f",
     accentColor: "#fde68a",
-    lore: "A earth-aligned armored defensive fighter that protects its territory with disciplined signature attacks.",
+    lore: "An earth-aligned armored defensive fighter that protects its territory with disciplined signature attacks.",
   },
   octomon: {
     id: "octomon",
@@ -3847,7 +3847,7 @@ export const SPECIES: Record<string, DigimonSpecies> = {
     primaryColor: "#b45309",
     secondaryColor: "#78350f",
     accentColor: "#fde68a",
-    lore: "A earth-aligned insect or swarm attacker that protects its territory with disciplined signature attacks.",
+    lore: "An earth-aligned insect or swarm attacker that protects its territory with disciplined signature attacks.",
   },
   sangloupmon: {
     id: "sangloupmon",
@@ -4031,7 +4031,7 @@ export const SPECIES: Record<string, DigimonSpecies> = {
     primaryColor: "#b45309",
     secondaryColor: "#78350f",
     accentColor: "#fde68a",
-    lore: "A earth-aligned close-range power fighter that protects its territory with disciplined signature attacks.",
+    lore: "An earth-aligned close-range power fighter that protects its territory with disciplined signature attacks.",
   },
   sunflowmon: {
     id: "sunflowmon",
@@ -4100,7 +4100,7 @@ export const SPECIES: Record<string, DigimonSpecies> = {
     primaryColor: "#facc15",
     secondaryColor: "#7c3aed",
     accentColor: "#fef9c3",
-    lore: "A electric-aligned long-range attacker that protects its territory with disciplined signature attacks.",
+    lore: "An electric-aligned long-range attacker that protects its territory with disciplined signature attacks.",
   },
   tortomon: {
     id: "tortomon",
