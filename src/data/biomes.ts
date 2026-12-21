@@ -36,7 +36,7 @@ export const BIOMES: Record<BiomeId, BiomeDef> = {
     nextBiomes: ['amber_canyon', 'frost_server', 'sky_archive'],
     wildPools: {
       'In-Training': ['koromon', 'tsunomon', 'tokomon', 'gigimon', 'sunmon', 'moonmon', 'gumymon'],
-      Rookie: ['agumon', 'palmon', 'biyomon', 'tentomon', 'terriermon', 'patamon', 'wormmon'],
+      Rookie: ['agumon', 'palmon', 'biyomon', 'tentomon', 'terriermon', 'patamon', 'wormmon', 'alraumon', 'dokunemon', 'floramon', 'kunemon', 'mushmon', 'raramon'],
       Champion: ['greymon', 'togemon', 'birdramon', 'kabuterimon', 'stingmon', 'angemon', 'dokugumon', 'flymon', 'karatsukinumemon', 'kuwagamon', 'redveggiemon', 'roachmon', 'snimon', 'sunflowmon', 'veggiemon', 'weedmon', 'woodmon', 'yanmamon'],
       Ultimate: ['metalgreymon', 'lilymon', 'garudamon', 'megakabuterimon', 'dinobeemon', 'argomonperfect', 'blossomon', 'cherrymon', 'deramon', 'kabukimon', 'lilamon', 'okuwamon', 'pandamon', 'ponchomon'],
       Mega: ['wargreymon', 'rosemon', 'phoenixmon', 'herculeskabuterimon', 'grankuwagamon', 'argomonultimate', 'babamon', 'bantyoleomon', 'lotusmon', 'puppetmon', 'rosemonburst', 'saberleomon'],
@@ -79,7 +79,7 @@ export const BIOMES: Record<BiomeId, BiomeDef> = {
     nextBiomes: ['volcanic_core', 'chrome_foundry', 'twilight_citadel'],
     wildPools: {
       'In-Training': ['koromon', 'sunmon', 'chibomon', 'dorimon'],
-      Rookie: ['agumon', 'coronamon', 'veemon', 'gaomon', 'guilmon', 'renamon'],
+      Rookie: ['agumon', 'coronamon', 'veemon', 'gaomon', 'guilmon', 'renamon', 'armademon', 'bearmon', 'goblimon', 'monodramon', 'shamamon'],
       Champion: ['geogreymon', 'firamon', 'xvmon', 'gaogamon', 'growlmon', 'kyubimon', 'tyrannomon', 'ankylomon', 'apemon', 'dinohumon', 'drimogemon', 'fugamon', 'golemon', 'grizzmon', 'kokatorimon', 'leomon', 'minotarumon', 'mudfrigimon', 'nisedrimogemon', 'sandyanmamon', 'sukamon'],
       Ultimate: ['rizegreymon', 'flaremon', 'paildramon', 'machgaogamon', 'wargrowlmon', 'taomon', 'allomon', 'blackwargrowlmon', 'flamedramon', 'garbagemon', 'lynxmon', 'mametyramon', 'mammothmon', 'meteormon', 'shadramon', 'triceramon', 'vajramon', 'vermilimon', 'volcamon'],
       Mega: ['shinegreymon', 'apollomon', 'imperialdramon', 'miragegaogamon', 'dukemon', 'sakuyamon', 'boltmon', 'dsgreymon', 'goldramon', 'pharaohmon', 'shinegreymonruin', 'zanbamon'],
@@ -122,7 +122,7 @@ export const BIOMES: Record<BiomeId, BiomeDef> = {
     nextBiomes: ['deep_net_sea', 'circuit_grid', 'twilight_citadel'],
     wildPools: {
       'In-Training': ['tsunomon', 'moonmon', 'chibomon', 'tokomon'],
-      Rookie: ['gabumon', 'gomamon', 'lunamon', 'dorumon', 'plotmon', 'renamon'],
+      Rookie: ['gabumon', 'gomamon', 'lunamon', 'dorumon', 'plotmon', 'renamon', 'penmon', 'snowgoblimon', 'yukiagumon'],
       Champion: ['garurumon', 'ikkakumon', 'lekismon', 'icedevimon', 'tailmon', 'dorugamon', 'frigimon', 'hyogamon', 'icemon', 'jmojyamon', 'mojyamon'],
       Ultimate: ['weregarurumon', 'zudomon', 'crescemon', 'angewomon', 'dorugreymon', 'brachiomon', 'divermon', 'dragomon', 'megaseadramon', 'scorpiomon', 'seahomon', 'shaujingmon', 'shogungekomon', 'tylomon', 'whamon'],
       Mega: ['metalgarurumon', 'vikemon', 'dianamon', 'ophanimon', 'dorugoramon', 'gigaseadramon', 'jumbogamemon', 'marineangemon', 'metalseadramon', 'neptunmon', 'plesiomon', 'pukumon'],
@@ -165,7 +165,7 @@ export const BIOMES: Record<BiomeId, BiomeDef> = {
     nextBiomes: ['shadow_abyss', 'chrome_foundry', 'amber_canyon'],
     wildPools: {
       'In-Training': ['gigimon', 'sunmon', 'koromon'],
-      Rookie: ['blackagumon', 'impmon', 'keramon', 'guilmon', 'picodevimon', 'coronamon'],
+      Rookie: ['blackagumon', 'impmon', 'keramon', 'guilmon', 'picodevimon', 'coronamon', 'candmon', 'dotagumon', 'solarmon'],
       Champion: ['darktyrannomon', 'devimon', 'chrysalimon', 'growlmon', 'greymon', 'firamon', 'bombernanimon', 'flarelizardmon', 'monochromon'],
       Ultimate: ['skullgreymon', 'metaltyrannomon', 'infermon', 'vamdemon', 'ladydevimon', 'metalgreymon', 'allomon', 'blackwargrowlmon', 'flamedramon', 'lynxmon', 'shadramon', 'volcamon'],
       Mega: ['blackwargreymon', 'machinedramon', 'diaboromon', 'beelzebumon', 'megidramon', 'lilithmon', 'apocalymon', 'armageddemon', 'belialvamdemon', 'creepymon', 'deathmon', 'deathmonblack', 'devitamon'],
@@ -208,7 +208,7 @@ export const BIOMES: Record<BiomeId, BiomeDef> = {
     nextBiomes: ['sky_archive', 'shadow_abyss', 'file_forest'],
     wildPools: {
       'In-Training': ['tokomon', 'sunmon', 'moonmon', 'dorimon'],
-      Rookie: ['patamon', 'plotmon', 'dorumon', 'veemon', 'coronamon', 'lunamon'],
+      Rookie: ['patamon', 'plotmon', 'dorumon', 'veemon', 'coronamon', 'lunamon', 'bakumon', 'kudamon', 'pawnchessmonwhite'],
       Champion: ['angemon', 'tailmon', 'raptordramon', 'vdramon', 'devimon', 'kyubimon', 'knightchessmonwhite', 'leppamon', 'seasarmon', 'sorcerymon', 'wizarmon'],
       Ultimate: ['holyangemon', 'angewomon', 'aeroveedramon', 'magnamon', 'crescemon', 'flaremon', 'antiramon', 'bishopchessmon', 'monzaemon', 'piximon', 'qilinmon', 'shakkoumon', 'superstarmon'],
       Mega: ['seraphimon', 'ophanimon', 'alphamon', 'omegamon', 'imperialdramonpaladin', 'chronomondm', 'anubismon', 'cherubimon', 'chronomon', 'dukemoncm', 'eaglemon', 'slashangemon', 'sleipmon', 'susanoomon', 'valkyrimon', 'varodurumon'],
@@ -251,7 +251,7 @@ export const BIOMES: Record<BiomeId, BiomeDef> = {
     nextBiomes: ['chrome_foundry', 'shadow_abyss', 'deep_net_sea'],
     wildPools: {
       'In-Training': ['chibomon', 'dorimon', 'gumymon', 'wanyamon'],
-      Rookie: ['tentomon', 'keramon', 'terriermon', 'gaomon', 'dorumon', 'veemon'],
+      Rookie: ['tentomon', 'keramon', 'terriermon', 'gaomon', 'dorumon', 'veemon', 'hagurumon', 'kokuwamon'],
       Champion: ['kabuterimon', 'chrysalimon', 'galgomon', 'gaogamon', 'raptordramon', 'stingmon', 'clockmon', 'thundermon'],
       Ultimate: ['megakabuterimon', 'infermon', 'rapidmon', 'machgaogamon', 'metalgreymon', 'paildramon', 'andromon', 'bigmamemon', 'blackrapidmon', 'cyberdramon', 'gigadramon', 'giromon', 'grappleomon', 'kenkimon', 'knightmon', 'kongoumon', 'mamemon', 'megakabuterimonblue', 'metalmamemon', 'nanomon', 'rookchessmon', 'sinduramon', 'tekkamon', 'xtyrannomon'],
       Mega: ['herculeskabuterimon', 'diaboromon', 'saintgalgomon', 'miragegaogamon', 'machinedramon', 'omegamon', 'blacksaintgalgomon', 'cannondramon', 'dmgaogamon', 'ebemon', 'hiandromon', 'justimon', 'metaletemon'],
@@ -294,7 +294,7 @@ export const BIOMES: Record<BiomeId, BiomeDef> = {
     nextBiomes: ['volcanic_core', 'twilight_citadel', 'circuit_grid'],
     wildPools: {
       'In-Training': ['moonmon', 'gigimon', 'dorimon', 'tsunomon'],
-      Rookie: ['impmon', 'picodevimon', 'keramon', 'blackagumon', 'lunamon', 'dorumon'],
+      Rookie: ['impmon', 'picodevimon', 'keramon', 'blackagumon', 'lunamon', 'dorumon', 'dracmon', 'lopmon', 'pawnchessmonblack', 'tsukaimon'],
       Champion: ['devimon', 'darktyrannomon', 'chrysalimon', 'icedevimon', 'growlmon', 'raptordramon', 'bakemon', 'darklizardmon', 'devidramon', 'evilmon', 'geremon', 'igamon', 'knightchessmonblack', 'kougamon', 'musyamon', 'nanimon', 'ogremon', 'raremon', 'saberdramon', 'sangloupmon', 'wendimon'],
       Ultimate: ['ladydevimon', 'vamdemon', 'skullgreymon', 'weregarurumonblack', 'infermon', 'crescemon', 'arachnemon', 'chimeramon', 'digitamamon', 'etemon', 'lucemonfdm', 'marinedevimon', 'matadormon', 'megadramon', 'mummymon', 'phantomon', 'pipismon', 'vademon', 'yatagaramonoriginal'],
       Mega: ['beelzebumon', 'lilithmon', 'venommyotismon', 'blackwargreymon', 'megidramon', 'diaboromon', 'chaosdukemon', 'chaosmon', 'cherubimonvirus', 'duftmon1', 'galfmon', 'kuzuhamon', 'lampmon', 'milleniummon', 'moonmilleniummon', 'parasimon', 'piedmon', 'skullmammon'],
@@ -337,7 +337,7 @@ export const BIOMES: Record<BiomeId, BiomeDef> = {
     nextBiomes: ['circuit_grid', 'volcanic_core', 'amber_canyon'],
     wildPools: {
       'In-Training': ['dorimon', 'wanyamon', 'chibomon', 'koromon'],
-      Rookie: ['dorumon', 'gaomon', 'terriermon', 'tentomon', 'agumon', 'keramon'],
+      Rookie: ['dorumon', 'gaomon', 'terriermon', 'tentomon', 'agumon', 'keramon', 'gotsumon', 'kotemon', 'toyagumon', 'toyagumonblack'],
       Champion: ['dorugamon', 'gaogamon', 'galgomon', 'raptordramon', 'greymon', 'kabuterimon', 'centarumon', 'deputymon', 'guadromon', 'mechanorimon', 'omekamon', 'platinumsukamon', 'tankmon'],
       Ultimate: ['dorugreymon', 'machgaogamon', 'rapidmon', 'metalgreymon', 'metaltyrannomon', 'paildramon', 'andromon', 'bigmamemon', 'blackrapidmon', 'cyberdramon', 'garbagemon', 'gigadramon', 'giromon', 'grappleomon', 'kenkimon', 'knightmon', 'kongoumon', 'mametyramon', 'mamemon', 'mammothmon', 'metalmamemon', 'meteormon', 'nanomon', 'rookchessmon', 'tekkamon', 'triceramon', 'vajramon', 'vermilimon', 'xtyrannomon'],
       Mega: ['machinedramon', 'dorugoramon', 'saintgalgomon', 'miragegaogamon', 'alphamon', 'metalgarurumon', 'darkdramon', 'imperialdramondmblack', 'kingchessmon', 'minervamon', 'miragegaogamonburst', 'princemamemon', 'queenchessmon'],
@@ -380,7 +380,7 @@ export const BIOMES: Record<BiomeId, BiomeDef> = {
     nextBiomes: ['twilight_citadel', 'file_forest', 'circuit_grid'],
     wildPools: {
       'In-Training': ['chibomon', 'gumymon', 'tokomon', 'sunmon'],
-      Rookie: ['patamon', 'biyomon', 'veemon', 'terriermon', 'plotmon', 'coronamon'],
+      Rookie: ['patamon', 'biyomon', 'veemon', 'terriermon', 'plotmon', 'coronamon', 'dotfalcomon', 'falcomon', 'hawkmon', 'muchomon'],
       Champion: ['unimon', 'birdramon', 'xvmon', 'vdramon', 'angemon', 'kyubimon', 'airdramon', 'akatorimon', 'aquilamon', 'diatrymon', 'kiwimon', 'peckmon', 'starmon'],
       Ultimate: ['aeroveedramon', 'garudamon', 'holyangemon', 'magnamon', 'paildramon', 'angewomon', 'antiramon', 'bishopchessmon', 'karatenmon', 'kyukimon', 'monzaemon', 'owlmon', 'parrotmon', 'piximon', 'prariemon', 'qilinmon', 'shakkoumon', 'shurimon', 'silphymon', 'superstarmon', 'toucanmon', 'yatagaramon'],
       Mega: ['phoenixmon', 'seraphimon', 'magnadramon', 'imperialdramon', 'imperialdramonpaladin', 'ophanimon', 'gryphonmon', 'jijimon', 'ravemon', 'ravemonburst'],
@@ -423,7 +423,7 @@ export const BIOMES: Record<BiomeId, BiomeDef> = {
     nextBiomes: ['frost_server', 'file_forest', 'sky_archive'],
     wildPools: {
       'In-Training': ['tsunomon', 'moonmon', 'gumymon', 'tokomon'],
-      Rookie: ['gomamon', 'gabumon', 'lunamon', 'palmon', 'veemon', 'renamon'],
+      Rookie: ['gomamon', 'gabumon', 'lunamon', 'palmon', 'veemon', 'renamon', 'betamon', 'ganimon', 'gizamon', 'kamemon', 'otamamon', 'shakomon'],
       Champion: ['ikkakumon', 'garurumon', 'lekismon', 'icedevimon', 'togemon', 'vdramon', 'coelamon', 'dolphmon', 'ebidramon', 'gekomon', 'gesomon', 'gwappamon', 'hookmon', 'morishellmon', 'numemon', 'octomon', 'seadramon', 'shellmon', 'tortomon'],
       Ultimate: ['zudomon', 'weregarurumon', 'crescemon', 'lilymon', 'aeroveedramon', 'taomon', 'brachiomon', 'divermon', 'dragomon', 'megaseadramon', 'scorpiomon', 'seahomon', 'shaujingmon', 'shogungekomon', 'tylomon', 'whamon'],
       Mega: ['vikemon', 'metalgarurumon', 'dianamon', 'rosemon', 'sakuyamon', 'miragegaogamon'],
