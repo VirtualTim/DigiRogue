@@ -753,7 +753,8 @@ export function spawnWaveEncounter(
   }
 
   if (isRivalWave) {
-    const tInfo = RIVAL_TAMERS[Math.floor(wave / 5) % RIVAL_TAMERS.length];
+    const rivalEncounterIndex = Math.floor((wave - 5) / 10);
+    const tInfo = RIVAL_TAMERS[rivalEncounterIndex % RIVAL_TAMERS.length];
     const teamSize = wave >= 30 ? 3 : wave >= 15 ? 2 : 1;
     const stage = pickStageForWave(wave + 2);
     const pool = biome.wildPools[stage].length ? biome.wildPools[stage] : biome.wildPools.Rookie;
