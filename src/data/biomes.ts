@@ -76,7 +76,7 @@ export const BIOMES: Record<BiomeId, BiomeDef> = {
     fallbackGradient: 'linear-gradient(180deg, #451a03 0%, #92400e 52%, #29180a 100%)',
     floorTint: 'rgba(245, 158, 11, 0.22)',
     ambientElement: 'Earth',
-    nextBiomes: ['volcanic_core', 'chrome_foundry', 'twilight_citadel'],
+    nextBiomes: ['volcanic_core', 'chrome_foundry', 'zero_plaza'],
     wildPools: {
       'In-Training': ['koromon', 'sunmon', 'chibomon', 'dorimon', 'botamon', 'chicchimon', 'tanemon'],
       Rookie: ['agumon', 'coronamon', 'veemon', 'gaomon', 'guilmon', 'renamon', 'armademon', 'bearmon', 'goblimon', 'monodramon', 'shamamon'],
@@ -377,7 +377,7 @@ export const BIOMES: Record<BiomeId, BiomeDef> = {
     fallbackGradient: 'linear-gradient(180deg, #0284c7 0%, #7dd3fc 52%, #e0f2fe 100%)',
     floorTint: 'rgba(125, 211, 252, 0.22)',
     ambientElement: 'Wind',
-    nextBiomes: ['twilight_citadel', 'file_forest', 'circuit_grid'],
+    nextBiomes: ['twilight_citadel', 'file_forest', 'zero_plaza'],
     wildPools: {
       'In-Training': ['chibomon', 'gumymon', 'tokomon', 'sunmon', 'chicchimon', 'calumon', 'puttimon', 'budmon', 'tanemon'],
       Rookie: ['patamon', 'biyomon', 'veemon', 'terriermon', 'plotmon', 'coronamon', 'dotfalcomon', 'falcomon', 'hawkmon', 'muchomon'],
@@ -430,6 +430,49 @@ export const BIOMES: Record<BiomeId, BiomeDef> = {
     },
     bossPool: ['vikemon', 'dianamon', 'metalgarurumon', 'neptunmon', 'marineangemon'],
   },
+  zero_plaza: {
+    id: 'zero_plaza',
+    name: 'Zero Plaza',
+    subtitle: 'Balanced stone courtyard at the world’s origin',
+    image: GAME_BACKGROUNDS.zero_plaza,
+    backdrops: [
+      {
+        id: 'zp_courtyard',
+        label: 'Origin Courtyard',
+        image: GAME_BACKGROUNDS.zero_plaza,
+        position: 'center',
+      },
+      {
+        id: 'zp_dusk',
+        label: 'Monolith Dusk',
+        image: GAME_BACKGROUNDS.zero_plaza,
+        position: 'center',
+        flipX: true,
+        filter: 'brightness(0.9) saturate(0.92) contrast(1.06)',
+        tintOverlay: 'linear-gradient(180deg, rgba(100, 116, 139, 0.22) 0%, rgba(15, 23, 42, 0.2) 100%)',
+      },
+      {
+        id: 'zp_mist',
+        label: 'Silver Fog',
+        image: GAME_BACKGROUNDS.zero_plaza,
+        position: 'center 35%',
+        filter: 'brightness(1.03) saturate(0.75) contrast(0.95)',
+        tintOverlay: 'linear-gradient(180deg, rgba(226, 232, 240, 0.16) 0%, rgba(71, 85, 105, 0.12) 100%)',
+      },
+    ],
+    fallbackGradient: 'linear-gradient(180deg, #475569 0%, #94a3b8 50%, #1e293b 100%)',
+    floorTint: 'rgba(203, 213, 225, 0.22)',
+    ambientElement: 'Neutral',
+    nextBiomes: ['frost_server', 'deep_net_sea', 'twilight_citadel'],
+    wildPools: {
+      'In-Training': ['calumon', 'tokomon', 'koromon', 'tsunomon', 'chocomon', 'puttimon', 'tanemon', 'botamon'],
+      Rookie: ['pawnchessmonwhite', 'pawnchessmonblack', 'toyagumon', 'dorumon', 'gaomon', 'bearmon', 'gotsumon', 'patamon', 'terriermon', 'kotemon'],
+      Champion: ['leomon', 'grizzmon', 'apemon', 'omekamon', 'clockmon', 'starmon', 'numemon', 'sukamon', 'tailmon'],
+      Ultimate: ['pandamon', 'monzaemon', 'etemon', 'digitamamon', 'mamemon', 'bigmamemon', 'metalmamemon', 'superstarmon', 'piximon', 'shakkoumon', 'vademon'],
+      Mega: ['jijimon', 'babamon', 'princemamemon', 'kingchessmon', 'queenchessmon', 'justimon', 'bantyoleomon', 'minervamon', 'chronomon', 'alphamon'],
+    },
+    bossPool: ['alphamon', 'omegamon', 'chronomon', 'susanoomon', 'jijimon'],
+  },
 };
 
 export const BIOME_ORDER: BiomeId[] = [
@@ -443,6 +486,7 @@ export const BIOME_ORDER: BiomeId[] = [
   'chrome_foundry',
   'sky_archive',
   'deep_net_sea',
+  'zero_plaza',
 ];
 
 export const RIVAL_TAMERS = [

@@ -134,7 +134,8 @@ export type BiomeId =
   | 'shadow_abyss'
   | 'chrome_foundry'
   | 'sky_archive'
-  | 'deep_net_sea';
+  | 'deep_net_sea'
+  | 'zero_plaza';
 
 export interface BiomeBackdropVariant {
   id: string;

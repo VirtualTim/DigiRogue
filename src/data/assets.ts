@@ -11,4 +11,5 @@ export const GAME_BACKGROUNDS = {
   chrome_foundry: './src/assets/images/biome_chrome_foundry_1797775075481.jpg',
   sky_archive: './src/assets/images/biome_sky_archive_1797775073528.jpg',
   deep_net_sea: './src/assets/images/biome_deep_net_sea_1797775074594.jpg',
+  zero_plaza: './src/assets/images/biome_zero_plaza_1797860825085.jpg',
 } as const;
