@@ -19,6 +19,7 @@ import {
   calcScanChance,
   calculateTeamLuck,
   chooseEnemyMove,
+  checkStatusAction,
   computeStats,
   countCore,
   createInstance,
@@ -27,6 +28,7 @@ import {
   grantExp,
   grantLevels,
   recalcInstanceVitals,
+  processStatusEndOfTurn,
   resolveMove,
   spawnWaveEncounter,
   uid,
@@ -485,6 +487,13 @@ export default function App() {
         else if (res.effectiveness >= 1.25) msg += ' Super effective!';
         else if (isResistPlus) msg += ' Resist+ (heavily resisted).';
         else if (res.effectiveness <= 0.85) msg += ' Resisted.';
+        // Being hit wakes a sleeping Digimon before its next action.
+        // Only successful damaging moves reach this branch; misses do not wake the target.
+        if (nextDefender.status === 'sleep') {
+          nextDefender.status = null;
+          nextDefender.statusTurns = 0;
+          msg += ` ${defSp.name} woke up!`;
+        }
         if (res.statusApplied && nextDefender.hp > 0) {
           nextDefender.status = res.statusApplied;
           nextDefender.statusTurns = 3;
@@ -556,13 +565,63 @@ export default function App() {
       state: RunState,
       actor: 'player' | 'enemy',
       move: MoveDef,
-      onComplete: (next: RunState, ko: boolean) => void
+      onComplete: (next: RunState, ko: boolean, actorFainted: boolean) => void
     ) => {
       const attacker = actor === 'player' ? state.party[state.activeIdx] : state.enemy;
       const defender = actor === 'player' ? state.enemy : state.party[state.activeIdx];
       const foeSide: 'player' | 'enemy' = actor === 'player' ? 'enemy' : 'player';
       const setActorAnim = actor === 'player' ? setPlayerAnim : setEnemyAnim;
       const setFoeAnim = actor === 'player' ? setEnemyAnim : setPlayerAnim;
+      const atkSp = SPECIES[attacker.speciesId] ?? SPECIES.agumon;
+
+      const applyEndOfTurnStatus = (current: RunState) => {
+        const currentMon = actor === 'player' ? current.party[current.activeIdx] : current.enemy;
+        const result = processStatusEndOfTurn(currentMon);
+        let next = current;
+
+        if (result.mon !== currentMon) {
+          if (actor === 'player') {
+            const party = [...current.party];
+            party[current.activeIdx] = result.mon;
+            next = { ...current, party };
+          } else {
+            next = { ...current, enemy: result.mon };
+          }
+        }
+
+        const statusName = currentMon.status;
+        const statusMessages: string[] = [];
+        if (result.damage > 0) {
+          playSfx('hit');
+          pushPopup(actor, `-${result.damage}`, 'damage');
+          statusMessages.push(`${atkSp.name} took ${result.damage} damage from ${statusName}.`);
+        }
+        if (result.expired && statusName) {
+          statusMessages.push(`${atkSp.name} recovered from ${statusName}.`);
+        }
+        if (statusMessages.length > 0) {
+          next = appendLog(next, statusMessages.join(' '));
+        }
+
+        return { next, fainted: result.mon.hp <= 0 };
+      };
+
+      // Check action-preventing statuses before spending SP or playing the move animation.
+      const statusCheck = checkStatusAction(attacker);
+      if (!statusCheck.canAct) {
+        const condition =
+          statusCheck.reason === 'sleep'
+            ? 'is asleep'
+            : statusCheck.reason === 'freeze'
+            ? 'is frozen'
+            : 'is paralyzed';
+        const skipped = appendLog(state, `${atkSp.name} ${condition} and cannot act.`);
+        const { next, fainted } = applyEndOfTurnStatus(skipped);
+        setActorAnim('idle');
+        setRun(next);
+        schedule(() => onComplete(next, false, fainted), 220);
+        return;
+      }
 
       const res = resolveMove(attacker, defender, move, actor === 'enemy');
       const isSelfHeal = move.category === 'status' && Boolean(move.healRatio);
@@ -610,24 +669,28 @@ export default function App() {
               : spec.shake;
           triggerShake(shakeLevel);
         }
-        const { next, ko } = commitActionResult(state, actor, move, res);
+        const { next: actionNext, ko } = commitActionResult(state, actor, move, res);
+        const { next, fainted } = applyEndOfTurnStatus(actionNext);
         setRun(next);
 
         schedule(() => {
           setActorAnim('idle');
           if (!ko) setFoeAnim('idle');
-          onComplete(next, ko);
+          onComplete(next, ko, fainted);
         }, settleDelay);
       }, impactDelay);
     },
-    [commitActionResult, schedule, triggerShake, triggerVfx]
+    [appendLog, commitActionResult, processStatusEndOfTurn, pushPopup, schedule, triggerShake, triggerVfx]
   );
 
   const handleEnemyTurnAfterAction = useCallback(
     (state: RunState) => {
       const eMove = chooseEnemyMove(state.enemy, state.party[state.activeIdx]);
-      performMoveAnimated(state, 'enemy', eMove, (next, ko) => {
-        if (ko) {
+      performMoveAnimated(state, 'enemy', eMove, (next, ko, actorFainted) => {
+        if (actorFainted) {
+          if (next.party.some((mon) => mon.hp > 0)) handleEnemyKoSequence(next);
+          else handlePlayerDefeat(next);
+        } else if (ko) {
           handlePlayerDefeat(next);
         } else {
           setPlayerAnim('idle');
@@ -636,7 +699,7 @@ export default function App() {
         }
       });
     },
-    [handlePlayerDefeat, performMoveAnimated]
+    [handleEnemyKoSequence, handlePlayerDefeat, performMoveAnimated]
   );
 
   const handleSelectMove = useCallback(
@@ -656,21 +719,30 @@ export default function App() {
       const playerFirst = pPrio !== ePrio ? pPrio > ePrio : pSpd >= eSpd;
 
       if (playerFirst) {
-        performMoveAnimated(cur, 'player', move, (afterPlayer, ko) => {
+        performMoveAnimated(cur, 'player', move, (afterPlayer, ko, actorFainted) => {
           if (ko) {
-            handleEnemyKoSequence(afterPlayer);
+            if (afterPlayer.party.some((mon) => mon.hp > 0)) handleEnemyKoSequence(afterPlayer);
+            else handlePlayerDefeat(afterPlayer);
+          } else if (actorFainted) {
+            handlePlayerDefeat(afterPlayer);
           } else {
             handleEnemyTurnAfterAction(afterPlayer);
           }
         });
       } else {
-        performMoveAnimated(cur, 'enemy', eMove, (afterEnemy, ko) => {
-          if (ko) {
+        performMoveAnimated(cur, 'enemy', eMove, (afterEnemy, ko, actorFainted) => {
+          if (actorFainted) {
+            if (afterEnemy.party.some((mon) => mon.hp > 0)) handleEnemyKoSequence(afterEnemy);
+            else handlePlayerDefeat(afterEnemy);
+          } else if (ko) {
             handlePlayerDefeat(afterEnemy);
           } else {
-            performMoveAnimated(afterEnemy, 'player', move, (afterPlayer, eKo) => {
+            performMoveAnimated(afterEnemy, 'player', move, (afterPlayer, eKo, playerFainted) => {
               if (eKo) {
-                handleEnemyKoSequence(afterPlayer);
+                if (afterPlayer.party.some((mon) => mon.hp > 0)) handleEnemyKoSequence(afterPlayer);
+                else handlePlayerDefeat(afterPlayer);
+              } else if (playerFainted) {
+                handlePlayerDefeat(afterPlayer);
               } else {
                 setPlayerAnim('idle');
                 setEnemyAnim('idle');
