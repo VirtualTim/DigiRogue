@@ -81,7 +81,6 @@ const DEFAULT_SPEC: MoveVfxSpec = {
   shake: 'light',
 };
 
-
 type MoveVfxPalette = 'Fire' | 'Water' | 'Plant' | 'Electric' | 'Wind' | 'Earth' | 'Light' | 'Dark' | 'Steel';
 
 const MOVE_VFX_PALETTES: Record<MoveVfxPalette, [string, string, string]> = {
@@ -1027,8 +1026,5 @@ export const MOVE_VFX: Record<string, MoveVfxSpec> = {
 };
 
 export function getMoveVfx(moveId: string): MoveVfxSpec {
-  return MOVE_VFX[moveId] ?? DEFAULT_SPEC;
-}
-(moveId: string): MoveVfxSpec {
   return MOVE_VFX[moveId] ?? DEFAULT_SPEC;
 }
