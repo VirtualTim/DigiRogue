@@ -105,7 +105,7 @@ function buildManifestFromDir(sourceRoot) {
       const key = normalizeKey(stem);
       const remotePath = `${stage}/${filename}`;
       entries[key] = {
-        path: `/sprites/digimon/${remotePath}`,
+        path: `./sprites/digimon/${remotePath}`,
         stage,
         filename,
         remotePath,
