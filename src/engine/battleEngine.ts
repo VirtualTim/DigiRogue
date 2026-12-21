@@ -452,8 +452,8 @@ export function applyDigivolution(mon: DigimonInstance, rule: EvolutionRule, bag
   for (const l of target.learnset) {
     if (l.level > learnLevel) continue;
     learned.add(l.moveId);
-    // Fill empty active slots with moves learned from the evolved species.
-    // Keep the existing loadout intact when all four slots are already used.
+    // Fill vacant active slots with eligible moves from the evolved species.
+    // Do not displace existing choices while filling these slots.
     if (moves.length < 4 && !moves.some((m) => m.moveId === l.moveId)) {
       moves.push({ moveId: l.moveId });
     }
