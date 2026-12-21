@@ -46,6 +46,7 @@ import {
 } from '../types/game';
 import { ArenaAnchor, BattleVfxLayer } from './BattleVfxLayer';
 import { DigimonSprite } from './DigimonSprite';
+import { StatusVfxOverlay } from './StatusVfxOverlay';
 import { EvoModal } from './EvoModal';
 import { EvoRevealModal } from './EvoRevealModal';
 import { ItemTypeIcon } from './ItemTypeIcon';
@@ -684,20 +685,23 @@ export const BattleView: React.FC<BattleViewProps> = ({
                 }}
               />
             )}
-            <DigimonSprite
-              key={enemy.uid}
-              speciesId={enemy.speciesId}
-              size={enemySpriteSize}
-              anim={enemyAnim}
-              spawnTone={isBossEncounter ? 'rose' : 'amber'}
-              spawnDurationMs={
-                meta.settings.battleSpeed === 4 ? 840 : meta.settings.battleSpeed === 2 ? 1160 : 1560
-              }
-              variantTier={enemy.variantTier}
-              spriteMode={meta.settings.spriteMode}
-              mirrorBaseUrl={meta.settings.mirrorBaseUrl}
-              customSprites={customSprites}
-            />
+            <div className={enemy.status ? `status-tint-${enemy.status}` : ''}>
+              <DigimonSprite
+                key={enemy.uid}
+                speciesId={enemy.speciesId}
+                size={enemySpriteSize}
+                anim={enemyAnim}
+                spawnTone={isBossEncounter ? 'rose' : 'amber'}
+                spawnDurationMs={
+                  meta.settings.battleSpeed === 4 ? 840 : meta.settings.battleSpeed === 2 ? 1160 : 1560
+                }
+                variantTier={enemy.variantTier}
+                spriteMode={meta.settings.spriteMode}
+                mirrorBaseUrl={meta.settings.mirrorBaseUrl}
+                customSprites={customSprites}
+              />
+            </div>
+            <StatusVfxOverlay status={enemy.status} size={enemySpriteSize} />
             {shieldBreakPulse && (
               <>
                 <div className="pointer-events-none absolute left-1/2 top-1/2 w-28 h-28 rounded-full border-[4px] border-amber-200 shadow-[0_0_24px_rgba(251,191,36,0.9)] anim-shield-break" />
@@ -737,19 +741,26 @@ export const BattleView: React.FC<BattleViewProps> = ({
         {/* Player Sprite (lower-left) */}
         <div className="absolute left-[4%] sm:left-[9%] bottom-[6%] sm:bottom-[10%] flex flex-col items-center">
           <div ref={playerSpriteRef} className="relative flex flex-col items-center">
-            <DigimonSprite
-              speciesId={player.speciesId}
+            <div className={player.status ? `status-tint-${player.status}` : ''}>
+              <DigimonSprite
+                speciesId={player.speciesId}
+                size={playerSp.stage === 'Mega' ? 156 : playerSp.stage === 'Ultimate' ? 142 : 128}
+                flipX
+                anim={playerAnim}
+                spawnTone="cyan"
+                spawnDurationMs={
+                  meta.settings.battleSpeed === 4 ? 840 : meta.settings.battleSpeed === 2 ? 1160 : 1560
+                }
+                variantTier={player.variantTier}
+                spriteMode={meta.settings.spriteMode}
+                mirrorBaseUrl={meta.settings.mirrorBaseUrl}
+                customSprites={customSprites}
+              />
+            </div>
+            <StatusVfxOverlay
+              status={player.status}
               size={playerSp.stage === 'Mega' ? 156 : playerSp.stage === 'Ultimate' ? 142 : 128}
               flipX
-              anim={playerAnim}
-              spawnTone="cyan"
-              spawnDurationMs={
-                meta.settings.battleSpeed === 4 ? 840 : meta.settings.battleSpeed === 2 ? 1160 : 1560
-              }
-              variantTier={player.variantTier}
-              spriteMode={meta.settings.spriteMode}
-              mirrorBaseUrl={meta.settings.mirrorBaseUrl}
-              customSprites={customSprites}
             />
             <div
               className="w-40 h-5 -mt-3 rounded-[100%] blur-[1px]"

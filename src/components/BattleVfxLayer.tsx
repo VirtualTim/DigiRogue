@@ -346,6 +346,49 @@ function VfxMotif({
           />
         </svg>
       );
+    case 'web':
+      return (
+        <svg width={size * 1.15} height={size * 1.15} viewBox="0 0 64 64" className="overflow-visible">
+          <g fill="none" stroke={primary} strokeWidth="2.2" strokeLinecap="round" style={{ filter: `drop-shadow(0 0 5px ${secondary})` }}>
+            <line x1="32" y1="6" x2="32" y2="58" />
+            <line x1="6" y1="32" x2="58" y2="32" />
+            <line x1="13" y1="13" x2="51" y2="51" />
+            <line x1="51" y1="13" x2="13" y2="51" />
+          </g>
+          <polygon
+            points="32,10 47,17 54,32 47,47 32,54 17,47 10,32 17,17"
+            fill="none"
+            stroke={accent}
+            strokeWidth="2"
+            opacity="0.92"
+          />
+          <polygon
+            points="32,20 40,24 44,32 40,40 32,44 24,40 20,32 24,24"
+            fill="none"
+            stroke={primary}
+            strokeWidth="1.8"
+          />
+          <circle cx="32" cy="32" r="3" fill={accent} />
+        </svg>
+      );
+    case 'note':
+      return (
+        <svg width={size * 1.05} height={size * 1.15} viewBox="0 0 56 60" className="overflow-visible">
+          <g style={{ filter: `drop-shadow(0 0 7px ${primary})` }}>
+            <path
+              d="M22 44 V14 L46 8 V38"
+              fill="none"
+              stroke={accent}
+              strokeWidth="4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <polygon points="22,14 46,8 46,16 22,22" fill={primary} stroke={accent} strokeWidth="1.2" />
+            <ellipse cx="16" cy="45" rx="8" ry="6" transform="rotate(-18 16 45)" fill={primary} stroke={accent} strokeWidth="1.8" />
+            <ellipse cx="40" cy="39" rx="8" ry="6" transform="rotate(-18 40 39)" fill={secondary} stroke={accent} strokeWidth="1.8" />
+          </g>
+        </svg>
+      );
     case 'data':
     default:
       return (
@@ -490,7 +533,7 @@ function SingleVfxEffect({
               }}
             />
           ))}
-          {/* Upward chevron motes */}
+          {/* Upward chevron motes or themed motif (e.g. web, note) */}
           {[-26, 0, 26].map((offset, i) => (
             <div
               key={`m_${offset}`}
@@ -503,7 +546,17 @@ function SingleVfxEffect({
                 animation: `vfx-rise-mote ${dur(620)} ease-out ${dur(60 + i * 70)} both`,
               }}
             >
-              ▲
+              {spec.shape !== 'aura' ? (
+                <VfxMotif
+                  shape={spec.shape}
+                  primary={spec.primary}
+                  secondary={spec.secondary}
+                  accent={spec.accent}
+                  size={28}
+                />
+              ) : (
+                '▲'
+              )}
             </div>
           ))}
         </div>
@@ -849,6 +902,47 @@ function SingleVfxEffect({
               />
             );
           })}
+          {/* Shaped muzzle & impact motif when beam carries a signature shape */}
+          {spec.shape !== 'beam' && (
+            <>
+              <div
+                className="absolute"
+                style={{
+                  left: from.x,
+                  top: from.y,
+                  animation: `vfx-impact-pop ${dur(Math.max(300, spec.impactMs + 140))} ease-out both`,
+                }}
+              >
+                <VfxMotif
+                  shape={spec.shape}
+                  primary={spec.primary}
+                  secondary={spec.secondary}
+                  accent={spec.accent}
+                  size={34 * spec.scale}
+                />
+              </div>
+              <div
+                className="absolute"
+                style={{
+                  left: to.x,
+                  top: to.y,
+                  animation: `${
+                    spec.shape === 'vortex' || spec.shape === 'spiral' || spec.shape === 'portal' || spec.shape === 'clock' || spec.shape === 'curse'
+                      ? 'vfx-vortex-spin'
+                      : 'vfx-impact-pop'
+                  } ${dur(460)} cubic-bezier(0.16, 1, 0.3, 1) ${dur(Math.max(40, spec.impactMs - 40))} both`,
+                }}
+              >
+                <VfxMotif
+                  shape={spec.shape}
+                  primary={spec.primary}
+                  secondary={spec.secondary}
+                  accent={spec.accent}
+                  size={52 * spec.scale}
+                />
+              </div>
+            </>
+          )}
           {event.hit && (
             <ImpactBurst x={to.x} y={to.y} spec={spec} dur={dur} delay={spec.impactMs} crit={event.crit} />
           )}
@@ -903,22 +997,31 @@ function SingleVfxEffect({
               );
             })
           ) : (
-            <div
-              className="absolute"
-              style={{
-                left: to.x,
-                top: to.y,
-                animation: `vfx-sky-drop ${dur(540)} cubic-bezier(0.22, 1, 0.36, 1) both`,
-              }}
-            >
-              <VfxMotif
-                shape={spec.shape}
-                primary={spec.primary}
-                secondary={spec.secondary}
-                accent={spec.accent}
-                size={68 * spec.scale}
-              />
-            </div>
+            Array.from({ length: Math.max(1, spec.count) }).map((_, i) => {
+              const multi = spec.count > 1;
+              const ox = multi ? (i - (spec.count - 1) / 2) * (spec.shape === 'rock' ? 24 : 28) : 0;
+              const oy = multi ? (i % 2) * 14 - 7 : 0;
+              const motifSize = (multi ? 46 : 68) * spec.scale;
+              return (
+                <div
+                  key={i}
+                  className="absolute"
+                  style={{
+                    left: to.x + ox,
+                    top: to.y + oy,
+                    animation: `vfx-sky-drop ${dur(multi ? 470 : 540)} cubic-bezier(0.22, 1, 0.36, 1) ${dur(i * 65)} both`,
+                  }}
+                >
+                  <VfxMotif
+                    shape={spec.shape}
+                    primary={spec.primary}
+                    secondary={spec.secondary}
+                    accent={spec.accent}
+                    size={motifSize}
+                  />
+                </div>
+              );
+            })
           )}
           {event.hit && (
             <ImpactBurst x={to.x} y={to.y} spec={spec} dur={dur} delay={spec.impactMs} crit={event.crit} />

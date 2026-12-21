@@ -1122,6 +1122,118 @@
   animation: dr-evo-charge 0.92s cubic-bezier(0.32, 0, 0.2, 1) forwards;
 }
 
+/* === Persistent Battle Status Condition VFX === */
+.status-tint-freeze {
+  filter: saturate(0.7) hue-rotate(-14deg) brightness(1.12)
+    drop-shadow(0 0 10px rgba(56, 189, 248, 0.65));
+}
+.status-tint-sleep {
+  filter: brightness(0.84) saturate(0.78)
+    drop-shadow(0 0 10px rgba(129, 140, 248, 0.45));
+}
+.status-tint-burn {
+  filter: saturate(1.18) brightness(1.06)
+    drop-shadow(0 0 10px rgba(249, 115, 22, 0.6));
+}
+.status-tint-poison {
+  filter: hue-rotate(-24deg) saturate(1.12) brightness(0.95)
+    drop-shadow(0 0 10px rgba(168, 85, 247, 0.6));
+}
+.status-tint-paralyze {
+  filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.65));
+}
+
+@keyframes dr-status-freeze-pulse {
+  0%, 100% { opacity: 0.72; transform: translate(-50%, -50%) scale(0.96); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); }
+}
+@keyframes dr-status-freeze-shimmer {
+  0%, 100% { opacity: 0.88; }
+  50% { opacity: 1; }
+}
+@keyframes dr-status-frost-spark {
+  0%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); }
+  45% { opacity: 1; transform: translate(-50%, -50%) scale(1.15) rotate(45deg); }
+  80% { opacity: 0.35; transform: translate(-50%, calc(-50% - 10px)) scale(0.7) rotate(90deg); }
+}
+
+@keyframes dr-status-sleep-halo {
+  0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(0.92); }
+  50% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.08); }
+}
+@keyframes dr-status-sleep-z {
+  0% { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.65) rotate(-8deg); }
+  20% { opacity: 1; }
+  60% { opacity: 0.95; transform: translate3d(14px, -22px, 0) scale(1.05) rotate(8deg); }
+  100% { opacity: 0; transform: translate3d(28px, -50px, 0) scale(1.22) rotate(-6deg); }
+}
+
+@keyframes dr-status-burn-glow {
+  0%, 100% { opacity: 0.68; transform: translateX(-50%) scale(0.94); }
+  50% { opacity: 1; transform: translateX(-50%) scale(1.08); }
+}
+@keyframes dr-status-flame {
+  0%, 100% { transform: scaleY(1) skewX(-3deg); opacity: 0.92; }
+  33% { transform: scaleY(1.18) skewX(4deg); opacity: 1; }
+  66% { transform: scaleY(0.88) skewX(-5deg); opacity: 0.85; }
+}
+@keyframes dr-status-flame-alt {
+  0%, 100% { transform: scaleY(0.92) skewX(4deg); opacity: 0.88; }
+  40% { transform: scaleY(1.2) skewX(-4deg); opacity: 1; }
+  75% { transform: scaleY(0.96) skewX(3deg); opacity: 0.92; }
+}
+@keyframes dr-status-ember {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.6); }
+  20% { opacity: 1; }
+  80% { opacity: 0.85; }
+  100% { opacity: 0; transform: translate3d(var(--status-drift, 8px), -86px, 0) scale(0.3); }
+}
+
+@keyframes dr-status-poison-mist {
+  0%, 100% { opacity: 0.68; transform: translateX(-50%) scaleX(0.94); }
+  50% { opacity: 1; transform: translateX(-50%) scaleX(1.08); }
+}
+@keyframes dr-status-poison-bubble {
+  0% { opacity: 0; transform: translate3d(0, 6px, 0) scale(0.45); }
+  20% { opacity: 0.95; transform: translate3d(calc(var(--status-drift, 6px) * 0.25), -8px, 0) scale(0.92); }
+  75% { opacity: 0.9; transform: translate3d(var(--status-drift, 6px), -54px, 0) scale(1.08); }
+  100% { opacity: 0; transform: translate3d(var(--status-drift, 6px), -68px, 0) scale(1.38); }
+}
+
+@keyframes dr-status-paralyze-halo {
+  0%, 100% { opacity: 0.45; transform: translate(-50%, -50%) scale(0.95); }
+  12%, 58% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.06); }
+  24%, 72% { opacity: 0.35; transform: translate(-50%, -50%) scale(0.98); }
+}
+@keyframes dr-status-zap-a {
+  0%, 12%, 22%, 62%, 70%, 100% { opacity: 0; }
+  15%, 19%, 65%, 68% { opacity: 1; }
+}
+@keyframes dr-status-zap-b {
+  0%, 34%, 44%, 82%, 90%, 100% { opacity: 0; }
+  37%, 41%, 85%, 88% { opacity: 1; }
+}
+@keyframes dr-status-zap-c {
+  0%, 4%, 14%, 48%, 56%, 100% { opacity: 0; }
+  7%, 11%, 51%, 54% { opacity: 1; }
+}
+
+.anim-status-freeze-pulse { animation: dr-status-freeze-pulse 2.8s ease-in-out infinite; }
+.anim-status-freeze-shimmer { animation: dr-status-freeze-shimmer 2.2s ease-in-out infinite; }
+.anim-status-frost-spark { animation: dr-status-frost-spark 2.4s ease-in-out infinite; }
+.anim-status-sleep-halo { animation: dr-status-sleep-halo 2.6s ease-in-out infinite; }
+.anim-status-sleep-z { animation: dr-status-sleep-z 2.25s ease-out infinite; opacity: 0; }
+.anim-status-burn-glow { animation: dr-status-burn-glow 1.3s ease-in-out infinite; }
+.anim-status-flame { animation: dr-status-flame 0.72s ease-in-out infinite; }
+.anim-status-flame-alt { animation: dr-status-flame-alt 0.84s ease-in-out infinite; }
+.anim-status-ember { animation: dr-status-ember 1.65s ease-out infinite; opacity: 0; }
+.anim-status-poison-mist { animation: dr-status-poison-mist 2.2s ease-in-out infinite; }
+.anim-status-poison-bubble { animation: dr-status-poison-bubble 2.3s ease-out infinite; opacity: 0; }
+.anim-status-paralyze-halo { animation: dr-status-paralyze-halo 1.4s steps(2, end) infinite; }
+.anim-status-zap-a { animation: dr-status-zap-a 1.55s steps(1, end) infinite; }
+.anim-status-zap-b { animation: dr-status-zap-b 1.75s steps(1, end) infinite; }
+.anim-status-zap-c { animation: dr-status-zap-c 1.95s steps(1, end) infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   .anim-idle,
   .anim-egg-wobble,

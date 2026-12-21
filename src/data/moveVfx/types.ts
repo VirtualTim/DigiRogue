@@ -44,6 +44,8 @@ export type VfxShape =
   | 'beam'
   | 'spiral'
   | 'shotgun'
+  | 'web'
+  | 'note'
   | 'data';
 
 export type VfxShake = 'none' | 'light' | 'medium' | 'heavy';
