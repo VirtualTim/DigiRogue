@@ -37,7 +37,7 @@ export const BIOMES: Record<BiomeId, BiomeDef> = {
     wildPools: {
       'In-Training': ['koromon', 'tsunomon', 'tokomon', 'gigimon', 'sunmon', 'moonmon', 'gumymon'],
       Rookie: ['agumon', 'palmon', 'biyomon', 'tentomon', 'terriermon', 'patamon', 'wormmon'],
-      Champion: ['greymon', 'togemon', 'birdramon', 'kabuterimon', 'stingmon', 'angemon'],
+      Champion: ['greymon', 'togemon', 'birdramon', 'kabuterimon', 'stingmon', 'angemon', 'dokugumon', 'flymon', 'karatsukinumemon', 'kuwagamon', 'redveggiemon', 'roachmon', 'snimon', 'sunflowmon', 'veggiemon', 'weedmon', 'woodmon', 'yanmamon'],
       Ultimate: ['metalgreymon', 'lilymon', 'garudamon', 'megakabuterimon', 'dinobeemon', 'argomonperfect', 'blossomon', 'cherrymon', 'deramon', 'kabukimon', 'lilamon', 'okuwamon', 'pandamon', 'ponchomon'],
       Mega: ['wargreymon', 'rosemon', 'phoenixmon', 'herculeskabuterimon', 'grankuwagamon', 'argomonultimate', 'babamon', 'bantyoleomon', 'lotusmon', 'puppetmon', 'rosemonburst', 'saberleomon'],
     },
@@ -80,7 +80,7 @@ export const BIOMES: Record<BiomeId, BiomeDef> = {
     wildPools: {
       'In-Training': ['koromon', 'sunmon', 'chibomon', 'dorimon'],
       Rookie: ['agumon', 'coronamon', 'veemon', 'gaomon', 'guilmon', 'renamon'],
-      Champion: ['geogreymon', 'firamon', 'xvmon', 'gaogamon', 'growlmon', 'kyubimon', 'tyrannomon'],
+      Champion: ['geogreymon', 'firamon', 'xvmon', 'gaogamon', 'growlmon', 'kyubimon', 'tyrannomon', 'ankylomon', 'apemon', 'dinohumon', 'drimogemon', 'fugamon', 'golemon', 'grizzmon', 'kokatorimon', 'leomon', 'minotarumon', 'mudfrigimon', 'nisedrimogemon', 'sandyanmamon', 'sukamon'],
       Ultimate: ['rizegreymon', 'flaremon', 'paildramon', 'machgaogamon', 'wargrowlmon', 'taomon', 'allomon', 'blackwargrowlmon', 'flamedramon', 'garbagemon', 'lynxmon', 'mametyramon', 'mammothmon', 'meteormon', 'shadramon', 'triceramon', 'vajramon', 'vermilimon', 'volcamon'],
       Mega: ['shinegreymon', 'apollomon', 'imperialdramon', 'miragegaogamon', 'dukemon', 'sakuyamon', 'boltmon', 'dsgreymon', 'goldramon', 'pharaohmon', 'shinegreymonruin', 'zanbamon'],
     },
@@ -123,7 +123,7 @@ export const BIOMES: Record<BiomeId, BiomeDef> = {
     wildPools: {
       'In-Training': ['tsunomon', 'moonmon', 'chibomon', 'tokomon'],
       Rookie: ['gabumon', 'gomamon', 'lunamon', 'dorumon', 'plotmon', 'renamon'],
-      Champion: ['garurumon', 'ikkakumon', 'lekismon', 'icedevimon', 'tailmon', 'dorugamon'],
+      Champion: ['garurumon', 'ikkakumon', 'lekismon', 'icedevimon', 'tailmon', 'dorugamon', 'frigimon', 'hyogamon', 'icemon', 'jmojyamon', 'mojyamon'],
       Ultimate: ['weregarurumon', 'zudomon', 'crescemon', 'angewomon', 'dorugreymon', 'brachiomon', 'divermon', 'dragomon', 'megaseadramon', 'scorpiomon', 'seahomon', 'shaujingmon', 'shogungekomon', 'tylomon', 'whamon'],
       Mega: ['metalgarurumon', 'vikemon', 'dianamon', 'ophanimon', 'dorugoramon', 'gigaseadramon', 'jumbogamemon', 'marineangemon', 'metalseadramon', 'neptunmon', 'plesiomon', 'pukumon'],
     },
@@ -166,7 +166,7 @@ export const BIOMES: Record<BiomeId, BiomeDef> = {
     wildPools: {
       'In-Training': ['gigimon', 'sunmon', 'koromon'],
       Rookie: ['blackagumon', 'impmon', 'keramon', 'guilmon', 'picodevimon', 'coronamon'],
-      Champion: ['darktyrannomon', 'devimon', 'chrysalimon', 'growlmon', 'greymon', 'firamon'],
+      Champion: ['darktyrannomon', 'devimon', 'chrysalimon', 'growlmon', 'greymon', 'firamon', 'bombernanimon', 'flarelizardmon', 'monochromon'],
       Ultimate: ['skullgreymon', 'metaltyrannomon', 'infermon', 'vamdemon', 'ladydevimon', 'metalgreymon', 'allomon', 'blackwargrowlmon', 'flamedramon', 'lynxmon', 'shadramon', 'volcamon'],
       Mega: ['blackwargreymon', 'machinedramon', 'diaboromon', 'beelzebumon', 'megidramon', 'lilithmon', 'apocalymon', 'armageddemon', 'belialvamdemon', 'creepymon', 'deathmon', 'deathmonblack', 'devitamon'],
     },
@@ -209,7 +209,7 @@ export const BIOMES: Record<BiomeId, BiomeDef> = {
     wildPools: {
       'In-Training': ['tokomon', 'sunmon', 'moonmon', 'dorimon'],
       Rookie: ['patamon', 'plotmon', 'dorumon', 'veemon', 'coronamon', 'lunamon'],
-      Champion: ['angemon', 'tailmon', 'raptordramon', 'vdramon', 'devimon', 'kyubimon'],
+      Champion: ['angemon', 'tailmon', 'raptordramon', 'vdramon', 'devimon', 'kyubimon', 'knightchessmonwhite', 'leppamon', 'seasarmon', 'sorcerymon', 'wizarmon'],
       Ultimate: ['holyangemon', 'angewomon', 'aeroveedramon', 'magnamon', 'crescemon', 'flaremon', 'antiramon', 'bishopchessmon', 'monzaemon', 'piximon', 'qilinmon', 'shakkoumon', 'superstarmon'],
       Mega: ['seraphimon', 'ophanimon', 'alphamon', 'omegamon', 'imperialdramonpaladin', 'chronomondm', 'anubismon', 'cherubimon', 'chronomon', 'dukemoncm', 'eaglemon', 'slashangemon', 'sleipmon', 'susanoomon', 'valkyrimon', 'varodurumon'],
     },
@@ -252,7 +252,7 @@ export const BIOMES: Record<BiomeId, BiomeDef> = {
     wildPools: {
       'In-Training': ['chibomon', 'dorimon', 'gumymon', 'wanyamon'],
       Rookie: ['tentomon', 'keramon', 'terriermon', 'gaomon', 'dorumon', 'veemon'],
-      Champion: ['kabuterimon', 'chrysalimon', 'galgomon', 'gaogamon', 'raptordramon', 'stingmon'],
+      Champion: ['kabuterimon', 'chrysalimon', 'galgomon', 'gaogamon', 'raptordramon', 'stingmon', 'clockmon', 'thundermon'],
       Ultimate: ['megakabuterimon', 'infermon', 'rapidmon', 'machgaogamon', 'metalgreymon', 'paildramon', 'andromon', 'bigmamemon', 'blackrapidmon', 'cyberdramon', 'gigadramon', 'giromon', 'grappleomon', 'kenkimon', 'knightmon', 'kongoumon', 'mamemon', 'megakabuterimonblue', 'metalmamemon', 'nanomon', 'rookchessmon', 'sinduramon', 'tekkamon', 'xtyrannomon'],
       Mega: ['herculeskabuterimon', 'diaboromon', 'saintgalgomon', 'miragegaogamon', 'machinedramon', 'omegamon', 'blacksaintgalgomon', 'cannondramon', 'dmgaogamon', 'ebemon', 'hiandromon', 'justimon', 'metaletemon'],
     },
@@ -295,7 +295,7 @@ export const BIOMES: Record<BiomeId, BiomeDef> = {
     wildPools: {
       'In-Training': ['moonmon', 'gigimon', 'dorimon', 'tsunomon'],
       Rookie: ['impmon', 'picodevimon', 'keramon', 'blackagumon', 'lunamon', 'dorumon'],
-      Champion: ['devimon', 'darktyrannomon', 'chrysalimon', 'icedevimon', 'growlmon', 'raptordramon'],
+      Champion: ['devimon', 'darktyrannomon', 'chrysalimon', 'icedevimon', 'growlmon', 'raptordramon', 'bakemon', 'darklizardmon', 'devidramon', 'evilmon', 'geremon', 'igamon', 'knightchessmonblack', 'kougamon', 'musyamon', 'nanimon', 'ogremon', 'raremon', 'saberdramon', 'sangloupmon', 'wendimon'],
       Ultimate: ['ladydevimon', 'vamdemon', 'skullgreymon', 'weregarurumonblack', 'infermon', 'crescemon', 'arachnemon', 'chimeramon', 'digitamamon', 'etemon', 'lucemonfdm', 'marinedevimon', 'matadormon', 'megadramon', 'mummymon', 'phantomon', 'pipismon', 'vademon', 'yatagaramonoriginal'],
       Mega: ['beelzebumon', 'lilithmon', 'venommyotismon', 'blackwargreymon', 'megidramon', 'diaboromon', 'chaosdukemon', 'chaosmon', 'cherubimonvirus', 'duftmon1', 'galfmon', 'kuzuhamon', 'lampmon', 'milleniummon', 'moonmilleniummon', 'parasimon', 'piedmon', 'skullmammon'],
     },
@@ -338,7 +338,7 @@ export const BIOMES: Record<BiomeId, BiomeDef> = {
     wildPools: {
       'In-Training': ['dorimon', 'wanyamon', 'chibomon', 'koromon'],
       Rookie: ['dorumon', 'gaomon', 'terriermon', 'tentomon', 'agumon', 'keramon'],
-      Champion: ['dorugamon', 'gaogamon', 'galgomon', 'raptordramon', 'greymon', 'kabuterimon'],
+      Champion: ['dorugamon', 'gaogamon', 'galgomon', 'raptordramon', 'greymon', 'kabuterimon', 'centarumon', 'deputymon', 'guadromon', 'mechanorimon', 'omekamon', 'platinumsukamon', 'tankmon'],
       Ultimate: ['dorugreymon', 'machgaogamon', 'rapidmon', 'metalgreymon', 'metaltyrannomon', 'paildramon', 'andromon', 'bigmamemon', 'blackrapidmon', 'cyberdramon', 'garbagemon', 'gigadramon', 'giromon', 'grappleomon', 'kenkimon', 'knightmon', 'kongoumon', 'mametyramon', 'mamemon', 'mammothmon', 'metalmamemon', 'meteormon', 'nanomon', 'rookchessmon', 'tekkamon', 'triceramon', 'vajramon', 'vermilimon', 'xtyrannomon'],
       Mega: ['machinedramon', 'dorugoramon', 'saintgalgomon', 'miragegaogamon', 'alphamon', 'metalgarurumon', 'darkdramon', 'imperialdramondmblack', 'kingchessmon', 'minervamon', 'miragegaogamonburst', 'princemamemon', 'queenchessmon'],
     },
@@ -381,7 +381,7 @@ export const BIOMES: Record<BiomeId, BiomeDef> = {
     wildPools: {
       'In-Training': ['chibomon', 'gumymon', 'tokomon', 'sunmon'],
       Rookie: ['patamon', 'biyomon', 'veemon', 'terriermon', 'plotmon', 'coronamon'],
-      Champion: ['unimon', 'birdramon', 'xvmon', 'vdramon', 'angemon', 'kyubimon'],
+      Champion: ['unimon', 'birdramon', 'xvmon', 'vdramon', 'angemon', 'kyubimon', 'airdramon', 'akatorimon', 'aquilamon', 'diatrymon', 'kiwimon', 'peckmon', 'starmon'],
       Ultimate: ['aeroveedramon', 'garudamon', 'holyangemon', 'magnamon', 'paildramon', 'angewomon', 'antiramon', 'bishopchessmon', 'karatenmon', 'kyukimon', 'monzaemon', 'owlmon', 'parrotmon', 'piximon', 'prariemon', 'qilinmon', 'shakkoumon', 'shurimon', 'silphymon', 'superstarmon', 'toucanmon', 'yatagaramon'],
       Mega: ['phoenixmon', 'seraphimon', 'magnadramon', 'imperialdramon', 'imperialdramonpaladin', 'ophanimon', 'gryphonmon', 'jijimon', 'ravemon', 'ravemonburst'],
     },
@@ -424,7 +424,7 @@ export const BIOMES: Record<BiomeId, BiomeDef> = {
     wildPools: {
       'In-Training': ['tsunomon', 'moonmon', 'gumymon', 'tokomon'],
       Rookie: ['gomamon', 'gabumon', 'lunamon', 'palmon', 'veemon', 'renamon'],
-      Champion: ['ikkakumon', 'garurumon', 'lekismon', 'icedevimon', 'togemon', 'vdramon'],
+      Champion: ['ikkakumon', 'garurumon', 'lekismon', 'icedevimon', 'togemon', 'vdramon', 'coelamon', 'dolphmon', 'ebidramon', 'gekomon', 'gesomon', 'gwappamon', 'hookmon', 'morishellmon', 'numemon', 'octomon', 'seadramon', 'shellmon', 'tortomon'],
       Ultimate: ['zudomon', 'weregarurumon', 'crescemon', 'lilymon', 'aeroveedramon', 'taomon', 'brachiomon', 'divermon', 'dragomon', 'megaseadramon', 'scorpiomon', 'seahomon', 'shaujingmon', 'shogungekomon', 'tylomon', 'whamon'],
       Mega: ['vikemon', 'metalgarurumon', 'dianamon', 'rosemon', 'sakuyamon', 'miragegaogamon'],
     },
