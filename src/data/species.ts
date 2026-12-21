@@ -1728,7 +1728,10 @@ export const SPECIES: Record<string, DigimonSpecies> = {
       { level: 15, moveId: "data_recover" },
     ],
     eggMoves: ["thorn_whip"],
-    evolutions: [{ targetId: "woodmon", minLevel: 16, label: 'Champion Ascent' }],
+    evolutions: [
+      { targetId: "woodmon", minLevel: 16, label: 'Champion Ascent' },
+      { targetId: "redveggiemon", minLevel: 16, label: 'RedVeggiemon Branch' },
+    ],
     degenerateTo: ["gumymon"],
     primaryColor: "#22c55e",
     secondaryColor: "#166534",
