@@ -1150,6 +1150,21 @@ export const MOVE_VFX: Record<string, MoveVfxSpec> = {
   toyagumonblack_signature: makeMoveVfx("rush_impact", "bullet", "Steel", {"count":1,"scale":1.02,"durationMs":560,"impactMs":210,"actorMotion":"lunge","shake":"light"}),
   tsukaimon_signature: makeMoveVfx("sky_strike", "bat", "Dark", {"count":2,"scale":1,"durationMs":560,"impactMs":210,"actorMotion":"cast","shake":"light"}),
   yukiagumon_signature: makeMoveVfx("lunge_slash", "icicle", "Water", {"count":1,"scale":1.08,"durationMs":560,"impactMs":210,"actorMotion":"lunge","shake":"medium"}),
+
+  // === IN-TRAINING ROSTER SIGNATURE VFX ===
+  botamon_signature: makeMoveVfx("projectile_orb", "fireball", "Fire", { count: 1, scale: 0.92, durationMs: 580, impactMs: 220, actorMotion: "cast", shake: "light" }),
+  budmon_signature: makeMoveVfx("swarm", "spheres", "Plant", { count: 4, scale: 0.9, durationMs: 580, impactMs: 220, actorMotion: "cast", shake: "light" }),
+  calumon_signature: makeMoveVfx("heal_bloom", "cross", "Light", { count: 4, scale: 0.95, durationMs: 640, impactMs: 240, actorMotion: "heal", shake: "none" }),
+  chicchimon_signature: makeMoveVfx("sky_strike", "feather", "Wind", { count: 2, scale: 0.92, durationMs: 580, impactMs: 220, actorMotion: "cast", shake: "light" }),
+  chocomon_signature: makeMoveVfx("vortex_nova", "crescent", "Dark", { count: 2, scale: 0.92, durationMs: 600, impactMs: 240, actorMotion: "cast", shake: "light" }),
+  kapurimon_signature: makeMoveVfx("rush_impact", "shield", "Steel", { count: 1, scale: 0.95, durationMs: 540, impactMs: 210, actorMotion: "lunge", shake: "light" }),
+  kuramon_signature: makeMoveVfx("projectile_orb", "curse", "Dark", { count: 1, scale: 0.92, durationMs: 600, impactMs: 240, actorMotion: "cast", shake: "light" }),
+  minomon_signature: makeMoveVfx("swarm", "whip", "Plant", { count: 3, scale: 0.92, durationMs: 560, impactMs: 220, actorMotion: "cast", shake: "light" }),
+  pagumon_signature: makeMoveVfx("projectile_orb", "curse", "Dark", { count: 1, scale: 0.92, durationMs: 600, impactMs: 240, actorMotion: "cast", shake: "light" }),
+  poyomon_signature: makeMoveVfx("vortex_nova", "bubble", "Water", { count: 3, scale: 0.92, durationMs: 600, impactMs: 240, actorMotion: "cast", shake: "light" }),
+  puttimon_signature: makeMoveVfx("beam_cannon", "spheres", "Light", { count: 1, scale: 0.92, durationMs: 600, impactMs: 240, actorMotion: "cast", shake: "light" }),
+  tanemon_signature: makeMoveVfx("projectile_orb", "spheres", "Plant", { count: 1, scale: 0.92, durationMs: 580, impactMs: 220, actorMotion: "cast", shake: "light" }),
+  tsumemon_signature: makeMoveVfx("swarm", "claw", "Dark", { count: 4, scale: 0.92, durationMs: 560, impactMs: 220, actorMotion: "cast", shake: "light" }),
 };
 
 export function getMoveVfx(moveId: string): MoveVfxSpec {
