@@ -3226,6 +3226,4 @@ export const ELEMENT_COLOR: Record<ElementType, string> = {
   Dark: '#a78bfa',
   Steel: '#94a3b8',
   Neutral: '#cbd5e1',
-
-
 };
