@@ -447,11 +447,20 @@ export function applyDigivolution(mon: DigimonInstance, rule: EvolutionRule, bag
     nextBag[rule.requiresItem] -= 1;
   }
   const learned = new Set(mon.learnedMoveIds);
-  for (const l of target.learnset) {
-    if (l.level <= Math.max(mon.level, rule.minLevel)) learned.add(l.moveId);
-  }
-  const sigMove = target.learnset[0]?.moveId;
   const moves = [...mon.moves];
+  const learnLevel = Math.max(mon.level, rule.minLevel);
+  for (const l of target.learnset) {
+    if (l.level > learnLevel) continue;
+    learned.add(l.moveId);
+    // Fill vacant active slots with eligible moves from the evolved species.
+    // Do not displace existing choices while filling these slots.
+    if (moves.length < 4 && !moves.some((m) => m.moveId === l.moveId)) {
+      moves.push({ moveId: l.moveId });
+    }
+  }
+  // Preserve the existing rule that the target species' first learnset move
+  // is always active, replacing the first slot only when the loadout is full.
+  const sigMove = target.learnset[0]?.moveId;
   if (sigMove && !moves.some((m) => m.moveId === sigMove)) {
     if (moves.length < 4) moves.push({ moveId: sigMove });
     else moves[0] = { moveId: sigMove };
