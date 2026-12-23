@@ -22,6 +22,7 @@ import { SPECIES } from '../data/species';
 import {
   calcScanChance,
   calculateTeamLuck,
+  canCaptureEnemy,
   getEvoItemHints,
   getStageMultiplier,
   hasAnyAvailableEvo,
@@ -1094,10 +1095,11 @@ export const BattleView: React.FC<BattleViewProps> = ({
                         const count = run.bag[tier];
                         const info = SCAN_DISC_INFO[tier];
                         const pct = Math.round(calcScanChance(enemy, tier) * 100);
+                        const bossLocked = !run.enemyTamer && !canCaptureEnemy(enemy);
                         return (
                           <button
                             key={tier}
-                            disabled={isBusy || count <= 0 || Boolean(run.enemyTamer)}
+                            disabled={isBusy || count <= 0 || Boolean(run.enemyTamer) || bossLocked}
                             onClick={() => onThrowDisc(tier)}
                             className="px-2 py-1 rounded-md bg-[#070B12] border-2 border-[#228DB8] hover:border-sky-400 disabled:opacity-40 text-left transition-colors flex flex-col justify-center leading-tight min-h-0 overflow-hidden"
                           >
@@ -1108,7 +1110,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                               </span>
                             </div>
                             <div className="text-[10px] font-mono-nums text-slate-300 shrink-0 w-full">
-                              {run.enemyTamer ? 'Wild only' : `${pct}% rate`}
+                              {run.enemyTamer ? 'Wild only' : bossLocked ? 'Last bar only' : `${pct}% rate`}
                             </div>
                           </button>
                         );

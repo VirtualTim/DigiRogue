@@ -19,6 +19,7 @@ import {
   applyEggHatch,
   calcScanChance,
   calculateTeamLuck,
+  canCaptureEnemy,
   chooseEnemyMove,
   checkStatusAction,
   computeStats,
@@ -949,7 +950,7 @@ export default function App() {
   const handleThrowDisc = useCallback(
     (tier: ScanDiscTier) => {
       const cur = runRef.current;
-      if (!cur || cur.phase !== 'PLAYER_CHOICE' || cur.bag[tier] <= 0 || cur.enemyTamer) return;
+      if (!cur || cur.phase !== 'PLAYER_CHOICE' || cur.bag[tier] <= 0 || cur.enemyTamer || !canCaptureEnemy(cur.enemy)) return;
       const nextBag = { ...cur.bag, [tier]: cur.bag[tier] - 1 };
       const chance = calcScanChance(cur.enemy, tier);
       const sp = SPECIES[cur.enemy.speciesId];

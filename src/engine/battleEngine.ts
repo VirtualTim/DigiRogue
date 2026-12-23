@@ -347,6 +347,12 @@ export function calcScanChance(enemy: DigimonInstance, disc: ScanDiscTier): numb
   return Math.min(0.98, Math.max(0.05, stageBase * hpFactor * statusBonus * mult));
 }
 
+export function canCaptureEnemy(enemy: DigimonInstance): boolean {
+  const shieldsMax = enemy.bossShieldsMax ?? 0;
+  const shieldsBroken = enemy.bossShieldsBroken ?? 0;
+  return shieldsMax <= 1 || shieldsBroken >= shieldsMax - 1;
+}
+
 export function checkEvolutionEligible(
   mon: DigimonInstance,
   rule: EvolutionRule,
