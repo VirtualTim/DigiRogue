@@ -97,7 +97,8 @@ export type HeldCoreId =
   | 'exp_chip'
   | 'drain_core'
   | 'luck_charm'
-  | 'focus_lens';
+  | 'focus_lens'
+  | 'bit_magnet';
 
 export interface DigimonInstance {
   uid: string;
@@ -348,6 +349,7 @@ export interface RunState {
   freeRewardClaimed: boolean;
   rerollCost: number;
   rerollCount: number;
+  freeRerolls?: number;
   phase: BattlePhase;
   battleLog: string[];
   biomeChoices: BiomeId[];

@@ -79,7 +79,6 @@ interface BattleViewProps {
   onSelectMove: (move: MoveDef) => void;
   onSwitchMon: (idx: number) => void;
   onThrowDisc: (tier: ScanDiscTier) => void;
-  onUseBagItem: (itemId: 'hp_disk' | 'super_hp_disk' | 'sp_disk' | 'revive_disk', targetIdx: number) => void;
   onSetMenu: (menu: RunState['activeMenu']) => void;
   onBuyOffer: (offer: ShopOffer, targetIdx?: number, isFree?: boolean) => void;
   onRerollShop: () => void;
@@ -115,7 +114,6 @@ export const BattleView: React.FC<BattleViewProps> = ({
   onSelectMove,
   onSwitchMon,
   onThrowDisc,
-  onUseBagItem,
   onSetMenu,
   onBuyOffer,
   onRerollShop,
@@ -154,7 +152,6 @@ export const BattleView: React.FC<BattleViewProps> = ({
       document.documentElement.requestFullscreen?.().catch(() => {});
     }
   };
-  const [pendingBagHeal, setPendingBagHeal] = useState<'hp_disk' | 'super_hp_disk' | 'sp_disk' | 'revive_disk' | null>(null);
 
   const arenaRef = useRef<HTMLDivElement>(null);
   const enemySpriteRef = useRef<HTMLDivElement>(null);
@@ -245,7 +242,6 @@ export const BattleView: React.FC<BattleViewProps> = ({
       if (run.phase === 'PLAYER_CHOICE') {
         if (e.key === 'Escape' || e.key.toLowerCase() === 'x') {
           onSetMenu('main');
-          setPendingBagHeal(null);
         } else if (['1', '2', '3', '4'].includes(e.key) && run.activeMenu === 'moves') {
           const slot = player.moves[Number(e.key) - 1];
           const move = slot ? MOVES[slot.moveId] : undefined;
@@ -373,6 +369,13 @@ export const BattleView: React.FC<BattleViewProps> = ({
         return {
           text: `Owned: ${count}`,
           className: count > 0 ? 'text-amber-300' : 'text-slate-400',
+        };
+      }
+      case 'reroll_pass': {
+        const count = run.freeRerolls ?? 0;
+        return {
+          text: `Owned: ${count}`,
+          className: count > 0 ? 'text-purple-300' : 'text-slate-400',
         };
       }
       case 'zone_map':
@@ -1052,109 +1055,46 @@ export const BattleView: React.FC<BattleViewProps> = ({
               </div>
             ) : run.activeMenu === 'bag' ? (
               <div className="flex flex-col h-full min-h-0 gap-1">
-                {pendingBagHeal ? (
-                  <>
-                    <div className="text-[11px] text-amber-300 font-semibold leading-none shrink-0">Select target Digimon:</div>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 sm:grid-rows-2 gap-1 flex-1 min-h-0">
-                      {run.party.map((mon, idx) => {
-                        const mSp = SPECIES[mon.speciesId];
-                        const mAttr = ATTRIBUTE_STYLE[mSp.attribute];
-                        const invalid =
-                          pendingBagHeal === 'revive_disk' ? mon.hp > 0 : mon.hp <= 0;
-                        return (
-                          <button
-                            key={mon.uid}
-                            disabled={invalid}
-                            onClick={() => {
-                              onUseBagItem(pendingBagHeal, idx);
-                              setPendingBagHeal(null);
-                            }}
-                            className="px-2 py-1 rounded-md bg-[#070B12] border-2 border-[#228DB8] hover:border-cyan-300 disabled:opacity-40 text-left flex flex-col justify-center leading-tight min-h-0 overflow-hidden"
-                          >
-                            <div className="text-[11px] font-semibold text-white truncate shrink-0 w-full">{mSp.name}</div>
-                            <div className="text-[10px] truncate shrink-0 w-full">
-                              <span style={{ color: mAttr.color }}>{mAttr.label}</span>
-                              <span className="text-slate-500"> · </span>
-                              <span style={{ color: ELEMENT_COLOR[mSp.element] }}>{mSp.element}</span>
-                            </div>
-                            <div className="text-[10px] font-mono-nums text-slate-400 shrink-0 w-full">
-                              HP {mon.hp}/{mon.maxHp} · <span className={pendingBagHeal === 'sp_disk' ? 'text-sky-300' : ''}>SP {mon.sp}/{mon.maxSp}</span>
-                            </div>
-                          </button>
-                        );
-                      })}
-                    </div>
-                    <button onClick={() => setPendingBagHeal(null)} className="self-start text-[11px] leading-none text-slate-300 underline shrink-0">
-                      Cancel
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 flex-1 min-h-0">
-                      {(['basic_disc', 'data_disc', 'digi_disc', 'master_disc'] as ScanDiscTier[]).map((tier) => {
-                        const count = run.bag[tier];
-                        const info = SCAN_DISC_INFO[tier];
-                        const pct = Math.round(calcScanChance(enemy, tier) * 100);
-                        const bossLocked = !run.enemyTamer && !canCaptureEnemy(enemy);
-                        return (
-                          <button
-                            key={tier}
-                            disabled={isBusy || count <= 0 || Boolean(run.enemyTamer) || bossLocked}
-                            onClick={() => onThrowDisc(tier)}
-                            className="px-2 py-1 rounded-md bg-[#070B12] border-2 border-[#228DB8] hover:border-sky-400 disabled:opacity-40 text-left transition-colors flex flex-col justify-center leading-tight min-h-0 overflow-hidden"
-                          >
-                            <div className="flex items-center gap-1 min-w-0 shrink-0 w-full">
-                              <ItemTypeIcon category="disc" color={info.color} className="w-3 h-3 shrink-0" />
-                              <span className="text-[11px] font-semibold truncate" style={{ color: info.color }}>
-                                {info.name} ×{count}
-                              </span>
-                            </div>
-                            <div className="text-[10px] font-mono-nums text-slate-300 shrink-0 w-full">
-                              {run.enemyTamer ? 'Wild only' : bossLocked ? 'Last bar only' : `${pct}% rate`}
-                            </div>
-                          </button>
-                        );
-                      })}
-                    </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 flex-1 min-h-0">
-                      {(
-                        [
-                          ['hp_disk', 'HP Recovery'],
-                          ['super_hp_disk', 'HP Rec. DX'],
-                          ['sp_disk', 'SP Energy'],
-                          ['revive_disk', 'Revive Disk'],
-                        ] as const
-                      ).map(([id, label]) => (
-                        <button
-                          key={id}
-                          disabled={isBusy || run.bag[id] <= 0}
-                          onClick={() => setPendingBagHeal(id)}
-                          className="px-2 py-1 rounded-md bg-[#070B12] border-2 border-[#228DB8] hover:border-emerald-400 disabled:opacity-40 text-left transition-colors flex flex-col justify-center leading-tight min-h-0 overflow-hidden"
-                        >
-                          <div className="flex items-center gap-1 min-w-0 shrink-0 w-full">
-                            <ItemTypeIcon category="heal" className="w-3 h-3 shrink-0" />
-                            <span className="text-[11px] font-semibold text-white truncate">{label}</span>
-                          </div>
-                          <div className="text-[10px] font-mono-nums text-slate-400 shrink-0 w-full">Owned: {run.bag[id]}</div>
-                        </button>
-                      ))}
-                    </div>
-                    <div className="flex items-center gap-4 shrink-0">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 flex-1 min-h-0">
+                  {(['basic_disc', 'data_disc', 'digi_disc', 'master_disc'] as ScanDiscTier[]).map((tier) => {
+                    const count = run.bag[tier];
+                    const info = SCAN_DISC_INFO[tier];
+                    const pct = Math.round(calcScanChance(enemy, tier) * 100);
+                    const bossLocked = !run.enemyTamer && !canCaptureEnemy(enemy);
+                    return (
                       <button
-                        onClick={() => onSetMenu('main')}
-                        className="text-[11px] leading-none text-slate-300 hover:text-white underline underline-offset-2"
+                        key={tier}
+                        disabled={isBusy || count <= 0 || Boolean(run.enemyTamer) || bossLocked}
+                        onClick={() => onThrowDisc(tier)}
+                        className="px-2 py-1 rounded-md bg-[#070B12] border-2 border-[#228DB8] hover:border-sky-400 disabled:opacity-40 text-left transition-colors flex flex-col justify-center leading-tight min-h-0 overflow-hidden"
                       >
-                        Back to commands (Esc)
+                        <div className="flex items-center gap-1 min-w-0 shrink-0 w-full">
+                          <ItemTypeIcon category="disc" color={info.color} className="w-3 h-3 shrink-0" />
+                          <span className="text-[11px] font-semibold truncate" style={{ color: info.color }}>
+                            {info.name} ×{count}
+                          </span>
+                        </div>
+                        <div className="text-[10px] font-mono-nums text-slate-300 shrink-0 w-full">
+                          {run.enemyTamer ? 'Wild only' : bossLocked ? 'Last bar only' : `${pct}% rate`}
+                        </div>
                       </button>
-                      <button
-                        onClick={() => setShowKeyItems(true)}
-                        className="text-[11px] leading-none text-amber-300 hover:text-amber-200 underline underline-offset-2"
-                      >
-                        View Key Items &amp; Cores
-                      </button>
-                    </div>
-                  </>
-                )}
+                    );
+                  })}
+                </div>
+                <div className="flex items-center gap-4 shrink-0">
+                  <button
+                    onClick={() => onSetMenu('main')}
+                    className="text-[11px] leading-none text-slate-300 hover:text-white underline underline-offset-2"
+                  >
+                    Back to commands (Esc)
+                  </button>
+                  <button
+                    onClick={() => setShowKeyItems(true)}
+                    className="text-[11px] leading-none text-amber-300 hover:text-amber-200 underline underline-offset-2"
+                  >
+                    View Key Items &amp; Cores
+                  </button>
+                </div>
               </div>
             ) : (
               <div className="flex flex-col h-full min-h-0 gap-1">
@@ -1236,22 +1176,30 @@ export const BattleView: React.FC<BattleViewProps> = ({
                   )}
                 </p>
               </div>
-              <div className="flex items-center gap-1.5">
-                <button
-                  disabled={run.bits < run.rerollCost}
-                  onClick={onRerollShop}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#070B12] border-2 border-[#228DB8] text-xs font-semibold text-slate-200 hover:border-cyan-300 disabled:opacity-40 whitespace-nowrap"
-                >
-                  <RefreshCw className="w-3.5 h-3.5" />
-                  Reroll ({run.rerollCost})
-                </button>
-                <button
-                  onClick={onContinueFromShop}
-                  className="px-4 py-1.5 rounded-lg bg-[#FF7A1A] text-slate-950 text-xs font-semibold hover:bg-[#FF9442] transition-colors whitespace-nowrap"
-                >
-                  Next Wave
-                </button>
-              </div>
+              {!pendingShopOffer && (
+                <div className="flex items-center gap-1.5">
+                  <button
+                    disabled={(run.freeRerolls ?? 0) <= 0 && run.bits < run.rerollCost}
+                    onClick={onRerollShop}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#070B12] border-2 text-xs font-semibold disabled:opacity-40 whitespace-nowrap ${
+                      (run.freeRerolls ?? 0) > 0
+                        ? 'border-purple-400 text-purple-200 hover:border-purple-300'
+                        : 'border-[#228DB8] text-slate-200 hover:border-cyan-300'
+                    }`}
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" />
+                    {(run.freeRerolls ?? 0) > 0
+                      ? `Reroll (Free ×${run.freeRerolls})`
+                      : `Reroll (${run.rerollCost})`}
+                  </button>
+                  <button
+                    onClick={onContinueFromShop}
+                    className="px-4 py-1.5 rounded-lg bg-[#FF7A1A] text-slate-950 text-xs font-semibold hover:bg-[#FF9442] transition-colors whitespace-nowrap"
+                  >
+                    Next Wave
+                  </button>
+                </div>
+              )}
             </div>
 
             {pendingShopOffer ? (
@@ -1270,12 +1218,16 @@ export const BattleView: React.FC<BattleViewProps> = ({
                     const sameCoreCount = targetCoreId
                       ? mon.heldCores.filter((c) => c === targetCoreId).length
                       : 0;
+                    const itemId = pendingShopOffer.offer.itemId;
                     const invalid =
-                      pendingShopOffer.offer.itemId === 'revive_disk'
+                      itemId === 'revive_disk'
                         ? mon.hp > 0
-                        : pendingShopOffer.offer.itemId === 'mini_hp_disk'
+                        : itemId === 'mini_hp_disk' ||
+                          itemId === 'hp_disk' ||
+                          itemId === 'super_hp_disk' ||
+                          itemId === 'sp_disk'
                         ? mon.hp <= 0
-                        : pendingShopOffer.offer.itemId === 'rare_candy'
+                        : itemId === 'rare_candy'
                         ? mon.level >= mon.aptitude
                         : false;
                     return (

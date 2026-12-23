@@ -348,6 +348,7 @@ export default function App() {
       freeRewardClaimed: false,
       rerollCost: 80,
       rerollCount: 0,
+      freeRerolls: 0,
       phase: 'PLAYER_CHOICE',
       battleLog: [`Entered ${BIOMES[biomeId].name}. A wild ${enemySp.name} appeared!`],
       biomeChoices: [],
@@ -375,7 +376,9 @@ export default function App() {
   const finishWaveVictory = useCallback((baseRun: RunState, captured = false) => {
     const enemySp = SPECIES[baseRun.enemy.speciesId] ?? SPECIES.agumon;
     const isBoss = baseRun.wave % 10 === 0;
-    const bitReward = Math.round((75 + baseRun.wave * 24) * (isBoss ? 2.45 : baseRun.enemyTamer ? 1.6 : 1));
+    const bitMagnetStacks = baseRun.party.reduce((acc, m) => acc + countCore(m, 'bit_magnet'), 0);
+    const bitMagnetMult = 1 + bitMagnetStacks * 0.25;
+    const bitReward = Math.round((75 + baseRun.wave * 24) * (isBoss ? 2.45 : baseRun.enemyTamer ? 1.6 : 1) * bitMagnetMult);
     const expReward = Math.round((68 + baseRun.enemy.level * 22 + baseRun.wave * 8) * (isBoss ? 1.7 : baseRun.enemyTamer ? 1.45 : 1.15));
     const scanGain = captured ? 100 : isBoss ? 40 : 25;
 
@@ -521,17 +524,18 @@ export default function App() {
     const luck = calculateTeamLuck(nextParty, baseRun.luckBonus);
     const expShareCount = baseRun.expShareCount ?? 0;
     const hasFainted = nextParty.some((m) => m.hp <= 0);
+    const hasStatus = nextParty.some((m) => m.hp > 0 && Boolean(m.status));
     const bossMinRarity: 'great' | 'ultra' | undefined = isBoss
       ? baseRun.wave >= 30
         ? 'ultra'
         : 'great'
       : undefined;
-    const freeOffers = rollShopOffers(baseRun.wave, luck, baseRun.hasZoneMap, 3, expShareCount, bossMinRarity, hasFainted).map((offer) => ({
+    const freeOffers = rollShopOffers(baseRun.wave, luck, baseRun.hasZoneMap, 3, expShareCount, bossMinRarity, hasFainted, hasStatus).map((offer) => ({
       ...offer,
       id: `free_${offer.id}`,
       cost: 0,
     }));
-    const offers = rollShopOffers(baseRun.wave, luck, baseRun.hasZoneMap, 4, expShareCount, undefined, hasFainted);
+    const offers = rollShopOffers(baseRun.wave, luck, baseRun.hasZoneMap, 4, expShareCount, undefined, hasFainted, hasStatus);
 
     playSfx(captured ? 'capture' : 'victory');
     setRun({
@@ -1056,37 +1060,6 @@ export default function App() {
     [appendLog, newlyCaptured]
   );
 
-  const handleUseBagItem = useCallback(
-    (itemId: 'hp_disk' | 'super_hp_disk' | 'sp_disk' | 'revive_disk', targetIdx: number) => {
-      const cur = runRef.current;
-      if (!cur || cur.phase !== 'PLAYER_CHOICE' || cur.bag[itemId] <= 0) return;
-      const party = [...cur.party];
-      const target = { ...party[targetIdx] };
-      const sp = SPECIES[target.speciesId];
-
-      if (itemId === 'hp_disk') target.hp = Math.min(target.maxHp, target.hp + Math.round(target.maxHp * 0.5));
-      if (itemId === 'super_hp_disk') target.hp = target.maxHp;
-      if (itemId === 'sp_disk') target.sp = target.maxSp;
-      if (itemId === 'revive_disk') target.hp = Math.round(target.maxHp * 0.5);
-
-      party[targetIdx] = target;
-      playSfx('heal');
-      if (targetIdx === cur.activeIdx) {
-        setPlayerAnim('heal');
-        triggerVfx(itemId, 'player', 'player', 'item_heal', true, false);
-        schedule(() => setPlayerAnim('idle'), 660);
-      }
-      pushPopup('player', itemId === 'sp_disk' ? 'SP MAX' : itemId === 'revive_disk' ? 'REVIVE' : 'HEAL', 'heal');
-      const next = appendLog(
-        { ...cur, party, bag: { ...cur.bag, [itemId]: cur.bag[itemId] - 1 }, phase: 'TURN_EXECUTION', activeMenu: 'main' },
-        `Used ${itemId.replace(/_/g, ' ')} on ${sp.name}.`
-      );
-      setRun(next);
-      schedule(() => handleEnemyTurnAfterAction(next), 620);
-    },
-    [appendLog, handleEnemyTurnAfterAction, pushPopup, schedule, triggerVfx]
-  );
-
   const handleBuyOffer = useCallback((offer: ShopOffer, targetIdx = 0, isFree = false) => {
     const cur = runRef.current;
     if (!cur || offer.sold) return;
@@ -1095,19 +1068,28 @@ export default function App() {
     } else if (cur.bits < offer.cost) {
       return;
     }
-    playSfx('buy');
     let nextBag = { ...cur.bag };
     const nextParty = [...cur.party];
+    const targetMon = nextParty[targetIdx];
+    const isLivingHeal =
+      offer.itemId === 'mini_hp_disk' ||
+      offer.itemId === 'hp_disk' ||
+      offer.itemId === 'super_hp_disk' ||
+      offer.itemId === 'sp_disk';
+    if (isLivingHeal && (!targetMon || targetMon.hp <= 0)) return;
+    if (offer.itemId === 'revive_disk' && (!targetMon || targetMon.hp > 0)) return;
+    if (offer.itemId === 'panacea' && !nextParty.some((m) => m.hp > 0 && Boolean(m.status))) return;
+    playSfx('buy');
     let hasZoneMap = cur.hasZoneMap;
     let luckBonus = cur.luckBonus;
     let expShareCount = cur.expShareCount ?? 0;
     let expAllCount = cur.expAllCount ?? 0;
+    let freeRerolls = cur.freeRerolls ?? 0;
 
     switch (offer.itemId) {
       case 'mini_hp_disk':
-        if (nextParty[targetIdx].hp > 0) {
-          nextParty[targetIdx] = { ...nextParty[targetIdx], hp: Math.min(nextParty[targetIdx].maxHp, nextParty[targetIdx].hp + Math.round(nextParty[targetIdx].maxHp * 0.2)) };
-        }
+        if (nextParty[targetIdx].hp <= 0) return;
+        nextParty[targetIdx] = { ...nextParty[targetIdx], hp: Math.min(nextParty[targetIdx].maxHp, nextParty[targetIdx].hp + Math.round(nextParty[targetIdx].maxHp * 0.2)) };
         break;
       case 'mini_party_heal':
         for (let i = 0; i < nextParty.length; i++) {
@@ -1117,20 +1099,40 @@ export default function App() {
         }
         break;
       case 'hp_disk':
+        if (nextParty[targetIdx].hp <= 0) return;
         nextParty[targetIdx] = { ...nextParty[targetIdx], hp: Math.min(nextParty[targetIdx].maxHp, nextParty[targetIdx].hp + Math.round(nextParty[targetIdx].maxHp * 0.5)) };
         break;
       case 'super_hp_disk':
+        if (nextParty[targetIdx].hp <= 0) return;
         nextParty[targetIdx] = { ...nextParty[targetIdx], hp: nextParty[targetIdx].maxHp };
         break;
       case 'sp_disk':
+        if (nextParty[targetIdx].hp <= 0) return;
         nextParty[targetIdx] = { ...nextParty[targetIdx], sp: nextParty[targetIdx].maxSp };
+        break;
+      case 'sp_mist':
+        for (let i = 0; i < nextParty.length; i++) {
+          if (nextParty[i].hp > 0) {
+            nextParty[i] = { ...nextParty[i], sp: Math.min(nextParty[i].maxSp, nextParty[i].sp + Math.round(nextParty[i].maxSp * 0.4)) };
+          }
+        }
+        break;
+      case 'panacea':
+        for (let i = 0; i < nextParty.length; i++) {
+          if (nextParty[i].hp > 0 && nextParty[i].status) {
+            nextParty[i] = { ...nextParty[i], status: null };
+          }
+        }
         break;
       case 'party_heal':
         for (let i = 0; i < nextParty.length; i++) {
-          nextParty[i] = { ...nextParty[i], hp: nextParty[i].maxHp, sp: nextParty[i].maxSp, status: null };
+          if (nextParty[i].hp > 0) {
+            nextParty[i] = { ...nextParty[i], hp: nextParty[i].maxHp, sp: nextParty[i].maxSp, status: null };
+          }
         }
         break;
       case 'revive_disk':
+        if (nextParty[targetIdx].hp > 0) return;
         nextParty[targetIdx] = { ...nextParty[targetIdx], hp: Math.max(1, Math.round(nextParty[targetIdx].maxHp * 0.5)) };
         break;
       case 'basic_disc_pack':
@@ -1150,6 +1152,9 @@ export default function App() {
         break;
       case 'luck_boost':
         luckBonus += 2;
+        break;
+      case 'reroll_pass':
+        freeRerolls += 1;
         break;
       case 'rare_candy':
         nextParty[targetIdx] = grantLevels(nextParty[targetIdx], 1).mon;
@@ -1204,6 +1209,7 @@ export default function App() {
       luckBonus,
       expShareCount,
       expAllCount,
+      freeRerolls,
       freeRewardClaimed: isFree ? true : cur.freeRewardClaimed,
       freeOffers: isFree
         ? cur.freeOffers.map((o) => (o.id === offer.id ? { ...o, sold: true } : o))
@@ -1216,26 +1222,31 @@ export default function App() {
 
   const handleRerollShop = useCallback(() => {
     const cur = runRef.current;
-    if (!cur || cur.bits < cur.rerollCost) return;
+    if (!cur) return;
+    const freeRerolls = cur.freeRerolls ?? 0;
+    const useFree = freeRerolls > 0;
+    if (!useFree && cur.bits < cur.rerollCost) return;
     playSfx('cursor');
     const luck = calculateTeamLuck(cur.party, cur.luckBonus);
     const expShareCount = cur.expShareCount ?? 0;
     const hasFainted = cur.party.some((m) => m.hp <= 0);
+    const hasStatus = cur.party.some((m) => m.hp > 0 && Boolean(m.status));
     const bossMinRarity: 'great' | 'ultra' | undefined =
       cur.wave % 10 === 0 ? (cur.wave >= 30 ? 'ultra' : 'great') : undefined;
     setRun({
       ...cur,
-      bits: cur.bits - cur.rerollCost,
+      bits: useFree ? cur.bits : cur.bits - cur.rerollCost,
+      freeRerolls: useFree ? freeRerolls - 1 : freeRerolls,
       freeOffers: cur.freeRewardClaimed
         ? cur.freeOffers
-        : rollShopOffers(cur.wave, luck, cur.hasZoneMap, 3, expShareCount, bossMinRarity, hasFainted).map((offer) => ({
+        : rollShopOffers(cur.wave, luck, cur.hasZoneMap, 3, expShareCount, bossMinRarity, hasFainted, hasStatus).map((offer) => ({
             ...offer,
             id: `free_${offer.id}`,
             cost: 0,
           })),
-      shopOffers: rollShopOffers(cur.wave, luck, cur.hasZoneMap, 4, expShareCount, undefined, hasFainted),
+      shopOffers: rollShopOffers(cur.wave, luck, cur.hasZoneMap, 4, expShareCount, undefined, hasFainted, hasStatus),
       rerollCount: cur.rerollCount + 1,
-      rerollCost: Math.round(cur.rerollCost * 1.45),
+      rerollCost: useFree ? cur.rerollCost : Math.round(cur.rerollCost * 1.45),
     });
   }, []);
 
@@ -1482,7 +1493,6 @@ export default function App() {
           onSelectMove={handleSelectMove}
           onSwitchMon={handleSwitchMon}
           onThrowDisc={handleThrowDisc}
-          onUseBagItem={handleUseBagItem}
           onSetMenu={(menu) => setRun((prev) => (prev ? { ...prev, activeMenu: menu } : prev))}
           onBuyOffer={handleBuyOffer}
           onRerollShop={handleRerollShop}

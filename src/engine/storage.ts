@@ -85,6 +85,7 @@ export function loadActiveRun(): RunState | null {
       expAllCount: Number(parsed.expAllCount) || 0,
       freeOffers: Array.isArray(parsed.freeOffers) ? parsed.freeOffers : [],
       freeRewardClaimed: Boolean(parsed.freeRewardClaimed),
+      freeRerolls: Number(parsed.freeRerolls) || 0,
     };
   } catch {
     return null;

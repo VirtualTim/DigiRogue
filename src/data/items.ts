@@ -68,6 +68,11 @@ export const HELD_CORE_INFO: Record<HeldCoreId, { name: string; description: str
     description: '+12% Critical Hit rate per stack.',
     short: 'CRT+',
   },
+  bit_magnet: {
+    name: 'Bit Magnet',
+    description: '+25% Bits earned after each wave per stack.',
+    short: 'BIT+',
+  },
 };
 
 export const INITIAL_BAG: BagState = {
@@ -75,10 +80,10 @@ export const INITIAL_BAG: BagState = {
   data_disc: 1,
   digi_disc: 0,
   master_disc: 0,
-  hp_disk: 2,
+  hp_disk: 0,
   super_hp_disk: 0,
   full_hp_disk: 0,
-  sp_disk: 1,
+  sp_disk: 0,
   revive_disk: 0,
   sun_crest: 0,
   moon_crest: 0,
@@ -118,10 +123,12 @@ interface ShopTemplate {
 const SHOP_POOL: ShopTemplate[] = [
   { itemId: 'mini_hp_disk', name: 'Mini HP Disk', description: 'Restore 20% HP to one living Digimon.', baseCost: 50, rarity: 'common', category: 'heal', weight: 18, targetNeeded: true },
   { itemId: 'mini_party_heal', name: 'Recovery Mist', description: 'Restore 20% HP to every living party member.', baseCost: 110, rarity: 'common', category: 'heal', weight: 12 },
-  { itemId: 'hp_disk', name: 'HP Recovery', description: 'Restore 50% HP to one Digimon.', baseCost: 120, rarity: 'common', category: 'heal', weight: 16, targetNeeded: true },
-  { itemId: 'super_hp_disk', name: 'HP Recovery DX', description: 'Restore 100% HP to one Digimon.', baseCost: 260, rarity: 'great', category: 'heal', weight: 11, targetNeeded: true },
-  { itemId: 'sp_disk', name: 'SP Energy', description: 'Restore all SP to one Digimon.', baseCost: 150, rarity: 'common', category: 'heal', weight: 13, targetNeeded: true },
-  { itemId: 'party_heal', name: 'Full Restore Pod', description: 'Heal all party members to full HP & SP.', baseCost: 420, rarity: 'ultra', category: 'heal', weight: 6 },
+  { itemId: 'hp_disk', name: 'HP Recovery', description: 'Restore 50% HP to one living Digimon.', baseCost: 120, rarity: 'common', category: 'heal', weight: 16, targetNeeded: true },
+  { itemId: 'super_hp_disk', name: 'HP Recovery DX', description: 'Restore 100% HP to one living Digimon.', baseCost: 260, rarity: 'great', category: 'heal', weight: 11, targetNeeded: true },
+  { itemId: 'sp_disk', name: 'SP Energy', description: 'Restore all SP to one living Digimon.', baseCost: 150, rarity: 'common', category: 'heal', weight: 13, targetNeeded: true },
+  { itemId: 'sp_mist', name: 'Party SP Mist', description: 'Restore 40% SP to every living party member.', baseCost: 140, rarity: 'common', category: 'heal', weight: 12 },
+  { itemId: 'panacea', name: 'Panacea', description: 'Cure all status conditions on living party members.', baseCost: 90, rarity: 'common', category: 'heal', weight: 14 },
+  { itemId: 'party_heal', name: 'Full Restore Pod', description: 'Heal all living party members to full HP & SP.', baseCost: 420, rarity: 'ultra', category: 'heal', weight: 6 },
   { itemId: 'revive_disk', name: 'Revive Disk', description: 'Revive a fainted partner at 50% HP.', baseCost: 300, rarity: 'great', category: 'heal', weight: 10, targetNeeded: true },
   { itemId: 'basic_disc_pack', name: 'Scan Disc ×3', description: 'Stock 3 standard Scan Discs.', baseCost: 140, rarity: 'common', category: 'disc', weight: 14 },
   { itemId: 'data_disc_pack', name: 'Great Disc ×2', description: 'Stock 2 Great Scan Discs.', baseCost: 240, rarity: 'great', category: 'disc', weight: 9 },
@@ -134,6 +141,7 @@ const SHOP_POOL: ShopTemplate[] = [
   { itemId: 'core_drain', name: 'Drain Core', description: 'Equip: Heal 10% HP on every KO.', baseCost: 500, rarity: 'ultra', category: 'core', coreId: 'drain_core', weight: 3.5, targetNeeded: true },
   { itemId: 'core_exp', name: 'EXP Chip', description: 'Equip: +35% EXP earned.', baseCost: 420, rarity: 'ultra', category: 'core', coreId: 'exp_chip', weight: 4, targetNeeded: true },
   { itemId: 'core_focus', name: 'Scope Lens', description: 'Equip: +12% Critical Hit rate.', baseCost: 440, rarity: 'ultra', category: 'core', coreId: 'focus_lens', weight: 3.5, targetNeeded: true },
+  { itemId: 'core_bit_magnet', name: 'Bit Magnet', description: 'Equip: +25% Bits earned after each wave.', baseCost: 420, rarity: 'ultra', category: 'core', coreId: 'bit_magnet', weight: 4, targetNeeded: true },
   { itemId: 'rare_candy', name: 'Rare Meat', description: 'Instantly grant +1 Level to one Digimon.', baseCost: 260, rarity: 'great', category: 'upgrade', weight: 10, targetNeeded: true },
   { itemId: 'rarer_candy', name: 'Feast Meat', description: 'Instantly grant +1 Level to every party member.', baseCost: 680, rarity: 'master', category: 'upgrade', weight: 2.5 },
   { itemId: 'exp_share', name: 'EXP Share', description: 'Upgrade: Bench partners gain +10% more EXP (up to 100%).', baseCost: 420, rarity: 'rare', category: 'upgrade', weight: 5 },
@@ -141,6 +149,7 @@ const SHOP_POOL: ShopTemplate[] = [
   { itemId: 'aptitude_up', name: 'Aptitude Chip', description: 'Boost max level cap by +10 and +5% talent bonus.', baseCost: 460, rarity: 'rare', category: 'upgrade', weight: 4, targetNeeded: true },
   { itemId: 'zone_map', name: 'Zone Map', description: 'Choose your next biome every 10 waves.', baseCost: 350, rarity: 'rare', category: 'upgrade', weight: 6 },
   { itemId: 'luck_boost', name: 'Shiny Scanner', description: '+2 Team Luck for higher rarity offers.', baseCost: 520, rarity: 'rare', category: 'upgrade', weight: 3 },
+  { itemId: 'reroll_pass', name: 'Reroll Pass', description: 'Grants 1 free (0-Bit) reroll for post-battle rewards.', baseCost: 280, rarity: 'rare', category: 'upgrade', weight: 3 },
   { itemId: 'sun_crest', name: 'Sun Crest', description: 'Key for Solar / Burst Digivolutions.', baseCost: 480, rarity: 'rare', category: 'evo', weight: 3 },
   { itemId: 'moon_crest', name: 'Moon Crest', description: 'Key for Lunar / Ice Digivolutions.', baseCost: 480, rarity: 'rare', category: 'evo', weight: 3 },
   { itemId: 'holy_ring', name: 'Holy Ring', description: 'Key for Celestial / Royal Digivolutions.', baseCost: 520, rarity: 'rare', category: 'evo', weight: 3 },
@@ -185,14 +194,16 @@ export function rollShopOffers(
   count = 4,
   expShareCount = 0,
   guaranteeMinRarity?: 'great' | 'ultra' | 'rare',
-  hasFainted = false
+  hasFainted = false,
+  hasStatus = false
 ): ShopOffer[] {
   const scale = 1 + Math.floor(wave / 10) * 0.25;
   const candidates = SHOP_POOL.filter(
     (item) =>
       !(item.itemId === 'zone_map' && hasZoneMap) &&
       !(item.itemId === 'exp_share' && expShareCount >= 4) &&
-      !(item.itemId === 'revive_disk' && !hasFainted)
+      !(item.itemId === 'revive_disk' && !hasFainted) &&
+      !(item.itemId === 'panacea' && !hasStatus)
   );
   const picked: ShopOffer[] = [];
   const used = new Set<string>();

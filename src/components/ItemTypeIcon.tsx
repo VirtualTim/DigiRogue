@@ -6,6 +6,7 @@ import {
   Egg,
   Heart,
   KeyRound,
+  RefreshCw,
   Sparkles,
   Ticket,
   TrendingUp,
@@ -51,6 +52,9 @@ export const ItemTypeIcon: React.FC<ItemTypeIconProps> = ({
     }
     if (itemId === 'luck_boost') {
       return <Sparkles className={className} style={style ?? { color: '#fde047' }} />;
+    }
+    if (itemId === 'reroll_pass') {
+      return <RefreshCw className={className} style={style ?? { color: '#c084fc' }} />;
     }
     return <TrendingUp className={className} style={style ?? { color: '#34d399' }} />;
   }
