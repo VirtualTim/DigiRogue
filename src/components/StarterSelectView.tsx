@@ -28,7 +28,7 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
   onBack,
   onStartRun,
 }) => {
-  const [stageFilter, setStageFilter] = useState<'ALL' | Stage>('ALL');
+  const [stageFilter, setStageFilter] = useState<'ALL' | Stage>('In-Training');
   const [attrFilter, setAttrFilter] = useState<'ALL' | Attribute>('ALL');
   const [mode, setMode] = useState<GameMode>('classic');
   const defaultStarterId =
@@ -36,9 +36,14 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
     meta.unlockedStarters.find((id) => Boolean(SPECIES[id])) ??
     STARTER_CANDIDATES[0]?.id ??
     'koromon';
+  const getHighestUnlockedVariant = (speciesId: string): VariantTier => {
+    const unlocked = meta.unlockedVariants[speciesId] ?? [];
+    if (unlocked.length === 0) return 0;
+    return Math.max(0, ...unlocked) as VariantTier;
+  };
   const [focusedId, setFocusedId] = useState<string>(defaultStarterId);
-  const [squad, setSquad] = useState<SelectedStarterConfig[]>([
-    { speciesId: defaultStarterId, variantTier: 0 },
+  const [squad, setSquad] = useState<SelectedStarterConfig[]>(() => [
+    { speciesId: defaultStarterId, variantTier: getHighestUnlockedVariant(defaultStarterId) },
   ]);
 
   const candidates = useMemo(() => {
@@ -63,7 +68,9 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
   const focusedUnlocked = meta.unlockedStarters.includes(focusedSpecies.id);
   const focusedInSquad = squad.find((s) => s.speciesId === focusedSpecies.id);
   const focusedEggMoves = meta.unlockedEggMoves[focusedSpecies.id] ?? [];
-  const focusedVariants: VariantTier[] = [0, ...(meta.unlockedVariants[focusedSpecies.id] ?? [])];
+  const focusedVariants: VariantTier[] = Array.from(
+    new Set<VariantTier>([0, ...(meta.unlockedVariants[focusedSpecies.id] ?? [])])
+  ).sort((a, b) => a - b);
   const teamLuck = squad.reduce((acc, s) => acc + s.variantTier, 0);
 
   const toggleStarter = (speciesId: string) => {
@@ -78,7 +85,7 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
     }
     const cost = getEffectiveCost(sp, meta);
     if (squad.length >= 6 || usedCost + cost > BUDGET_LIMIT) return;
-    setSquad([...squad, { speciesId, variantTier: 0 }]);
+    setSquad([...squad, { speciesId, variantTier: getHighestUnlockedVariant(speciesId) }]);
   };
 
   const updateSquadEntry = (speciesId: string, patch: Partial<SelectedStarterConfig>) => {
