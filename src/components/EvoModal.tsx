@@ -1,8 +1,13 @@
 import React, { useState } from 'react';
-import { ArrowDownRight, ArrowUpRight, Shield, Sparkles, Swords, X } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Lock, Shield, Sparkles, Swords, X } from 'lucide-react';
 import { ATTRIBUTE_STYLE, ELEMENT_COLOR, MOVES } from '../data/moves';
 import { SPECIES } from '../data/species';
-import { checkEvolutionEligible, computeStats, getStageMultiplier } from '../engine/battleEngine';
+import {
+  checkEvolutionEligible,
+  computeStats,
+  getEvolutionUnlockStatus,
+  getStageMultiplier,
+} from '../engine/battleEngine';
 import { CustomSpriteOverride } from '../engine/storage';
 import { BagState, DigimonInstance, EvolutionRule, MetaSave } from '../types/game';
 import { DigimonSprite } from './DigimonSprite';
@@ -171,7 +176,10 @@ export const EvoModal: React.FC<EvoModalProps> = ({
                   {sp.evolutions.map((rule) => {
                     const target = SPECIES[rule.targetId];
                     if (!target) return null;
+                    const { unlocked, scanPct } = getEvolutionUnlockStatus(mon.speciesId, rule.targetId, meta);
+                    const clampedScanPct = Math.max(0, Math.min(100, scanPct));
                     const { eligible } = checkEvolutionEligible(mon, rule, bag);
+                    const canDigivolve = unlocked && eligible;
                     const attr = ATTRIBUTE_STYLE[target.attribute];
                     const itemLabels: Record<NonNullable<EvolutionRule['requiresItem']>, string> = {
                       sun_crest: 'Sun Crest',
@@ -204,24 +212,48 @@ export const EvoModal: React.FC<EvoModalProps> = ({
                     return (
                       <div
                         key={`${rule.targetId}_${rule.minLevel}_${rule.requiresItem ?? 'std'}`}
-                        className={`flex items-center gap-2 p-2 rounded-lg border transition-colors ${
-                          eligible
+                        className={`relative overflow-hidden flex items-center gap-2 p-2 rounded-lg border transition-colors ${
+                          canDigivolve
                             ? 'bg-emerald-500/10 border-emerald-500/60'
-                            : 'bg-[#070B12] border-[#228DB8] opacity-85'
+                            : unlocked
+                            ? 'bg-[#070B12] border-[#228DB8] opacity-85'
+                            : 'bg-[#070B12] border-slate-700/90'
                         }`}
                       >
-                        <DigimonSprite
-                          speciesId={target.id}
-                          size={60}
-                          silhouette={!meta.seenSpecies.includes(target.id) && !eligible}
-                          variantTier={mon.variantTier}
-                          spriteMode={meta.settings.spriteMode}
-                          mirrorBaseUrl={meta.settings.mirrorBaseUrl}
-                          customSprites={customSprites}
-                        />
-                        <div className="flex-1 min-w-0">
-                          <div className="font-display text-sm font-bold text-white truncate">
-                            {target.name}
+                        {!unlocked && (
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 z-0"
+                          >
+                            <div
+                              className={`h-full bg-gradient-to-r from-slate-600/65 via-slate-500/55 to-slate-400/45 transition-[width] duration-300 ${
+                                clampedScanPct > 0 && clampedScanPct < 100
+                                  ? 'border-r-2 border-slate-300/70'
+                                  : ''
+                              }`}
+                              style={{ width: `${clampedScanPct}%` }}
+                            />
+                          </div>
+                        )}
+                        <div className={`relative z-10 shrink-0 ${!unlocked ? 'opacity-65 grayscale' : ''}`}>
+                          <DigimonSprite
+                            speciesId={target.id}
+                            size={60}
+                            silhouette={!meta.seenSpecies.includes(target.id) && !canDigivolve}
+                            variantTier={mon.variantTier}
+                            spriteMode={meta.settings.spriteMode}
+                            mirrorBaseUrl={meta.settings.mirrorBaseUrl}
+                            customSprites={customSprites}
+                          />
+                        </div>
+                        <div className="relative z-10 flex-1 min-w-0">
+                          <div
+                            className={`font-display text-sm font-bold truncate flex items-center gap-1 min-w-0 ${
+                              unlocked ? 'text-white' : 'text-slate-300'
+                            }`}
+                          >
+                            {!unlocked && <Lock className="w-3.5 h-3.5 text-slate-400 shrink-0" />}
+                            <span className="truncate">{target.name}</span>
                           </div>
                           <div className="text-[11px] text-slate-400">
                             {target.stage} · <span style={{ color: attr.color }}>{attr.label}</span> · {target.element}
@@ -231,13 +263,23 @@ export const EvoModal: React.FC<EvoModalProps> = ({
                             {reqItems.map((req, idx) => (
                               <React.Fragment key={req.label}>
                                 {idx > 0 && <span aria-hidden="true" className="text-slate-600">·</span>}
-                                <span className={req.met ? 'text-emerald-300' : 'text-amber-300'}>
+                                <span
+                                  className={
+                                    !unlocked
+                                      ? req.met
+                                        ? 'text-slate-300'
+                                        : 'text-slate-400'
+                                      : req.met
+                                      ? 'text-emerald-300'
+                                      : 'text-amber-300'
+                                  }
+                                >
                                   {req.label}
                                 </span>
                               </React.Fragment>
                             ))}
                           </div>
-                          {eligible && (
+                          {canDigivolve && (
                             <button
                               onClick={() => onDigivolve(rule)}
                               className="mt-1.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-emerald-500 text-slate-950 text-xs font-semibold hover:bg-emerald-400 transition-colors whitespace-nowrap"

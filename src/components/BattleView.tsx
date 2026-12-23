@@ -975,7 +975,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                 >
                   <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-amber-300" />
                   Digivolve
-                  {run.party.some((m) => hasAnyAvailableEvo(m, run.bag)) && (
+                  {run.party.some((m) => hasAnyAvailableEvo(m, run.bag, meta)) && (
                     <span className="text-[11px] font-mono-nums text-emerald-400 ml-0.5">Ready</span>
                   )}
                 </button>
@@ -1160,7 +1160,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                   {run.party.map((mon, idx) => {
                     const mSp = SPECIES[mon.speciesId];
                     const mAttr = ATTRIBUTE_STYLE[mSp.attribute];
-                    const canEvo = hasAnyAvailableEvo(mon, run.bag);
+                    const canEvo = hasAnyAvailableEvo(mon, run.bag, meta);
                     const isActive = idx === run.activeIdx;
                     return (
                       <div
@@ -1542,7 +1542,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
               <div className="flex flex-wrap gap-1.5">
                 {run.party.map((mon, idx) => {
                   const mSp = SPECIES[mon.speciesId];
-                  const canEvo = hasAnyAvailableEvo(mon, run.bag);
+                  const canEvo = hasAnyAvailableEvo(mon, run.bag, meta);
                   return (
                     <button
                       key={mon.uid}

@@ -5,8 +5,9 @@ import { GachaView } from './components/GachaView';
 import { SelectedStarterConfig, StarterSelectView } from './components/StarterSelectView';
 import { SpriteManagerView } from './components/SpriteManagerView';
 import { TitleView } from './components/TitleView';
+import { AppToast, ToastStack } from './components/ToastStack';
 import { BIOMES } from './data/biomes';
-import { INITIAL_BAG, rollShopOffers, SCAN_DISC_INFO } from './data/items';
+import { INITIAL_BAG, rollShopOffers, SCAN_DISC_INFO, VOUCHER_LABELS } from './data/items';
 import { MOVES } from './data/moves';
 import { getMoveVfx, VfxShake } from './data/moveVfx';
 import { SPECIES } from './data/species';
@@ -24,6 +25,8 @@ import {
   countCore,
   createInstance,
   EMPTY_STAGES,
+  getEvolutionUnlockStatus,
+  getLockedBranchParents,
   getStageMultiplier,
   grantExp,
   grantLevels,
@@ -57,6 +60,7 @@ import {
   CapturedInfo,
   ShopOffer,
   SpriteAnimState,
+  VoucherTier,
 } from './types/game';
 
 export default function App() {
@@ -81,14 +85,112 @@ export default function App() {
   const [scanDiscThrowing, setScanDiscThrowing] = useState(false);
   const [newlyCaptured, setNewlyCaptured] = useState<CapturedInfo | null>(null);
   const [evoReveal, setEvoReveal] = useState<EvoRevealInfo | null>(null);
+  const [toasts, setToasts] = useState<AppToast[]>([]);
 
   const timersRef = useRef<number[]>([]);
+  const toastTimersRef = useRef<Map<string, number>>(new Map());
   const playerSpawnTimerRef = useRef<number | null>(null);
   const enemySpawnTimerRef = useRef<number | null>(null);
   const runRef = useRef<RunState | null>(run);
   const metaRef = useRef<MetaSave>(meta);
   runRef.current = run;
   metaRef.current = meta;
+
+  const dismissToast = useCallback((id: string) => {
+    const timer = toastTimersRef.current.get(id);
+    if (timer !== undefined) {
+      window.clearTimeout(timer);
+      toastTimersRef.current.delete(id);
+    }
+    setToasts((prev) => prev.filter((t) => t.id !== id));
+  }, []);
+
+  const pushToast = useCallback(
+    (toast: Omit<AppToast, 'id'>) => {
+      const id = uid('toast');
+      setToasts((prev) => {
+        const next = [...prev, { ...toast, id }];
+        if (next.length > 4) {
+          const dropped = next.shift();
+          if (dropped) {
+            const oldTimer = toastTimersRef.current.get(dropped.id);
+            if (oldTimer !== undefined) {
+              window.clearTimeout(oldTimer);
+              toastTimersRef.current.delete(dropped.id);
+            }
+          }
+        }
+        return next;
+      });
+      const timer = window.setTimeout(() => {
+        toastTimersRef.current.delete(id);
+        setToasts((prev) => prev.filter((t) => t.id !== id));
+      }, 4600);
+      toastTimersRef.current.set(id, timer);
+    },
+    []
+  );
+
+  const pushBranchUnlockToast = useCallback(
+    (speciesId: string) => {
+      const parents = getLockedBranchParents(speciesId);
+      if (parents.length === 0) return;
+      const targetSp = SPECIES[speciesId];
+      if (!targetSp) return;
+      const parentNames = parents
+        .map((id) => SPECIES[id]?.name)
+        .filter((n): n is string => Boolean(n));
+      const preview = parentNames.slice(0, 2).join(', ');
+      const extra = parentNames.length > 2 ? ` +${parentNames.length - 2}` : '';
+      pushToast({
+        kind: 'evo_unlock',
+        title: 'Branch Unlocked',
+        message: targetSp.name,
+        subtitle: parentNames.length > 0 ? `For ${preview}${extra}` : 'Available to digivolve',
+        accentColor: '#34d399',
+        speciesId,
+      });
+    },
+    [pushToast]
+  );
+
+  const pushStarterUnlockToast = useCallback(
+    (speciesId: string) => {
+      const targetSp = SPECIES[speciesId];
+      if (!targetSp) return;
+      pushToast({
+        kind: 'starter_unlock',
+        title: 'Starter Unlocked',
+        message: targetSp.name,
+        subtitle: 'Added to Starter Select',
+        accentColor: '#22d3ee',
+        speciesId,
+      });
+    },
+    [pushToast]
+  );
+
+  const pushVoucherToast = useCallback(
+    (tier: VoucherTier, reason: string) => {
+      const info = VOUCHER_LABELS[tier];
+      pushToast({
+        kind: 'voucher',
+        title: 'Voucher Granted',
+        message: `${info.name} ×1`,
+        subtitle: reason,
+        accentColor: info.color,
+      });
+    },
+    [pushToast]
+  );
+
+  useEffect(() => {
+    const timers = toastTimersRef.current;
+    return () => {
+      timers.forEach((t) => window.clearTimeout(t));
+      timers.clear();
+    };
+  }, []);
 
   const getSpawnDurationMs = useCallback(() => {
     const speed = metaRef.current.settings.battleSpeed || 1;
@@ -304,6 +406,42 @@ export default function App() {
       statStages: { ...EMPTY_STAGES },
       sp: m.hp > 0 ? Math.min(m.maxSp, m.sp + 2) : m.sp,
     }));
+
+    // Queue celebratory toasts outside the setMeta updater so StrictMode won't duplicate them
+    const prevMetaSnap = metaRef.current;
+    const prevScanSnap = prevMetaSnap.scanProgress[enemySp.id] ?? 0;
+    const nextScanSnap = prevScanSnap + scanGain;
+    if (nextScanSnap >= 100 && !prevMetaSnap.unlockedStarters.includes(enemySp.id)) {
+      if (captured) {
+        pushStarterUnlockToast(enemySp.id);
+      }
+      if (prevScanSnap < 100) {
+        pushBranchUnlockToast(enemySp.id);
+      }
+    }
+    if (baseRun.wave % 10 === 0) {
+      pushVoucherToast('plus', `Wave ${baseRun.wave} Milestone`);
+    } else if (baseRun.wave % 5 === 0) {
+      pushVoucherToast('common', `Wave ${baseRun.wave} Milestone`);
+    }
+    if (baseRun.wave % 50 === 0) {
+      pushVoucherToast('premium', `Wave ${baseRun.wave} Milestone`);
+    }
+    if (baseRun.mode === 'classic' && baseRun.wave === 100) {
+      pushVoucherToast('gold', 'Classic Clear Reward');
+    }
+    const readyEggsSnap = prevMetaSnap.eggs.filter((e) => e.wavesRemaining - 1 <= 0);
+    if (readyEggsSnap.length > 0) {
+      const unlockedSet = new Set(prevMetaSnap.unlockedStarters);
+      if (nextScanSnap >= 100) unlockedSet.add(enemySp.id);
+      for (const egg of readyEggsSnap) {
+        const eggScan = egg.speciesId === enemySp.id ? nextScanSnap : prevMetaSnap.scanProgress[egg.speciesId] ?? 0;
+        if (!unlockedSet.has(egg.speciesId) && eggScan < 100) {
+          unlockedSet.add(egg.speciesId);
+          pushBranchUnlockToast(egg.speciesId);
+        }
+      }
+    }
 
     // Update meta: scan data, vouchers, eggs, best wave
     let newlyHatched: HatchResult[] = [];
@@ -1042,9 +1180,11 @@ export default function App() {
         break;
       case 'voucher_common':
         setMeta((prev) => ({ ...prev, vouchers: { ...prev.vouchers, common: prev.vouchers.common + 1 } }));
+        if (isFree) pushVoucherToast('common', 'Free Reward');
         break;
       case 'voucher_plus':
         setMeta((prev) => ({ ...prev, vouchers: { ...prev.vouchers, plus: prev.vouchers.plus + 1 } }));
+        if (isFree) pushVoucherToast('plus', 'Free Reward');
         break;
       default:
         if (offer.coreId) {
@@ -1175,6 +1315,8 @@ export default function App() {
       const cur = runRef.current;
       if (!cur) return;
       const beforeMon = cur.party[partyIdx];
+      if (!beforeMon) return;
+      if (!getEvolutionUnlockStatus(beforeMon.speciesId, rule.targetId, metaRef.current).unlocked) return;
       const beforeStats = computeStats(beforeMon);
       const targetSp = SPECIES[rule.targetId];
       const oldName = SPECIES[beforeMon.speciesId].name;
@@ -1266,123 +1408,138 @@ export default function App() {
     setRun({ ...cur, party });
   }, []);
 
-  if (screen === 'STARTER_SELECT') {
-    return (
-      <StarterSelectView
-        meta={meta}
-        customSprites={customSprites}
-        onBack={() => setScreen('TITLE')}
-        onStartRun={startNewRun}
-      />
-    );
-  }
+  const renderScreen = () => {
+    if (screen === 'STARTER_SELECT') {
+      return (
+        <StarterSelectView
+          meta={meta}
+          customSprites={customSprites}
+          onBack={() => setScreen('TITLE')}
+          onStartRun={startNewRun}
+        />
+      );
+    }
 
-  if (screen === 'GACHA') {
-    return (
-      <GachaView
-        meta={meta}
-        customSprites={customSprites}
-        onUpdateMeta={setMeta}
-        onBack={() => setScreen('TITLE')}
-      />
-    );
-  }
+    if (screen === 'GACHA') {
+      return (
+        <GachaView
+          meta={meta}
+          customSprites={customSprites}
+          onUpdateMeta={setMeta}
+          onSpeciesUnlocked={pushBranchUnlockToast}
+          onBack={() => setScreen('TITLE')}
+        />
+      );
+    }
 
-  if (screen === 'FIELD_GUIDE') {
+    if (screen === 'FIELD_GUIDE') {
+      return (
+        <FieldGuideView
+          meta={meta}
+          activeRun={run}
+          customSprites={customSprites}
+          onImportSave={(m, r) => {
+            setMeta(m);
+            setRun(r);
+          }}
+          onBack={() => setScreen('TITLE')}
+        />
+      );
+    }
+
+    if (screen === 'SPRITE_MANAGER') {
+      return (
+        <SpriteManagerView
+          meta={meta}
+          customSprites={customSprites}
+          onUpdateMeta={setMeta}
+          onRefreshCustomSprites={refreshCustomSprites}
+          onBack={() => setScreen('TITLE')}
+        />
+      );
+    }
+
+    if (screen === 'BATTLE' && run) {
+      return (
+        <BattleView
+          run={run}
+          meta={meta}
+          customSprites={customSprites}
+          playerAnim={playerAnim}
+          enemyAnim={enemyAnim}
+          vfxEvents={vfxEvents}
+          arenaShake={arenaShake}
+          bossBanner={bossBanner}
+          shieldBreakPulse={shieldBreakPulse}
+          popups={popups}
+          scanDiscThrowing={scanDiscThrowing}
+          newlyCaptured={newlyCaptured}
+          onDismissCaptured={() => setNewlyCaptured(null)}
+          onSwapCaptured={handleSwapCaptured}
+          evoReveal={evoReveal}
+          onDismissEvoReveal={() => setEvoReveal(null)}
+          onSelectMove={handleSelectMove}
+          onSwitchMon={handleSwitchMon}
+          onThrowDisc={handleThrowDisc}
+          onUseBagItem={handleUseBagItem}
+          onSetMenu={(menu) => setRun((prev) => (prev ? { ...prev, activeMenu: menu } : prev))}
+          onBuyOffer={handleBuyOffer}
+          onRerollShop={handleRerollShop}
+          onContinueFromShop={handleContinueFromShop}
+          onSelectBiome={(biomeId) => {
+            const cur = runRef.current;
+            if (cur) spawnNextWave(cur, biomeId);
+          }}
+          onDigivolve={handleDigivolve}
+          onDegenerate={handleDegenerate}
+          onReplaceMove={handleReplaceMove}
+          onCycleSpeed={handleCycleSpeed}
+          onToggleMute={handleToggleMute}
+          onDismissHatched={() => setRun((prev) => (prev ? { ...prev, newlyHatched: [] } : prev))}
+          onExitToTitle={() => {
+            setNewlyCaptured(null);
+            setEvoReveal(null);
+            setBossBanner(null);
+            setScreen('TITLE');
+          }}
+          onRestartRun={() => {
+            setNewlyCaptured(null);
+            setEvoReveal(null);
+            setBossBanner(null);
+            setScreen('STARTER_SELECT');
+          }}
+        />
+      );
+    }
+
     return (
-      <FieldGuideView
+      <TitleView
         meta={meta}
         activeRun={run}
         customSprites={customSprites}
-        onImportSave={(m, r) => {
-          setMeta(m);
-          setRun(r);
+        onNewRun={() => setScreen('STARTER_SELECT')}
+        onContinueRun={() => {
+          setScreen('BATTLE');
+          triggerPlayerSpawn();
+          triggerEnemySpawn();
         }}
-        onBack={() => setScreen('TITLE')}
-      />
-    );
-  }
-
-  if (screen === 'SPRITE_MANAGER') {
-    return (
-      <SpriteManagerView
-        meta={meta}
-        customSprites={customSprites}
-        onUpdateMeta={setMeta}
-        onRefreshCustomSprites={refreshCustomSprites}
-        onBack={() => setScreen('TITLE')}
-      />
-    );
-  }
-
-  if (screen === 'BATTLE' && run) {
-    return (
-      <BattleView
-        run={run}
-        meta={meta}
-        customSprites={customSprites}
-        playerAnim={playerAnim}
-        enemyAnim={enemyAnim}
-        vfxEvents={vfxEvents}
-        arenaShake={arenaShake}
-        bossBanner={bossBanner}
-        shieldBreakPulse={shieldBreakPulse}
-        popups={popups}
-        scanDiscThrowing={scanDiscThrowing}
-        newlyCaptured={newlyCaptured}
-        onDismissCaptured={() => setNewlyCaptured(null)}
-        onSwapCaptured={handleSwapCaptured}
-        evoReveal={evoReveal}
-        onDismissEvoReveal={() => setEvoReveal(null)}
-        onSelectMove={handleSelectMove}
-        onSwitchMon={handleSwitchMon}
-        onThrowDisc={handleThrowDisc}
-        onUseBagItem={handleUseBagItem}
-        onSetMenu={(menu) => setRun((prev) => (prev ? { ...prev, activeMenu: menu } : prev))}
-        onBuyOffer={handleBuyOffer}
-        onRerollShop={handleRerollShop}
-        onContinueFromShop={handleContinueFromShop}
-        onSelectBiome={(biomeId) => {
-          const cur = runRef.current;
-          if (cur) spawnNextWave(cur, biomeId);
-        }}
-        onDigivolve={handleDigivolve}
-        onDegenerate={handleDegenerate}
-        onReplaceMove={handleReplaceMove}
-        onCycleSpeed={handleCycleSpeed}
+        onOpenGacha={() => setScreen('GACHA')}
+        onOpenFieldGuide={() => setScreen('FIELD_GUIDE')}
+        onOpenSprites={() => setScreen('SPRITE_MANAGER')}
         onToggleMute={handleToggleMute}
-        onDismissHatched={() => setRun((prev) => (prev ? { ...prev, newlyHatched: [] } : prev))}
-        onExitToTitle={() => {
-          setNewlyCaptured(null);
-          setEvoReveal(null);
-          setBossBanner(null);
-          setScreen('TITLE');
-        }}
-        onRestartRun={() => {
-          setNewlyCaptured(null);
-          setEvoReveal(null);
-          setBossBanner(null);
-          setScreen('STARTER_SELECT');
-        }}
       />
     );
-  }
+  };
 
   return (
-    <TitleView
-      meta={meta}
-      activeRun={run}
-      customSprites={customSprites}
-      onNewRun={() => setScreen('STARTER_SELECT')}
-      onContinueRun={() => {
-        setScreen('BATTLE');
-        triggerPlayerSpawn();
-        triggerEnemySpawn();
-      }}
-      onOpenGacha={() => setScreen('GACHA')}
-      onOpenFieldGuide={() => setScreen('FIELD_GUIDE')}
-      onOpenSprites={() => setScreen('SPRITE_MANAGER')}
-      onToggleMute={handleToggleMute}
-    />
+    <>
+      {renderScreen()}
+      <ToastStack
+        toasts={toasts}
+        settings={meta.settings}
+        customSprites={customSprites}
+        onDismiss={dismissToast}
+      />
+    </>
   );
 }

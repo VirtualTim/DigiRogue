@@ -368,10 +368,62 @@ export function checkEvolutionEligible(
   return { eligible: reasons.length === 0, reasons };
 }
 
-export function hasAnyAvailableEvo(mon: DigimonInstance, bag: BagState): boolean {
+export function getEvolutionUnlockStatus(
+  sourceSpeciesId: string,
+  targetId: string,
+  meta: MetaSave
+): { unlocked: boolean; scanPct: number; unlockedBy: 'default' | 'scan' | 'egg' | null } {
+  const sourceSp = SPECIES[sourceSpeciesId];
+  const firstIdx = sourceSp ? sourceSp.evolutions.findIndex((r) => r.targetId === targetId) : -1;
+  const rawScan = meta.scanProgress[targetId] ?? 0;
+  const scanPct = Math.max(0, Math.min(100, rawScan));
+
+  if (firstIdx === 0) {
+    return { unlocked: true, scanPct, unlockedBy: 'default' };
+  }
+  if (rawScan >= 100) {
+    return { unlocked: true, scanPct: 100, unlockedBy: 'scan' };
+  }
+  if (meta.unlockedStarters.includes(targetId)) {
+    return { unlocked: true, scanPct, unlockedBy: 'egg' };
+  }
+  return { unlocked: false, scanPct, unlockedBy: null };
+}
+
+const LOCKED_BRANCH_PARENTS: Record<string, string[]> = (() => {
+  const map: Record<string, string[]> = {};
+  for (const sp of Object.values(SPECIES)) {
+    const seen = new Set<string>();
+    for (const rule of sp.evolutions) {
+      if (seen.has(rule.targetId)) continue;
+      seen.add(rule.targetId);
+      const firstIdx = sp.evolutions.findIndex((r) => r.targetId === rule.targetId);
+      if (firstIdx > 0) {
+        if (!map[rule.targetId]) map[rule.targetId] = [];
+        map[rule.targetId].push(sp.id);
+      }
+    }
+  }
+  return map;
+})();
+
+export function getLockedBranchParents(targetId: string): string[] {
+  return LOCKED_BRANCH_PARENTS[targetId] ?? [];
+}
+
+export function hasAnyAvailableEvo(
+  mon: DigimonInstance,
+  bag: BagState,
+  meta?: MetaSave
+): boolean {
   const sp = SPECIES[mon.speciesId];
   if (!sp) return false;
-  return sp.evolutions.some((r) => checkEvolutionEligible(mon, r, bag).eligible);
+  return sp.evolutions.some((r) => {
+    if (meta && !getEvolutionUnlockStatus(mon.speciesId, r.targetId, meta).unlocked) {
+      return false;
+    }
+    return checkEvolutionEligible(mon, r, bag).eligible;
+  });
 }
 
 export type EvoKeyItemId = 'sun_crest' | 'moon_crest' | 'holy_ring' | 'dark_core' | 'digi_egg_miracle';

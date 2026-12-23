@@ -1234,6 +1234,25 @@
 .anim-status-zap-b { animation: dr-status-zap-b 1.75s steps(1, end) infinite; }
 .anim-status-zap-c { animation: dr-status-zap-c 1.95s steps(1, end) infinite; }
 
+@keyframes dr-toast-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(110%, 0, 0) scale(0.96);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(-4px, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.anim-toast-in {
+  animation: dr-toast-in 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .anim-idle,
   .anim-egg-wobble,

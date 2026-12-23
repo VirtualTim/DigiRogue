@@ -12,6 +12,7 @@ interface GachaViewProps {
   meta: MetaSave;
   customSprites: Record<string, CustomSpriteOverride>;
   onUpdateMeta: (meta: MetaSave) => void;
+  onSpeciesUnlocked?: (speciesId: string) => void;
   onBack: () => void;
 }
 
@@ -28,7 +29,7 @@ const RARITY_COLOR: Record<EggRarity, string> = {
   legendary: '#f59e0b',
 };
 
-export const GachaView: React.FC<GachaViewProps> = ({ meta, customSprites, onUpdateMeta, onBack }) => {
+export const GachaView: React.FC<GachaViewProps> = ({ meta, customSprites, onUpdateMeta, onSpeciesUnlocked, onBack }) => {
   const [machine, setMachine] = useState<GachaMachine>('variant_up');
   const [lastPulled, setLastPulled] = useState<{ rarity: EggRarity; count: number } | null>(null);
   const [pullReveal, setPullReveal] = useState<{ eggs: EggRecord[]; machineName: string } | null>(null);
@@ -79,9 +80,13 @@ export const GachaView: React.FC<GachaViewProps> = ({ meta, customSprites, onUpd
     let cur = { ...meta, eggs: meta.eggs.filter((e) => e.wavesRemaining > 0) };
     const results: HatchResult[] = [];
     for (const egg of ready) {
+      const prevScan = cur.scanProgress[egg.speciesId] ?? 0;
       const res = applyEggHatch(egg, cur);
       cur = res.meta;
       results.push(res.result);
+      if (res.result.unlockedNew && prevScan < 100) {
+        onSpeciesUnlocked?.(egg.speciesId);
+      }
     }
     onUpdateMeta(cur);
     setHatchModal(results);
