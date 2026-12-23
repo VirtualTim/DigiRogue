@@ -92,6 +92,7 @@ export default function App() {
   const toastTimersRef = useRef<Map<string, number>>(new Map());
   const playerSpawnTimerRef = useRef<number | null>(null);
   const enemySpawnTimerRef = useRef<number | null>(null);
+  const gachaReturnScreenRef = useRef<AppScreen>('TITLE');
   const runRef = useRef<RunState | null>(run);
   const metaRef = useRef<MetaSave>(meta);
   runRef.current = run;
@@ -1439,7 +1440,7 @@ export default function App() {
           customSprites={customSprites}
           onUpdateMeta={setMeta}
           onSpeciesUnlocked={pushBranchUnlockToast}
-          onBack={() => setScreen('TITLE')}
+          onBack={() => setScreen(gachaReturnScreenRef.current)}
         />
       );
     }
@@ -1534,7 +1535,10 @@ export default function App() {
           triggerPlayerSpawn();
           triggerEnemySpawn();
         }}
-        onOpenGacha={() => setScreen('GACHA')}
+        onOpenGacha={() => {
+          gachaReturnScreenRef.current = 'TITLE';
+          setScreen('GACHA');
+        }}
         onOpenFieldGuide={() => setScreen('FIELD_GUIDE')}
         onOpenSprites={() => setScreen('SPRITE_MANAGER')}
         onToggleMute={handleToggleMute}
@@ -1550,6 +1554,15 @@ export default function App() {
         settings={meta.settings}
         customSprites={customSprites}
         onDismiss={dismissToast}
+        onToastClick={(toast) => {
+          if (toast.kind === 'voucher') {
+            dismissToast(toast.id);
+            if (screen !== 'GACHA') {
+              gachaReturnScreenRef.current = screen;
+              setScreen('GACHA');
+            }
+          }
+        }}
       />
     </>
   );
