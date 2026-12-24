@@ -27,6 +27,16 @@ export const FieldGuideView: React.FC<FieldGuideViewProps> = ({
   const [selectedId, setSelectedId] = useState('agumon');
   const [backupMsg, setBackupMsg] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
+  const detailsRef = useRef<HTMLElement>(null);
+
+  const handleSelectSpecies = (id: string) => {
+    setSelectedId(id);
+    if (window.innerWidth < 1024 && detailsRef.current) {
+      requestAnimationFrame(() => {
+        detailsRef.current?.scrollIntoView({ behavior: 'auto', block: 'start' });
+      });
+    }
+  };
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -157,7 +167,7 @@ export const FieldGuideView: React.FC<FieldGuideViewProps> = ({
               return (
                 <button
                   key={sp.id}
-                  onClick={() => setSelectedId(sp.id)}
+                  onClick={() => handleSelectSpecies(sp.id)}
                   className={`p-3 rounded-lg border flex flex-col items-center transition-colors ${
                     selectedId === sp.id
                       ? 'bg-[#13233A] border-amber-400'
@@ -185,7 +195,7 @@ export const FieldGuideView: React.FC<FieldGuideViewProps> = ({
           </div>
         </section>
 
-        <aside className="p-5 rounded-xl bg-[#0D1626] border-2 border-[#228DB8] h-fit sticky top-6">
+        <aside ref={detailsRef} className="p-5 rounded-xl bg-[#0D1626] border-2 border-[#228DB8] h-fit sticky top-6 scroll-mt-4">
           <div className="flex flex-col items-center text-center">
             <div className="w-32 h-32 rounded-lg bg-[#070B12] border-2 border-[#228DB8] flex items-center justify-center mb-3">
               <DigimonSprite

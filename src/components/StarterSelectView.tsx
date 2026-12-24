@@ -30,6 +30,7 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
 }) => {
   const [stageFilter, setStageFilter] = useState<'ALL' | Stage>('In-Training');
   const [attrFilter, setAttrFilter] = useState<'ALL' | Attribute>('ALL');
+  const [showLocked, setShowLocked] = useState(false);
   const [mode, setMode] = useState<GameMode>('classic');
   const defaultStarterId =
     (meta.unlockedStarters.includes('koromon') && SPECIES.koromon ? 'koromon' : undefined) ??
@@ -42,12 +43,11 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
     return Math.max(0, ...unlocked) as VariantTier;
   };
   const [focusedId, setFocusedId] = useState<string>(defaultStarterId);
-  const [squad, setSquad] = useState<SelectedStarterConfig[]>(() => [
-    { speciesId: defaultStarterId, variantTier: getHighestUnlockedVariant(defaultStarterId) },
-  ]);
+  const [squad, setSquad] = useState<SelectedStarterConfig[]>([]);
 
   const candidates = useMemo(() => {
     return STARTER_CANDIDATES.filter((sp) => {
+      if (!showLocked && !meta.unlockedStarters.includes(sp.id)) return false;
       if (stageFilter !== 'ALL' && sp.stage !== stageFilter) return false;
       if (attrFilter !== 'ALL' && sp.attribute !== attrFilter) return false;
       return true;
@@ -57,7 +57,7 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
       if (aUnlocked !== bUnlocked) return aUnlocked - bUnlocked;
       return getEffectiveCost(a, meta) - getEffectiveCost(b, meta) || a.name.localeCompare(b.name);
     });
-  }, [stageFilter, attrFilter, meta]);
+  }, [stageFilter, attrFilter, showLocked, meta]);
 
   const usedCost = squad.reduce((sum, entry) => {
     const sp = SPECIES[entry.speciesId];
@@ -137,23 +137,39 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center gap-1 p-1 bg-[#0D1626] border-2 border-[#228DB8] rounded-lg">
-              {(['ALL', 'Vaccine', 'Data', 'Virus', 'Free'] as const).map((at) => (
-                <button
-                  key={at}
-                  onClick={() => setAttrFilter(at)}
-                  className={`px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
-                    attrFilter === at
-                      ? 'bg-[#228DB8] text-white'
-                      : 'text-slate-300 hover:text-white'
-                  }`}
-                >
-                  {at === 'ALL' ? 'All' : at}
-                </button>
-              ))}
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-1 p-1 bg-[#0D1626] border-2 border-[#228DB8] rounded-lg">
+                {(['ALL', 'Vaccine', 'Data', 'Virus', 'Free'] as const).map((at) => (
+                  <button
+                    key={at}
+                    onClick={() => setAttrFilter(at)}
+                    className={`px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                      attrFilter === at
+                        ? 'bg-[#228DB8] text-white'
+                        : 'text-slate-300 hover:text-white'
+                    }`}
+                  >
+                    {at === 'ALL' ? 'All' : at}
+                  </button>
+                ))}
+              </div>
+              <label className="inline-flex items-center gap-2 px-3 py-2 bg-[#0D1626] border-2 border-[#228DB8] hover:border-cyan-300/70 rounded-lg text-xs font-medium text-slate-200 cursor-pointer select-none whitespace-nowrap shrink-0 transition-colors">
+                <input
+                  type="checkbox"
+                  checked={showLocked}
+                  onChange={(e) => setShowLocked(e.target.checked)}
+                  className="w-3.5 h-3.5 rounded accent-[#FF7A1A] cursor-pointer"
+                />
+                Show locked
+              </label>
             </div>
           </div>
 
+          {candidates.length === 0 ? (
+            <div className="p-8 rounded-lg bg-[#0D1626] border-2 border-[#228DB8] text-center text-sm text-slate-400">
+              No unlocked starters match these filters.
+            </div>
+          ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3">
             {candidates.map((sp) => {
               const unlocked = meta.unlockedStarters.includes(sp.id);
@@ -226,6 +242,7 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
               );
             })}
           </div>
+          )}
         </section>
 
         {/* Right: Inspector + Active Squad */}
