@@ -94,6 +94,7 @@ export type HeldCoreId =
   | 'guard_core'
   | 'mind_core'
   | 'speed_core'
+  | 'target_core'
   | 'exp_chip'
   | 'drain_core'
   | 'luck_charm'

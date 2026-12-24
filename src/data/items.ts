@@ -48,6 +48,11 @@ export const HELD_CORE_INFO: Record<HeldCoreId, { name: string; description: str
     description: '+18% Speed per stack.',
     short: 'SPD+',
   },
+  target_core: {
+    name: 'Target Core',
+    description: '+5% Accuracy per stack (capped at 100%).',
+    short: 'ACC+',
+  },
   exp_chip: {
     name: 'EXP Chip',
     description: '+35% EXP gained after battle.',
@@ -139,6 +144,7 @@ const SHOP_POOL: ShopTemplate[] = [
   { itemId: 'core_mind', name: 'Spirit Core', description: 'Equip: +18% Special damage.', baseCost: 380, rarity: 'great', category: 'core', coreId: 'mind_core', weight: 5, targetNeeded: true },
   { itemId: 'core_guard', name: 'Guard Core', description: 'Equip: +15% Defense & Resistance.', baseCost: 360, rarity: 'great', category: 'core', coreId: 'guard_core', weight: 5, targetNeeded: true },
   { itemId: 'core_speed', name: 'Quick Core', description: 'Equip: +18% Speed.', baseCost: 360, rarity: 'great', category: 'core', coreId: 'speed_core', weight: 5, targetNeeded: true },
+  { itemId: 'core_target', name: 'Target Core', description: 'Equip: +5% Accuracy (max 100%).', baseCost: 360, rarity: 'great', category: 'core', coreId: 'target_core', weight: 4.5, targetNeeded: true },
   { itemId: 'core_drain', name: 'Drain Core', description: 'Equip: Heal 10% HP on every KO.', baseCost: 500, rarity: 'ultra', category: 'core', coreId: 'drain_core', weight: 3.5, targetNeeded: true },
   { itemId: 'core_exp', name: 'EXP Chip', description: 'Equip: +35% EXP earned.', baseCost: 420, rarity: 'ultra', category: 'core', coreId: 'exp_chip', weight: 4, targetNeeded: true },
   { itemId: 'core_focus', name: 'Scope Lens', description: 'Equip: +12% Critical Hit rate.', baseCost: 440, rarity: 'ultra', category: 'core', coreId: 'focus_lens', weight: 3.5, targetNeeded: true },

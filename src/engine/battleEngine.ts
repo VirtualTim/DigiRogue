@@ -205,7 +205,8 @@ export function resolveMove(
   }
 
   // Accuracy check
-  if (Math.random() * 100 > move.accuracy) {
+  const effectiveAccuracy = Math.min(100, move.accuracy + countCore(attacker, 'target_core') * 5);
+  if (Math.random() * 100 > effectiveAccuracy) {
     return { damage: 0, hit: false, crit: false, effectiveness: 1, statusApplied: null, healed: 0, buffNotes: [] };
   }
 
