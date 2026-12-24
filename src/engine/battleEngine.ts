@@ -29,6 +29,10 @@ export function uid(prefix = 'id'): string {
   return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
 }
 
+export function getSpawnDurationMs(battleSpeed: number): number {
+  return battleSpeed === 4 ? 840 : battleSpeed === 2 ? 1160 : 1560;
+}
+
 export function getCostReductionCandyThreshold(currentReductions: number): number {
   return Math.round(12 * Math.pow(1.5, Math.max(0, currentReductions)));
 }

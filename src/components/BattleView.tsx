@@ -2,11 +2,9 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowLeft,
   Backpack,
-  Compass,
   KeyRound,
   Maximize2,
   Minimize2,
-  RefreshCw,
   Repeat,
   Shield,
   Sparkles,
@@ -15,14 +13,14 @@ import {
   VolumeX,
 } from 'lucide-react';
 import { BIOMES } from '../data/biomes';
-import { HELD_CORE_INFO, RARITY_COLORS, SCAN_DISC_INFO } from '../data/items';
+import { HELD_CORE_INFO, SCAN_DISC_INFO } from '../data/items';
 import { ATTRIBUTE_STYLE, ELEMENT_COLOR, getEffectivenessInfo, MOVES } from '../data/moves';
 import { SPECIES } from '../data/species';
 import {
   calcScanChance,
   calculateTeamLuck,
   canCaptureEnemy,
-  getEvoItemHints,
+  getSpawnDurationMs,
   getStageMultiplier,
   hasAnyAvailableEvo,
 } from '../engine/battleEngine';
@@ -35,7 +33,6 @@ import {
   DigimonInstance,
   EvolutionRule,
   EvoRevealInfo,
-  HeldCoreId,
   MetaSave,
   MoveDef,
   MoveVfxEvent,
@@ -45,6 +42,8 @@ import {
   SpriteAnimState,
 } from '../types/game';
 import { ArenaAnchor, BattleVfxLayer } from './BattleVfxLayer';
+import { BiomeSelectModal } from './BiomeSelectModal';
+import { CaptureModal } from './CaptureModal';
 import { DigimonSprite } from './DigimonSprite';
 import { StatusVfxOverlay } from './StatusVfxOverlay';
 import { EvoModal } from './EvoModal';
@@ -52,6 +51,8 @@ import { EvoRevealModal } from './EvoRevealModal';
 import { GachaHatchModal } from './GachaHatchModal';
 import { ItemTypeIcon } from './ItemTypeIcon';
 import { KeyItemsModal } from './KeyItemsModal';
+import { RunEndModal } from './RunEndModal';
+import { ShopModal } from './ShopModal';
 
 interface BattleViewProps {
   run: RunState;
@@ -135,8 +136,6 @@ export const BattleView: React.FC<BattleViewProps> = ({
   const [evoIdx, setEvoIdx] = useState<number | null>(null);
   const [evoInitialTab, setEvoInitialTab] = useState<'evolve' | 'moves'>('evolve');
   const [showKeyItems, setShowKeyItems] = useState(false);
-  const [pendingShopOffer, setPendingShopOffer] = useState<{ offer: ShopOffer; isFree: boolean } | null>(null);
-  const [swapMode, setSwapMode] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
 
   useEffect(() => {
@@ -148,10 +147,6 @@ export const BattleView: React.FC<BattleViewProps> = ({
     }
     onConsumeEvoRequest?.();
   }, [evoRequest, run.party, onConsumeEvoRequest]);
-
-  useEffect(() => {
-    setSwapMode(false);
-  }, [newlyCaptured]);
 
   useEffect(() => {
     const syncFullscreen = () => setIsFullscreen(Boolean(document.fullscreenElement));
@@ -223,20 +218,6 @@ export const BattleView: React.FC<BattleViewProps> = ({
     () => partyEvoReady.some(Boolean),
     [partyEvoReady]
   );
-  const evoHintsByItemId = useMemo(() => {
-    const map = new Map<string, ReturnType<typeof getEvoItemHints>>();
-    for (const offer of run.freeOffers) {
-      if (!map.has(offer.itemId)) {
-        map.set(offer.itemId, getEvoItemHints(offer.itemId, run.party));
-      }
-    }
-    for (const offer of run.shopOffers) {
-      if (!map.has(offer.itemId)) {
-        map.set(offer.itemId, getEvoItemHints(offer.itemId, run.party));
-      }
-    }
-    return map;
-  }, [run.freeOffers, run.shopOffers, run.party]);
   const enemyScanPct = meta.scanProgress[enemy.speciesId] ?? 0;
 
   // Keyboard shortcuts
@@ -250,20 +231,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
         }
         return;
       }
-      if (newlyCaptured) {
-        if (e.key === 'Escape') {
-          e.preventDefault();
-          if (swapMode) setSwapMode(false);
-          else onDismissCaptured();
-        } else if (
-          (e.key === 'Enter' || e.key === ' ') &&
-          (newlyCaptured.joinedParty || !newlyCaptured.capturedMon)
-        ) {
-          e.preventDefault();
-          onDismissCaptured();
-        }
-        return;
-      }
+      if (newlyCaptured) return;
       if (showKeyItems) {
         if (e.key === 'Escape') setShowKeyItems(false);
         return;
@@ -298,7 +266,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [run.phase, run.activeMenu, run.newlyHatched.length, player, evoIdx, showKeyItems, newlyCaptured, swapMode, evoReveal, onDismissEvoReveal, onDismissCaptured, onToggleMute, onCycleSpeed, onSetMenu, onSelectMove]);
+  }, [run.phase, run.activeMenu, run.newlyHatched.length, player, evoIdx, showKeyItems, newlyCaptured, evoReveal, onDismissEvoReveal, onToggleMute, onCycleSpeed, onSetMenu, onSelectMove]);
 
   const hpPct = (m: DigimonInstance) => Math.max(0, Math.min(100, (m.hp / Math.max(1, m.maxHp)) * 100));
   const spPct = (m: DigimonInstance) => Math.max(0, Math.min(100, (m.sp / Math.max(1, m.maxSp)) * 100));
@@ -363,96 +331,6 @@ export const BattleView: React.FC<BattleViewProps> = ({
   const playerAttr = ATTRIBUTE_STYLE[playerSp.attribute];
 
   const latestLog = run.battleLog[run.battleLog.length - 1] ?? `A wild ${enemySp.name} appeared!`;
-
-  const formatOfferOwnedInfo = (offer: ShopOffer): { text: string; className: string } | null => {
-    if (offer.coreId) {
-      const holders = run.party
-        .map((mon) => {
-          const count = mon.heldCores.filter((c) => c === offer.coreId).length;
-          if (count <= 0) return null;
-          const name = SPECIES[mon.speciesId]?.name ?? mon.speciesId;
-          return count > 1 ? `${name} ×${count}` : name;
-        })
-        .filter((v): v is string => Boolean(v));
-      return holders.length > 0
-        ? { text: `Held by: ${holders.join(', ')}`, className: 'text-violet-300' }
-        : null;
-    }
-
-    switch (offer.itemId) {
-      case 'sun_crest':
-      case 'moon_crest':
-      case 'holy_ring':
-      case 'dark_core':
-      case 'digi_egg_miracle': {
-        const count = run.bag[offer.itemId] ?? 0;
-        return {
-          text: `Owned: ${count}`,
-          className: count > 0 ? 'text-amber-300' : 'text-slate-400',
-        };
-      }
-      case 'exp_share': {
-        const count = run.expShareCount ?? 0;
-        return {
-          text: `Owned: ${count}/4`,
-          className: count > 0 ? 'text-amber-300' : 'text-slate-400',
-        };
-      }
-      case 'exp_all': {
-        const count = run.expAllCount ?? 0;
-        return {
-          text: `Owned: ${count}`,
-          className: count > 0 ? 'text-amber-300' : 'text-slate-400',
-        };
-      }
-      case 'luck_boost': {
-        const count = Math.floor((run.luckBonus ?? 0) / 2);
-        return {
-          text: `Owned: ${count}`,
-          className: count > 0 ? 'text-amber-300' : 'text-slate-400',
-        };
-      }
-      case 'reroll_pass': {
-        const count = run.freeRerolls ?? 0;
-        return {
-          text: `Owned: ${count}`,
-          className: count > 0 ? 'text-purple-300' : 'text-slate-400',
-        };
-      }
-      case 'zone_map':
-        return {
-          text: run.hasZoneMap ? 'Owned: 1/1' : 'Owned: 0/1',
-          className: run.hasZoneMap ? 'text-amber-300' : 'text-slate-400',
-        };
-      case 'basic_disc_pack':
-        return { text: `Owned: ${run.bag.basic_disc}`, className: 'text-sky-300' };
-      case 'data_disc_pack':
-        return { text: `Owned: ${run.bag.data_disc}`, className: 'text-sky-300' };
-      case 'digi_disc_pack':
-        return { text: `Owned: ${run.bag.digi_disc}`, className: 'text-sky-300' };
-      case 'master_disc':
-        return {
-          text: `Owned: ${run.bag.master_disc}`,
-          className: run.bag.master_disc > 0 ? 'text-sky-300' : 'text-slate-400',
-        };
-      case 'voucher_common':
-        return { text: `Owned: ${meta.vouchers.common}`, className: 'text-pink-300' };
-      case 'voucher_plus':
-        return { text: `Owned: ${meta.vouchers.plus}`, className: 'text-pink-300' };
-      default:
-        return null;
-    }
-  };
-
-  const formatHeldCoreSummary = (heldCores: HeldCoreId[]): string => {
-    const counts = new Map<HeldCoreId, number>();
-    for (const c of heldCores) {
-      counts.set(c, (counts.get(c) ?? 0) + 1);
-    }
-    return Array.from(counts.entries())
-      .map(([id, n]) => (n > 1 ? `${HELD_CORE_INFO[id].short}×${n}` : HELD_CORE_INFO[id].short))
-      .join(' · ');
-  };
 
   const getActiveStatStages = (mon: DigimonInstance) => {
     const labels: { key: keyof DigimonInstance['statStages']; label: string }[] = [
@@ -751,9 +629,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                 size={enemySpriteSize}
                 anim={enemyAnim}
                 spawnTone={isBossEncounter ? 'rose' : 'amber'}
-                spawnDurationMs={
-                  meta.settings.battleSpeed === 4 ? 840 : meta.settings.battleSpeed === 2 ? 1160 : 1560
-                }
+                spawnDurationMs={getSpawnDurationMs(meta.settings.battleSpeed)}
                 variantTier={enemy.variantTier}
                 spriteMode={meta.settings.spriteMode}
                 mirrorBaseUrl={meta.settings.mirrorBaseUrl}
@@ -807,9 +683,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                 flipX
                 anim={playerAnim}
                 spawnTone="cyan"
-                spawnDurationMs={
-                  meta.settings.battleSpeed === 4 ? 840 : meta.settings.battleSpeed === 2 ? 1160 : 1560
-                }
+                spawnDurationMs={getSpawnDurationMs(meta.settings.battleSpeed)}
                 variantTier={player.variantTier}
                 spriteMode={meta.settings.spriteMode}
                 mirrorBaseUrl={meta.settings.mirrorBaseUrl}
@@ -1223,595 +1097,41 @@ export const BattleView: React.FC<BattleViewProps> = ({
 
       {/* Post-Wave Shop Modal */}
       {run.phase === 'SHOP' && (
-        <div className="fixed inset-0 z-40 flex items-center justify-center p-2 bg-black/75 backdrop-blur-sm">
-          <div className={`w-full max-w-3xl rounded-xl bg-[#0D1626] p-3 max-h-[92vh] overflow-y-auto ${run.wave % 10 === 0 ? 'border-2 border-amber-400/75 shadow-[0_0_28px_rgba(245,158,11,0.18)]' : 'border-2 border-[#228DB8]'}`}>
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <div>
-                <h2 className={`font-display text-xl font-bold leading-tight ${run.wave % 10 === 0 ? 'text-amber-300' : 'text-white'}`}>
-                  {run.wave % 10 === 0 ? `Zone Guardian Defeated · Wave ${run.wave}` : `Wave ${run.wave} Cleared`}
-                </h2>
-                <p className="text-xs text-slate-300 font-mono-nums">
-                  Bits: <span className="text-amber-400">{run.bits}</span> · Team Luck: +{teamLuck} · Incubating Eggs: {meta.eggs.length}
-                  {run.wave % 10 === 0 && (
-                    <span className="text-emerald-300"> · Bonus Bits &amp; High-Tier Reward</span>
-                  )}
-                </p>
-              </div>
-              {!pendingShopOffer && (
-                <div className="flex items-center gap-1.5">
-                  <button
-                    disabled={(run.freeRerolls ?? 0) <= 0 && run.bits < run.rerollCost}
-                    onClick={onRerollShop}
-                    className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#070B12] border-2 text-xs font-semibold disabled:opacity-40 whitespace-nowrap ${
-                      (run.freeRerolls ?? 0) > 0
-                        ? 'border-purple-400 text-purple-200 hover:border-purple-300'
-                        : 'border-[#228DB8] text-slate-200 hover:border-cyan-300'
-                    }`}
-                  >
-                    <RefreshCw className="w-3.5 h-3.5" />
-                    {(run.freeRerolls ?? 0) > 0
-                      ? `Reroll (Free ×${run.freeRerolls})`
-                      : `Reroll (${run.rerollCost})`}
-                  </button>
-                  <button
-                    onClick={onContinueFromShop}
-                    className="px-4 py-1.5 rounded-lg bg-[#FF7A1A] text-slate-950 text-xs font-semibold hover:bg-[#FF9442] transition-colors whitespace-nowrap"
-                  >
-                    Next Wave
-                  </button>
-                </div>
-              )}
-            </div>
-
-            {pendingShopOffer ? (
-              <div className="p-2.5 rounded-lg bg-[#070B12] border border-amber-400/50 space-y-2">
-                <div className="flex items-center gap-1.5 text-sm font-semibold text-amber-300">
-                  <ItemTypeIcon category={pendingShopOffer.offer.category} itemId={pendingShopOffer.offer.itemId} className="w-4 h-4 shrink-0" />
-                  <span>
-                    Apply {pendingShopOffer.offer.name}{pendingShopOffer.isFree ? ' (Free)' : ''} to which partner?
-                  </span>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-1.5">
-                  {run.party.map((mon, idx) => {
-                    const mSp = SPECIES[mon.speciesId];
-                    const mAttr = ATTRIBUTE_STYLE[mSp.attribute];
-                    const targetCoreId = pendingShopOffer.offer.coreId;
-                    const sameCoreCount = targetCoreId
-                      ? mon.heldCores.filter((c) => c === targetCoreId).length
-                      : 0;
-                    const itemId = pendingShopOffer.offer.itemId;
-                    const invalid =
-                      itemId === 'revive_disk'
-                        ? mon.hp > 0
-                        : itemId === 'mini_hp_disk' ||
-                          itemId === 'hp_disk' ||
-                          itemId === 'super_hp_disk' ||
-                          itemId === 'sp_disk'
-                        ? mon.hp <= 0
-                        : itemId === 'rare_candy'
-                        ? mon.level >= mon.aptitude
-                        : false;
-                    return (
-                      <button
-                        key={mon.uid}
-                        disabled={invalid}
-                        onClick={() => {
-                          onBuyOffer(pendingShopOffer.offer, idx, pendingShopOffer.isFree);
-                          setPendingShopOffer(null);
-                        }}
-                        className={`flex items-center gap-2 p-1.5 rounded-lg bg-[#0D1626] border hover:border-cyan-300 disabled:opacity-40 text-left ${
-                          sameCoreCount > 0 ? 'border-violet-400/75' : 'border-[#228DB8]'
-                        }`}
-                      >
-                        <DigimonSprite speciesId={mon.speciesId} size={36} variantTier={mon.variantTier} spriteMode={meta.settings.spriteMode} mirrorBaseUrl={meta.settings.mirrorBaseUrl} customSprites={customSprites} />
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-baseline justify-between gap-1.5">
-                            <span className="text-xs font-semibold text-white truncate">
-                              {mSp.name}
-                              {mon.variantTier > 0 && (
-                                <span className="ml-1 text-amber-300 font-mono-nums text-[10px]">★{mon.variantTier}</span>
-                              )}
-                            </span>
-                            {sameCoreCount > 0 && (
-                              <span className="text-[10px] font-mono-nums text-violet-300 shrink-0">
-                                Holds ×{sameCoreCount}
-                              </span>
-                            )}
-                          </div>
-                          <div className="text-[10px] truncate">
-                            <span style={{ color: mAttr.color }}>{mAttr.label}</span>
-                            <span className="text-slate-500"> · </span>
-                            <span style={{ color: ELEMENT_COLOR[mSp.element] }}>{mSp.element}</span>
-                            <span className="text-slate-500"> · </span>
-                            <span className="font-mono-nums text-slate-400">Lv.{mon.level}/{mon.aptitude}</span>
-                          </div>
-                          <div className="text-[10px] font-mono-nums text-slate-400 truncate">
-                            HP {mon.hp}/{mon.maxHp} · <span className={pendingShopOffer.offer.itemId === 'sp_disk' ? 'text-sky-300' : ''}>SP {mon.sp}/{mon.maxSp}</span>
-                          </div>
-                          {mon.heldCores.length > 0 && (
-                            <div className="text-[10px] font-mono-nums text-amber-200/90 truncate">
-                              {formatHeldCoreSummary(mon.heldCores)}
-                            </div>
-                          )}
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-                <button
-                  onClick={() => setPendingShopOffer(null)}
-                  className="text-xs text-slate-300 underline"
-                >
-                  Cancel selection
-                </button>
-              </div>
-            ) : (
-              <div className="space-y-2.5">
-                {/* Free Post-Wave Reward Row */}
-                {run.freeOffers.length > 0 && (
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-1">
-                      <span className="font-display text-sm font-bold text-emerald-300">
-                        Pick 1 Free Reward
-                      </span>
-                      <span className="text-[11px] font-mono-nums text-slate-400">
-                        {run.freeRewardClaimed ? 'Claimed' : '1 remaining'}
-                      </span>
-                    </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
-                      {run.freeOffers.map((offer) => {
-                        const disabled = run.freeRewardClaimed || offer.sold;
-                        const ownedInfo = formatOfferOwnedInfo(offer);
-                        const evoHints = evoHintsByItemId.get(offer.itemId) ?? null;
-                        const hasReadyHint = Boolean(evoHints?.some((h) => h.status === 'ready'));
-                        const hasDirectHint = Boolean(evoHints?.some((h) => h.status === 'direct'));
-                        const topHint = evoHints?.[0];
-                        const extraHints = evoHints && evoHints.length > 1 ? evoHints.length - 1 : 0;
-                        const fullHintTitle = evoHints && evoHints.length > 0
-                          ? evoHints
-                              .map((h) =>
-                                h.status === 'ready'
-                                  ? `Ready: ${h.monName} → ${h.targetName}`
-                                  : h.status === 'direct'
-                                  ? `${h.monName} → ${h.targetName} (needs ${h.missingReasons.join(', ')})`
-                                  : `Later: ${h.monName} → ${h.viaName} → ${h.targetName}`
-                              )
-                              .join('\n')
-                          : undefined;
-                        return (
-                          <button
-                            key={offer.id}
-                            disabled={disabled}
-                            onClick={() => {
-                              if (offer.targetNeeded) {
-                                setPendingShopOffer({ offer, isFree: true });
-                              } else {
-                                onBuyOffer(offer, 0, true);
-                              }
-                            }}
-                            className={`p-2 rounded-lg border text-left transition-colors flex flex-col justify-between gap-1 ${
-                              offer.sold
-                                ? 'bg-emerald-500/10 border-emerald-400/60 opacity-80'
-                                : run.freeRewardClaimed
-                                ? 'bg-[#070B12]/40 border-[#228DB8] opacity-35'
-                                : hasReadyHint
-                                ? 'bg-emerald-500/10 border-2 border-emerald-400 hover:border-emerald-300 shadow-[0_0_16px_rgba(16,185,129,0.18)]'
-                                : hasDirectHint
-                                ? 'bg-[#0B1B2E] border-2 border-cyan-400/80 hover:border-cyan-300'
-                                : 'bg-[#070B12] border-emerald-500/50 hover:border-emerald-400'
-                            }`}
-                          >
-                            <div>
-                              <div className="flex items-center justify-between gap-2">
-                                <span className="inline-flex items-center gap-1.5 min-w-0">
-                                  <ItemTypeIcon category={offer.category} itemId={offer.itemId} className="w-3.5 h-3.5 shrink-0" />
-                                  <span className="font-display text-sm font-bold truncate" style={{ color: RARITY_COLORS[offer.rarity] }}>
-                                    {offer.name}
-                                  </span>
-                                </span>
-                                <span className="text-[10px] font-mono-nums text-slate-400 uppercase shrink-0">{offer.rarity}</span>
-                              </div>
-                              <p className="text-xs text-slate-300 mt-0.5 leading-snug">{offer.description}</p>
-                              {ownedInfo && (
-                                <p className={`text-[10px] font-mono-nums mt-0.5 leading-snug truncate ${ownedInfo.className}`}>
-                                  {ownedInfo.text}
-                                </p>
-                              )}
-                              {evoHints !== null && (
-                                <p
-                                  title={fullHintTitle}
-                                  className={`text-[10px] font-mono-nums mt-0.5 leading-snug truncate ${
-                                    !topHint
-                                      ? 'text-slate-500'
-                                      : topHint.status === 'ready'
-                                      ? 'text-emerald-300 font-semibold'
-                                      : topHint.status === 'direct'
-                                      ? 'text-cyan-300'
-                                      : 'text-violet-300'
-                                  }`}
-                                >
-                                  {!topHint
-                                    ? 'No match in party'
-                                    : topHint.status === 'ready'
-                                    ? `Ready: ${topHint.monName} → ${topHint.targetName}${extraHints > 0 ? ` (+${extraHints})` : ''}`
-                                    : topHint.status === 'direct'
-                                    ? `${topHint.monName} → ${topHint.targetName} (${topHint.missingReasons.join(', ')})${extraHints > 0 ? ` (+${extraHints})` : ''}`
-                                    : `Later (${topHint.monName} line): ${topHint.viaName} → ${topHint.targetName} (Lv.${topHint.minLevel})${extraHints > 0 ? ` (+${extraHints})` : ''}`}
-                                </p>
-                              )}
-                            </div>
-                            <div className="text-xs font-mono-nums text-emerald-400 font-semibold">
-                              {offer.sold ? 'Claimed' : 'Free'}
-                            </div>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-
-                {/* Bonus Shop (Spend Bits) */}
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-1">
-                    <span className="font-display text-sm font-bold text-white">
-                      Bonus Shop
-                    </span>
-                    <span className="text-[11px] font-mono-nums text-slate-400">
-                      Spend Bits for extra items
-                    </span>
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                    {run.shopOffers.map((offer) => {
-                      const cannotAfford = run.bits < offer.cost || offer.sold;
-                      const ownedInfo = formatOfferOwnedInfo(offer);
-                      const evoHints = evoHintsByItemId.get(offer.itemId) ?? null;
-                      const hasReadyHint = Boolean(evoHints?.some((h) => h.status === 'ready'));
-                      const hasDirectHint = Boolean(evoHints?.some((h) => h.status === 'direct'));
-                      const topHint = evoHints?.[0];
-                      const extraHints = evoHints && evoHints.length > 1 ? evoHints.length - 1 : 0;
-                      const fullHintTitle = evoHints && evoHints.length > 0
-                        ? evoHints
-                            .map((h) =>
-                              h.status === 'ready'
-                                ? `Ready: ${h.monName} → ${h.targetName}`
-                                : h.status === 'direct'
-                                ? `${h.monName} → ${h.targetName} (needs ${h.missingReasons.join(', ')})`
-                                : `Later: ${h.monName} → ${h.viaName} → ${h.targetName}`
-                            )
-                            .join('\n')
-                        : undefined;
-                      return (
-                        <button
-                          key={offer.id}
-                          disabled={cannotAfford}
-                          onClick={() => {
-                            if (offer.targetNeeded) {
-                              setPendingShopOffer({ offer, isFree: false });
-                            } else {
-                              onBuyOffer(offer, 0, false);
-                            }
-                          }}
-                          className={`p-2 rounded-lg border text-left transition-colors flex flex-col justify-between gap-1 ${
-                            offer.sold
-                              ? 'bg-[#070B12]/40 border-[#228DB8] opacity-40'
-                              : hasReadyHint
-                              ? 'bg-emerald-500/10 border-2 border-emerald-400 hover:border-emerald-300 shadow-[0_0_16px_rgba(16,185,129,0.18)] disabled:opacity-45'
-                              : hasDirectHint
-                              ? 'bg-[#0B1B2E] border-2 border-cyan-400/80 hover:border-cyan-300 disabled:opacity-45'
-                              : 'bg-[#070B12] border-[#228DB8] hover:border-cyan-300 disabled:opacity-45'
-                          }`}
-                        >
-                          <div>
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="inline-flex items-center gap-1.5 min-w-0">
-                                <ItemTypeIcon category={offer.category} itemId={offer.itemId} className="w-3.5 h-3.5 shrink-0" />
-                                <span className="font-display text-sm font-bold truncate" style={{ color: RARITY_COLORS[offer.rarity] }}>
-                                  {offer.name}
-                                </span>
-                              </span>
-                              <span className="text-[11px] font-mono-nums text-slate-400 uppercase shrink-0">{offer.rarity}</span>
-                            </div>
-                            <p className="text-xs text-slate-300 mt-0.5 leading-snug">{offer.description}</p>
-                            {ownedInfo && (
-                              <p className={`text-[10px] font-mono-nums mt-0.5 leading-snug truncate ${ownedInfo.className}`}>
-                                {ownedInfo.text}
-                              </p>
-                            )}
-                            {evoHints !== null && (
-                              <p
-                                title={fullHintTitle}
-                                className={`text-[10px] font-mono-nums mt-0.5 leading-snug truncate ${
-                                  !topHint
-                                    ? 'text-slate-500'
-                                    : topHint.status === 'ready'
-                                    ? 'text-emerald-300 font-semibold'
-                                    : topHint.status === 'direct'
-                                    ? 'text-cyan-300'
-                                    : 'text-violet-300'
-                                }`}
-                              >
-                                {!topHint
-                                  ? 'No match in party'
-                                  : topHint.status === 'ready'
-                                  ? `Ready: ${topHint.monName} → ${topHint.targetName}${extraHints > 0 ? ` (+${extraHints})` : ''}`
-                                  : topHint.status === 'direct'
-                                  ? `${topHint.monName} → ${topHint.targetName} (${topHint.missingReasons.join(', ')})${extraHints > 0 ? ` (+${extraHints})` : ''}`
-                                  : `Later (${topHint.monName} line): ${topHint.viaName} → ${topHint.targetName} (Lv.${topHint.minLevel})${extraHints > 0 ? ` (+${extraHints})` : ''}`}
-                              </p>
-                            )}
-                          </div>
-                          <div className="text-xs font-mono-nums text-amber-400 font-semibold">
-                            {offer.sold ? 'Purchased' : `${offer.cost} Bits`}
-                          </div>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Quick party evolution strip inside shop */}
-            <div className="mt-2.5 pt-2 border-t-2 border-[#228DB8]">
-              <div className="text-xs text-slate-400 mb-1">Manage Party Digivolution & Degenerate</div>
-              <div className="flex flex-wrap gap-1.5">
-                {run.party.map((mon, idx) => {
-                  const mSp = SPECIES[mon.speciesId];
-                  const canEvo = partyEvoReady[idx] ?? false;
-                  return (
-                    <button
-                      key={mon.uid}
-                      onClick={() => {
-                        setEvoInitialTab('evolve');
-                        setEvoIdx(idx);
-                      }}
-                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs transition-colors ${
-                        canEvo
-                          ? 'bg-emerald-500/15 border-emerald-400 text-emerald-200'
-                          : 'bg-[#070B12] border-[#228DB8] text-slate-200 hover:border-cyan-300'
-                      }`}
-                    >
-                      <span>{mSp.name} Lv.{mon.level}</span>
-                      {canEvo && <Sparkles className="w-3.5 h-3.5 text-emerald-400" />}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </div>
+        <ShopModal
+          run={run}
+          meta={meta}
+          customSprites={customSprites}
+          teamLuck={teamLuck}
+          partyEvoReady={partyEvoReady}
+          onBuyOffer={onBuyOffer}
+          onRerollShop={onRerollShop}
+          onContinueFromShop={onContinueFromShop}
+          onOpenPartyEvo={(partyIdx) => {
+            setEvoInitialTab('evolve');
+            setEvoIdx(partyIdx);
+          }}
+        />
       )}
 
       {/* Biome Selector Modal */}
       {run.phase === 'BIOME_SELECT' && (
-        <div className="fixed inset-0 z-40 flex items-center justify-center p-2 bg-black/80 backdrop-blur-sm">
-          <div className="w-full max-w-2xl rounded-xl bg-[#0D1626] border-2 border-[#228DB8] p-3">
-            <div className="flex items-center gap-2 mb-0.5">
-              <Compass className="w-5 h-5 text-amber-400" />
-              <h2 className="font-display text-xl font-bold text-white">Choose Next Sector</h2>
-            </div>
-            <p className="text-xs text-slate-400 mb-2">Your Zone Map lets you pick the next Digital World biome.</p>
-            <div className={`grid grid-cols-1 gap-2 ${run.biomeChoices.length >= 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
-              {run.biomeChoices.map((bId) => {
-                const b = BIOMES[bId];
-                return (
-                  <button
-                    key={bId}
-                    onClick={() => onSelectBiome(bId)}
-                    className="group relative h-36 rounded-lg overflow-hidden border-2 border-[#228DB8] hover:border-cyan-300 text-left transition-colors"
-                  >
-                    <div
-                      className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-300"
-                      style={{ backgroundImage: `url(${b.image}), ${b.fallbackGradient}` }}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
-                    <div className="relative h-full p-2.5 flex flex-col justify-end">
-                      <div className="text-[10px] font-mono-nums uppercase tracking-wider text-cyan-300">
-                        {b.ambientElement} Sector
-                      </div>
-                      <div className="font-display text-lg font-bold text-white leading-tight">{b.name}</div>
-                      <div className="text-xs text-slate-200 leading-snug">{b.subtitle}</div>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
+        <BiomeSelectModal
+          biomeChoices={run.biomeChoices}
+          onSelectBiome={onSelectBiome}
+        />
       )}
 
       {/* Scan Capture Celebration Modal */}
       {newlyCaptured && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center p-2 bg-black/80 backdrop-blur-sm">
-          <div
-            className={`w-full rounded-xl bg-[#0D1626] border border-amber-400/70 p-3 text-center shadow-[0_0_48px_rgba(245,158,11,0.28)] anim-capture-pop max-h-[92vh] flex flex-col overflow-hidden ${
-              swapMode ? 'max-w-xl' : 'max-w-sm'
-            }`}
-          >
-            {swapMode && newlyCaptured.capturedMon ? (
-              <>
-                <div className="text-[11px] font-mono-nums uppercase tracking-widest text-amber-300 shrink-0">
-                  Party Full (6/6) · Choose Replacement
-                </div>
-                <h3 className="font-display text-lg font-bold text-white leading-tight mt-0.5 shrink-0">
-                  Swap in {newlyCaptured.name}
-                  {newlyCaptured.variantTier > 0 && (
-                    <span className="ml-1.5 text-amber-300 text-sm">★{newlyCaptured.variantTier}</span>
-                  )}
-                </h3>
-                <p className="text-[11px] text-slate-300 mb-2 shrink-0">
-                  Lv.{newlyCaptured.level} · {newlyCaptured.stage} · {ATTRIBUTE_STYLE[newlyCaptured.attribute].label} · {newlyCaptured.element}. Any held cores move to {newlyCaptured.name}.
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 min-h-0 flex-1 overflow-y-auto pr-1 text-left">
-                  {run.party.map((mon, idx) => {
-                    const mSp = SPECIES[mon.speciesId] ?? SPECIES.agumon;
-                    const mAttr = ATTRIBUTE_STYLE[mSp.attribute];
-                    return (
-                      <button
-                        key={mon.uid}
-                        onClick={() => onSwapCaptured(idx)}
-                        className="flex items-center gap-2 p-2 rounded-lg bg-[#070B12] border-2 border-[#228DB8] hover:border-cyan-300 transition-colors text-left"
-                      >
-                        <DigimonSprite
-                          speciesId={mon.speciesId}
-                          size={44}
-                          variantTier={mon.variantTier}
-                          spriteMode={meta.settings.spriteMode}
-                          mirrorBaseUrl={meta.settings.mirrorBaseUrl}
-                          customSprites={customSprites}
-                        />
-                        <div className="min-w-0 flex-1 leading-tight">
-                          <div className="flex items-baseline justify-between gap-1">
-                            <span className="font-display text-sm font-bold text-white truncate">
-                              {mSp.name}
-                              {mon.variantTier > 0 && (
-                                <span className="ml-1 text-amber-300 font-mono-nums text-[11px]">★{mon.variantTier}</span>
-                              )}
-                            </span>
-                            {idx === run.activeIdx && (
-                              <span className="text-[10px] font-mono-nums text-emerald-300 shrink-0">Active</span>
-                            )}
-                          </div>
-                          <div className="text-[10px] font-mono-nums text-slate-300 truncate">
-                            Lv.{mon.level} · {mSp.stage} · <span style={{ color: mAttr.color }}>{mAttr.label}</span>
-                          </div>
-                          <div className="text-[10px] font-mono-nums text-slate-400 truncate">
-                            HP {mon.hp}/{mon.maxHp} · SP {mon.sp}/{mon.maxSp}
-                          </div>
-                          {mon.heldCores.length > 0 && (
-                            <div className="text-[10px] font-mono-nums text-amber-200/90 truncate">
-                              Cores ×{mon.heldCores.length} (transfers)
-                            </div>
-                          )}
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                <div className="mt-2.5 flex items-center gap-2 shrink-0">
-                  <button
-                    onClick={() => setSwapMode(false)}
-                    className="flex-1 py-2 rounded-lg border-2 border-[#228DB8] text-slate-200 text-xs font-semibold hover:border-cyan-300 hover:text-white transition-colors"
-                  >
-                    Back
-                  </button>
-                  <button
-                    onClick={onDismissCaptured}
-                    className="flex-1 py-2 rounded-lg bg-[#070B12] border-2 border-[#228DB8] text-slate-200 text-xs font-semibold hover:border-slate-400 hover:text-white transition-colors"
-                  >
-                    Keep Current Party
-                  </button>
-                </div>
-              </>
-            ) : (
-              <>
-                <div className="text-[11px] font-mono-nums uppercase tracking-widest" style={{ color: newlyCaptured.discColor }}>
-                  {newlyCaptured.discName} · Scan Complete
-                </div>
-                <h3 className="font-display text-2xl font-bold text-white leading-tight mt-0.5">
-                  {newlyCaptured.name}
-                  {newlyCaptured.variantTier > 0 && (
-                    <span className="ml-1.5 text-amber-300 text-base">★{newlyCaptured.variantTier}</span>
-                  )}
-                </h3>
-                <div className="text-[11px] font-mono-nums text-slate-300">
-                  Lv.{newlyCaptured.level} · {newlyCaptured.stage} ·{' '}
-                  <span style={{ color: ATTRIBUTE_STYLE[newlyCaptured.attribute].color }}>
-                    {ATTRIBUTE_STYLE[newlyCaptured.attribute].label}
-                  </span>{' '}
-                  · <span style={{ color: ELEMENT_COLOR[newlyCaptured.element] }}>{newlyCaptured.element}</span>
-                </div>
-
-                {/* Animated spotlight & scan rings */}
-                <div className="relative h-36 flex items-center justify-center my-2">
-                  <div
-                    className="absolute left-1/2 top-1/2 w-24 h-24 rounded-full border-2 anim-capture-ring pointer-events-none"
-                    style={{ borderColor: newlyCaptured.discColor }}
-                  />
-                  <div
-                    className="absolute left-1/2 top-1/2 w-24 h-24 rounded-full border border-amber-300 anim-capture-ring-delayed pointer-events-none"
-                  />
-                  <div
-                    className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 rounded-full blur-2xl opacity-35 pointer-events-none"
-                    style={{ backgroundColor: newlyCaptured.discColor }}
-                  />
-                  <DigimonSprite
-                    speciesId={newlyCaptured.speciesId}
-                    size={112}
-                    variantTier={newlyCaptured.variantTier}
-                    spriteMode={meta.settings.spriteMode}
-                    mirrorBaseUrl={meta.settings.mirrorBaseUrl}
-                    customSprites={customSprites}
-                  />
-                </div>
-
-                <div className="text-xs font-semibold text-emerald-300">
-                  {newlyCaptured.joinedParty
-                    ? `${newlyCaptured.name} joined your party!`
-                    : 'Party full (6/6) — swap it in or keep your party.'}
-                </div>
-
-                {(newlyCaptured.newStarterUnlocked || newlyCaptured.newVariantUnlocked) && (
-                  <div className="mt-1.5 flex items-center justify-center gap-2 text-[11px] font-mono-nums">
-                    {newlyCaptured.newStarterUnlocked && (
-                      <span className="text-amber-300 font-semibold">New Starter Unlocked</span>
-                    )}
-                    {newlyCaptured.newStarterUnlocked && newlyCaptured.newVariantUnlocked && (
-                      <span className="text-slate-500">·</span>
-                    )}
-                    {newlyCaptured.newVariantUnlocked && (
-                      <span className="text-sky-300 font-semibold">
-                        Variant ★{newlyCaptured.variantTier} Unlocked
-                      </span>
-                    )}
-                  </div>
-                )}
-
-                {/* Scan progress jump */}
-                <div className="mt-2.5 p-2 rounded-lg bg-[#070B12] border-2 border-[#228DB8] text-left">
-                  <div className="flex items-center justify-between text-[10px] font-mono-nums text-slate-300 mb-1">
-                    <span>Scan Data</span>
-                    <span className="text-emerald-300">
-                      {newlyCaptured.scanPctBefore}% → {newlyCaptured.scanPctAfter}%
-                    </span>
-                  </div>
-                  <div className="h-2 rounded-full bg-[#0D1626] overflow-hidden">
-                    <div
-                      className="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-500"
-                      style={{ width: `${Math.min(100, newlyCaptured.scanPctAfter)}%` }}
-                    />
-                  </div>
-                </div>
-
-                {!newlyCaptured.joinedParty && newlyCaptured.capturedMon ? (
-                  <div className="mt-2.5 flex items-center gap-2">
-                    <button
-                      onClick={() => setSwapMode(true)}
-                      className="flex-1 py-2 rounded-lg bg-[#FF7A1A] text-slate-950 font-display font-bold text-sm hover:bg-[#FF9442] transition-colors"
-                    >
-                      Swap into Party
-                    </button>
-                    <button
-                      onClick={onDismissCaptured}
-                      className="flex-1 py-2 rounded-lg border-2 border-[#228DB8] bg-[#070B12] text-slate-200 font-semibold text-xs hover:border-slate-400 hover:text-white transition-colors"
-                    >
-                      Keep Party
-                    </button>
-                  </div>
-                ) : (
-                  <button
-                    onClick={onDismissCaptured}
-                    className="mt-2.5 w-full py-2 rounded-lg bg-[#FF7A1A] text-slate-950 font-display font-bold text-sm hover:bg-[#FF9442] transition-colors"
-                  >
-                    Continue
-                  </button>
-                )}
-              </>
-            )}
-          </div>
-        </div>
+        <CaptureModal
+          newlyCaptured={newlyCaptured}
+          party={run.party}
+          activeIdx={run.activeIdx}
+          meta={meta}
+          customSprites={customSprites}
+          onSwapCaptured={onSwapCaptured}
+          onDismissCaptured={onDismissCaptured}
+        />
       )}
 
       {/* Newly Hatched Eggs Modal */}
@@ -1827,45 +1147,11 @@ export const BattleView: React.FC<BattleViewProps> = ({
 
       {/* Run End Summary */}
       {run.phase === 'RUN_END' && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-2 bg-black/80 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-xl bg-[#0D1626] border-2 border-[#228DB8] p-3 text-center">
-            <Shield className={`w-9 h-9 mx-auto mb-1 ${run.victory ? 'text-amber-400' : 'text-rose-400'}`} />
-            <h2 className="font-display text-2xl font-bold text-white">
-              {run.victory ? 'Digital World Cleared' : 'Run Defeated'}
-            </h2>
-            <p className="text-sm text-slate-300 mt-0.5">
-              Reached Wave {run.wave} in {run.mode === 'classic' ? 'Classic' : 'Endless'} Mode
-            </p>
-            <div className="grid grid-cols-3 gap-2 mt-2.5 pt-2 border-t-2 border-[#228DB8] font-mono-nums text-xs">
-              <div>
-                <div className="text-slate-400">Waves</div>
-                <div className="text-white text-base font-bold">{run.wavesCleared}</div>
-              </div>
-              <div>
-                <div className="text-slate-400">Scanned</div>
-                <div className="text-emerald-400 text-base font-bold">{run.capturedCount}</div>
-              </div>
-              <div>
-                <div className="text-slate-400">Bits</div>
-                <div className="text-amber-400 text-base font-bold">{run.bits}</div>
-              </div>
-            </div>
-            <div className="mt-3 flex gap-2">
-              <button
-                onClick={onExitToTitle}
-                className="flex-1 py-2 rounded-lg bg-[#070B12] border-2 border-[#228DB8] text-sm font-semibold text-white hover:border-cyan-300"
-              >
-                Title Hub
-              </button>
-              <button
-                onClick={onRestartRun}
-                className="flex-1 py-2 rounded-lg bg-[#FF7A1A] text-slate-950 text-sm font-semibold hover:bg-[#FF9442]"
-              >
-                Play Again
-              </button>
-            </div>
-          </div>
-        </div>
+        <RunEndModal
+          run={run}
+          onExitToTitle={onExitToTitle}
+          onRestartRun={onRestartRun}
+        />
       )}
 
       {/* Evolution & Degenerate Modal */}

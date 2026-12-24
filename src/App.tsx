@@ -28,6 +28,7 @@ import {
   EMPTY_STAGES,
   getEvolutionUnlockStatus,
   getLockedBranchParents,
+  getSpawnDurationMs as computeSpawnDurationMs,
   getStageMultiplier,
   grantExp,
   grantLevels,
@@ -215,8 +216,7 @@ export default function App() {
   }, []);
 
   const getSpawnDurationMs = useCallback(() => {
-    const speed = metaRef.current.settings.battleSpeed || 1;
-    return speed === 4 ? 840 : speed === 2 ? 1160 : 1560;
+    return computeSpawnDurationMs(metaRef.current.settings.battleSpeed || 1);
   }, []);
 
   const triggerPlayerSpawn = useCallback((afterMs?: () => void) => {
