@@ -97,6 +97,7 @@ export default function App() {
   const gachaReturnScreenRef = useRef<AppScreen>('TITLE');
   const runRef = useRef<RunState | null>(run);
   const metaRef = useRef<MetaSave>(meta);
+  const lastSavedRunRef = useRef<RunState | null>(null);
   runRef.current = run;
   metaRef.current = meta;
 
@@ -259,6 +260,19 @@ export default function App() {
   }, [meta]);
 
   useEffect(() => {
+    const prev = lastSavedRunRef.current;
+    if (prev && run) {
+      const keys = Object.keys(run) as (keyof RunState)[];
+      const onlyMenuChanged =
+        prev.activeMenu !== run.activeMenu &&
+        keys.length === Object.keys(prev).length &&
+        keys.every((k) => k === 'activeMenu' || prev[k] === run[k]);
+      if (onlyMenuChanged) {
+        lastSavedRunRef.current = run;
+        return;
+      }
+    }
+    lastSavedRunRef.current = run;
     saveActiveRun(run);
   }, [run]);
 
