@@ -1253,6 +1253,13 @@
   animation: dr-toast-in 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+.arena-paused,
+.arena-paused *,
+.arena-paused *::before,
+.arena-paused *::after {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .anim-idle,
   .anim-egg-wobble,

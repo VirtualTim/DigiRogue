@@ -15,9 +15,7 @@ export const SPECIES: Record<string, DigimonSpecies> = {
 
 export const SPECIES_LIST = Object.values(SPECIES);
 
-export const STARTER_CANDIDATES = SPECIES_LIST.filter(
-  (s) => s.isStarterCandidate !== false && (s.isStarterCandidate || s.stage === 'In-Training' || s.stage === 'Rookie')
-);
+export const STARTER_CANDIDATES = SPECIES_LIST.filter((s) => s.isStarterCandidate !== false);
 
 // Only the original ten partners are available on a fresh save. Additional
 // In-Training Digimon enter the starter pool locked and must be hatched from eggs.

@@ -180,7 +180,7 @@ export const TitleView: React.FC<TitleViewProps> = ({
           >
             <BookOpen className="w-3.5 h-3.5 text-sky-400" />
             Field Guide
-            <span className="font-mono-nums text-slate-300">({meta.unlockedStarters.length})</span>
+            <span className="font-mono-nums text-slate-300">({meta.seenSpecies.length})</span>
           </button>
           <button
             onClick={onOpenSprites}
@@ -211,7 +211,7 @@ export const TitleView: React.FC<TitleViewProps> = ({
       </main>
 
       <footer className="relative z-10 px-6 py-3 border-t border-white/10 bg-[#070B12]/70 text-center text-xs text-slate-400">
-        Sprites bundled from AngelOfHope / E-M-B-E-R archive for noncommercial fan prototype use · Keyboard: Arrows, Enter, Esc, 1–4
+        Sprites bundled from AngelOfHope / E-M-B-E-R archive for noncommercial fan prototype use · Keyboard: Enter, Esc, 1–4, S, M
       </footer>
     </div>
   );

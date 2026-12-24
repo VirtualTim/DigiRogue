@@ -17,6 +17,7 @@ interface EvoModalProps {
   bag: BagState;
   meta: MetaSave;
   customSprites: Record<string, CustomSpriteOverride>;
+  initialTab?: 'evolve' | 'moves';
   onDigivolve: (rule: EvolutionRule) => void;
   onDegenerate: (targetId: string) => void;
   onReplaceMove: (slotIdx: number, moveId: string) => void;
@@ -28,6 +29,7 @@ export const EvoModal: React.FC<EvoModalProps> = ({
   bag,
   meta,
   customSprites,
+  initialTab = 'evolve',
   onDigivolve,
   onDegenerate,
   onReplaceMove,
@@ -35,7 +37,7 @@ export const EvoModal: React.FC<EvoModalProps> = ({
 }) => {
   const sp = SPECIES[mon.speciesId] ?? SPECIES.agumon;
   const stats = computeStats(mon);
-  const [tab, setTab] = useState<'evolve' | 'moves'>('evolve');
+  const [tab, setTab] = useState<'evolve' | 'moves'>(initialTab);
   const [selectedMoveSlot, setSelectedMoveSlot] = useState<number>(0);
 
   const renderCategoryIcon = (category: 'physical' | 'special' | 'status') => {

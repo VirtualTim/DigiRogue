@@ -29,6 +29,10 @@ export function uid(prefix = 'id'): string {
   return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
 }
 
+export function getCostReductionCandyThreshold(currentReductions: number): number {
+  return Math.round(12 * Math.pow(1.5, Math.max(0, currentReductions)));
+}
+
 export function getEffectiveCost(species: DigimonSpecies, meta: MetaSave): number {
   const reduction = meta.costReductions[species.id] ?? 0;
   return Math.max(1, species.starterCost - reduction);
@@ -240,14 +244,25 @@ export function resolveMove(
     statusApplied = move.statusEffect;
   }
 
+  let healed = 0;
+  if (move.healRatio) {
+    healed = Math.max(1, Math.round(attacker.maxHp * move.healRatio));
+  }
+  const buffNotes: string[] = [];
+  if (move.buff) {
+    for (const [k, delta] of Object.entries(move.buff)) {
+      buffNotes.push(`${k.toUpperCase()} ${delta && delta > 0 ? `+${delta}` : delta}`);
+    }
+  }
+
   return {
     damage,
     hit: true,
     crit,
     effectiveness,
     statusApplied,
-    healed: 0,
-    buffNotes: [],
+    healed,
+    buffNotes,
   };
 }
 
@@ -907,9 +922,15 @@ export function applyEggHatch(egg: EggRecord, meta: MetaSave): { meta: MetaSave;
   const nextCandy = { ...meta.starterCandy, [sp.id]: (meta.starterCandy[sp.id] ?? 0) + candyGained };
 
   const nextCostReductions = { ...meta.costReductions };
-  if (nextCandy[sp.id] >= 12 && (nextCostReductions[sp.id] ?? 0) < 2) {
-    nextCostReductions[sp.id] = (nextCostReductions[sp.id] ?? 0) + 1;
-    nextCandy[sp.id] -= 12;
+  let currentReductions = nextCostReductions[sp.id] ?? 0;
+  while (sp.starterCost - currentReductions > 1) {
+    const threshold = getCostReductionCandyThreshold(currentReductions);
+    if (nextCandy[sp.id] < threshold) break;
+    nextCandy[sp.id] -= threshold;
+    currentReductions += 1;
+  }
+  if (currentReductions > 0) {
+    nextCostReductions[sp.id] = currentReductions;
   }
 
   const nextEggMoves = { ...meta.unlockedEggMoves };

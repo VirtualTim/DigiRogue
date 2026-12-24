@@ -124,7 +124,7 @@ function PixelFallbackCanvas({
   );
 }
 
-export const DigimonSprite: React.FC<DigimonSpriteProps> = ({
+export const DigimonSprite: React.FC<DigimonSpriteProps> = React.memo(({
   speciesId,
   size = 112,
   flipX = false,
@@ -255,6 +255,8 @@ export const DigimonSprite: React.FC<DigimonSpriteProps> = ({
             src={currentSrc}
             alt={alt ?? sp.name}
             referrerPolicy="no-referrer"
+            loading="lazy"
+            decoding="async"
             draggable={false}
             onLoad={() => setLoadedSrc(currentSrc)}
             onError={() => {
@@ -411,4 +413,4 @@ export const DigimonSprite: React.FC<DigimonSpriteProps> = ({
       )}
     </div>
   );
-};
+});

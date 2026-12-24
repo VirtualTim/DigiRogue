@@ -86,6 +86,7 @@ export default function App() {
   const [scanDiscThrowing, setScanDiscThrowing] = useState(false);
   const [newlyCaptured, setNewlyCaptured] = useState<CapturedInfo | null>(null);
   const [evoReveal, setEvoReveal] = useState<EvoRevealInfo | null>(null);
+  const [evoRequest, setEvoRequest] = useState<{ monUid: string; tab: 'evolve' | 'moves'; nonce: number } | null>(null);
   const [toasts, setToasts] = useState<AppToast[]>([]);
 
   const timersRef = useRef<number[]>([]);
@@ -181,6 +182,25 @@ export default function App() {
         message: `${info.name} ×1`,
         subtitle: reason,
         accentColor: info.color,
+      });
+    },
+    [pushToast]
+  );
+
+  const pushMoveLearnedToast = useCallback(
+    (speciesId: string, moveIds: string[], monUid?: string) => {
+      if (moveIds.length === 0) return;
+      const sp = SPECIES[speciesId];
+      if (!sp) return;
+      const names = moveIds.map((id) => MOVES[id]?.name ?? id).join(', ');
+      pushToast({
+        kind: 'move_learned',
+        title: moveIds.length > 1 ? 'New Moves Learned' : 'New Move Learned',
+        message: sp.name,
+        subtitle: names,
+        accentColor: '#38bdf8',
+        speciesId,
+        monUid,
       });
     },
     [pushToast]
@@ -391,6 +411,9 @@ export default function App() {
       const catchUp = mon.level < baseRun.enemy.level ? 1 + Math.min(0.8, (baseRun.enemy.level - mon.level) * 0.12) : 1;
       const gained = mon.hp > 0 ? Math.round(expReward * share * chipBonus * catchUp * expAllMult) : 0;
       const res = grantExp(mon, gained);
+      if (res.newMoves.length > 0) {
+        pushMoveLearnedToast(res.mon.speciesId, res.newMoves, res.mon.uid);
+      }
       let updated = res.mon;
       // Drain Core heal on active KO
       if (idx === baseRun.activeIdx && updated.hp > 0) {
@@ -417,9 +440,7 @@ export default function App() {
     const prevScanSnap = prevMetaSnap.scanProgress[enemySp.id] ?? 0;
     const nextScanSnap = prevScanSnap + scanGain;
     if (enemySp.isStarterCandidate !== false && nextScanSnap >= 100 && !prevMetaSnap.unlockedStarters.includes(enemySp.id)) {
-      if (captured) {
-        pushStarterUnlockToast(enemySp.id);
-      }
+      pushStarterUnlockToast(enemySp.id);
       if (prevScanSnap < 100) {
         pushBranchUnlockToast(enemySp.id);
       }
@@ -558,7 +579,7 @@ export default function App() {
         `${captured ? 'Scanned' : 'Defeated'} ${enemySp.name}! +${bitReward} Bits · +${expReward} EXP · +${scanGain}% Scan.`,
       ],
     });
-  }, []);
+  }, [pushBranchUnlockToast, pushMoveLearnedToast, pushStarterUnlockToast, pushVoucherToast]);
 
   const handlePlayerDefeat = useCallback((state: RunState) => {
     const alive = state.party.some((m) => m.hp > 0);
@@ -675,6 +696,24 @@ export default function App() {
           nextDefender.statusTurns = 3;
           msg += ` ${defSp.name} is afflicted with ${res.statusApplied}!`;
         }
+        if (res.healed > 0 && nextAttacker.hp > 0) {
+          nextAttacker.hp = Math.min(nextAttacker.maxHp, nextAttacker.hp + res.healed);
+          pushPopup(actor, `+${res.healed}`, 'heal');
+          msg += ` Restored ${res.healed} HP.`;
+        }
+        if (move.buff) {
+          const isDebuff = move.buffTarget === 'enemy';
+          if (!isDebuff || nextDefender.hp > 0) {
+            const targetObj = isDebuff ? nextDefender : nextAttacker;
+            targetObj.statStages = { ...targetObj.statStages };
+            for (const [k, delta] of Object.entries(move.buff)) {
+              const key = k as keyof typeof targetObj.statStages;
+              targetObj.statStages[key] = Math.max(-4, Math.min(4, targetObj.statStages[key] + (delta ?? 0)));
+            }
+            pushPopup(isDebuff ? foeSide : actor, res.buffNotes.join(' '), 'status');
+            msg += ` ${res.buffNotes.join(', ')}.`;
+          }
+        }
       }
 
       const nextParty = [...state.party];
@@ -712,7 +751,11 @@ export default function App() {
             const expAllMult = 1 + (next.expAllCount ?? 0) * 0.2;
             const share = i === next.activeIdx ? 1 : benchShare;
             const chipBonus = 1 + countCore(m, 'exp_chip') * 0.35;
-            return grantExp(m, Math.round(midExp * share * chipBonus * expAllMult)).mon;
+            const res = grantExp(m, Math.round(midExp * share * chipBonus * expAllMult));
+            if (res.newMoves.length > 0) {
+              pushMoveLearnedToast(res.mon.speciesId, res.newMoves, res.mon.uid);
+            }
+            return res.mon;
           });
           triggerEnemySpawn();
           setRun(
@@ -732,7 +775,7 @@ export default function App() {
         }
       }, 480);
     },
-    [appendLog, finishWaveVictory, schedule, triggerEnemySpawn]
+    [appendLog, finishWaveVictory, pushMoveLearnedToast, schedule, triggerEnemySpawn]
   );
 
   const performMoveAnimated = useCallback(
@@ -855,7 +898,7 @@ export default function App() {
         }, settleDelay);
       }, impactDelay);
     },
-    [appendLog, commitActionResult, processStatusEndOfTurn, pushPopup, schedule, triggerShake, triggerVfx]
+    [appendLog, commitActionResult, pushPopup, schedule, triggerShake, triggerVfx]
   );
 
   const handleEnemyTurnAfterAction = useCallback(
@@ -1081,6 +1124,8 @@ export default function App() {
       offer.itemId === 'sp_disk';
     if (isLivingHeal && (!targetMon || targetMon.hp <= 0)) return;
     if (offer.itemId === 'revive_disk' && (!targetMon || targetMon.hp > 0)) return;
+    if (offer.itemId === 'rare_candy' && (!targetMon || targetMon.level >= targetMon.aptitude)) return;
+    if (offer.itemId === 'rarer_candy' && !nextParty.some((m) => m.level < m.aptitude)) return;
     if (offer.itemId === 'panacea' && !nextParty.some((m) => m.hp > 0 && Boolean(m.status))) return;
     playSfx('buy');
     let hasZoneMap = cur.hasZoneMap;
@@ -1164,12 +1209,21 @@ export default function App() {
       case 'reroll_pass':
         freeRerolls += 1;
         break;
-      case 'rare_candy':
-        nextParty[targetIdx] = grantLevels(nextParty[targetIdx], 1).mon;
+      case 'rare_candy': {
+        const res = grantLevels(nextParty[targetIdx], 1);
+        nextParty[targetIdx] = res.mon;
+        if (res.newMoves.length > 0) {
+          pushMoveLearnedToast(res.mon.speciesId, res.newMoves, res.mon.uid);
+        }
         break;
+      }
       case 'rarer_candy':
         for (let i = 0; i < nextParty.length; i++) {
-          nextParty[i] = grantLevels(nextParty[i], 1).mon;
+          const res = grantLevels(nextParty[i], 1);
+          nextParty[i] = res.mon;
+          if (res.newMoves.length > 0) {
+            pushMoveLearnedToast(res.mon.speciesId, res.newMoves, res.mon.uid);
+          }
         }
         break;
       case 'exp_share':
@@ -1226,7 +1280,7 @@ export default function App() {
         ? cur.shopOffers
         : cur.shopOffers.map((o) => (o.id === offer.id ? { ...o, sold: true } : o)),
     });
-  }, []);
+  }, [pushMoveLearnedToast, pushVoucherToast]);
 
   const handleRerollShop = useCallback(() => {
     const cur = runRef.current;
@@ -1498,6 +1552,8 @@ export default function App() {
           onSwapCaptured={handleSwapCaptured}
           evoReveal={evoReveal}
           onDismissEvoReveal={() => setEvoReveal(null)}
+          evoRequest={evoRequest}
+          onConsumeEvoRequest={() => setEvoRequest(null)}
           onSelectMove={handleSelectMove}
           onSwitchMon={handleSwitchMon}
           onThrowDisc={handleThrowDisc}
@@ -1567,6 +1623,13 @@ export default function App() {
             if (screen !== 'GACHA') {
               gachaReturnScreenRef.current = screen;
               setScreen('GACHA');
+            }
+          } else if (toast.kind === 'move_learned' && toast.monUid) {
+            dismissToast(toast.id);
+            const curRun = runRef.current;
+            if (curRun && curRun.party.some((m) => m.uid === toast.monUid)) {
+              if (screen !== 'BATTLE') setScreen('BATTLE');
+              setEvoRequest({ monUid: toast.monUid, tab: 'moves', nonce: Date.now() });
             }
           }
         }}

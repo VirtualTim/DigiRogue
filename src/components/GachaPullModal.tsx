@@ -170,6 +170,7 @@ export const GachaPullModal: React.FC<GachaPullModalProps> = ({
     });
 
     return () => {
+      finishedRef.current = true;
       clearTimers();
     };
   }, [plan, isSingle]);
@@ -232,11 +233,7 @@ export const GachaPullModal: React.FC<GachaPullModalProps> = ({
           className={
             isSingle
               ? 'flex items-center justify-center py-6'
-              : `grid min-h-0 flex-1 overflow-y-auto pr-1 gap-3 ${
-                  eggs.length <= 5
-                    ? 'grid-cols-2 sm:grid-cols-5'
-                    : 'grid-cols-2 sm:grid-cols-5'
-                }`
+              : 'grid min-h-0 flex-1 overflow-y-auto pr-1 gap-3 grid-cols-2 sm:grid-cols-5'
           }
         >
           {plan.map((item, idx) => {

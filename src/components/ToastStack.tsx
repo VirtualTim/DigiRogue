@@ -5,7 +5,7 @@ import { MetaSettings } from '../types/game';
 import { DigimonSprite } from './DigimonSprite';
 import { ItemTypeIcon } from './ItemTypeIcon';
 
-export type ToastKind = 'evo_unlock' | 'starter_unlock' | 'voucher';
+export type ToastKind = 'evo_unlock' | 'starter_unlock' | 'voucher' | 'move_learned';
 
 export interface AppToast {
   id: string;
@@ -15,6 +15,7 @@ export interface AppToast {
   subtitle?: string;
   accentColor: string;
   speciesId?: string;
+  monUid?: string;
 }
 
 interface ToastStackProps {
@@ -40,7 +41,9 @@ export const ToastStack: React.FC<ToastStackProps> = ({
       className="pointer-events-none fixed top-3 right-3 z-[80] flex flex-col gap-2 w-[calc(100vw-24px)] max-w-[310px]"
     >
       {toasts.map((toast) => {
-        const isClickable = toast.kind === 'voucher' && Boolean(onToastClick);
+        const isClickable =
+          Boolean(onToastClick) &&
+          (toast.kind === 'voucher' || (toast.kind === 'move_learned' && Boolean(toast.monUid)));
         const handleActivate = () => {
           if (isClickable && onToastClick) onToastClick(toast);
         };
@@ -77,7 +80,7 @@ export const ToastStack: React.FC<ToastStackProps> = ({
 
             {/* Icon or mini sprite */}
             <div className="shrink-0 flex items-center justify-center w-9 h-9 rounded-md bg-[#070B12] border border-slate-700/80">
-              {(toast.kind === 'evo_unlock' || toast.kind === 'starter_unlock') && toast.speciesId ? (
+              {(toast.kind === 'evo_unlock' || toast.kind === 'starter_unlock' || toast.kind === 'move_learned') && toast.speciesId ? (
                 <DigimonSprite
                   speciesId={toast.speciesId}
                   size={34}
@@ -98,7 +101,7 @@ export const ToastStack: React.FC<ToastStackProps> = ({
                 className="flex items-center gap-1 text-[10px] font-mono-nums uppercase tracking-wider font-semibold"
                 style={{ color: toast.accentColor }}
               >
-                {(toast.kind === 'evo_unlock' || toast.kind === 'starter_unlock') && <Sparkles className="w-3 h-3 shrink-0" />}
+                {(toast.kind === 'evo_unlock' || toast.kind === 'starter_unlock' || toast.kind === 'move_learned') && <Sparkles className="w-3 h-3 shrink-0" />}
                 <span className="truncate">{toast.title}</span>
               </div>
               <div className="font-display text-sm font-bold text-white truncate">

@@ -1,9 +1,8 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   Backpack,
   Compass,
-  Egg,
   KeyRound,
   Maximize2,
   Minimize2,
@@ -50,6 +49,7 @@ import { DigimonSprite } from './DigimonSprite';
 import { StatusVfxOverlay } from './StatusVfxOverlay';
 import { EvoModal } from './EvoModal';
 import { EvoRevealModal } from './EvoRevealModal';
+import { GachaHatchModal } from './GachaHatchModal';
 import { ItemTypeIcon } from './ItemTypeIcon';
 import { KeyItemsModal } from './KeyItemsModal';
 
@@ -92,6 +92,8 @@ interface BattleViewProps {
   onDismissHatched: () => void;
   onExitToTitle: () => void;
   onRestartRun: () => void;
+  evoRequest?: { monUid: string; tab: 'evolve' | 'moves'; nonce: number } | null;
+  onConsumeEvoRequest?: () => void;
 }
 
 export const BattleView: React.FC<BattleViewProps> = ({
@@ -127,12 +129,25 @@ export const BattleView: React.FC<BattleViewProps> = ({
   onDismissHatched,
   onExitToTitle,
   onRestartRun,
+  evoRequest,
+  onConsumeEvoRequest,
 }) => {
   const [evoIdx, setEvoIdx] = useState<number | null>(null);
+  const [evoInitialTab, setEvoInitialTab] = useState<'evolve' | 'moves'>('evolve');
   const [showKeyItems, setShowKeyItems] = useState(false);
   const [pendingShopOffer, setPendingShopOffer] = useState<{ offer: ShopOffer; isFree: boolean } | null>(null);
   const [swapMode, setSwapMode] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+
+  useEffect(() => {
+    if (!evoRequest) return;
+    const idx = run.party.findIndex((m) => m.uid === evoRequest.monUid);
+    if (idx >= 0) {
+      setEvoInitialTab(evoRequest.tab);
+      setEvoIdx(idx);
+    }
+    onConsumeEvoRequest?.();
+  }, [evoRequest, run.party, onConsumeEvoRequest]);
 
   useEffect(() => {
     setSwapMode(false);
@@ -196,12 +211,38 @@ export const BattleView: React.FC<BattleViewProps> = ({
   const activeBackdrop = biome.backdrops?.length
     ? biome.backdrops[(run.wave - 1) % biome.backdrops.length]
     : undefined;
-  const teamLuck = calculateTeamLuck(run.party, run.luckBonus);
+  const teamLuck = useMemo(
+    () => calculateTeamLuck(run.party, run.luckBonus),
+    [run.party, run.luckBonus]
+  );
+  const partyEvoReady = useMemo(
+    () => run.party.map((m) => hasAnyAvailableEvo(m, run.bag, meta)),
+    [run.party, run.bag, meta]
+  );
+  const anyPartyEvoReady = useMemo(
+    () => partyEvoReady.some(Boolean),
+    [partyEvoReady]
+  );
+  const evoHintsByItemId = useMemo(() => {
+    const map = new Map<string, ReturnType<typeof getEvoItemHints>>();
+    for (const offer of run.freeOffers) {
+      if (!map.has(offer.itemId)) {
+        map.set(offer.itemId, getEvoItemHints(offer.itemId, run.party));
+      }
+    }
+    for (const offer of run.shopOffers) {
+      if (!map.has(offer.itemId)) {
+        map.set(offer.itemId, getEvoItemHints(offer.itemId, run.party));
+      }
+    }
+    return map;
+  }, [run.freeOffers, run.shopOffers, run.party]);
   const enemyScanPct = meta.scanProgress[enemy.speciesId] ?? 0;
 
   // Keyboard shortcuts
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (run.newlyHatched.length > 0) return;
       if (evoReveal) {
         if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
@@ -257,7 +298,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [run.phase, run.activeMenu, player, evoIdx, showKeyItems, newlyCaptured, swapMode, evoReveal, onDismissEvoReveal, onDismissCaptured, onToggleMute, onCycleSpeed, onSetMenu, onSelectMove]);
+  }, [run.phase, run.activeMenu, run.newlyHatched.length, player, evoIdx, showKeyItems, newlyCaptured, swapMode, evoReveal, onDismissEvoReveal, onDismissCaptured, onToggleMute, onCycleSpeed, onSetMenu, onSelectMove]);
 
   const hpPct = (m: DigimonInstance) => Math.max(0, Math.min(100, (m.hp / Math.max(1, m.maxHp)) * 100));
   const spPct = (m: DigimonInstance) => Math.max(0, Math.min(100, (m.sp / Math.max(1, m.maxSp)) * 100));
@@ -502,7 +543,21 @@ export const BattleView: React.FC<BattleViewProps> = ({
       </header>
 
       {/* Main Arena Stage */}
-      <div ref={arenaRef} className={`relative flex-1 min-h-0 overflow-hidden ${shakeClass}`}>
+      <div
+        ref={arenaRef}
+        className={`relative flex-1 min-h-0 overflow-hidden ${shakeClass} ${
+          run.phase === 'SHOP' ||
+          run.phase === 'BIOME_SELECT' ||
+          run.phase === 'RUN_END' ||
+          run.newlyHatched.length > 0 ||
+          Boolean(newlyCaptured) ||
+          Boolean(evoReveal) ||
+          evoIdx !== null ||
+          showKeyItems
+            ? 'arena-paused'
+            : ''
+        }`}
+      >
         {/* Biome background (rotates thematic variants each wave) */}
         <div
           className="absolute inset-0 bg-cover transition-[filter,background-image] duration-500"
@@ -974,12 +1029,15 @@ export const BattleView: React.FC<BattleViewProps> = ({
                 </button>
                 <button
                   disabled={isBusy}
-                  onClick={() => setEvoIdx(run.activeIdx)}
+                  onClick={() => {
+                    setEvoInitialTab('evolve');
+                    setEvoIdx(run.activeIdx);
+                  }}
                   className="relative flex items-center justify-center gap-2 px-2.5 py-1 rounded-lg bg-[#070B12] border-2 border-[#228DB8] text-white font-display font-bold text-sm sm:text-base hover:border-emerald-400 disabled:opacity-50 transition-colors"
                 >
                   <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-amber-300" />
                   Digivolve
-                  {run.party.some((m) => hasAnyAvailableEvo(m, run.bag, meta)) && (
+                  {anyPartyEvoReady && (
                     <span className="text-[11px] font-mono-nums text-emerald-400 ml-0.5">Ready</span>
                   )}
                 </button>
@@ -1102,7 +1160,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                   {run.party.map((mon, idx) => {
                     const mSp = SPECIES[mon.speciesId];
                     const mAttr = ATTRIBUTE_STYLE[mSp.attribute];
-                    const canEvo = hasAnyAvailableEvo(mon, run.bag, meta);
+                    const canEvo = partyEvoReady[idx] ?? false;
                     const isActive = idx === run.activeIdx;
                     return (
                       <div
@@ -1135,7 +1193,10 @@ export const BattleView: React.FC<BattleViewProps> = ({
                           </div>
                         </button>
                         <button
-                          onClick={() => setEvoIdx(idx)}
+                          onClick={() => {
+                            setEvoInitialTab('evolve');
+                            setEvoIdx(idx);
+                          }}
                           className={`px-1.5 py-0.5 rounded text-[10px] font-semibold whitespace-nowrap shrink-0 ${
                             canEvo
                               ? 'bg-emerald-500 text-slate-950'
@@ -1301,7 +1362,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                       {run.freeOffers.map((offer) => {
                         const disabled = run.freeRewardClaimed || offer.sold;
                         const ownedInfo = formatOfferOwnedInfo(offer);
-                        const evoHints = getEvoItemHints(offer.itemId, run.party);
+                        const evoHints = evoHintsByItemId.get(offer.itemId) ?? null;
                         const hasReadyHint = Boolean(evoHints?.some((h) => h.status === 'ready'));
                         const hasDirectHint = Boolean(evoHints?.some((h) => h.status === 'direct'));
                         const topHint = evoHints?.[0];
@@ -1322,7 +1383,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                             key={offer.id}
                             disabled={disabled}
                             onClick={() => {
-                              if (offer.targetNeeded && run.party.length > 1) {
+                              if (offer.targetNeeded) {
                                 setPendingShopOffer({ offer, isFree: true });
                               } else {
                                 onBuyOffer(offer, 0, true);
@@ -1403,7 +1464,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                     {run.shopOffers.map((offer) => {
                       const cannotAfford = run.bits < offer.cost || offer.sold;
                       const ownedInfo = formatOfferOwnedInfo(offer);
-                      const evoHints = getEvoItemHints(offer.itemId, run.party);
+                      const evoHints = evoHintsByItemId.get(offer.itemId) ?? null;
                       const hasReadyHint = Boolean(evoHints?.some((h) => h.status === 'ready'));
                       const hasDirectHint = Boolean(evoHints?.some((h) => h.status === 'direct'));
                       const topHint = evoHints?.[0];
@@ -1424,7 +1485,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                           key={offer.id}
                           disabled={cannotAfford}
                           onClick={() => {
-                            if (offer.targetNeeded && run.party.length > 1) {
+                            if (offer.targetNeeded) {
                               setPendingShopOffer({ offer, isFree: false });
                             } else {
                               onBuyOffer(offer, 0, false);
@@ -1496,11 +1557,14 @@ export const BattleView: React.FC<BattleViewProps> = ({
               <div className="flex flex-wrap gap-1.5">
                 {run.party.map((mon, idx) => {
                   const mSp = SPECIES[mon.speciesId];
-                  const canEvo = hasAnyAvailableEvo(mon, run.bag, meta);
+                  const canEvo = partyEvoReady[idx] ?? false;
                   return (
                     <button
                       key={mon.uid}
-                      onClick={() => setEvoIdx(idx)}
+                      onClick={() => {
+                        setEvoInitialTab('evolve');
+                        setEvoIdx(idx);
+                      }}
                       className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs transition-colors ${
                         canEvo
                           ? 'bg-emerald-500/15 border-emerald-400 text-emerald-200'
@@ -1750,45 +1814,15 @@ export const BattleView: React.FC<BattleViewProps> = ({
         </div>
       )}
 
-      {/* Newly Hatched Eggs Banner */}
+      {/* Newly Hatched Eggs Modal */}
       {run.newlyHatched.length > 0 && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-2 bg-black/75 backdrop-blur-sm">
-          <div className="w-full max-w-lg max-h-[90vh] flex flex-col rounded-xl bg-[#0D1626] border border-amber-400/60 p-3">
-            <div className="flex items-center gap-2 text-amber-400 mb-2 shrink-0">
-              <Egg className="w-5 h-5" />
-              <h3 className="font-display text-lg font-bold">
-                Digi-Egg{run.newlyHatched.length > 1 ? 's' : ''} Hatched! ({run.newlyHatched.length})
-              </h3>
-            </div>
-            <div className="space-y-1.5 min-h-0 flex-1 overflow-y-auto pr-1">
-              {run.newlyHatched.map((h) => {
-                const sp = SPECIES[h.speciesId];
-                if (!sp) return null;
-                return (
-                  <div key={h.eggId} className="flex items-center gap-2.5 p-2 rounded-lg bg-[#070B12] border-2 border-[#228DB8]">
-                    <DigimonSprite speciesId={sp.id} size={48} variantTier={h.variantTier} spriteMode={meta.settings.spriteMode} mirrorBaseUrl={meta.settings.mirrorBaseUrl} customSprites={customSprites} />
-                    <div>
-                      <div className="font-display text-sm font-bold text-white">{sp.name}</div>
-                      <div className="text-xs text-slate-300 font-mono-nums">
-                        {h.rarity.toUpperCase()} · +{h.candyGained} Data
-                        {h.unlockedNew ? ' · Unlocked!' : ''}
-                      </div>
-                      {h.eggMoveUnlocked && (
-                        <div className="text-xs text-sky-300">Egg Move: {MOVES[h.eggMoveUnlocked]?.name}</div>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-            <button
-              onClick={onDismissHatched}
-              className="mt-2.5 w-full py-2 rounded-lg bg-[#FF7A1A] text-slate-950 font-semibold text-sm hover:bg-[#FF9442] shrink-0"
-            >
-              Continue Run
-            </button>
-          </div>
-        </div>
+        <GachaHatchModal
+          results={run.newlyHatched}
+          spriteMode={meta.settings.spriteMode}
+          mirrorBaseUrl={meta.settings.mirrorBaseUrl}
+          customSprites={customSprites}
+          onClose={onDismissHatched}
+        />
       )}
 
       {/* Run End Summary */}
@@ -1837,10 +1871,12 @@ export const BattleView: React.FC<BattleViewProps> = ({
       {/* Evolution & Degenerate Modal */}
       {evoIdx !== null && run.party[evoIdx] && (
         <EvoModal
+          key={`${run.party[evoIdx].uid}_${evoInitialTab}`}
           mon={run.party[evoIdx]}
           bag={run.bag}
           meta={meta}
           customSprites={customSprites}
+          initialTab={evoInitialTab}
           onDigivolve={(rule) => {
             onDigivolve(evoIdx, rule);
             setEvoIdx(null);

@@ -1,8 +1,8 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowLeft, Check, Egg, Lock, Play, Sparkles, Trash2 } from 'lucide-react';
 import { ATTRIBUTE_STYLE, ELEMENT_COLOR, MOVES } from '../data/moves';
-import { SPECIES, STARTER_CANDIDATES } from '../data/species';
-import { getEffectiveCost } from '../engine/battleEngine';
+import { SPECIES, STAGE_ORDER, STARTER_CANDIDATES } from '../data/species';
+import { getCostReductionCandyThreshold, getEffectiveCost } from '../engine/battleEngine';
 import { CustomSpriteOverride } from '../engine/storage';
 import { Attribute, GameMode, MetaSave, Stage, VariantTier } from '../types/game';
 import { DigimonSprite } from './DigimonSprite';
@@ -121,18 +121,18 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
         {/* Left: Filter bar + starter grid */}
         <section className="flex flex-col gap-4 min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-1 p-1 bg-[#0D1626] border-2 border-[#228DB8] rounded-lg">
-              {(['ALL', 'In-Training', 'Rookie'] as const).map((st) => (
+            <div className="flex flex-nowrap sm:flex-wrap items-center gap-0.5 sm:gap-1 p-0.5 sm:p-1 bg-[#0D1626] border-2 border-[#228DB8] rounded-lg max-w-full overflow-x-auto">
+              {(['ALL', ...STAGE_ORDER] as const).map((st) => (
                 <button
                   key={st}
                   onClick={() => setStageFilter(st)}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+                  className={`px-[7px] sm:px-[11px] py-[4.5px] sm:py-[6.5px] text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
                     stageFilter === st
                       ? 'bg-[#FF7A1A] text-slate-950'
                       : 'text-slate-300 hover:text-white'
                   }`}
                 >
-                  {st === 'ALL' ? 'All Stages' : st}
+                  {st === 'ALL' ? 'All' : st}
                 </button>
               ))}
             </div>
@@ -278,8 +278,34 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
                 <p className="text-xs text-slate-300 mt-2 leading-relaxed">
                   {focusedUnlocked
                     ? focusedSpecies.lore
-                    : `Defeat or scan ${focusedSpecies.name} in the wild or hatch Digi-Eggs to unlock this starter.`}
+                    : 'Defeat or scan this Digimon in the wild or hatch Digi-Eggs to unlock it.'}
                 </p>
+                {focusedUnlocked && (() => {
+                  const effectiveCost = getEffectiveCost(focusedSpecies, meta);
+                  const reductions = meta.costReductions[focusedSpecies.id] ?? 0;
+                  const candy = meta.starterCandy[focusedSpecies.id] ?? 0;
+                  const nextThreshold = getCostReductionCandyThreshold(reductions);
+                  const isMinCost = effectiveCost <= 1;
+                  return (
+                    <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-mono-nums">
+                      <span className={effectiveCost > BUDGET_LIMIT ? 'text-rose-400' : 'text-amber-300'}>
+                        Cost {effectiveCost}
+                        {reductions > 0 && ` (-${reductions})`}
+                      </span>
+                      <span aria-hidden="true" className="text-slate-600">·</span>
+                      {isMinCost ? (
+                        <span className="text-emerald-400">Min Cost</span>
+                      ) : (
+                        <span className="text-slate-400">
+                          Data {candy}/{nextThreshold} to reduce
+                        </span>
+                      )}
+                      {effectiveCost > BUDGET_LIMIT && (
+                        <span className="text-rose-400">· Exceeds budget ({BUDGET_LIMIT})</span>
+                      )}
+                    </div>
+                  );
+                })()}
               </div>
             </div>
 

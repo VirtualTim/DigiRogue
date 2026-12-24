@@ -337,7 +337,6 @@ export const GachaHatchModal: React.FC<GachaHatchModalProps> = ({
               >
                 {currentStyle.label} EGG
               </div>
-              <div className="text-[11px] text-slate-400 mt-0.5">Tap to crack</div>
             </div>
           ) : (
             <div className="relative z-10 flex flex-col items-center">
