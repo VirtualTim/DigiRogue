@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { RefreshCw, Sparkles } from 'lucide-react';
-import { HELD_CORE_INFO, RARITY_COLORS } from '../data/items';
+import { groupHeldCores, HELD_CORE_INFO, RARITY_COLORS } from '../data/items';
 import { ATTRIBUTE_STYLE, ELEMENT_COLOR } from '../data/moves';
 import { SPECIES } from '../data/species';
 import { EvoItemHint, getEvoItemHints } from '../engine/battleEngine';
@@ -27,12 +27,8 @@ interface OfferOwnedInfo {
 }
 
 function formatHeldCoreSummary(heldCores: HeldCoreId[]): string {
-  const counts = new Map<HeldCoreId, number>();
-  for (const c of heldCores) {
-    counts.set(c, (counts.get(c) ?? 0) + 1);
-  }
-  return Array.from(counts.entries())
-    .map(([id, n]) => (n > 1 ? `${HELD_CORE_INFO[id].short}×${n}` : HELD_CORE_INFO[id].short))
+  return groupHeldCores(heldCores)
+    .map(({ id, count }) => (count > 1 ? `${HELD_CORE_INFO[id].short}×${count}` : HELD_CORE_INFO[id].short))
     .join(' · ');
 }
 

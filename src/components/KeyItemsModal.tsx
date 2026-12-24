@@ -1,6 +1,6 @@
 import React from 'react';
 import { Compass, Egg, KeyRound, Sparkles, X } from 'lucide-react';
-import { HELD_CORE_INFO, SCAN_DISC_INFO, VOUCHER_LABELS } from '../data/items';
+import { groupHeldCores, HELD_CORE_INFO, SCAN_DISC_INFO, VOUCHER_LABELS } from '../data/items';
 import { ATTRIBUTE_STYLE, ELEMENT_COLOR } from '../data/moves';
 import { SPECIES } from '../data/species';
 import { calculateTeamLuck, getEvoItemHints } from '../engine/battleEngine';
@@ -228,11 +228,13 @@ export const KeyItemsModal: React.FC<KeyItemsModalProps> = ({
                       {mon.heldCores.length === 0 ? (
                         <span className="text-slate-500">No cores equipped</span>
                       ) : (
-                        mon.heldCores.map((coreId, i) => (
-                          <span key={`${coreId}_${i}`} title={HELD_CORE_INFO[coreId].description} className="inline-flex items-center gap-1">
+                        groupHeldCores(mon.heldCores).map(({ id, count }) => (
+                          <span key={id} title={HELD_CORE_INFO[id].description} className="inline-flex items-center gap-1">
                             <ItemTypeIcon category="core" className="w-3 h-3 shrink-0" />
-                            <span className="text-amber-300 font-semibold">{HELD_CORE_INFO[coreId].name}</span>
-                            <span className="text-slate-500">({HELD_CORE_INFO[coreId].short})</span>
+                            <span className="text-amber-300 font-semibold">{HELD_CORE_INFO[id].name}</span>
+                            <span className="text-slate-500">
+                              ({count > 1 ? `${HELD_CORE_INFO[id].short}×${count}` : HELD_CORE_INFO[id].short})
+                            </span>
                           </span>
                         ))
                       )}

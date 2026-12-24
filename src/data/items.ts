@@ -80,6 +80,14 @@ export const HELD_CORE_INFO: Record<HeldCoreId, { name: string; description: str
   },
 };
 
+export function groupHeldCores(heldCores: HeldCoreId[]): { id: HeldCoreId; count: number }[] {
+  const counts = new Map<HeldCoreId, number>();
+  for (const id of heldCores) {
+    counts.set(id, (counts.get(id) ?? 0) + 1);
+  }
+  return Array.from(counts.entries()).map(([id, count]) => ({ id, count }));
+}
+
 export const INITIAL_BAG: BagState = {
   basic_disc: 5,
   data_disc: 1,

@@ -13,7 +13,7 @@ import {
   VolumeX,
 } from 'lucide-react';
 import { BIOMES } from '../data/biomes';
-import { HELD_CORE_INFO, SCAN_DISC_INFO } from '../data/items';
+import { groupHeldCores, HELD_CORE_INFO, SCAN_DISC_INFO } from '../data/items';
 import { ATTRIBUTE_STYLE, ELEMENT_COLOR, getEffectivenessInfo, MOVES } from '../data/moves';
 import { SPECIES } from '../data/species';
 import {
@@ -805,10 +805,12 @@ export const BattleView: React.FC<BattleViewProps> = ({
               )}
               {player.heldCores.length > 0 && (
                 <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-amber-200">
-                  {player.heldCores.map((c, i) => (
-                    <React.Fragment key={`${c}_${i}`}>
+                  {groupHeldCores(player.heldCores).map(({ id, count }, i) => (
+                    <React.Fragment key={id}>
                       {i > 0 && <span aria-hidden="true" className="text-slate-600">·</span>}
-                      <span>{HELD_CORE_INFO[c].short}</span>
+                      <span title={`${HELD_CORE_INFO[id].name}${count > 1 ? ` ×${count}` : ''}: ${HELD_CORE_INFO[id].description}`}>
+                        {count > 1 ? `${HELD_CORE_INFO[id].short}×${count}` : HELD_CORE_INFO[id].short}
+                      </span>
                     </React.Fragment>
                   ))}
                 </div>
