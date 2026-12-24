@@ -129,6 +129,7 @@ const SHOP_POOL: ShopTemplate[] = [
   { itemId: 'sp_mist', name: 'Party SP Mist', description: 'Restore 40% SP to every living party member.', baseCost: 140, rarity: 'common', category: 'heal', weight: 12 },
   { itemId: 'panacea', name: 'Panacea', description: 'Cure all status conditions on living party members.', baseCost: 90, rarity: 'common', category: 'heal', weight: 14 },
   { itemId: 'party_heal', name: 'Full Restore Pod', description: 'Heal all living party members to full HP & SP.', baseCost: 420, rarity: 'ultra', category: 'heal', weight: 6 },
+  { itemId: 'party_revive_heal', name: 'Miracle Pod', description: 'Revive all fainted partners and restore full HP, SP & status.', baseCost: 680, rarity: 'master', category: 'heal', weight: 2.5 },
   { itemId: 'revive_disk', name: 'Revive Disk', description: 'Revive a fainted partner at 50% HP.', baseCost: 300, rarity: 'great', category: 'heal', weight: 10, targetNeeded: true },
   { itemId: 'basic_disc_pack', name: 'Scan Disc ×3', description: 'Stock 3 standard Scan Discs.', baseCost: 140, rarity: 'common', category: 'disc', weight: 14 },
   { itemId: 'data_disc_pack', name: 'Great Disc ×2', description: 'Stock 2 Great Scan Discs.', baseCost: 240, rarity: 'great', category: 'disc', weight: 9 },
@@ -203,6 +204,7 @@ export function rollShopOffers(
       !(item.itemId === 'zone_map' && hasZoneMap) &&
       !(item.itemId === 'exp_share' && expShareCount >= 4) &&
       !(item.itemId === 'revive_disk' && !hasFainted) &&
+      !(item.itemId === 'party_revive_heal' && !hasFainted) &&
       !(item.itemId === 'panacea' && !hasStatus)
   );
   const picked: ShopOffer[] = [];

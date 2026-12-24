@@ -1132,6 +1132,11 @@ export default function App() {
           }
         }
         break;
+      case 'party_revive_heal':
+        for (let i = 0; i < nextParty.length; i++) {
+          nextParty[i] = { ...nextParty[i], hp: nextParty[i].maxHp, sp: nextParty[i].maxSp, status: null };
+        }
+        break;
       case 'revive_disk':
         if (nextParty[targetIdx].hp > 0) return;
         nextParty[targetIdx] = { ...nextParty[targetIdx], hp: Math.max(1, Math.round(nextParty[targetIdx].maxHp * 0.5)) };
