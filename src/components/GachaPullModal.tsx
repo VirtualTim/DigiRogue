@@ -347,8 +347,8 @@ export const GachaPullModal: React.FC<GachaPullModalProps> = ({
         </div>
 
         {/* Footer summary + action */}
-        <div className="mt-5 pt-4 border-t-2 border-[#228DB8] flex flex-wrap items-center justify-between gap-3 shrink-0">
-          <div className="text-xs font-mono-nums text-slate-300">
+        <div className="mt-5 pt-4 border-t-2 border-[#228DB8] flex flex-wrap items-center justify-between gap-3 shrink-0 min-h-[54px]">
+          <div className="text-xs font-mono-nums text-slate-300 flex-1 min-w-0">
             {done ? (
               <>
                 <span style={{ color: RARITY_STYLE[bestRarity].color }} className="font-semibold">
@@ -361,13 +361,14 @@ export const GachaPullModal: React.FC<GachaPullModalProps> = ({
               <span>Revealing eggs...</span>
             )}
           </div>
-          <button
-            disabled={!done}
-            onClick={onClose}
-            className="px-5 py-2 rounded-lg bg-[#FF7A1A] text-slate-950 text-xs sm:text-sm font-semibold hover:bg-[#FF9442] disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
-          >
-            Send to Incubator
-          </button>
+          {done && (
+            <button
+              onClick={onClose}
+              className="ml-auto shrink-0 px-5 py-2 rounded-lg bg-[#FF7A1A] text-slate-950 text-xs sm:text-sm font-semibold hover:bg-[#FF9442] transition-colors whitespace-nowrap"
+            >
+              Send to Incubator
+            </button>
+          )}
         </div>
       </div>
     </div>
