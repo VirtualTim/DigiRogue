@@ -2,5 +2,5 @@
   "name": "DigiRogue",
   "description": "A classic 1v1 wave-based Digimon roguelite inspired by PokeRogue and Digimon World DS / Dawn & Dusk, featuring branching Digivolution, Degenerate mastery, Scan Data capture, rotating Digi-Egg Gacha, and animated DS sprites.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }

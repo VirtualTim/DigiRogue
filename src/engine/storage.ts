@@ -129,9 +129,13 @@ export function importSaveJson(text: string): { meta: MetaSave; run: RunState | 
 }
 
 // IndexedDB storage for custom user-imported DS animated sprite files
+let spriteDbPromise: Promise<IDBDatabase | null> | null = null;
+
 function openSpriteDb(): Promise<IDBDatabase | null> {
-  return new Promise((resolve) => {
+  if (spriteDbPromise) return spriteDbPromise;
+  spriteDbPromise = new Promise((resolve) => {
     if (typeof indexedDB === 'undefined') {
+      spriteDbPromise = null;
       resolve(null);
       return;
     }
@@ -143,12 +147,27 @@ function openSpriteDb(): Promise<IDBDatabase | null> {
           db.createObjectStore(IDB_STORE, { keyPath: 'speciesKey' });
         }
       };
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => resolve(null);
+      req.onsuccess = () => {
+        const db = req.result;
+        db.onversionchange = () => {
+          db.close();
+          spriteDbPromise = null;
+        };
+        db.onclose = () => {
+          spriteDbPromise = null;
+        };
+        resolve(db);
+      };
+      req.onerror = () => {
+        spriteDbPromise = null;
+        resolve(null);
+      };
     } catch {
+      spriteDbPromise = null;
       resolve(null);
     }
   });
+  return spriteDbPromise;
 }
 
 export async function loadAllCustomSprites(): Promise<Record<string, CustomSpriteOverride>> {

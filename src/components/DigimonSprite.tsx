@@ -40,73 +40,68 @@ function PixelFallbackCanvas({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     let frame = 0;
-    let raf = 0;
-    let last = 0;
 
-    const draw = (ts: number) => {
-      if (ts - last >= 280) {
-        last = ts;
-        frame = (frame + 1) % 2;
-        ctx.clearRect(0, 0, 24, 24);
-        const bob = frame === 1 ? -1 : 0;
+    const draw = () => {
+      frame = (frame + 1) % 2;
+      ctx.clearRect(0, 0, 24, 24);
+      const bob = frame === 1 ? -1 : 0;
 
-        const c1 = variantTier === 1 ? '#facc15' : variantTier === 2 ? '#38bdf8' : variantTier === 3 ? '#f43f5e' : sp.primaryColor;
-        const c2 = sp.secondaryColor;
-        const c3 = sp.accentColor;
+      const c1 = variantTier === 1 ? '#facc15' : variantTier === 2 ? '#38bdf8' : variantTier === 3 ? '#f43f5e' : sp.primaryColor;
+      const c2 = sp.secondaryColor;
+      const c3 = sp.accentColor;
 
-        // Shadow
-        ctx.fillStyle = 'rgba(0,0,0,0.28)';
-        ctx.fillRect(6, 21, 12, 2);
+      // Shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.28)';
+      ctx.fillRect(6, 21, 12, 2);
 
-        // Tail / wings hint
-        ctx.fillStyle = c3;
-        if (sp.stage === 'Mega' || sp.element === 'Wind' || sp.element === 'Light') {
-          ctx.fillRect(2, 6 + bob, 4, 7);
-          ctx.fillRect(18, 6 + bob, 4, 7);
-        } else {
-          ctx.fillRect(4, 14 + bob, 3, 4);
-        }
-
-        // Body
-        ctx.fillStyle = c1;
-        ctx.fillRect(7, 9 + bob, 10, 9);
-        ctx.fillRect(6, 11 + bob, 12, 6);
-
-        // Head
-        ctx.fillRect(7, 4 + bob, 10, 6);
-        if (sp.stage !== 'In-Training') {
-          ctx.fillStyle = c3;
-          ctx.fillRect(8, 2 + bob, 2, 2);
-          ctx.fillRect(14, 2 + bob, 2, 2);
-        }
-
-        // Belly
-        ctx.fillStyle = c2;
-        ctx.fillRect(9, 12 + bob, 6, 5);
-
-        // Eyes
-        ctx.fillStyle = '#0f172a';
-        ctx.fillRect(9, 6 + bob, 2, 2);
-        ctx.fillRect(13, 6 + bob, 2, 2);
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(9, 6 + bob, 1, 1);
-        ctx.fillRect(13, 6 + bob, 1, 1);
-
-        // Feet
-        ctx.fillStyle = c1;
-        ctx.fillRect(7, 18, 3, 3);
-        ctx.fillRect(14, 18, 3, 3);
-
-        // Outline accents
-        ctx.fillStyle = 'rgba(15,23,42,0.45)';
-        ctx.fillRect(6, 10 + bob, 1, 7);
-        ctx.fillRect(17, 10 + bob, 1, 7);
+      // Tail / wings hint
+      ctx.fillStyle = c3;
+      if (sp.stage === 'Mega' || sp.element === 'Wind' || sp.element === 'Light') {
+        ctx.fillRect(2, 6 + bob, 4, 7);
+        ctx.fillRect(18, 6 + bob, 4, 7);
+      } else {
+        ctx.fillRect(4, 14 + bob, 3, 4);
       }
-      raf = requestAnimationFrame(draw);
+
+      // Body
+      ctx.fillStyle = c1;
+      ctx.fillRect(7, 9 + bob, 10, 9);
+      ctx.fillRect(6, 11 + bob, 12, 6);
+
+      // Head
+      ctx.fillRect(7, 4 + bob, 10, 6);
+      if (sp.stage !== 'In-Training') {
+        ctx.fillStyle = c3;
+        ctx.fillRect(8, 2 + bob, 2, 2);
+        ctx.fillRect(14, 2 + bob, 2, 2);
+      }
+
+      // Belly
+      ctx.fillStyle = c2;
+      ctx.fillRect(9, 12 + bob, 6, 5);
+
+      // Eyes
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(9, 6 + bob, 2, 2);
+      ctx.fillRect(13, 6 + bob, 2, 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(9, 6 + bob, 1, 1);
+      ctx.fillRect(13, 6 + bob, 1, 1);
+
+      // Feet
+      ctx.fillStyle = c1;
+      ctx.fillRect(7, 18, 3, 3);
+      ctx.fillRect(14, 18, 3, 3);
+
+      // Outline accents
+      ctx.fillStyle = 'rgba(15,23,42,0.45)';
+      ctx.fillRect(6, 10 + bob, 1, 7);
+      ctx.fillRect(17, 10 + bob, 1, 7);
     };
 
-    raf = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(raf);
+    draw();
+    const id = window.setInterval(draw, 280);
+    return () => window.clearInterval(id);
   }, [sp, variantTier]);
 
   return (
