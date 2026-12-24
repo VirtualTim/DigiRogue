@@ -26,7 +26,7 @@ const EVO_KEYS: {
   { id: 'moon_crest', name: 'Moon Crest', desc: 'Unlocks Lunar & Frost Digivolutions.', color: '#38bdf8' },
   { id: 'holy_ring', name: 'Holy Ring', desc: 'Unlocks Celestial & Royal Knight lines.', color: '#fde68a' },
   { id: 'dark_core', name: 'Dark Core', desc: 'Unlocks Virus & Demon Lord branches.', color: '#a78bfa' },
-  { id: 'digi_egg_miracle', name: 'Egg of Miracles', desc: 'Armor Digivolve Veemon into Magnamon.', color: '#fb7185' },
+  { id: 'digi_egg_miracle', name: 'Egg of Miracles', desc: 'Armor Digivolve Veemon, Wormmon, or Terriermon.', color: '#fb7185' },
 ];
 
 export const KeyItemsModal: React.FC<KeyItemsModalProps> = ({

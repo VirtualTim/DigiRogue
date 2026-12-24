@@ -1775,7 +1775,7 @@ export const ULTIMATE_SPECIES: Record<string, DigimonSpecies> = {
     learnset: [{ level: 1, moveId: 'mega_gatling' }, { level: 34, moveId: 'speed_boost' }],
     eggMoves: ['full_moon_blaster'],
     evolutions: [{ targetId: 'saintgalgomon', minLevel: 44 }],
-    degenerateTo: ['galgomon'],
+    degenerateTo: ['galgomon', 'terriermon'],
     primaryColor: '#10b981',
     secondaryColor: '#f8fafc',
     accentColor: '#facc15',

@@ -155,7 +155,7 @@ const SHOP_POOL: ShopTemplate[] = [
   { itemId: 'moon_crest', name: 'Moon Crest', description: 'Key for Lunar / Ice Digivolutions.', baseCost: 480, rarity: 'rare', category: 'evo', weight: 3 },
   { itemId: 'holy_ring', name: 'Holy Ring', description: 'Key for Celestial / Royal Digivolutions.', baseCost: 520, rarity: 'rare', category: 'evo', weight: 3 },
   { itemId: 'dark_core', name: 'Dark Core', description: 'Key for Virus / Demon Lord Digivolutions.', baseCost: 520, rarity: 'rare', category: 'evo', weight: 3 },
-  { itemId: 'digi_egg_miracle', name: 'Egg of Miracles', description: 'Armor Digivolve V-mon into Magnamon.', baseCost: 600, rarity: 'master', category: 'evo', weight: 2 },
+  { itemId: 'digi_egg_miracle', name: 'Egg of Miracles', description: 'Armor Digivolve Veemon, Wormmon, or Terriermon.', baseCost: 600, rarity: 'master', category: 'evo', weight: 2 },
   { itemId: 'voucher_common', name: 'Egg Voucher', description: 'Redeem in Digi-Egg Gacha for 1 egg.', baseCost: 340, rarity: 'great', category: 'voucher', voucherTier: 'common', weight: 4 },
   { itemId: 'voucher_plus', name: 'Voucher Plus (5×)', description: 'Redeem in Digi-Egg Gacha for 5 eggs.', baseCost: 850, rarity: 'rare', category: 'voucher', voucherTier: 'plus', weight: 1.5 },
 ];
