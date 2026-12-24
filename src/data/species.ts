@@ -16,7 +16,7 @@ export const SPECIES: Record<string, DigimonSpecies> = {
 export const SPECIES_LIST = Object.values(SPECIES);
 
 export const STARTER_CANDIDATES = SPECIES_LIST.filter(
-  (s) => s.isStarterCandidate || s.stage === 'In-Training' || s.stage === 'Rookie'
+  (s) => s.isStarterCandidate !== false && (s.isStarterCandidate || s.stage === 'In-Training' || s.stage === 'Rookie')
 );
 
 // Only the original ten partners are available on a fresh save. Additional

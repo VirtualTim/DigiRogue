@@ -250,7 +250,7 @@ export const IN_TRAINING_SPECIES: Record<string, DigimonSpecies> = {
     eggMoves: ['data_recover', 'speed_boost'],
     evolutions: [],
     degenerateTo: [],
-    isStarterCandidate: true,
+    isStarterCandidate: false,
     primaryColor: '#f8fafc',
     secondaryColor: '#f9a8d4',
     accentColor: '#facc15',

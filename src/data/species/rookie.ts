@@ -624,7 +624,7 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
       { targetId: 'wizarmon', minLevel: 16, label: 'Champion Branch' },
     ],
     degenerateTo: ['pagumon'],
-    isStarterCandidate: false,
+    isStarterCandidate: true,
     primaryColor: '#1e3a8a',
     secondaryColor: '#1e1b4b',
     accentColor: '#ef4444',

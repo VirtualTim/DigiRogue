@@ -416,7 +416,7 @@ export default function App() {
     const prevMetaSnap = metaRef.current;
     const prevScanSnap = prevMetaSnap.scanProgress[enemySp.id] ?? 0;
     const nextScanSnap = prevScanSnap + scanGain;
-    if (nextScanSnap >= 100 && !prevMetaSnap.unlockedStarters.includes(enemySp.id)) {
+    if (enemySp.isStarterCandidate !== false && nextScanSnap >= 100 && !prevMetaSnap.unlockedStarters.includes(enemySp.id)) {
       if (captured) {
         pushStarterUnlockToast(enemySp.id);
       }
@@ -454,7 +454,7 @@ export default function App() {
       const prevScan = prev.scanProgress[enemySp.id] ?? 0;
       const nextScan = prevScan + scanGain;
       const unlockedStarters =
-        nextScan >= 100 && !prev.unlockedStarters.includes(enemySp.id)
+        enemySp.isStarterCandidate !== false && nextScan >= 100 && !prev.unlockedStarters.includes(enemySp.id)
           ? [...prev.unlockedStarters, enemySp.id]
           : prev.unlockedStarters;
       const seenSpecies = prev.seenSpecies.includes(enemySp.id)
@@ -974,7 +974,7 @@ export default function App() {
           const prevMeta = metaRef.current;
           const scanPctBefore = prevMeta.scanProgress[sp.id] ?? 0;
           const scanPctAfter = scanPctBefore + 100;
-          const newStarterUnlocked = scanPctAfter >= 100 && !prevMeta.unlockedStarters.includes(sp.id);
+          const newStarterUnlocked = sp.isStarterCandidate !== false && scanPctAfter >= 100 && !prevMeta.unlockedStarters.includes(sp.id);
           const newVariantUnlocked =
             cur.enemy.variantTier > 0 && !(prevMeta.unlockedVariants[sp.id] ?? []).includes(cur.enemy.variantTier);
           const discInfo = SCAN_DISC_INFO[tier];
@@ -987,6 +987,8 @@ export default function App() {
             { ...afterThrow, party: nextParty },
             joinedParty
               ? `Scan complete! ${sp.name} joined your party.`
+              : sp.isStarterCandidate === false
+              ? `Scan complete! ${sp.name} data recorded.`
               : `Scan complete! ${sp.name} uploaded to Starter Data.`
           );
 

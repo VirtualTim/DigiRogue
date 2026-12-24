@@ -860,14 +860,15 @@ export function rollEgg(machine: GachaMachine, meta: MetaSave, forcedMinRarity?:
     rarity = 'rare';
   }
 
+  const eligible = SPECIES_LIST.filter((s) => s.isStarterCandidate !== false);
   const pool =
     rarity === 'legendary'
-      ? SPECIES_LIST.filter((s) => s.isBoss || (s.stage === 'Mega' && s.starterCost >= 10))
+      ? eligible.filter((s) => s.isBoss || (s.stage === 'Mega' && s.starterCost >= 10))
       : rarity === 'epic'
-      ? SPECIES_LIST.filter((s) => s.stage === 'Rookie' && s.starterCost >= 4)
+      ? eligible.filter((s) => s.stage === 'Rookie' && s.starterCost >= 4)
       : rarity === 'rare'
-      ? SPECIES_LIST.filter((s) => s.stage === 'Rookie')
-      : SPECIES_LIST.filter((s) => s.stage === 'In-Training' || (s.stage === 'Rookie' && s.starterCost <= 3));
+      ? eligible.filter((s) => s.stage === 'Rookie')
+      : eligible.filter((s) => s.stage === 'In-Training' || (s.stage === 'Rookie' && s.starterCost <= 3));
 
   const chosen = pool[Math.floor(Math.random() * pool.length)] ?? SPECIES.agumon;
   const variantRoll = Math.random();
