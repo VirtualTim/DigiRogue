@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { DIGIMON_STAGES, SPECIES } from '../data/species';
+import { SPECIES } from '../data/species';
 import { resolveSpriteCandidates } from '../engine/spriteResolver';
 import { CustomSpriteOverride } from '../engine/storage';
-import { SpriteAnimState, SpriteSourceMode, VariantTier } from '../types/game';
+import { DIGIMON_STAGES, SpriteAnimState, SpriteSourceMode, VariantTier } from '../types/game';
 
 interface DigimonSpriteProps {
   speciesId: string;
