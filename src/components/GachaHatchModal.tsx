@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Egg, FastForward, Sparkles, X } from 'lucide-react';
 import { EGG_RARITY_RANK as RARITY_RANK, EGG_RARITY_STYLE as RARITY_STYLE } from '../data/gacha';
 import { MOVES } from '../data/moves';
@@ -68,35 +68,38 @@ export const GachaHatchModal: React.FC<GachaHatchModalProps> = ({
   const currentStyle = current ? RARITY_STYLE[current.rarity] : RARITY_STYLE.common;
   const currentSpotlight = current ? isSpotlightHatch(current) : false;
 
-  const clearTimer = () => {
+  const clearTimer = useCallback(() => {
     if (timerRef.current !== null) {
       window.clearTimeout(timerRef.current);
       timerRef.current = null;
     }
-  };
+  }, []);
 
-  const revealNow = (res: HatchResult) => {
-    clearTimer();
-    setPhase('revealed');
-    const st = RARITY_STYLE[res.rarity];
-    if (res.rarity === 'legendary') {
-      setFlashColor('#fbbf24');
-      setFlashKey((k) => k + 1);
-      playSfx('hatch_legendary');
-    } else if (res.rarity === 'epic') {
-      setFlashColor('#c084fc');
-      setFlashKey((k) => k + 1);
-      playSfx('hatch_epic');
-    } else if (res.rarity === 'rare' || res.variantTier > 0 || res.eggMoveUnlocked) {
-      setFlashColor(res.variantTier > 0 ? '#fbbf24' : st.color);
-      setFlashKey((k) => k + 1);
-      playSfx('hatch_rare');
-    } else {
-      playSfx('hatch');
-    }
-  };
+  const revealNow = useCallback(
+    (res: HatchResult) => {
+      clearTimer();
+      setPhase('revealed');
+      const st = RARITY_STYLE[res.rarity];
+      if (res.rarity === 'legendary') {
+        setFlashColor('#fbbf24');
+        setFlashKey((k) => k + 1);
+        playSfx('hatch_legendary');
+      } else if (res.rarity === 'epic') {
+        setFlashColor('#c084fc');
+        setFlashKey((k) => k + 1);
+        playSfx('hatch_epic');
+      } else if (res.rarity === 'rare' || res.variantTier > 0 || res.eggMoveUnlocked) {
+        setFlashColor(res.variantTier > 0 ? '#fbbf24' : st.color);
+        setFlashKey((k) => k + 1);
+        playSfx('hatch_rare');
+      } else {
+        playSfx('hatch');
+      }
+    },
+    [clearTimer]
+  );
 
-  const advance = () => {
+  const advance = useCallback(() => {
     clearTimer();
     if (index + 1 >= ordered.length) {
       setShowSummary(true);
@@ -104,7 +107,7 @@ export const GachaHatchModal: React.FC<GachaHatchModalProps> = ({
     }
     setPhase('shaking');
     setIndex((i) => i + 1);
-  };
+  }, [clearTimer, index, ordered.length]);
 
   useEffect(() => {
     if (showSummary || !current) return;
@@ -122,8 +125,17 @@ export const GachaHatchModal: React.FC<GachaHatchModalProps> = ({
     }
 
     return clearTimer;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index, phase, showSummary]);
+  }, [
+    advance,
+    clearTimer,
+    current,
+    currentSpotlight,
+    currentStyle.crackMs,
+    ordered.length,
+    phase,
+    revealNow,
+    showSummary,
+  ]);
 
   if (showSummary) {
     return (
