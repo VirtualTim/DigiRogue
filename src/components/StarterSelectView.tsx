@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowLeft, Check, Egg, Lock, Play, Sparkles, Trash2 } from 'lucide-react';
+import { DIGIMON_STAGES, ArrowLeft, Check, Egg, Lock, Play, Sparkles, Trash2 } from 'lucide-react';
 import { ATTRIBUTE_STYLE, ELEMENT_COLOR, MOVES } from '../data/moves';
 import { SPECIES, STAGE_ORDER, STARTER_CANDIDATES } from '../data/species';
 import { getCostReductionCandyThreshold, getEffectiveCost } from '../engine/battleEngine';
@@ -28,7 +28,7 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
   onBack,
   onStartRun,
 }) => {
-  const [stageFilter, setStageFilter] = useState<'ALL' | Stage>('In-Training');
+  const [stageFilter, setStageFilter] = useState<'ALL' | Stage>(DIGIMON_STAGES.IN_TRAINING);
   const [attrFilter, setAttrFilter] = useState<'ALL' | Attribute>('ALL');
   const [showLocked, setShowLocked] = useState(false);
   const [mode, setMode] = useState<GameMode>('classic');
