@@ -23,11 +23,10 @@ import {
   VariantTier,
 } from '../types/game';
 
-export const EMPTY_STAGES: StatStages = { atk: 0, def: 0, int: 0, res: 0, spd: 0 };
+import { uid } from '../utils/id';
+export { uid };
 
-export function uid(prefix = 'id'): string {
-  return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
-}
+export const EMPTY_STAGES: StatStages = { atk: 0, def: 0, int: 0, res: 0, spd: 0 };
 
 export function getSpawnDurationMs(battleSpeed: number): number {
   return battleSpeed === 4 ? 840 : battleSpeed === 2 ? 1160 : 1560;
@@ -651,6 +650,28 @@ export function applyDegenerate(mon: DigimonInstance, targetId: string): Digimon
   return updated;
 }
 
+function applyLevelUpLearnset(next: DigimonInstance, sp: DigimonSpecies, newMoves: string[]): void {
+  for (const l of sp.learnset) {
+    if (l.level === next.level && !next.learnedMoveIds.includes(l.moveId)) {
+      next.learnedMoveIds.push(l.moveId);
+      newMoves.push(l.moveId);
+      if (next.moves.length < 4) {
+        next.moves.push({ moveId: l.moveId });
+      }
+    }
+  }
+}
+
+function finalizeLevelUp(next: DigimonInstance, levelsGained: number): DigimonInstance {
+  if (levelsGained <= 0) return next;
+  const oldMax = next.maxHp;
+  const updated = recalcInstanceVitals(next, true);
+  if (updated.hp > 0) {
+    updated.hp = Math.min(updated.maxHp, updated.hp + Math.max(2, updated.maxHp - oldMax));
+  }
+  return updated;
+}
+
 export function grantExp(mon: DigimonInstance, amount: number): { mon: DigimonInstance; levelsGained: number; newMoves: string[] } {
   const sp = SPECIES[mon.speciesId] ?? SPECIES.agumon;
   let next = { ...mon, exp: mon.exp + amount, learnedMoveIds: [...mon.learnedMoveIds], moves: [...mon.moves] };
@@ -662,25 +683,12 @@ export function grantExp(mon: DigimonInstance, amount: number): { mon: DigimonIn
     next.level += 1;
     levelsGained += 1;
     next.expToNext = calcExpToNext(next.level);
-
-    for (const l of sp.learnset) {
-      if (l.level === next.level && !next.learnedMoveIds.includes(l.moveId)) {
-        next.learnedMoveIds.push(l.moveId);
-        newMoves.push(l.moveId);
-        if (next.moves.length < 4) {
-          next.moves.push({ moveId: l.moveId });
-        }
-      }
-    }
+    applyLevelUpLearnset(next, sp, newMoves);
   }
   if (next.level >= next.aptitude) {
     next.exp = 0;
   }
-  if (levelsGained > 0) {
-    const oldMax = next.maxHp;
-    next = recalcInstanceVitals(next, true);
-    next.hp = Math.min(next.maxHp, next.hp + Math.max(2, next.maxHp - oldMax));
-  }
+  next = finalizeLevelUp(next, levelsGained);
   return { mon: next, levelsGained, newMoves };
 }
 
@@ -696,25 +704,47 @@ export function grantLevels(mon: DigimonInstance, levels = 1): { mon: DigimonIns
     levelsGained += 1;
     next.exp = 0;
     next.expToNext = calcExpToNext(next.level);
-
-    for (const l of sp.learnset) {
-      if (l.level === next.level && !next.learnedMoveIds.includes(l.moveId)) {
-        next.learnedMoveIds.push(l.moveId);
-        newMoves.push(l.moveId);
-        if (next.moves.length < 4) {
-          next.moves.push({ moveId: l.moveId });
-        }
-      }
-    }
+    applyLevelUpLearnset(next, sp, newMoves);
   }
-  if (levelsGained > 0) {
-    const oldMax = next.maxHp;
-    next = recalcInstanceVitals(next, true);
-    if (next.hp > 0) {
-      next.hp = Math.min(next.maxHp, next.hp + Math.max(2, next.maxHp - oldMax));
-    }
-  }
+  next = finalizeLevelUp(next, levelsGained);
   return { mon: next, levelsGained, newMoves };
+}
+
+export interface MoveLearnedEvent {
+  speciesId: string;
+  moveIds: string[];
+  monUid: string;
+}
+
+export function grantPartyBattleExp(
+  party: DigimonInstance[],
+  activeIdx: number,
+  baseExp: number,
+  expShareCount = 0,
+  expAllCount = 0,
+  enemyLevelForCatchUp?: number
+): { party: DigimonInstance[]; moveLearnedEvents: MoveLearnedEvent[] } {
+  const benchShare = Math.min(1, 0.6 + expShareCount * 0.1);
+  const expAllMult = 1 + expAllCount * 0.2;
+  const moveLearnedEvents: MoveLearnedEvent[] = [];
+
+  const nextParty = party.map((mon, idx) => {
+    if (mon.hp <= 0) return mon;
+    const share = idx === activeIdx ? 1 : benchShare;
+    const chipBonus = 1 + countCore(mon, 'exp_chip') * 0.35;
+    const catchUp =
+      enemyLevelForCatchUp !== undefined && mon.level < enemyLevelForCatchUp
+        ? 1 + Math.min(0.8, (enemyLevelForCatchUp - mon.level) * 0.12)
+        : 1;
+    const gained = Math.round(baseExp * share * chipBonus * catchUp * expAllMult);
+    const res = grantExp(mon, gained);
+    if (res.newMoves.length > 0) {
+      moveLearnedEvents.push({ speciesId: res.mon.speciesId, moveIds: res.newMoves, monUid: res.mon.uid });
+    }
+    return res.mon;
+  });
+
+  return { party: nextParty, moveLearnedEvents };
 }
 
 function pickStageForWave(wave: number): Stage {

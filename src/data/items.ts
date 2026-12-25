@@ -1,4 +1,5 @@
-import { BagState, HeldCoreId, ItemRarity, ScanDiscTier, ShopOffer, VoucherTier } from '../types/game';
+import { BagState, EvolutionRule, HeldCoreId, ItemRarity, ScanDiscTier, ShopOffer, VoucherTier } from '../types/game';
+import { uid } from '../utils/id';
 
 export const SCAN_DISC_INFO: Record<ScanDiscTier, { name: string; multiplier: number; description: string; color: string }> = {
   basic_disc: {
@@ -80,6 +81,29 @@ export const HELD_CORE_INFO: Record<HeldCoreId, { name: string; description: str
   },
 };
 
+export type EvoKeyId = NonNullable<EvolutionRule['requiresItem']>;
+
+export const EVO_KEY_INFO: {
+  id: EvoKeyId;
+  name: string;
+  desc: string;
+  color: string;
+}[] = [
+  { id: 'sun_crest', name: 'Sun Crest', desc: 'Unlocks Solar & Burst Digivolutions.', color: '#f59e0b' },
+  { id: 'moon_crest', name: 'Moon Crest', desc: 'Unlocks Lunar & Frost Digivolutions.', color: '#38bdf8' },
+  { id: 'holy_ring', name: 'Holy Ring', desc: 'Unlocks Celestial & Royal Knight lines.', color: '#fde68a' },
+  { id: 'dark_core', name: 'Dark Core', desc: 'Unlocks Virus & Demon Lord branches.', color: '#a78bfa' },
+  { id: 'digi_egg_miracle', name: 'Egg of Miracles', desc: 'Armor Digivolve Veemon, Wormmon, or Terriermon.', color: '#fb7185' },
+];
+
+export const EVO_KEY_LABELS: Record<EvoKeyId, string> = {
+  sun_crest: 'Sun Crest',
+  moon_crest: 'Moon Crest',
+  holy_ring: 'Holy Ring',
+  dark_core: 'Dark Core',
+  digi_egg_miracle: 'Egg of Miracles',
+};
+
 export function groupHeldCores(heldCores: HeldCoreId[]): { id: HeldCoreId; count: number }[] {
   const counts = new Map<HeldCoreId, number>();
   for (const id of heldCores) {
@@ -148,15 +172,15 @@ const SHOP_POOL: ShopTemplate[] = [
   { itemId: 'data_disc_pack', name: 'Great Disc ×2', description: 'Stock 2 Great Scan Discs.', baseCost: 240, rarity: 'great', category: 'disc', weight: 9 },
   { itemId: 'digi_disc_pack', name: 'Ultra Disc ×1', description: 'Stock 1 Ultra Scan Disc.', baseCost: 320, rarity: 'ultra', category: 'disc', weight: 5 },
   { itemId: 'master_disc', name: 'Master Disc', description: 'Guaranteed capture on any wild Digimon.', baseCost: 900, rarity: 'master', category: 'disc', weight: 1.5 },
-  { itemId: 'core_power', name: 'Power Core', description: 'Equip: +18% Physical damage.', baseCost: 380, rarity: 'great', category: 'core', coreId: 'power_core', weight: 5, targetNeeded: true },
-  { itemId: 'core_mind', name: 'Spirit Core', description: 'Equip: +18% Special damage.', baseCost: 380, rarity: 'great', category: 'core', coreId: 'mind_core', weight: 5, targetNeeded: true },
-  { itemId: 'core_guard', name: 'Guard Core', description: 'Equip: +15% Defense & Resistance.', baseCost: 360, rarity: 'great', category: 'core', coreId: 'guard_core', weight: 5, targetNeeded: true },
-  { itemId: 'core_speed', name: 'Quick Core', description: 'Equip: +18% Speed.', baseCost: 360, rarity: 'great', category: 'core', coreId: 'speed_core', weight: 5, targetNeeded: true },
-  { itemId: 'core_target', name: 'Target Core', description: 'Equip: +5% Accuracy (max 100%).', baseCost: 360, rarity: 'great', category: 'core', coreId: 'target_core', weight: 4.5, targetNeeded: true },
-  { itemId: 'core_drain', name: 'Drain Core', description: 'Equip: Heal 10% HP on every KO.', baseCost: 500, rarity: 'ultra', category: 'core', coreId: 'drain_core', weight: 3.5, targetNeeded: true },
-  { itemId: 'core_exp', name: 'EXP Chip', description: 'Equip: +35% EXP earned.', baseCost: 420, rarity: 'ultra', category: 'core', coreId: 'exp_chip', weight: 4, targetNeeded: true },
-  { itemId: 'core_focus', name: 'Scope Lens', description: 'Equip: +12% Critical Hit rate.', baseCost: 440, rarity: 'ultra', category: 'core', coreId: 'focus_lens', weight: 3.5, targetNeeded: true },
-  { itemId: 'core_bit_magnet', name: 'Bit Magnet', description: 'Equip: +25% Bits earned after each wave.', baseCost: 420, rarity: 'ultra', category: 'core', coreId: 'bit_magnet', weight: 4, targetNeeded: true },
+  { itemId: 'core_power', name: HELD_CORE_INFO.power_core.name, description: `Equip: ${HELD_CORE_INFO.power_core.description}`, baseCost: 380, rarity: 'great', category: 'core', coreId: 'power_core', weight: 5, targetNeeded: true },
+  { itemId: 'core_mind', name: HELD_CORE_INFO.mind_core.name, description: `Equip: ${HELD_CORE_INFO.mind_core.description}`, baseCost: 380, rarity: 'great', category: 'core', coreId: 'mind_core', weight: 5, targetNeeded: true },
+  { itemId: 'core_guard', name: HELD_CORE_INFO.guard_core.name, description: `Equip: ${HELD_CORE_INFO.guard_core.description}`, baseCost: 360, rarity: 'great', category: 'core', coreId: 'guard_core', weight: 5, targetNeeded: true },
+  { itemId: 'core_speed', name: HELD_CORE_INFO.speed_core.name, description: `Equip: ${HELD_CORE_INFO.speed_core.description}`, baseCost: 360, rarity: 'great', category: 'core', coreId: 'speed_core', weight: 5, targetNeeded: true },
+  { itemId: 'core_target', name: HELD_CORE_INFO.target_core.name, description: `Equip: ${HELD_CORE_INFO.target_core.description}`, baseCost: 360, rarity: 'great', category: 'core', coreId: 'target_core', weight: 4.5, targetNeeded: true },
+  { itemId: 'core_drain', name: HELD_CORE_INFO.drain_core.name, description: `Equip: ${HELD_CORE_INFO.drain_core.description}`, baseCost: 500, rarity: 'ultra', category: 'core', coreId: 'drain_core', weight: 3.5, targetNeeded: true },
+  { itemId: 'core_exp', name: HELD_CORE_INFO.exp_chip.name, description: `Equip: ${HELD_CORE_INFO.exp_chip.description}`, baseCost: 420, rarity: 'ultra', category: 'core', coreId: 'exp_chip', weight: 4, targetNeeded: true },
+  { itemId: 'core_focus', name: HELD_CORE_INFO.focus_lens.name, description: `Equip: ${HELD_CORE_INFO.focus_lens.description}`, baseCost: 440, rarity: 'ultra', category: 'core', coreId: 'focus_lens', weight: 3.5, targetNeeded: true },
+  { itemId: 'core_bit_magnet', name: HELD_CORE_INFO.bit_magnet.name, description: `Equip: ${HELD_CORE_INFO.bit_magnet.description}`, baseCost: 420, rarity: 'ultra', category: 'core', coreId: 'bit_magnet', weight: 4, targetNeeded: true },
   { itemId: 'rare_candy', name: 'Rare Meat', description: 'Instantly grant +1 Level to one Digimon.', baseCost: 260, rarity: 'great', category: 'upgrade', weight: 10, targetNeeded: true },
   { itemId: 'rarer_candy', name: 'Feast Meat', description: 'Instantly grant +1 Level to every party member.', baseCost: 680, rarity: 'master', category: 'upgrade', weight: 2.5 },
   { itemId: 'exp_share', name: 'EXP Share', description: 'Upgrade: Bench partners gain +10% more EXP (up to 100%).', baseCost: 420, rarity: 'rare', category: 'upgrade', weight: 5 },
@@ -253,7 +277,7 @@ export function rollShopOffers(
 
     used.add(chosen.itemId);
     picked.push({
-      id: `offer_${i}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      id: uid(`offer_${i}`),
       itemId: chosen.itemId,
       name: chosen.name,
       description: chosen.description,

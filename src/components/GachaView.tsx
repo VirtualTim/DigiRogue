@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowLeft, Egg, Sparkles } from 'lucide-react';
+import { EGG_RARITY_ORDER, EGG_RARITY_STYLE } from '../data/gacha';
 import { VOUCHER_LABELS } from '../data/items';
 import { applyEggHatch, rollEgg } from '../engine/battleEngine';
 import { playSfx } from '../engine/audio';
@@ -22,13 +23,6 @@ const MACHINES: { id: GachaMachine; name: string; desc: string; accent: string }
   { id: 'variant_up', name: 'Variant UP', desc: '4× Color Variant odds for Team Luck.', accent: '#f59e0b' },
 ];
 
-const RARITY_COLOR: Record<EggRarity, string> = {
-  common: '#cbd5e1',
-  rare: '#38bdf8',
-  epic: '#c084fc',
-  legendary: '#f59e0b',
-};
-
 export const GachaView: React.FC<GachaViewProps> = ({ meta, customSprites, onUpdateMeta, onSpeciesUnlocked, onBack }) => {
   const [machine, setMachine] = useState<GachaMachine>('variant_up');
   const [lastPulled, setLastPulled] = useState<{ rarity: EggRarity; count: number } | null>(null);
@@ -47,7 +41,6 @@ export const GachaView: React.FC<GachaViewProps> = ({ meta, customSprites, onUpd
 
     const pulled: EggRecord[] = [];
     let bestRarity: EggRarity = 'common';
-    const order: EggRarity[] = ['common', 'rare', 'epic', 'legendary'];
 
     for (let i = 0; i < count; i++) {
       const forcedMin: EggRarity | undefined =
@@ -60,7 +53,7 @@ export const GachaView: React.FC<GachaViewProps> = ({ meta, customSprites, onUpd
       nextMeta.gachaPity = nextPity;
       nextMeta.eggs.push(egg);
       pulled.push(egg);
-      if (order.indexOf(egg.rarity) > order.indexOf(bestRarity)) {
+      if (EGG_RARITY_ORDER.indexOf(egg.rarity) > EGG_RARITY_ORDER.indexOf(bestRarity)) {
         bestRarity = egg.rarity;
       }
     }
@@ -149,7 +142,7 @@ export const GachaView: React.FC<GachaViewProps> = ({ meta, customSprites, onUpd
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <h2 className="font-display text-lg font-bold text-white">Spend Vouchers on {MACHINES.find((m) => m.id === machine)?.name}</h2>
             {lastPulled && (
-              <span className="text-xs font-mono-nums" style={{ color: RARITY_COLOR[lastPulled.rarity] }}>
+              <span className="text-xs font-mono-nums" style={{ color: EGG_RARITY_STYLE[lastPulled.rarity].color }}>
                 Added {lastPulled.count} egg(s) · Best: {lastPulled.rarity.toUpperCase()}
               </span>
             )}
@@ -212,7 +205,7 @@ export const GachaView: React.FC<GachaViewProps> = ({ meta, customSprites, onUpd
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
               {meta.eggs.map((egg) => {
                 const progress = Math.max(0, Math.min(100, ((egg.wavesTotal - egg.wavesRemaining) / egg.wavesTotal) * 100));
-                const color = RARITY_COLOR[egg.rarity];
+                const color = EGG_RARITY_STYLE[egg.rarity].color;
                 return (
                   <div
                     key={egg.id}

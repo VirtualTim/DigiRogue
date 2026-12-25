@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, CheckCircle2, RefreshCw, Trash2, Upload } from 'lucide-react';
 import { SPECIES, SPECIES_LIST } from '../data/species';
 import { SPRITE_REPO } from '../data/spriteRepo';
@@ -43,6 +43,21 @@ export const SpriteManagerView: React.FC<SpriteManagerViewProps> = ({
   const [previewAnim, setPreviewAnim] = useState<SpriteAnimState>('idle');
   const [manualTarget, setManualTarget] = useState('agumon');
   const fileRef = useRef<HTMLInputElement>(null);
+  const previewAnimTimerRef = useRef<number | null>(null);
+  const mountedRef = useRef(true);
+  const mirrorTestSeqRef = useRef(0);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      mirrorTestSeqRef.current += 1;
+      if (previewAnimTimerRef.current !== null) {
+        window.clearTimeout(previewAnimTimerRef.current);
+        previewAnimTimerRef.current = null;
+      }
+    };
+  }, []);
 
   const coverage = useMemo(
     () => getManifestCoverage(SPECIES_LIST.map((s) => s.spriteKey)),
@@ -67,6 +82,7 @@ export const SpriteManagerView: React.FC<SpriteManagerViewProps> = ({
   };
 
   const testMirror = async () => {
+    const seq = ++mirrorTestSeqRef.current;
     setTesting(true);
     setTestResult('');
     const base = mirrorUrl.trim().replace(/\/+$/, '');
@@ -79,11 +95,15 @@ export const SpriteManagerView: React.FC<SpriteManagerViewProps> = ({
         img.onerror = () => reject(new Error('Failed to load'));
         img.src = probe;
       });
+      if (!mountedRef.current || mirrorTestSeqRef.current !== seq) return;
       setTestResult('Connection succeeded — Agumon.gif loaded.');
     } catch {
+      if (!mountedRef.current || mirrorTestSeqRef.current !== seq) return;
       setTestResult('Could not reach Agumon.gif from that URL. Bundled/Canvas fallback stays active.');
     } finally {
-      setTesting(false);
+      if (mountedRef.current && mirrorTestSeqRef.current === seq) {
+        setTesting(false);
+      }
     }
   };
 
@@ -352,8 +372,15 @@ export const SpriteManagerView: React.FC<SpriteManagerViewProps> = ({
               <button
                 key={state}
                 onClick={() => {
+                  if (previewAnimTimerRef.current !== null) {
+                    window.clearTimeout(previewAnimTimerRef.current);
+                    previewAnimTimerRef.current = null;
+                  }
                   setPreviewAnim('idle');
-                  setTimeout(() => setPreviewAnim(state), 20);
+                  previewAnimTimerRef.current = window.setTimeout(() => {
+                    previewAnimTimerRef.current = null;
+                    setPreviewAnim(state);
+                  }, 20);
                 }}
                 className={`py-2 rounded-lg text-xs font-semibold border transition-colors ${
                   previewAnim === state

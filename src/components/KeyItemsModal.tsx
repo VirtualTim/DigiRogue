@@ -1,6 +1,6 @@
 import React from 'react';
-import { Compass, Egg, KeyRound, Sparkles, X } from 'lucide-react';
-import { groupHeldCores, HELD_CORE_INFO, SCAN_DISC_INFO, VOUCHER_LABELS } from '../data/items';
+import { Compass, KeyRound, Sparkles, X } from 'lucide-react';
+import { EVO_KEY_INFO, groupHeldCores, HELD_CORE_INFO, SCAN_DISC_INFO, VOUCHER_LABELS } from '../data/items';
 import { ATTRIBUTE_STYLE, ELEMENT_COLOR } from '../data/moves';
 import { SPECIES } from '../data/species';
 import { calculateTeamLuck, getEvoItemHints } from '../engine/battleEngine';
@@ -16,19 +16,6 @@ interface KeyItemsModalProps {
   onClose: () => void;
 }
 
-const EVO_KEYS: {
-  id: 'sun_crest' | 'moon_crest' | 'holy_ring' | 'dark_core' | 'digi_egg_miracle';
-  name: string;
-  desc: string;
-  color: string;
-}[] = [
-  { id: 'sun_crest', name: 'Sun Crest', desc: 'Unlocks Solar & Burst Digivolutions.', color: '#f59e0b' },
-  { id: 'moon_crest', name: 'Moon Crest', desc: 'Unlocks Lunar & Frost Digivolutions.', color: '#38bdf8' },
-  { id: 'holy_ring', name: 'Holy Ring', desc: 'Unlocks Celestial & Royal Knight lines.', color: '#fde68a' },
-  { id: 'dark_core', name: 'Dark Core', desc: 'Unlocks Virus & Demon Lord branches.', color: '#a78bfa' },
-  { id: 'digi_egg_miracle', name: 'Egg of Miracles', desc: 'Armor Digivolve Veemon, Wormmon, or Terriermon.', color: '#fb7185' },
-];
-
 export const KeyItemsModal: React.FC<KeyItemsModalProps> = ({
   run,
   meta,
@@ -36,7 +23,7 @@ export const KeyItemsModal: React.FC<KeyItemsModalProps> = ({
   onClose,
 }) => {
   const teamLuck = calculateTeamLuck(run.party, run.luckBonus);
-  const ownedEvoCount = EVO_KEYS.reduce((sum, k) => sum + (run.bag[k.id] > 0 ? 1 : 0), 0);
+  const ownedEvoCount = EVO_KEY_INFO.reduce((sum, k) => sum + (run.bag[k.id] > 0 ? 1 : 0), 0);
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 bg-black/75 backdrop-blur-sm">
@@ -127,10 +114,10 @@ export const KeyItemsModal: React.FC<KeyItemsModalProps> = ({
                 <Sparkles className="w-4 h-4 text-amber-400" />
                 Evolution Keys
               </span>
-              <span className="text-xs font-mono-nums text-slate-400">{ownedEvoCount}/{EVO_KEYS.length} types held</span>
+              <span className="text-xs font-mono-nums text-slate-400">{ownedEvoCount}/{EVO_KEY_INFO.length} types held</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5">
-              {EVO_KEYS.map((key) => {
+              {EVO_KEY_INFO.map((key) => {
                 const count = run.bag[key.id];
                 const hints = getEvoItemHints(key.id, run.party) ?? [];
                 const top = hints[0];

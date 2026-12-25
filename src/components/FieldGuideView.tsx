@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, Download, Upload } from 'lucide-react';
 import { ATTRIBUTE_STYLE, ELEMENT_COLOR } from '../data/moves';
 import { SPECIES, SPECIES_LIST, STAGE_ORDER } from '../data/species';
@@ -30,12 +30,26 @@ export const FieldGuideView: React.FC<FieldGuideViewProps> = ({
   const [backupMsg, setBackupMsg] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
   const detailsRef = useRef<HTMLElement>(null);
+  const scrollRafRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (scrollRafRef.current !== null) {
+        window.cancelAnimationFrame(scrollRafRef.current);
+        scrollRafRef.current = null;
+      }
+    };
+  }, []);
 
   const handleSelectSpecies = (id: string) => {
     if (!meta.seenSpecies.includes(id)) return;
     setSelectedId(id);
     if (window.innerWidth < 1024 && detailsRef.current) {
-      requestAnimationFrame(() => {
+      if (scrollRafRef.current !== null) {
+        window.cancelAnimationFrame(scrollRafRef.current);
+      }
+      scrollRafRef.current = window.requestAnimationFrame(() => {
+        scrollRafRef.current = null;
         detailsRef.current?.scrollIntoView({ behavior: 'auto', block: 'start' });
       });
     }

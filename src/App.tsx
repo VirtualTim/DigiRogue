@@ -16,28 +16,26 @@ import {
   applyDamageWithBossShields,
   applyDegenerate,
   applyDigivolution,
-  applyEggHatch,
   calcScanChance,
   calculateTeamLuck,
   canCaptureEnemy,
   chooseEnemyMove,
   checkStatusAction,
   computeStats,
-  countCore,
   createInstance,
   EMPTY_STAGES,
   getEvolutionUnlockStatus,
   getLockedBranchParents,
   getSpawnDurationMs as computeSpawnDurationMs,
   getStageMultiplier,
-  grantExp,
-  grantLevels,
+  grantPartyBattleExp,
   recalcInstanceVitals,
   processStatusEndOfTurn,
   resolveMove,
   spawnWaveEncounter,
   uid,
 } from './engine/battleEngine';
+import { applyShopPurchase, computeWaveVictory } from './engine/runActions';
 import {
   CustomSpriteOverride,
   loadActiveRun,
@@ -53,7 +51,6 @@ import {
   EvolutionRule,
   EvoRevealInfo,
   GameMode,
-  HatchResult,
   MetaSave,
   MoveDef,
   MoveVfxEvent,
@@ -90,16 +87,27 @@ export default function App() {
   const [evoRequest, setEvoRequest] = useState<{ monUid: string; tab: 'evolve' | 'moves'; nonce: number } | null>(null);
   const [toasts, setToasts] = useState<AppToast[]>([]);
 
-  const timersRef = useRef<number[]>([]);
+  const timersRef = useRef<Set<number>>(new Set());
   const toastTimersRef = useRef<Map<string, number>>(new Map());
   const playerSpawnTimerRef = useRef<number | null>(null);
   const enemySpawnTimerRef = useRef<number | null>(null);
+  const bossBannerTimerRef = useRef<number | null>(null);
   const gachaReturnScreenRef = useRef<AppScreen>('TITLE');
   const runRef = useRef<RunState | null>(run);
   const metaRef = useRef<MetaSave>(meta);
   const lastSavedRunRef = useRef<RunState | null>(null);
   runRef.current = run;
   metaRef.current = meta;
+
+  const commitRun = useCallback((next: RunState | null) => {
+    runRef.current = next;
+    setRun(next);
+  }, []);
+
+  const commitMeta = useCallback((next: MetaSave) => {
+    metaRef.current = next;
+    setMeta(next);
+  }, []);
 
   const dismissToast = useCallback((id: string) => {
     const timer = toastTimersRef.current.get(id);
@@ -247,12 +255,64 @@ export default function App() {
     }, dur + 30);
   }, [getSpawnDurationMs]);
 
-  const schedule = useCallback((fn: () => void, ms: number) => {
-    const speed = metaRef.current.settings.battleSpeed || 1;
-    const id = window.setTimeout(fn, Math.max(80, Math.round(ms / speed)));
-    timersRef.current.push(id);
+  const trackTimeout = useCallback((fn: () => void, ms: number) => {
+    const id = window.setTimeout(() => {
+      timersRef.current.delete(id);
+      fn();
+    }, ms);
+    timersRef.current.add(id);
     return id;
   }, []);
+
+  const clearBattleTimers = useCallback(() => {
+    timersRef.current.forEach((id) => window.clearTimeout(id));
+    timersRef.current.clear();
+    if (playerSpawnTimerRef.current !== null) {
+      window.clearTimeout(playerSpawnTimerRef.current);
+      playerSpawnTimerRef.current = null;
+    }
+    if (enemySpawnTimerRef.current !== null) {
+      window.clearTimeout(enemySpawnTimerRef.current);
+      enemySpawnTimerRef.current = null;
+    }
+    if (bossBannerTimerRef.current !== null) {
+      window.clearTimeout(bossBannerTimerRef.current);
+      bossBannerTimerRef.current = null;
+    }
+  }, []);
+
+  const resetBattleTransientUi = useCallback(() => {
+    clearBattleTimers();
+    setVfxEvents([]);
+    setPopups([]);
+    setScanDiscThrowing(false);
+    setShieldBreakPulse(false);
+    setArenaShake('none');
+    setBossBanner(null);
+    setPlayerAnim('idle');
+    setEnemyAnim('idle');
+    setNewlyCaptured(null);
+    setEvoReveal(null);
+    setEvoRequest(null);
+  }, [clearBattleTimers]);
+
+  const recoverStuckPhase = useCallback((state: RunState): RunState => {
+    if (state.phase !== 'TURN_EXECUTION' && state.phase !== 'SPAWNING' && state.phase !== 'WAVE_CLEAR') {
+      return state;
+    }
+    const activeAlive = (state.party[state.activeIdx]?.hp ?? 0) > 0;
+    const anyAlive = state.party.some((m) => m.hp > 0);
+    return {
+      ...state,
+      phase: activeAlive ? 'PLAYER_CHOICE' : anyAlive ? 'FORCE_SWITCH' : 'RUN_END',
+      activeMenu: 'main',
+    };
+  }, []);
+
+  const schedule = useCallback((fn: () => void, ms: number) => {
+    const speed = metaRef.current.settings.battleSpeed || 1;
+    return trackTimeout(fn, Math.max(80, Math.round(ms / speed)));
+  }, [trackTimeout]);
 
   useEffect(() => {
     setAudioMuted(meta.settings.muted);
@@ -282,29 +342,30 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    refreshCustomSprites();
+    let active = true;
+    loadAllCustomSprites().then((loaded) => {
+      if (active) setCustomSprites(loaded);
+    });
     return () => {
-      timersRef.current.forEach((id) => clearTimeout(id));
-      if (playerSpawnTimerRef.current !== null) clearTimeout(playerSpawnTimerRef.current);
-      if (enemySpawnTimerRef.current !== null) clearTimeout(enemySpawnTimerRef.current);
+      active = false;
+      clearBattleTimers();
     };
-  }, [refreshCustomSprites]);
+  }, [clearBattleTimers]);
 
   const pushPopup = useCallback((target: 'player' | 'enemy', text: string, tone: DamagePopup['tone']) => {
     const id = uid('pop');
     setPopups((prev) => [...prev, { id, target, text, tone }]);
-    window.setTimeout(() => {
+    trackTimeout(() => {
       setPopups((prev) => prev.filter((p) => p.id !== id));
     }, 950);
-  }, []);
+  }, [trackTimeout]);
 
   const triggerShake = useCallback((level: VfxShake) => {
     if (level === 'none') return;
     setArenaShake(level);
     const ms = level === 'heavy' ? 440 : level === 'medium' ? 340 : 260;
-    const id = window.setTimeout(() => setArenaShake('none'), ms);
-    timersRef.current.push(id);
-  }, []);
+    trackTimeout(() => setArenaShake('none'), ms);
+  }, [trackTimeout]);
 
   const triggerVfx = useCallback(
     (
@@ -320,13 +381,12 @@ export default function App() {
       const id = uid('vfx');
       setVfxEvents((prev) => [...prev, { id, moveId, actor, target, kind, hit, crit, speed }]);
       const cleanMs = Math.max(260, Math.round((spec.durationMs + 220) / speed));
-      const tid = window.setTimeout(() => {
+      trackTimeout(() => {
         setVfxEvents((prev) => prev.filter((e) => e.id !== id));
       }, cleanMs);
-      timersRef.current.push(tid);
       return spec;
     },
-    []
+    [trackTimeout]
   );
 
   const appendLog = useCallback((state: RunState, msg: string): RunState => ({
@@ -402,198 +462,31 @@ export default function App() {
         : [...prev.seenSpecies, enemy.speciesId];
       return { ...prev, totalRuns: prev.totalRuns + 1, seenSpecies: seen };
     });
-    setRun(newRun);
+    resetBattleTransientUi();
+    commitRun(newRun);
     triggerPlayerSpawn();
     triggerEnemySpawn();
     setScreen('BATTLE');
-  }, [triggerEnemySpawn, triggerPlayerSpawn]);
+  }, [commitRun, resetBattleTransientUi, triggerEnemySpawn, triggerPlayerSpawn]);
 
   const finishWaveVictory = useCallback((baseRun: RunState, captured = false) => {
-    const enemySp = SPECIES[baseRun.enemy.speciesId] ?? SPECIES.agumon;
-    const isBoss = baseRun.wave % 10 === 0;
-    const bitMagnetStacks = baseRun.party.reduce((acc, m) => acc + countCore(m, 'bit_magnet'), 0);
-    const bitMagnetMult = 1 + bitMagnetStacks * 0.25;
-    const bitReward = Math.round((75 + baseRun.wave * 24) * (isBoss ? 2.45 : baseRun.enemyTamer ? 1.6 : 1) * bitMagnetMult);
-    const expReward = Math.round((68 + baseRun.enemy.level * 22 + baseRun.wave * 8) * (isBoss ? 1.7 : baseRun.enemyTamer ? 1.45 : 1.15));
-    const scanGain = captured ? 100 : isBoss ? 40 : 25;
-
-    const benchShare = Math.min(1, 0.6 + (baseRun.expShareCount ?? 0) * 0.1);
-    const expAllMult = 1 + (baseRun.expAllCount ?? 0) * 0.2;
-    let nextParty = baseRun.party.map((mon, idx) => {
-      const share = idx === baseRun.activeIdx ? 1 : benchShare;
-      const chipBonus = 1 + countCore(mon, 'exp_chip') * 0.35;
-      const catchUp = mon.level < baseRun.enemy.level ? 1 + Math.min(0.8, (baseRun.enemy.level - mon.level) * 0.12) : 1;
-      const gained = mon.hp > 0 ? Math.round(expReward * share * chipBonus * catchUp * expAllMult) : 0;
-      const res = grantExp(mon, gained);
-      if (res.newMoves.length > 0) {
-        pushMoveLearnedToast(res.mon.speciesId, res.newMoves, res.mon.uid);
-      }
-      let updated = res.mon;
-      // Drain Core heal on active KO
-      if (idx === baseRun.activeIdx && updated.hp > 0) {
-        const drainStacks = countCore(updated, 'drain_core');
-        if (drainStacks > 0) {
-          updated = {
-            ...updated,
-            hp: Math.min(updated.maxHp, updated.hp + Math.round(updated.maxHp * 0.1 * drainStacks)),
-          };
-        }
-      }
-      return updated;
-    });
-
-    // Clear volatile stat stages between waves and slightly recover SP
-    nextParty = nextParty.map((m) => ({
-      ...m,
-      statStages: { ...EMPTY_STAGES },
-      sp: m.hp > 0 ? Math.min(m.maxSp, m.sp + 2) : m.sp,
-    }));
-
-    // Queue celebratory toasts outside the setMeta updater so StrictMode won't duplicate them
-    const prevMetaSnap = metaRef.current;
-    const prevScanSnap = prevMetaSnap.scanProgress[enemySp.id] ?? 0;
-    const nextScanSnap = prevScanSnap + scanGain;
-    if (enemySp.isStarterCandidate !== false && nextScanSnap >= 100 && !prevMetaSnap.unlockedStarters.includes(enemySp.id)) {
-      pushStarterUnlockToast(enemySp.id);
-      if (prevScanSnap < 100) {
-        pushBranchUnlockToast(enemySp.id);
-      }
+    const res = computeWaveVictory(baseRun, metaRef.current, captured);
+    for (const ev of res.moveLearnedEvents) {
+      pushMoveLearnedToast(ev.speciesId, ev.moveIds, ev.monUid);
     }
-    if (baseRun.wave % 10 === 0) {
-      pushVoucherToast('plus', `Wave ${baseRun.wave} Milestone`);
-    } else if (baseRun.wave % 5 === 0) {
-      pushVoucherToast('common', `Wave ${baseRun.wave} Milestone`);
+    if (res.starterUnlockId) {
+      pushStarterUnlockToast(res.starterUnlockId);
     }
-    if (baseRun.wave % 50 === 0) {
-      pushVoucherToast('premium', `Wave ${baseRun.wave} Milestone`);
+    for (const grant of res.voucherGrants) {
+      pushVoucherToast(grant.tier, grant.reason);
     }
-    if (baseRun.mode === 'classic' && baseRun.wave === 100) {
-      pushVoucherToast('gold', 'Classic Clear Reward');
+    for (const branchId of res.branchUnlockIds) {
+      pushBranchUnlockToast(branchId);
     }
-    const readyEggsSnap = prevMetaSnap.eggs.filter((e) => e.wavesRemaining - 1 <= 0);
-    if (readyEggsSnap.length > 0) {
-      const unlockedSet = new Set(prevMetaSnap.unlockedStarters);
-      if (nextScanSnap >= 100) unlockedSet.add(enemySp.id);
-      for (const egg of readyEggsSnap) {
-        const eggScan = egg.speciesId === enemySp.id ? nextScanSnap : prevMetaSnap.scanProgress[egg.speciesId] ?? 0;
-        if (!unlockedSet.has(egg.speciesId) && eggScan < 100) {
-          unlockedSet.add(egg.speciesId);
-          pushBranchUnlockToast(egg.speciesId);
-        }
-      }
-    }
-
-    // Update meta: scan data, vouchers, eggs, best wave
-    let newlyHatched: HatchResult[] = [];
-    setMeta((prev) => {
-      const prevScan = prev.scanProgress[enemySp.id] ?? 0;
-      const nextScan = prevScan + scanGain;
-      const unlockedStarters =
-        enemySp.isStarterCandidate !== false && nextScan >= 100 && !prev.unlockedStarters.includes(enemySp.id)
-          ? [...prev.unlockedStarters, enemySp.id]
-          : prev.unlockedStarters;
-      const seenSpecies = prev.seenSpecies.includes(enemySp.id)
-        ? prev.seenSpecies
-        : [...prev.seenSpecies, enemySp.id];
-      const unlockedVariants = { ...prev.unlockedVariants };
-      if (captured && baseRun.enemy.variantTier > 0) {
-        const existingVars = unlockedVariants[enemySp.id] ?? [];
-        if (!existingVars.includes(baseRun.enemy.variantTier)) {
-          unlockedVariants[enemySp.id] = [...existingVars, baseRun.enemy.variantTier];
-        }
-      }
-
-      const vouchers = { ...prev.vouchers };
-      if (baseRun.wave % 10 === 0) vouchers.plus += 1;
-      else if (baseRun.wave % 5 === 0) vouchers.common += 1;
-      if (baseRun.wave % 50 === 0) vouchers.premium += 1;
-
-      const tickedEggs = prev.eggs.map((e) => ({ ...e, wavesRemaining: e.wavesRemaining - 1 }));
-      const ready = tickedEggs.filter((e) => e.wavesRemaining <= 0);
-      let updatedMeta: MetaSave = {
-        ...prev,
-        unlockedStarters,
-        unlockedVariants,
-        seenSpecies,
-        scanProgress: { ...prev.scanProgress, [enemySp.id]: nextScan },
-        vouchers,
-        eggs: tickedEggs.filter((e) => e.wavesRemaining > 0),
-        totalScans: prev.totalScans + (captured ? 1 : 0),
-        bestWaveClassic:
-          baseRun.mode === 'classic' ? Math.max(prev.bestWaveClassic, baseRun.wave) : prev.bestWaveClassic,
-        bestWaveEndless:
-          baseRun.mode === 'endless' ? Math.max(prev.bestWaveEndless, baseRun.wave) : prev.bestWaveEndless,
-      };
-      if (baseRun.mode === 'classic' && baseRun.wave === 100) {
-        updatedMeta.classicClears += 1;
-        updatedMeta.vouchers.gold += 1;
-      }
-      const hatched: HatchResult[] = [];
-      for (const egg of ready) {
-        const res = applyEggHatch(egg, updatedMeta);
-        updatedMeta = res.meta;
-        hatched.push(res.result);
-      }
-      newlyHatched = hatched;
-      if (hatched.length > 0) {
-        setRun((r) => (r ? { ...r, newlyHatched: [...r.newlyHatched, ...hatched] } : r));
-      }
-      return updatedMeta;
-    });
-
-    if (baseRun.mode === 'classic' && baseRun.wave >= 100) {
-      playSfx('victory');
-      setRun({
-        ...baseRun,
-        party: nextParty,
-        bits: baseRun.bits + bitReward,
-        wavesCleared: baseRun.wavesCleared + 1,
-        capturedCount: baseRun.capturedCount + (captured ? 1 : 0),
-        victory: true,
-        phase: 'RUN_END',
-        newlyHatched,
-        battleLog: [...baseRun.battleLog, `Victory! Cleared Wave 100!`],
-      });
-      return;
-    }
-
-    const luck = calculateTeamLuck(nextParty, baseRun.luckBonus);
-    const expShareCount = baseRun.expShareCount ?? 0;
-    const hasFainted = nextParty.some((m) => m.hp <= 0);
-    const hasStatus = nextParty.some((m) => m.hp > 0 && Boolean(m.status));
-    const bossMinRarity: 'great' | 'ultra' | undefined = isBoss
-      ? baseRun.wave >= 30
-        ? 'ultra'
-        : 'great'
-      : undefined;
-    const freeOffers = rollShopOffers(baseRun.wave, luck, baseRun.hasZoneMap, 3, expShareCount, bossMinRarity, hasFainted, hasStatus).map((offer) => ({
-      ...offer,
-      id: `free_${offer.id}`,
-      cost: 0,
-    }));
-    const offers = rollShopOffers(baseRun.wave, luck, baseRun.hasZoneMap, 4, expShareCount, undefined, hasFainted, hasStatus);
-
-    playSfx(captured ? 'capture' : 'victory');
-    setRun({
-      ...baseRun,
-      party: nextParty,
-      bits: baseRun.bits + bitReward,
-      shopOffers: offers,
-      freeOffers,
-      freeRewardClaimed: false,
-      rerollCost: Math.round(70 + baseRun.wave * 8),
-      rerollCount: 0,
-      wavesCleared: baseRun.wavesCleared + 1,
-      capturedCount: baseRun.capturedCount + (captured ? 1 : 0),
-      phase: 'SHOP',
-      activeMenu: 'main',
-      newlyHatched,
-      battleLog: [
-        ...baseRun.battleLog,
-        `${captured ? 'Scanned' : 'Defeated'} ${enemySp.name}! +${bitReward} Bits · +${expReward} EXP · +${scanGain}% Scan.`,
-      ],
-    });
-  }, [pushBranchUnlockToast, pushMoveLearnedToast, pushStarterUnlockToast, pushVoucherToast]);
+    commitMeta(res.nextMeta);
+    playSfx(res.isClassicClear ? 'victory' : captured ? 'capture' : 'victory');
+    commitRun(res.nextRun);
+  }, [commitMeta, commitRun, pushBranchUnlockToast, pushMoveLearnedToast, pushStarterUnlockToast, pushVoucherToast]);
 
   const handlePlayerDefeat = useCallback((state: RunState) => {
     const alive = state.party.some((m) => m.hp > 0);
@@ -675,8 +568,7 @@ export default function App() {
           playSfx('shield_break');
           triggerShake('heavy');
           setShieldBreakPulse(true);
-          const sid = window.setTimeout(() => setShieldBreakPulse(false), 600);
-          timersRef.current.push(sid);
+          trackTimeout(() => setShieldBreakPulse(false), 600);
           pushPopup(foeSide, 'SHIELD BREAK!', 'crit');
           msg += ` ${defSp.name}'s barrier shattered!`;
         } else {
@@ -746,7 +638,7 @@ export default function App() {
         ko,
       };
     },
-    [appendLog, pushPopup, triggerShake]
+    [appendLog, pushPopup, trackTimeout, triggerShake]
   );
 
   const handleEnemyKoSequence = useCallback(
@@ -759,18 +651,16 @@ export default function App() {
           nextTeam[next.enemyTamer.activeIdx] = { ...next.enemy, hp: 0 };
           const incoming = nextTeam[nextIdx];
           const midExp = Math.round(45 + next.enemy.level * 18 + next.wave * 6);
-          const nextParty = next.party.map((m, i) => {
-            if (m.hp <= 0) return m;
-            const benchShare = Math.min(1, 0.6 + (next.expShareCount ?? 0) * 0.1);
-            const expAllMult = 1 + (next.expAllCount ?? 0) * 0.2;
-            const share = i === next.activeIdx ? 1 : benchShare;
-            const chipBonus = 1 + countCore(m, 'exp_chip') * 0.35;
-            const res = grantExp(m, Math.round(midExp * share * chipBonus * expAllMult));
-            if (res.newMoves.length > 0) {
-              pushMoveLearnedToast(res.mon.speciesId, res.newMoves, res.mon.uid);
-            }
-            return res.mon;
-          });
+          const { party: nextParty, moveLearnedEvents } = grantPartyBattleExp(
+            next.party,
+            next.activeIdx,
+            midExp,
+            next.expShareCount ?? 0,
+            next.expAllCount ?? 0
+          );
+          for (const ev of moveLearnedEvents) {
+            pushMoveLearnedToast(ev.speciesId, ev.moveIds, ev.monUid);
+          }
           triggerEnemySpawn();
           setRun(
             appendLog(
@@ -941,7 +831,7 @@ export default function App() {
       const p = cur.party[cur.activeIdx];
       if (move.spCost > p.sp) return;
 
-      setRun({ ...cur, phase: 'TURN_EXECUTION', activeMenu: 'main' });
+      commitRun({ ...cur, phase: 'TURN_EXECUTION', activeMenu: 'main' });
 
       const eMove = chooseEnemyMove(cur.enemy, p);
       const pSpd = computeStats(p).spd * getStageMultiplier(p.statStages.spd);
@@ -985,7 +875,7 @@ export default function App() {
         });
       }
     },
-    [handleEnemyKoSequence, handleEnemyTurnAfterAction, handlePlayerDefeat, performMoveAnimated]
+    [commitRun, handleEnemyKoSequence, handleEnemyTurnAfterAction, handlePlayerDefeat, performMoveAnimated]
   );
 
   const handleSwitchMon = useCallback(
@@ -999,14 +889,14 @@ export default function App() {
         `Sent out ${incoming.name}!`
       );
       if (cur.phase === 'FORCE_SWITCH') {
-        setRun({ ...next, phase: 'PLAYER_CHOICE' });
+        commitRun({ ...next, phase: 'PLAYER_CHOICE' });
         triggerPlayerSpawn();
       } else {
-        setRun({ ...next, phase: 'TURN_EXECUTION' });
+        commitRun({ ...next, phase: 'TURN_EXECUTION' });
         triggerPlayerSpawn(() => handleEnemyTurnAfterAction(next));
       }
     },
-    [appendLog, handleEnemyTurnAfterAction, triggerPlayerSpawn]
+    [appendLog, commitRun, handleEnemyTurnAfterAction, triggerPlayerSpawn]
   );
 
   const handleThrowDisc = useCallback(
@@ -1019,7 +909,7 @@ export default function App() {
       setScanDiscThrowing(true);
       playSfx('scan');
       const afterThrow = appendLog({ ...cur, bag: nextBag, phase: 'TURN_EXECUTION', activeMenu: 'main' }, `Threw ${SCAN_DISC_INFO[tier].name} at ${sp.name}...`);
-      setRun(afterThrow);
+      commitRun(afterThrow);
 
       schedule(() => {
         setScanDiscThrowing(false);
@@ -1073,12 +963,12 @@ export default function App() {
         } else {
           pushPopup('enemy', 'RESIST', 'miss');
           const failed = appendLog(afterThrow, `${sp.name} broke free from the scan!`);
-          setRun(failed);
+          commitRun(failed);
           schedule(() => handleEnemyTurnAfterAction(failed), 320);
         }
       }, 760);
     },
-    [appendLog, finishWaveVictory, handleEnemyTurnAfterAction, pushPopup, schedule]
+    [appendLog, commitRun, finishWaveVictory, handleEnemyTurnAfterAction, pushPopup, schedule]
   );
 
   const handleSwapCaptured = useCallback(
@@ -1112,189 +1002,35 @@ export default function App() {
         { ...cur, party: nextParty },
         `Swapped ${outSp?.name ?? 'Digimon'} out for ${inSp?.name ?? 'Digimon'}${coreNote}.`
       );
-      runRef.current = nextRun;
-      setRun(nextRun);
+      commitRun(nextRun);
       playSfx('confirm');
       setNewlyCaptured(null);
     },
-    [appendLog, newlyCaptured]
+    [appendLog, commitRun, newlyCaptured]
   );
 
   const handleBuyOffer = useCallback((offer: ShopOffer, targetIdx = 0, isFree = false) => {
     const cur = runRef.current;
-    if (!cur || offer.sold) return;
-    if (isFree) {
-      if (cur.freeRewardClaimed) return;
-    } else if (cur.bits < offer.cost) {
-      return;
-    }
-    let nextBag = { ...cur.bag };
-    const nextParty = [...cur.party];
-    const targetMon = nextParty[targetIdx];
-    const isLivingHeal =
-      offer.itemId === 'mini_hp_disk' ||
-      offer.itemId === 'hp_disk' ||
-      offer.itemId === 'super_hp_disk' ||
-      offer.itemId === 'sp_disk';
-    if (isLivingHeal && (!targetMon || targetMon.hp <= 0)) return;
-    if (offer.itemId === 'revive_disk' && (!targetMon || targetMon.hp > 0)) return;
-    if (offer.itemId === 'rare_candy' && (!targetMon || targetMon.level >= targetMon.aptitude)) return;
-    if (offer.itemId === 'rarer_candy' && !nextParty.some((m) => m.level < m.aptitude)) return;
-    if (offer.itemId === 'panacea' && !nextParty.some((m) => m.hp > 0 && Boolean(m.status))) return;
+    if (!cur) return;
+    const res = applyShopPurchase(cur, offer, targetIdx, isFree);
+    if (!res) return;
     playSfx('buy');
-    let hasZoneMap = cur.hasZoneMap;
-    let luckBonus = cur.luckBonus;
-    let expShareCount = cur.expShareCount ?? 0;
-    let expAllCount = cur.expAllCount ?? 0;
-    let freeRerolls = cur.freeRerolls ?? 0;
-
-    switch (offer.itemId) {
-      case 'mini_hp_disk':
-        if (nextParty[targetIdx].hp <= 0) return;
-        nextParty[targetIdx] = { ...nextParty[targetIdx], hp: Math.min(nextParty[targetIdx].maxHp, nextParty[targetIdx].hp + Math.round(nextParty[targetIdx].maxHp * 0.2)) };
-        break;
-      case 'mini_party_heal':
-        for (let i = 0; i < nextParty.length; i++) {
-          if (nextParty[i].hp > 0) {
-            nextParty[i] = { ...nextParty[i], hp: Math.min(nextParty[i].maxHp, nextParty[i].hp + Math.round(nextParty[i].maxHp * 0.2)) };
-          }
-        }
-        break;
-      case 'hp_disk':
-        if (nextParty[targetIdx].hp <= 0) return;
-        nextParty[targetIdx] = { ...nextParty[targetIdx], hp: Math.min(nextParty[targetIdx].maxHp, nextParty[targetIdx].hp + Math.round(nextParty[targetIdx].maxHp * 0.5)) };
-        break;
-      case 'super_hp_disk':
-        if (nextParty[targetIdx].hp <= 0) return;
-        nextParty[targetIdx] = { ...nextParty[targetIdx], hp: nextParty[targetIdx].maxHp };
-        break;
-      case 'sp_disk':
-        if (nextParty[targetIdx].hp <= 0) return;
-        nextParty[targetIdx] = { ...nextParty[targetIdx], sp: nextParty[targetIdx].maxSp };
-        break;
-      case 'sp_mist':
-        for (let i = 0; i < nextParty.length; i++) {
-          if (nextParty[i].hp > 0) {
-            nextParty[i] = { ...nextParty[i], sp: Math.min(nextParty[i].maxSp, nextParty[i].sp + Math.round(nextParty[i].maxSp * 0.4)) };
-          }
-        }
-        break;
-      case 'panacea':
-        for (let i = 0; i < nextParty.length; i++) {
-          if (nextParty[i].hp > 0 && nextParty[i].status) {
-            nextParty[i] = { ...nextParty[i], status: null };
-          }
-        }
-        break;
-      case 'party_heal':
-        for (let i = 0; i < nextParty.length; i++) {
-          if (nextParty[i].hp > 0) {
-            nextParty[i] = { ...nextParty[i], hp: nextParty[i].maxHp, sp: nextParty[i].maxSp, status: null };
-          }
-        }
-        break;
-      case 'party_revive_heal':
-        for (let i = 0; i < nextParty.length; i++) {
-          nextParty[i] = { ...nextParty[i], hp: nextParty[i].maxHp, sp: nextParty[i].maxSp, status: null };
-        }
-        break;
-      case 'revive_disk':
-        if (nextParty[targetIdx].hp > 0) return;
-        nextParty[targetIdx] = { ...nextParty[targetIdx], hp: Math.max(1, Math.round(nextParty[targetIdx].maxHp * 0.5)) };
-        break;
-      case 'basic_disc_pack':
-        nextBag.basic_disc += 3;
-        break;
-      case 'data_disc_pack':
-        nextBag.data_disc += 2;
-        break;
-      case 'digi_disc_pack':
-        nextBag.digi_disc += 1;
-        break;
-      case 'master_disc':
-        nextBag.master_disc += 1;
-        break;
-      case 'zone_map':
-        hasZoneMap = true;
-        break;
-      case 'luck_boost':
-        luckBonus += 2;
-        break;
-      case 'reroll_pass':
-        freeRerolls += 1;
-        break;
-      case 'rare_candy': {
-        const res = grantLevels(nextParty[targetIdx], 1);
-        nextParty[targetIdx] = res.mon;
-        if (res.newMoves.length > 0) {
-          pushMoveLearnedToast(res.mon.speciesId, res.newMoves, res.mon.uid);
-        }
-        break;
-      }
-      case 'rarer_candy':
-        for (let i = 0; i < nextParty.length; i++) {
-          const res = grantLevels(nextParty[i], 1);
-          nextParty[i] = res.mon;
-          if (res.newMoves.length > 0) {
-            pushMoveLearnedToast(res.mon.speciesId, res.newMoves, res.mon.uid);
-          }
-        }
-        break;
-      case 'exp_share':
-        expShareCount = Math.min(4, expShareCount + 1);
-        break;
-      case 'exp_all':
-        expAllCount += 1;
-        break;
-      case 'aptitude_up':
-        nextParty[targetIdx] = recalcInstanceVitals({
-          ...nextParty[targetIdx],
-          aptitude: Math.min(99, nextParty[targetIdx].aptitude + 10),
-          talentBonus: nextParty[targetIdx].talentBonus + 5,
-        });
-        break;
-      case 'sun_crest':
-      case 'moon_crest':
-      case 'holy_ring':
-      case 'dark_core':
-      case 'digi_egg_miracle':
-        nextBag[offer.itemId] += 1;
-        break;
-      case 'voucher_common':
-        setMeta((prev) => ({ ...prev, vouchers: { ...prev.vouchers, common: prev.vouchers.common + 1 } }));
-        if (isFree) pushVoucherToast('common', 'Free Reward');
-        break;
-      case 'voucher_plus':
-        setMeta((prev) => ({ ...prev, vouchers: { ...prev.vouchers, plus: prev.vouchers.plus + 1 } }));
-        if (isFree) pushVoucherToast('plus', 'Free Reward');
-        break;
-      default:
-        if (offer.coreId) {
-          const updated = { ...nextParty[targetIdx], heldCores: [...nextParty[targetIdx].heldCores, offer.coreId] };
-          nextParty[targetIdx] = recalcInstanceVitals(updated, true);
-        }
-        break;
+    for (const ev of res.moveLearnedEvents) {
+      pushMoveLearnedToast(ev.speciesId, ev.moveIds, ev.monUid);
     }
-
-    setRun({
-      ...cur,
-      bits: isFree ? cur.bits : cur.bits - offer.cost,
-      bag: nextBag,
-      party: nextParty,
-      hasZoneMap,
-      luckBonus,
-      expShareCount,
-      expAllCount,
-      freeRerolls,
-      freeRewardClaimed: isFree ? true : cur.freeRewardClaimed,
-      freeOffers: isFree
-        ? cur.freeOffers.map((o) => (o.id === offer.id ? { ...o, sold: true } : o))
-        : cur.freeOffers,
-      shopOffers: isFree
-        ? cur.shopOffers
-        : cur.shopOffers.map((o) => (o.id === offer.id ? { ...o, sold: true } : o)),
-    });
-  }, [pushMoveLearnedToast, pushVoucherToast]);
+    if (res.grantedVoucher) {
+      const prevMeta = metaRef.current;
+      commitMeta({
+        ...prevMeta,
+        vouchers: {
+          ...prevMeta.vouchers,
+          [res.grantedVoucher]: prevMeta.vouchers[res.grantedVoucher] + 1,
+        },
+      });
+      if (isFree) pushVoucherToast(res.grantedVoucher, 'Free Reward');
+    }
+    commitRun(res.nextRun);
+  }, [commitMeta, commitRun, pushMoveLearnedToast, pushVoucherToast]);
 
   const handleRerollShop = useCallback(() => {
     const cur = runRef.current;
@@ -1309,7 +1045,7 @@ export default function App() {
     const hasStatus = cur.party.some((m) => m.hp > 0 && Boolean(m.status));
     const bossMinRarity: 'great' | 'ultra' | undefined =
       cur.wave % 10 === 0 ? (cur.wave >= 30 ? 'ultra' : 'great') : undefined;
-    setRun({
+    commitRun({
       ...cur,
       bits: useFree ? cur.bits : cur.bits - cur.rerollCost,
       freeRerolls: useFree ? freeRerolls - 1 : freeRerolls,
@@ -1324,7 +1060,7 @@ export default function App() {
       rerollCount: cur.rerollCount + 1,
       rerollCost: useFree ? cur.rerollCost : Math.round(cur.rerollCost * 1.45),
     });
-  }, []);
+  }, [commitRun]);
 
   const spawnNextWave = useCallback(
     (baseRun: RunState, nextBiome: BiomeId) => {
@@ -1338,6 +1074,10 @@ export default function App() {
         seenSpecies: prev.seenSpecies.includes(enemy.speciesId) ? prev.seenSpecies : [...prev.seenSpecies, enemy.speciesId],
       }));
       triggerEnemySpawn();
+      if (bossBannerTimerRef.current !== null) {
+        window.clearTimeout(bossBannerTimerRef.current);
+        bossBannerTimerRef.current = null;
+      }
       if (isBossWave) {
         playSfx('boss_intro');
         setBossBanner({
@@ -1346,8 +1086,10 @@ export default function App() {
           subtitle: sp.name,
           isFinal: isFinalBossWave,
         });
-        const bid = window.setTimeout(() => setBossBanner(null), 2200);
-        timersRef.current.push(bid);
+        bossBannerTimerRef.current = window.setTimeout(() => {
+          bossBannerTimerRef.current = null;
+          setBossBanner(null);
+        }, 2200);
       } else if (tamer) {
         playSfx('tamer_intro');
         setBossBanner({
@@ -1357,12 +1099,14 @@ export default function App() {
           detail: `${tamer.team.length} Digimon · Scanning disabled`,
           isFinal: false,
         });
-        const bid = window.setTimeout(() => setBossBanner(null), 2200);
-        timersRef.current.push(bid);
+        bossBannerTimerRef.current = window.setTimeout(() => {
+          bossBannerTimerRef.current = null;
+          setBossBanner(null);
+        }, 2200);
       } else {
         setBossBanner(null);
       }
-      setRun({
+      commitRun({
         ...baseRun,
         wave: nextWave,
         biomeId: nextBiome,
@@ -1377,7 +1121,7 @@ export default function App() {
         ],
       });
     },
-    [triggerEnemySpawn]
+    [commitRun, triggerEnemySpawn]
   );
 
   const handleContinueFromShop = useCallback(() => {
@@ -1388,7 +1132,7 @@ export default function App() {
     if (biomeShift) {
       const currentBiome = BIOMES[cur.biomeId];
       if (cur.hasZoneMap && currentBiome.nextBiomes.length > 1) {
-        setRun({ ...cur, phase: 'BIOME_SELECT', biomeChoices: currentBiome.nextBiomes });
+        commitRun({ ...cur, phase: 'BIOME_SELECT', biomeChoices: currentBiome.nextBiomes });
         return;
       }
       const nextBiome = currentBiome.nextBiomes[Math.floor(Math.random() * currentBiome.nextBiomes.length)];
@@ -1396,7 +1140,7 @@ export default function App() {
       return;
     }
     spawnNextWave(cur, cur.biomeId);
-  }, [spawnNextWave]);
+  }, [commitRun, spawnNextWave]);
 
   const handleDigivolve = useCallback(
     (partyIdx: number, rule: EvolutionRule) => {
@@ -1422,7 +1166,7 @@ export default function App() {
         ...prev,
         seenSpecies: prev.seenSpecies.includes(rule.targetId) ? prev.seenSpecies : [...prev.seenSpecies, rule.targetId],
       }));
-      setRun(appendLog({ ...cur, party: nextParty, bag }, `${oldName} digivolved into ${targetSp.name}!`));
+      commitRun(appendLog({ ...cur, party: nextParty, bag }, `${oldName} digivolved into ${targetSp.name}!`));
       setEvoReveal({
         kind: 'digivolve',
         fromSpeciesId: beforeMon.speciesId,
@@ -1439,7 +1183,7 @@ export default function App() {
         newMoveIds,
       });
     },
-    [appendLog, schedule]
+    [appendLog, commitRun, schedule]
   );
 
   const handleDegenerate = useCallback(
@@ -1460,7 +1204,7 @@ export default function App() {
         setPlayerAnim('evo');
         schedule(() => setPlayerAnim('idle'), 820);
       }
-      setRun(
+      commitRun(
         appendLog(
           { ...cur, party: nextParty },
           `${oldName} degenerated to ${targetSp.name}! Aptitude raised to ${nextMon.aptitude}, Talent +${nextMon.talentBonus}%.`
@@ -1482,7 +1226,7 @@ export default function App() {
         newMoveIds,
       });
     },
-    [appendLog, schedule]
+    [appendLog, commitRun, schedule]
   );
 
   const handleReplaceMove = useCallback((partyIdx: number, slotIdx: number, moveId: string) => {
@@ -1493,8 +1237,8 @@ export default function App() {
     mon.moves[slotIdx] = { moveId };
     party[partyIdx] = mon;
     playSfx('confirm');
-    setRun({ ...cur, party });
-  }, []);
+    commitRun({ ...cur, party });
+  }, [commitRun]);
 
   const renderScreen = () => {
     if (screen === 'STARTER_SELECT') {
@@ -1527,8 +1271,9 @@ export default function App() {
           activeRun={run}
           customSprites={customSprites}
           onImportSave={(m, r) => {
-            setMeta(m);
-            setRun(r);
+            resetBattleTransientUi();
+            commitMeta(m);
+            commitRun(r ? recoverStuckPhase(r) : null);
           }}
           onBack={() => setScreen('TITLE')}
         />
@@ -1586,15 +1331,21 @@ export default function App() {
           onToggleMute={handleToggleMute}
           onDismissHatched={() => setRun((prev) => (prev ? { ...prev, newlyHatched: [] } : prev))}
           onExitToTitle={() => {
-            setNewlyCaptured(null);
-            setEvoReveal(null);
-            setBossBanner(null);
+            resetBattleTransientUi();
+            const cur = runRef.current;
+            if (cur) {
+              const recovered = recoverStuckPhase(cur);
+              if (recovered !== cur) commitRun(recovered);
+            }
             setScreen('TITLE');
           }}
           onRestartRun={() => {
-            setNewlyCaptured(null);
-            setEvoReveal(null);
-            setBossBanner(null);
+            resetBattleTransientUi();
+            const cur = runRef.current;
+            if (cur) {
+              const recovered = recoverStuckPhase(cur);
+              if (recovered !== cur) commitRun(recovered);
+            }
             setScreen('STARTER_SELECT');
           }}
         />
@@ -1608,6 +1359,11 @@ export default function App() {
         customSprites={customSprites}
         onNewRun={() => setScreen('STARTER_SELECT')}
         onContinueRun={() => {
+          const cur = runRef.current;
+          if (cur) {
+            const recovered = recoverStuckPhase(cur);
+            if (recovered !== cur) commitRun(recovered);
+          }
           setScreen('BATTLE');
           triggerPlayerSpawn();
           triggerEnemySpawn();

@@ -1,10 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Egg, FastForward, Sparkles, X } from 'lucide-react';
+import { EGG_RARITY_RANK as RARITY_RANK, EGG_RARITY_STYLE as RARITY_STYLE } from '../data/gacha';
 import { MOVES } from '../data/moves';
 import { SPECIES } from '../data/species';
 import { playSfx } from '../engine/audio';
 import { CustomSpriteOverride } from '../engine/storage';
-import { EggRarity, HatchResult, SpriteSourceMode } from '../types/game';
+import { HatchResult, SpriteSourceMode } from '../types/game';
 import { DigimonSprite } from './DigimonSprite';
 
 interface GachaHatchModalProps {
@@ -14,47 +15,6 @@ interface GachaHatchModalProps {
   customSprites: Record<string, CustomSpriteOverride>;
   onClose: () => void;
 }
-
-const RARITY_RANK: Record<EggRarity, number> = {
-  common: 0,
-  rare: 1,
-  epic: 2,
-  legendary: 3,
-};
-
-const RARITY_STYLE: Record<
-  EggRarity,
-  { color: string; glow: string; border: string; crackMs: number; label: string }
-> = {
-  common: {
-    color: '#cbd5e1',
-    glow: 'rgba(148, 163, 184, 0.3)',
-    border: '#475569',
-    crackMs: 500,
-    label: 'COMMON',
-  },
-  rare: {
-    color: '#38bdf8',
-    glow: 'rgba(56, 189, 248, 0.5)',
-    border: '#0284c7',
-    crackMs: 850,
-    label: 'RARE',
-  },
-  epic: {
-    color: '#c084fc',
-    glow: 'rgba(192, 132, 252, 0.58)',
-    border: '#9333ea',
-    crackMs: 1250,
-    label: 'EPIC',
-  },
-  legendary: {
-    color: '#fbbf24',
-    glow: 'rgba(251, 191, 36, 0.72)',
-    border: '#f59e0b',
-    crackMs: 1700,
-    label: 'LEGENDARY',
-  },
-};
 
 function isSpotlightHatch(res: HatchResult): boolean {
   return (

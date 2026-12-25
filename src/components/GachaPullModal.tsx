@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Egg, FastForward, Sparkles } from 'lucide-react';
+import { EGG_RARITY_ORDER as RARITY_ORDER, EGG_RARITY_STYLE as RARITY_STYLE } from '../data/gacha';
 import { playSfx } from '../engine/audio';
 import { EggRarity, EggRecord } from '../types/game';
 
@@ -8,42 +9,6 @@ interface GachaPullModalProps {
   machineName: string;
   onClose: () => void;
 }
-
-const RARITY_ORDER: EggRarity[] = ['common', 'rare', 'epic', 'legendary'];
-
-const RARITY_STYLE: Record<
-  EggRarity,
-  { color: string; glow: string; border: string; bg: string; label: string }
-> = {
-  common: {
-    color: '#cbd5e1',
-    glow: 'rgba(148, 163, 184, 0.25)',
-    border: '#475569',
-    bg: 'rgba(15, 23, 42, 0.92)',
-    label: 'COMMON',
-  },
-  rare: {
-    color: '#38bdf8',
-    glow: 'rgba(56, 189, 248, 0.42)',
-    border: '#0284c7',
-    bg: 'rgba(8, 35, 58, 0.92)',
-    label: 'RARE',
-  },
-  epic: {
-    color: '#c084fc',
-    glow: 'rgba(192, 132, 252, 0.5)',
-    border: '#9333ea',
-    bg: 'rgba(42, 16, 68, 0.92)',
-    label: 'EPIC',
-  },
-  legendary: {
-    color: '#fbbf24',
-    glow: 'rgba(251, 191, 36, 0.62)',
-    border: '#f59e0b',
-    bg: 'rgba(66, 38, 6, 0.94)',
-    label: 'LEGENDARY',
-  },
-};
 
 type EggPhase = 'hidden' | 'dropping' | 'disguised' | 'upgrading' | 'revealed';
 

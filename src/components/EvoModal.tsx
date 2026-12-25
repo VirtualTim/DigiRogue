@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, Lock, Shield, Sparkles, Swords, X } from 'lucide-react';
+import { EVO_KEY_LABELS } from '../data/items';
 import { ATTRIBUTE_STYLE, ELEMENT_COLOR, MOVES } from '../data/moves';
 import { SPECIES } from '../data/species';
 import {
@@ -183,13 +184,6 @@ export const EvoModal: React.FC<EvoModalProps> = ({
                     const { eligible } = checkEvolutionEligible(mon, rule, bag);
                     const canDigivolve = unlocked && eligible;
                     const attr = ATTRIBUTE_STYLE[target.attribute];
-                    const itemLabels: Record<NonNullable<EvolutionRule['requiresItem']>, string> = {
-                      sun_crest: 'Sun Crest',
-                      moon_crest: 'Moon Crest',
-                      holy_ring: 'Holy Ring',
-                      dark_core: 'Dark Core',
-                      digi_egg_miracle: 'Egg of Miracles',
-                    };
                     const reqItems: { label: string; met: boolean }[] = [
                       { label: `Lv.${rule.minLevel}`, met: mon.level >= rule.minLevel },
                     ];
@@ -205,7 +199,7 @@ export const EvoModal: React.FC<EvoModalProps> = ({
                     }
                     if (rule.requiresItem) {
                       const owned = bag[rule.requiresItem] ?? 0;
-                      const label = itemLabels[rule.requiresItem];
+                      const label = EVO_KEY_LABELS[rule.requiresItem];
                       reqItems.push({
                         label: owned > 0 ? `${label} (×${owned})` : label,
                         met: owned > 0,
@@ -287,7 +281,7 @@ export const EvoModal: React.FC<EvoModalProps> = ({
                               className="mt-1.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-emerald-500 text-slate-950 text-xs font-semibold hover:bg-emerald-400 transition-colors whitespace-nowrap"
                             >
                               <Sparkles className="w-3.5 h-3.5" />
-                              {rule.requiresItem ? `Digivolve (uses ${itemLabels[rule.requiresItem]})` : 'Digivolve'}
+                              {rule.requiresItem ? `Digivolve (uses ${EVO_KEY_LABELS[rule.requiresItem]})` : 'Digivolve'}
                             </button>
                           )}
                         </div>
