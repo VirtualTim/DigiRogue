@@ -45,6 +45,30 @@ export function countCore(mon: DigimonInstance, core: HeldCoreId): number {
   return mon.heldCores.filter((c) => c === core).length;
 }
 
+const BOSS_HELD_CORE_POOL: HeldCoreId[] = [
+  'power_core',
+  'guard_core',
+  'mind_core',
+  'speed_core',
+  'target_core',
+  'exp_chip',
+  'drain_core',
+  'focus_lens',
+];
+
+function rollBossHeldCores(wave: number): HeldCoreId[] {
+  const count = wave >= 80 ? 2 : wave >= 50 ? 1 : 0;
+  const available = [...BOSS_HELD_CORE_POOL];
+  const heldCores: HeldCoreId[] = [];
+
+  for (let i = 0; i < count; i++) {
+    const index = Math.floor(Math.random() * available.length);
+    heldCores.push(available.splice(index, 1)[0]);
+  }
+
+  return heldCores;
+}
+
 export function computeStats(mon: DigimonInstance): StatBlock {
   const sp = SPECIES[mon.speciesId] ?? SPECIES.agumon;
   const talentMult = 1 + mon.talentBonus * 0.01;
@@ -781,13 +805,14 @@ export function applyDamageWithBossShields(
   return { hp: rawNextHp, bossShieldsBroken: currentBroken, shieldBroken: false };
 }
 
-function attachBossSignature(mon: DigimonInstance, shieldsMax: number): DigimonInstance {
+function attachBossSignature(mon: DigimonInstance, shieldsMax: number, wave: number): DigimonInstance {
   const sp = SPECIES[mon.speciesId];
   const next: DigimonInstance = {
     ...mon,
     isBoss: true,
     bossShieldsMax: shieldsMax,
     bossShieldsBroken: 0,
+    heldCores: [...mon.heldCores, ...rollBossHeldCores(wave)],
     moves: [...mon.moves],
     learnedMoveIds: [...mon.learnedMoveIds],
   };
@@ -858,7 +883,7 @@ export function spawnWaveEncounter(
       talentBonus: 20,
       variantTier: 0,
     });
-    return { enemy: attachBossSignature(baseEnemy, 4), tamer: null };
+    return { enemy: attachBossSignature(baseEnemy, 4, wave), tamer: null };
   }
 
   if (isRivalWave) {
@@ -884,7 +909,7 @@ export function spawnWaveEncounter(
       variantTier: rollVariant(),
     });
     const shields = wave >= 50 ? 3 : 2;
-    return { enemy: attachBossSignature(baseEnemy, shields), tamer: null };
+    return { enemy: attachBossSignature(baseEnemy, shields, wave), tamer: null };
   }
 
   const stage = pickStageForWave(wave);
