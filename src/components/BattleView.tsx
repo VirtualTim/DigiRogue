@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { DIGIMON_STAGES,
+import {
   ArrowLeft,
   Backpack,
   KeyRound,
@@ -28,6 +28,7 @@ import { VfxShake } from '../data/moveVfx';
 import { CustomSpriteOverride } from '../engine/storage';
 import {
   BiomeId,
+  DIGIMON_STAGES,
   CapturedInfo,
   DamagePopup,
   DigimonInstance,
