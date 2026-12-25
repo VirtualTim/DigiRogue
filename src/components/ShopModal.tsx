@@ -4,6 +4,7 @@ import { groupHeldCores, HELD_CORE_INFO, RARITY_COLORS } from '../data/items';
 import { ATTRIBUTE_STYLE, ELEMENT_COLOR } from '../data/moves';
 import { SPECIES } from '../data/species';
 import { EvoItemHint, getEvoItemHints } from '../engine/battleEngine';
+import { canApplyShopOfferToMon } from '../engine/runActions';
 import { CustomSpriteOverride } from '../engine/storage';
 import { HeldCoreId, MetaSave, RunState, ShopOffer } from '../types/game';
 import { DigimonSprite } from './DigimonSprite';
@@ -325,18 +326,7 @@ export const ShopModal: React.FC<ShopModalProps> = ({
                 const mAttr = ATTRIBUTE_STYLE[mSp.attribute];
                 const targetCoreId = pendingShopOffer.offer.coreId;
                 const sameCoreCount = targetCoreId ? mon.heldCores.filter((c) => c === targetCoreId).length : 0;
-                const itemId = pendingShopOffer.offer.itemId;
-                const invalid =
-                  itemId === 'revive_disk'
-                    ? mon.hp > 0
-                    : itemId === 'mini_hp_disk' ||
-                      itemId === 'hp_disk' ||
-                      itemId === 'super_hp_disk' ||
-                      itemId === 'sp_disk'
-                    ? mon.hp <= 0
-                    : itemId === 'rare_candy'
-                    ? mon.level >= mon.aptitude
-                    : false;
+                const invalid = !canApplyShopOfferToMon(pendingShopOffer.offer.itemId, mon);
                 return (
                   <button
                     key={mon.uid}
