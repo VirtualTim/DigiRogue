@@ -1263,7 +1263,7 @@
 
 /* Pause only the frozen Digimon sprite; status VFX remain animated. */
 .sprite-frozen,
-.sprite-frozen * ,
+.sprite-frozen *,
 .sprite-frozen *::before,
 .sprite-frozen *::after {
   animation-play-state: paused !important;
