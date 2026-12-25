@@ -18,6 +18,7 @@ import {
   MoveDef,
   ScanDiscTier,
   Stage,
+  DIGIMON_STAGES,
   StatBlock,
   StatStages,
   VariantTier,
@@ -27,6 +28,18 @@ import { uid } from '../utils/id';
 export { uid };
 
 export const EMPTY_STAGES: StatStages = { atk: 0, def: 0, int: 0, res: 0, spd: 0 };
+
+const STAGE_APTITUDE: Record<Stage, number> = {
+  [DIGIMON_STAGES.IN_TRAINING]: 25,
+  [DIGIMON_STAGES.ROOKIE]: 35,
+  [DIGIMON_STAGES.CHAMPION]: 50,
+  [DIGIMON_STAGES.ULTIMATE]: 68,
+  [DIGIMON_STAGES.MEGA]: 85,
+};
+
+export function getStageAptitude(stage: Stage): number {
+  return STAGE_APTITUDE[stage];
+}
 
 export function getSpawnDurationMs(battleSpeed: number): number {
   return battleSpeed === 4 ? 840 : battleSpeed === 2 ? 1160 : 1560;
@@ -108,8 +121,7 @@ export function createInstance(
   } = {}
 ): DigimonInstance {
   const sp = SPECIES[speciesId] ?? SPECIES.agumon;
-  const stageAptitude = sp.stage === 'In-Training' ? 25 : sp.stage === 'Rookie' ? 35 : sp.stage === 'Champion' ? 50 : sp.stage === 'Ultimate' ? 68 : 85;
-  const aptitude = Math.min(99, options.aptitude ?? stageAptitude);
+  const aptitude = Math.min(99, options.aptitude ?? getStageAptitude(sp.stage));
   const learnedIds = new Set<string>();
   for (const entry of sp.learnset) {
     if (entry.level <= level || learnedIds.size === 0) {
@@ -628,12 +640,7 @@ export function applyDigivolution(mon: DigimonInstance, rule: EvolutionRule, bag
     if (moves.length < 4) moves.push({ moveId: sigMove });
     else moves[0] = { moveId: sigMove };
   }
-  const targetAptitude =
-    target.stage === 'In-Training' ? 25 :
-    target.stage === 'Rookie' ? 35 :
-    target.stage === 'Champion' ? 50 :
-    target.stage === 'Ultimate' ? 68 : 85;
-  const newAptitude = Math.min(99, Math.max(mon.aptitude + 8, targetAptitude));
+  const newAptitude = Math.min(99, Math.max(mon.aptitude + 8, getStageAptitude(target.stage)));
   const updated: DigimonInstance = recalcInstanceVitals(
     {
       ...mon,
