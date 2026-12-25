@@ -18,6 +18,7 @@ import {
   MoveDef,
   ScanDiscTier,
   Stage,
+  DIGIMON_STAGES,
   StatBlock,
   StatStages,
   VariantTier,
@@ -27,6 +28,18 @@ import { uid } from '../utils/id';
 export { uid };
 
 export const EMPTY_STAGES: StatStages = { atk: 0, def: 0, int: 0, res: 0, spd: 0 };
+
+const STAGE_APTITUDE: Record<Stage, number> = {
+  [DIGIMON_STAGES.IN_TRAINING]: 25,
+  [DIGIMON_STAGES.ROOKIE]: 35,
+  [DIGIMON_STAGES.CHAMPION]: 50,
+  [DIGIMON_STAGES.ULTIMATE]: 68,
+  [DIGIMON_STAGES.MEGA]: 85,
+};
+
+export function getStageAptitude(stage: Stage): number {
+  return STAGE_APTITUDE[stage];
+}
 
 export function getSpawnDurationMs(battleSpeed: number): number {
   return battleSpeed === 4 ? 840 : battleSpeed === 2 ? 1160 : 1560;
@@ -108,7 +121,7 @@ export function createInstance(
   } = {}
 ): DigimonInstance {
   const sp = SPECIES[speciesId] ?? SPECIES.agumon;
-  const aptitude = options.aptitude ?? Math.max(25, Math.min(99, sp.stage === 'In-Training' ? 25 : sp.stage === 'Rookie' ? 35 : sp.stage === 'Champion' ? 50 : sp.stage === 'Ultimate' ? 68 : 99));
+  const aptitude = Math.min(99, options.aptitude ?? getStageAptitude(sp.stage));
   const learnedIds = new Set<string>();
   for (const entry of sp.learnset) {
     if (entry.level <= level || learnedIds.size === 0) {
@@ -380,10 +393,10 @@ export function calcScanChance(enemy: DigimonInstance, disc: ScanDiscTier): numb
   if (disc === 'master_disc') return 1;
   const sp = SPECIES[enemy.speciesId] ?? SPECIES.agumon;
   const stageBase =
-    sp.stage === 'In-Training' ? 0.82 :
-    sp.stage === 'Rookie' ? 0.62 :
-    sp.stage === 'Champion' ? 0.42 :
-    sp.stage === 'Ultimate' ? 0.25 : 0.14;
+    sp.stage === DIGIMON_STAGES.IN_TRAINING ? 0.82 :
+    sp.stage === DIGIMON_STAGES.ROOKIE ? 0.62 :
+    sp.stage === DIGIMON_STAGES.CHAMPION ? 0.42 :
+    sp.stage === DIGIMON_STAGES.ULTIMATE ? 0.25 : 0.14;
   const hpFactor = 0.45 + (1 - enemy.hp / Math.max(1, enemy.maxHp)) * 0.85;
   const statusBonus = enemy.status ? 1.25 : 1;
   const mult = SCAN_DISC_INFO[disc].multiplier;
@@ -627,7 +640,7 @@ export function applyDigivolution(mon: DigimonInstance, rule: EvolutionRule, bag
     if (moves.length < 4) moves.push({ moveId: sigMove });
     else moves[0] = { moveId: sigMove };
   }
-  const newAptitude = Math.min(99, Math.max(mon.aptitude + 8, target.stage === 'Champion' ? 50 : target.stage === 'Ultimate' ? 68 : 99));
+  const newAptitude = Math.min(99, Math.max(mon.aptitude + 8, getStageAptitude(target.stage)));
   const updated: DigimonInstance = recalcInstanceVitals(
     {
       ...mon,
@@ -772,13 +785,13 @@ export function grantPartyBattleExp(
 }
 
 function pickStageForWave(wave: number): Stage {
-  if (wave <= 2) return Math.random() < 0.7 ? 'In-Training' : 'Rookie';
-  if (wave <= 4) return Math.random() < 0.35 ? 'In-Training' : 'Rookie';
-  if (wave <= 12) return 'Rookie';
-  if (wave <= 24) return Math.random() < 0.72 ? 'Champion' : 'Rookie';
-  if (wave <= 38) return Math.random() < 0.7 ? 'Ultimate' : 'Champion';
-  if (wave <= 55) return Math.random() < 0.55 ? 'Ultimate' : 'Mega';
-  return 'Mega';
+  if (wave <= 2) return Math.random() < 0.7 ? DIGIMON_STAGES.IN_TRAINING : DIGIMON_STAGES.ROOKIE;
+  if (wave <= 4) return Math.random() < 0.35 ? DIGIMON_STAGES.IN_TRAINING : DIGIMON_STAGES.ROOKIE;
+  if (wave <= 12) return DIGIMON_STAGES.ROOKIE;
+  if (wave <= 24) return Math.random() < 0.72 ? DIGIMON_STAGES.CHAMPION : DIGIMON_STAGES.ROOKIE;
+  if (wave <= 38) return Math.random() < 0.7 ? DIGIMON_STAGES.ULTIMATE : DIGIMON_STAGES.CHAMPION;
+  if (wave <= 55) return Math.random() < 0.55 ? DIGIMON_STAGES.ULTIMATE : DIGIMON_STAGES.MEGA;
+  return DIGIMON_STAGES.MEGA;
 }
 
 export function applyDamageWithBossShields(
@@ -891,7 +904,7 @@ export function spawnWaveEncounter(
     const tInfo = RIVAL_TAMERS[rivalEncounterIndex % RIVAL_TAMERS.length];
     const teamSize = wave >= 30 ? 3 : wave >= 15 ? 2 : 1;
     const stage = pickStageForWave(wave + 2);
-    const pool = biome.wildPools[stage].length ? biome.wildPools[stage] : biome.wildPools.Rookie;
+    const pool = biome.wildPools[stage].length ? biome.wildPools[stage] : biome.wildPools[DIGIMON_STAGES.ROOKIE];
     const team: DigimonInstance[] = [];
     for (let i = 0; i < teamSize; i++) {
       const spId = pool[Math.floor(Math.random() * pool.length)];
@@ -901,7 +914,7 @@ export function spawnWaveEncounter(
   }
 
   if (isMajorBoss) {
-    const pool = wave < 25 ? biome.wildPools.Champion : wave < 45 ? biome.wildPools.Ultimate : biome.bossPool;
+    const pool = wave < 25 ? biome.wildPools[DIGIMON_STAGES.CHAMPION] : wave < 45 ? biome.wildPools[DIGIMON_STAGES.ULTIMATE] : biome.bossPool;
     const spId = pool[Math.floor(Math.random() * pool.length)] ?? biome.bossPool[0];
     const baseEnemy = createInstance(spId, baseLevel, {
       isEnemy: true,
@@ -913,7 +926,7 @@ export function spawnWaveEncounter(
   }
 
   const stage = pickStageForWave(wave);
-  const pool = biome.wildPools[stage].length ? biome.wildPools[stage] : biome.wildPools.Rookie;
+  const pool = biome.wildPools[stage].length ? biome.wildPools[stage] : biome.wildPools[DIGIMON_STAGES.ROOKIE];
   const spId = pool[Math.floor(Math.random() * pool.length)] ?? 'agumon';
   const enemy = createInstance(spId, baseLevel, {
     isEnemy: true,
@@ -938,12 +951,12 @@ export function rollEgg(machine: GachaMachine, meta: MetaSave, forcedMinRarity?:
   const eligible = SPECIES_LIST.filter((s) => s.isStarterCandidate !== false);
   const pool =
     rarity === 'legendary'
-      ? eligible.filter((s) => s.isBoss || (s.stage === 'Mega' && s.starterCost >= 10))
+      ? eligible.filter((s) => s.isBoss || (s.stage === DIGIMON_STAGES.MEGA && s.starterCost >= 10))
       : rarity === 'epic'
-      ? eligible.filter((s) => s.stage === 'Rookie' && s.starterCost >= 4)
+      ? eligible.filter((s) => s.stage === DIGIMON_STAGES.ROOKIE && s.starterCost >= 4)
       : rarity === 'rare'
-      ? eligible.filter((s) => s.stage === 'Rookie')
-      : eligible.filter((s) => s.stage === 'In-Training' || (s.stage === 'Rookie' && s.starterCost <= 3));
+      ? eligible.filter((s) => s.stage === DIGIMON_STAGES.ROOKIE)
+      : eligible.filter((s) => s.stage === DIGIMON_STAGES.IN_TRAINING || (s.stage === DIGIMON_STAGES.ROOKIE && s.starterCost <= 3));
 
   const chosen = pool[Math.floor(Math.random() * pool.length)] ?? SPECIES.agumon;
   const variantRoll = Math.random();

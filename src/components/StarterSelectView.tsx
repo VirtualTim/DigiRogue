@@ -4,7 +4,7 @@ import { ATTRIBUTE_STYLE, ELEMENT_COLOR, MOVES } from '../data/moves';
 import { SPECIES, STAGE_ORDER, STARTER_CANDIDATES } from '../data/species';
 import { getCostReductionCandyThreshold, getEffectiveCost } from '../engine/battleEngine';
 import { CustomSpriteOverride } from '../engine/storage';
-import { Attribute, GameMode, MetaSave, Stage, VariantTier } from '../types/game';
+import { Attribute, DIGIMON_STAGES, GameMode, MetaSave, Stage, VariantTier } from '../types/game';
 import { DigimonSprite } from './DigimonSprite';
 
 export interface SelectedStarterConfig {
@@ -28,7 +28,7 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
   onBack,
   onStartRun,
 }) => {
-  const [stageFilter, setStageFilter] = useState<'ALL' | Stage>('In-Training');
+  const [stageFilter, setStageFilter] = useState<'ALL' | Stage>(DIGIMON_STAGES.IN_TRAINING);
   const [attrFilter, setAttrFilter] = useState<'ALL' | Attribute>('ALL');
   const [showLocked, setShowLocked] = useState(false);
   const [mode, setMode] = useState<GameMode>('classic');

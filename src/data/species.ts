@@ -1,4 +1,4 @@
-import { DigimonSpecies } from '../types/game';
+import { DIGIMON_STAGES, DigimonSpecies, Stage } from '../types/game';
 import { IN_TRAINING_SPECIES } from './species/inTraining';
 import { ROOKIE_SPECIES } from './species/rookie';
 import { CHAMPION_SPECIES } from './species/champion';
@@ -33,18 +33,18 @@ export const DEFAULT_UNLOCKED_STARTERS = [
 ];
 
 
-export const STAGE_MULTIPLIER: Record<DigimonSpecies['stage'], number> = {
-  'In-Training': 0.85,
-  Rookie: 1.0,
-  Champion: 1.15,
-  Ultimate: 1.3,
-  Mega: 1.48,
+export const STAGE_MULTIPLIER: Record<Stage, number> = {
+  [DIGIMON_STAGES.IN_TRAINING]: 0.85,
+  [DIGIMON_STAGES.ROOKIE]: 1.0,
+  [DIGIMON_STAGES.CHAMPION]: 1.15,
+  [DIGIMON_STAGES.ULTIMATE]: 1.3,
+  [DIGIMON_STAGES.MEGA]: 1.48,
 };
 
-export const STAGE_ORDER: DigimonSpecies['stage'][] = [
-  'In-Training',
-  'Rookie',
-  'Champion',
-  'Ultimate',
-  'Mega',
+export const STAGE_ORDER: Stage[] = [
+  DIGIMON_STAGES.IN_TRAINING,
+  DIGIMON_STAGES.ROOKIE,
+  DIGIMON_STAGES.CHAMPION,
+  DIGIMON_STAGES.ULTIMATE,
+  DIGIMON_STAGES.MEGA,
 ];

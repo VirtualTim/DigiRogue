@@ -1,5 +1,12 @@
-export type Stage = 'In-Training' | 'Rookie' | 'Champion' | 'Ultimate' | 'Mega';
+export const DIGIMON_STAGES = {
+  IN_TRAINING: 'In-Training',
+  ROOKIE: 'Rookie',
+  CHAMPION: 'Champion',
+  ULTIMATE: 'Ultimate',
+  MEGA: 'Mega',
+} as const;
 
+export type Stage = (typeof DIGIMON_STAGES)[keyof typeof DIGIMON_STAGES];
 export type Attribute = 'Vaccine' | 'Data' | 'Virus' | 'Free';
 
 export type ElementType =
