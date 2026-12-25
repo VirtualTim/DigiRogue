@@ -904,7 +904,7 @@ export function spawnWaveEncounter(
     const tInfo = RIVAL_TAMERS[rivalEncounterIndex % RIVAL_TAMERS.length];
     const teamSize = wave >= 30 ? 3 : wave >= 15 ? 2 : 1;
     const stage = pickStageForWave(wave + 2);
-    const pool = biome.wildPools[stage].length ? biome.wildPools[stage] : biome.wildPools.Rookie;
+    const pool = biome.wildPools[stage].length ? biome.wildPools[stage] : biome.wildPools[DIGIMON_STAGES.ROOKIE];
     const team: DigimonInstance[] = [];
     for (let i = 0; i < teamSize; i++) {
       const spId = pool[Math.floor(Math.random() * pool.length)];
@@ -926,7 +926,7 @@ export function spawnWaveEncounter(
   }
 
   const stage = pickStageForWave(wave);
-  const pool = biome.wildPools[stage].length ? biome.wildPools[stage] : biome.wildPools.Rookie;
+  const pool = biome.wildPools[stage].length ? biome.wildPools[stage] : biome.wildPools[DIGIMON_STAGES.ROOKIE];
   const spId = pool[Math.floor(Math.random() * pool.length)] ?? 'agumon';
   const enemy = createInstance(spId, baseLevel, {
     isEnemy: true,
