@@ -32,7 +32,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     spCost: 6,
     buff: { atk: 2 },
     buffTarget: 'self',
-    description: 'Sharply raises Attack.',
+    description: 'Sharply raises Attack (ATK +2).',
   },
   guard_stance: {
     id: 'guard_stance',
@@ -44,7 +44,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     spCost: 6,
     buff: { def: 2, res: 1 },
     buffTarget: 'self',
-    description: 'Fortifies Defense and Resistance.',
+    description: 'Fortifies Defense and Resistance (DEF +2, RES +1).',
   },
   data_recover: {
     id: 'data_recover',
@@ -67,7 +67,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     spCost: 8,
     buff: { spd: 2, int: 1 },
     buffTarget: 'self',
-    description: 'Raises Speed and Spirit significantly.',
+    description: 'Raises Speed and Spirit significantly (SPD +2, INT +1).',
   },
   // Fire
   pepper_breath: {
@@ -80,7 +80,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     spCost: 5,
     statusChance: 0.15,
     statusEffect: 'burn',
-    description: 'Classic fireball that may burn the foe.',
+    description: 'Classic fireball. 15% chance to burn.',
   },
   pyro_sphere: {
     id: 'pyro_sphere',
@@ -92,7 +92,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     spCost: 6,
     statusChance: 0.2,
     statusEffect: 'burn',
-    description: 'Concentrated crimson flame orb.',
+    description: 'Concentrated crimson flame orb. 20% chance to burn.',
   },
   corona_flame: {
     id: 'corona_flame',
@@ -104,7 +104,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     spCost: 6,
     statusChance: 0.15,
     statusEffect: 'burn',
-    description: 'Solar-infused burning punch.',
+    description: 'Solar-infused burning punch. 15% chance to burn.',
   },
   mega_flame: {
     id: 'mega_flame',
@@ -116,7 +116,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     spCost: 12,
     statusChance: 0.25,
     statusEffect: 'burn',
-    description: 'Scorching dragon breath.',
+    description: 'Scorching dragon breath. 25% chance to burn.',
   },
   giga_destroyer: {
     id: 'giga_destroyer',
@@ -127,7 +127,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     accuracy: 88,
     spCost: 16,
     critBonus: 0.1,
-    description: 'Dual organic missile barrage.',
+    description: 'Dual organic missile barrage. +10% crit chance.',
   },
   terra_force: {
     id: 'terra_force',
@@ -138,7 +138,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     accuracy: 92,
     spCost: 20,
     critBonus: 0.15,
-    description: 'Condenses planetary energy into a blazing sun.',
+    description: 'Condenses planetary energy into a blazing sun. +15% crit chance.',
   },
   atomic_blaster: {
     id: 'atomic_blaster',
@@ -160,7 +160,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     spCost: 19,
     statusChance: 0.3,
     statusEffect: 'burn',
-    description: 'Blazing solar flare from the core.',
+    description: 'Blazing solar flare from the core. 30% chance to burn.',
   },
   meteor_wing: {
     id: 'meteor_wing',
@@ -193,7 +193,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     spCost: 5,
     statusChance: 0.12,
     statusEffect: 'freeze',
-    description: 'Frosty moonlight slash.',
+    description: 'Frosty moonlight slash. 12% chance to freeze.',
   },
   marching_fishes: {
     id: 'marching_fishes',
@@ -215,7 +215,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     spCost: 9,
     statusChance: 0.2,
     statusEffect: 'freeze',
-    description: 'Freezing horn rush.',
+    description: 'Freezing horn rush. 20% chance to freeze.',
   },
   cocytus_breath: {
     id: 'cocytus_breath',
@@ -227,7 +227,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     spCost: 18,
     statusChance: 0.25,
     statusEffect: 'freeze',
-    description: 'Absolute-zero tempest beam.',
+    description: 'Absolute-zero tempest beam. 25% chance to freeze.',
   },
   arrow_of_artemis: {
     id: 'arrow_of_artemis',
@@ -239,7 +239,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     spCost: 19,
     statusChance: 0.25,
     statusEffect: 'sleep',
-    description: 'Luminous crescent arrow of ice and moonlight.',
+    description: 'Luminous crescent arrow of ice and moonlight. 25% chance to sleep.',
   },
   // Plant / Nature
   poison_ivy: {
@@ -252,7 +252,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     spCost: 5,
     statusChance: 0.25,
     statusEffect: 'poison',
-    description: 'Venomous vine whip.',
+    description: 'Venomous vine whip. 25% chance to poison.',
   },
   thorn_spray: {
     id: 'thorn_spray',
@@ -273,7 +273,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     accuracy: 94,
     spCost: 17,
     critBonus: 0.15,
-    description: 'Razor-edged rose lash.',
+    description: 'Razor-edged rose lash. +15% crit chance.',
   },
   // Electric
   super_shocker: {
@@ -286,7 +286,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     spCost: 5,
     statusChance: 0.2,
     statusEffect: 'paralyze',
-    description: 'Crackling static discharge.',
+    description: 'Crackling static discharge. 20% chance to paralyze.',
   },
   mega_blaster: {
     id: 'mega_blaster',
@@ -298,7 +298,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     spCost: 10,
     statusChance: 0.22,
     statusEffect: 'paralyze',
-    description: 'Orb of compressed lightning.',
+    description: 'Orb of compressed lightning. 22% chance to paralyze.',
   },
   giga_blaster: {
     id: 'giga_blaster',
@@ -310,7 +310,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     spCost: 18,
     statusChance: 0.25,
     statusEffect: 'paralyze',
-    description: 'Thunderous horn cannon.',
+    description: 'Thunderous horn cannon. 25% chance to paralyze.',
   },
   diamond_storm: {
     id: 'diamond_storm',
@@ -321,7 +321,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     accuracy: 95,
     spCost: 14,
     critBonus: 0.12,
-    description: 'Crystalline leaf blades cut with voltage.',
+    description: 'Crystalline leaf blades cut with voltage. +12% crit chance.',
   },
   // Wind
   air_shot: {
@@ -333,7 +333,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     accuracy: 100,
     spCost: 4,
     priority: 1,
-    description: 'Quick pressurized wind burst. Strikes first.',
+    description: 'Quick pressurized wind burst. Strikes first (+1 priority).',
   },
   bunny_blast: {
     id: 'bunny_blast',
@@ -354,7 +354,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     accuracy: 95,
     spCost: 11,
     critBonus: 0.15,
-    description: 'Soaring razor-blade dive.',
+    description: 'Soaring razor-blade dive. +15% crit chance.',
   },
   gale_slash: {
     id: 'gale_slash',
@@ -387,7 +387,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     spCost: 14,
     buff: { def: 1 },
     buffTarget: 'self',
-    description: 'Seismic slam that also raises Defense.',
+    description: 'Seismic slam that raises self DEF +1.',
   },
   // Light / Holy
   hand_of_fate: {
@@ -409,7 +409,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     accuracy: 95,
     spCost: 15,
     critBonus: 0.12,
-    description: 'Opens a radiant portal that purges foes.',
+    description: 'Opens a radiant portal that purges foes. +12% crit chance.',
   },
   seven_heavens: {
     id: 'seven_heavens',
@@ -440,7 +440,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     accuracy: 95,
     spCost: 18,
     critBonus: 0.15,
-    description: 'Sacred lance thrust of a Royal Knight.',
+    description: 'Sacred lance thrust of a Royal Knight. +15% crit chance.',
   },
   // Dark
   bada_boom: {
@@ -463,7 +463,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     spCost: 8,
     statusChance: 0.2,
     statusEffect: 'poison',
-    description: 'Extending claw steeped in shadow.',
+    description: 'Extending claw steeped in shadow. 20% chance to poison.',
   },
   night_raid: {
     id: 'night_raid',
@@ -484,7 +484,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     accuracy: 92,
     spCost: 18,
     critBonus: 0.2,
-    description: 'Rapid twin shotgun barrage.',
+    description: 'Rapid twin shotgun barrage. +20% crit chance.',
   },
   phantom_pain: {
     id: 'phantom_pain',
@@ -496,7 +496,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     spCost: 18,
     statusChance: 0.3,
     statusEffect: 'poison',
-    description: 'Dark curse that corrodes foe data.',
+    description: 'Dark curse that corrodes foe data. 30% chance to poison.',
   },
   catastrophe_cannon: {
     id: 'catastrophe_cannon',
@@ -518,7 +518,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     accuracy: 95,
     spCost: 6,
     critBonus: 0.12,
-    description: 'Tempered alloy slash.',
+    description: 'Tempered alloy slash. +12% crit chance.',
   },
   double_backhand: {
     id: 'double_backhand',
@@ -579,7 +579,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     accuracy: 94,
     spCost: 22,
     critBonus: 0.18,
-    description: 'Absolute-zero cannon paired with transcendent blade.',
+    description: 'Absolute-zero cannon paired with transcendent blade. +18% crit chance.',
   },
   omega_blade: {
     id: 'omega_blade',
@@ -590,7 +590,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     accuracy: 94,
     spCost: 22,
     critBonus: 0.2,
-    description: 'Legendary blade inscribed with initialization code.',
+    description: 'Legendary blade inscribed with initialization code. +20% crit chance.',
   },
   digitalize_soul: {
     id: 'digitalize_soul',
@@ -601,7 +601,7 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     accuracy: 94,
     spCost: 21,
     critBonus: 0.15,
-    description: 'Summons an energy vortex from another dimension.',
+    description: 'Summons an energy vortex from another dimension. +15% crit chance.',
   },
   chrono_breaker: {
     id: 'chrono_breaker',

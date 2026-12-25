@@ -31,7 +31,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 94,
     spCost: 10,
     critBonus: 0.1,
-    description: "A signature earth attack used by Ankylomon.",
+    description: "A signature earth attack used by Ankylomon. +10% crit chance.",
   },
   apemon_signature: {
     id: "apemon_signature",
@@ -42,7 +42,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 95,
     spCost: 11,
     critBonus: 0.1,
-    description: "A signature earth attack used by Apemon.",
+    description: "A signature earth attack used by Apemon. +10% crit chance.",
   },
   aquilamon_signature: {
     id: "aquilamon_signature",
@@ -64,7 +64,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 9,
     statusChance: 0.15,
     statusEffect: "poison",
-    description: "A signature dark attack used by Bakemon.",
+    description: "A signature dark attack used by Bakemon. 15% chance to poison.",
   },
   bombernanimon_signature: {
     id: "bombernanimon_signature",
@@ -76,7 +76,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 10,
     statusChance: 0.15,
     statusEffect: "burn",
-    description: "A signature fire attack used by BomberNanimon.",
+    description: "A signature fire attack used by BomberNanimon. 15% chance to burn.",
   },
   centarumon_signature: {
     id: "centarumon_signature",
@@ -88,7 +88,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 11,
     statusChance: 0.15,
     statusEffect: "paralyze",
-    description: "A signature steel attack used by Centarumon.",
+    description: "A signature steel attack used by Centarumon. 15% chance to paralyze.",
   },
   clockmon_signature: {
     id: "clockmon_signature",
@@ -100,7 +100,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 8,
     statusChance: 0.18,
     statusEffect: "paralyze",
-    description: "A signature electric attack used by Clockmon.",
+    description: "A signature electric attack used by Clockmon. 18% chance to paralyze.",
   },
   coelamon_signature: {
     id: "coelamon_signature",
@@ -112,7 +112,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 9,
     statusChance: 0.12,
     statusEffect: "freeze",
-    description: "A signature water attack used by Coelamon.",
+    description: "A signature water attack used by Coelamon. 12% chance to freeze.",
   },
   darklizardmon_signature: {
     id: "darklizardmon_signature",
@@ -124,7 +124,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 10,
     statusChance: 0.15,
     statusEffect: "poison",
-    description: "A signature dark attack used by DarkLizardmon.",
+    description: "A signature dark attack used by DarkLizardmon. 15% chance to poison.",
   },
   deputymon_signature: {
     id: "deputymon_signature",
@@ -136,7 +136,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 11,
     statusChance: 0.15,
     statusEffect: "paralyze",
-    description: "A signature steel attack used by Deputymon.",
+    description: "A signature steel attack used by Deputymon. 15% chance to paralyze.",
   },
   devidramon_signature: {
     id: "devidramon_signature",
@@ -148,7 +148,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 8,
     statusChance: 0.15,
     statusEffect: "poison",
-    description: "A signature dark attack used by Devidramon.",
+    description: "A signature dark attack used by Devidramon. 15% chance to poison.",
   },
   diatrymon_signature: {
     id: "diatrymon_signature",
@@ -169,7 +169,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 92,
     spCost: 10,
     critBonus: 0.1,
-    description: "A signature earth attack used by Dinohumon.",
+    description: "A signature earth attack used by Dinohumon. +10% crit chance.",
   },
   dokugumon_signature: {
     id: "dokugumon_signature",
@@ -181,7 +181,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 11,
     statusChance: 0.18,
     statusEffect: "poison",
-    description: "A signature plant attack used by Dokugumon.",
+    description: "A signature plant attack used by Dokugumon. 18% chance to poison.",
   },
   dolphmon_signature: {
     id: "dolphmon_signature",
@@ -193,7 +193,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 8,
     statusChance: 0.12,
     statusEffect: "freeze",
-    description: "A signature water attack used by Dolphmon.",
+    description: "A signature water attack used by Dolphmon. 12% chance to freeze.",
   },
   drimogemon_signature: {
     id: "drimogemon_signature",
@@ -204,7 +204,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 95,
     spCost: 9,
     critBonus: 0.1,
-    description: "A signature earth attack used by Drimogemon.",
+    description: "A signature earth attack used by Drimogemon. +10% crit chance.",
   },
   ebidramon_signature: {
     id: "ebidramon_signature",
@@ -216,7 +216,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 10,
     statusChance: 0.12,
     statusEffect: "freeze",
-    description: "A signature water attack used by Ebidramon.",
+    description: "A signature water attack used by Ebidramon. 12% chance to freeze.",
   },
   evilmon_signature: {
     id: "evilmon_signature",
@@ -228,7 +228,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 11,
     statusChance: 0.15,
     statusEffect: "poison",
-    description: "A signature dark attack used by Evilmon.",
+    description: "A signature dark attack used by Evilmon. 15% chance to poison.",
   },
   flarelizardmon_signature: {
     id: "flarelizardmon_signature",
@@ -240,7 +240,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 8,
     statusChance: 0.15,
     statusEffect: "burn",
-    description: "A signature fire attack used by FlareLizardmon.",
+    description: "A signature fire attack used by FlareLizardmon. 15% chance to burn.",
   },
   flymon_signature: {
     id: "flymon_signature",
@@ -252,7 +252,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 9,
     statusChance: 0.18,
     statusEffect: "poison",
-    description: "A signature plant attack used by Flymon.",
+    description: "A signature plant attack used by Flymon. 18% chance to poison.",
   },
   frigimon_signature: {
     id: "frigimon_signature",
@@ -264,7 +264,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 10,
     statusChance: 0.12,
     statusEffect: "freeze",
-    description: "A signature water attack used by Frigimon.",
+    description: "A signature water attack used by Frigimon. 12% chance to freeze.",
   },
   fugamon_signature: {
     id: "fugamon_signature",
@@ -276,7 +276,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 11,
     statusChance: 0.15,
     statusEffect: "burn",
-    description: "A signature fire attack used by Fugamon.",
+    description: "A signature fire attack used by Fugamon. 15% chance to burn.",
   },
   gekomon_signature: {
     id: "gekomon_signature",
@@ -288,7 +288,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 8,
     statusChance: 0.12,
     statusEffect: "freeze",
-    description: "A signature water attack used by Gekomon.",
+    description: "A signature water attack used by Gekomon. 12% chance to freeze.",
   },
   geremon_signature: {
     id: "geremon_signature",
@@ -310,7 +310,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 10,
     statusChance: 0.12,
     statusEffect: "freeze",
-    description: "A signature water attack used by Gesomon.",
+    description: "A signature water attack used by Gesomon. 12% chance to freeze.",
   },
   golemon_signature: {
     id: "golemon_signature",
@@ -321,7 +321,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 98,
     spCost: 11,
     critBonus: 0.1,
-    description: "A signature earth attack used by Golemon.",
+    description: "A signature earth attack used by Golemon. +10% crit chance.",
   },
   grizzmon_signature: {
     id: "grizzmon_signature",
@@ -332,7 +332,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 92,
     spCost: 8,
     critBonus: 0.1,
-    description: "A signature earth attack used by Grizzmon.",
+    description: "A signature earth attack used by Grizzmon. +10% crit chance.",
   },
   guadromon_signature: {
     id: "guadromon_signature",
@@ -344,7 +344,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 9,
     statusChance: 0.15,
     statusEffect: "paralyze",
-    description: "A signature steel attack used by Guadromon.",
+    description: "A signature steel attack used by Guadromon. 15% chance to paralyze.",
   },
   gwappamon_signature: {
     id: "gwappamon_signature",
@@ -356,7 +356,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 10,
     statusChance: 0.12,
     statusEffect: "freeze",
-    description: "A signature water attack used by Gwappamon.",
+    description: "A signature water attack used by Gwappamon. 12% chance to freeze.",
   },
   hookmon_signature: {
     id: "hookmon_signature",
@@ -368,7 +368,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 11,
     statusChance: 0.12,
     statusEffect: "freeze",
-    description: "A signature water attack used by Hookmon.",
+    description: "A signature water attack used by Hookmon. 12% chance to freeze.",
   },
   hyogamon_signature: {
     id: "hyogamon_signature",
@@ -380,7 +380,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 8,
     statusChance: 0.12,
     statusEffect: "freeze",
-    description: "A signature water attack used by Hyogamon.",
+    description: "A signature water attack used by Hyogamon. 12% chance to freeze.",
   },
   icemon_signature: {
     id: "icemon_signature",
@@ -392,7 +392,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 9,
     statusChance: 0.12,
     statusEffect: "freeze",
-    description: "A signature water attack used by Icemon.",
+    description: "A signature water attack used by Icemon. 12% chance to freeze.",
   },
   igamon_signature: {
     id: "igamon_signature",
@@ -404,7 +404,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 10,
     statusChance: 0.15,
     statusEffect: "poison",
-    description: "A signature dark attack used by Igamon.",
+    description: "A signature dark attack used by Igamon. 15% chance to poison.",
   },
   jmojyamon_signature: {
     id: "jmojyamon_signature",
@@ -415,7 +415,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 92,
     spCost: 11,
     critBonus: 0.1,
-    description: "A signature earth attack used by J-Mojyamon.",
+    description: "A signature earth attack used by J-Mojyamon. +10% crit chance.",
   },
   karatsukinumemon_signature: {
     id: "karatsukinumemon_signature",
@@ -426,7 +426,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 93,
     spCost: 8,
     critBonus: 0.1,
-    description: "A signature earth attack used by KaratsukiNumemon.",
+    description: "A signature earth attack used by KaratsukiNumemon. +10% crit chance.",
   },
   kiwimon_signature: {
     id: "kiwimon_signature",
@@ -448,7 +448,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 10,
     statusChance: 0.15,
     statusEffect: "poison",
-    description: "A signature dark attack used by KnightChessmon Black.",
+    description: "A signature dark attack used by KnightChessmon Black. 15% chance to poison.",
   },
   knightchessmonwhite_signature: {
     id: "knightchessmonwhite_signature",
@@ -460,7 +460,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 11,
     statusChance: 0.12,
     statusEffect: "sleep",
-    description: "A signature light attack used by KnightChessmon White.",
+    description: "A signature light attack used by KnightChessmon White. 12% chance to sleep.",
   },
   kokatorimon_signature: {
     id: "kokatorimon_signature",
@@ -482,7 +482,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 9,
     statusChance: 0.15,
     statusEffect: "poison",
-    description: "A signature dark attack used by Kougamon.",
+    description: "A signature dark attack used by Kougamon. 15% chance to poison.",
   },
   kuwagamon_signature: {
     id: "kuwagamon_signature",
@@ -494,7 +494,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 10,
     statusChance: 0.18,
     statusEffect: "poison",
-    description: "A signature plant attack used by Kuwagamon.",
+    description: "A signature plant attack used by Kuwagamon. 18% chance to poison.",
   },
   leomon_signature: {
     id: "leomon_signature",
@@ -506,7 +506,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 11,
     statusChance: 0.12,
     statusEffect: "sleep",
-    description: "A signature light attack used by Leomon.",
+    description: "A signature light attack used by Leomon. 12% chance to sleep.",
   },
   leppamon_signature: {
     id: "leppamon_signature",
@@ -518,7 +518,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 8,
     statusChance: 0.12,
     statusEffect: "sleep",
-    description: "A signature light attack used by Leppamon.",
+    description: "A signature light attack used by Leppamon. 12% chance to sleep.",
   },
   mechanorimon_signature: {
     id: "mechanorimon_signature",
@@ -530,7 +530,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 9,
     statusChance: 0.15,
     statusEffect: "paralyze",
-    description: "A signature steel attack used by Mechanorimon.",
+    description: "A signature steel attack used by Mechanorimon. 15% chance to paralyze.",
   },
   minotarumon_signature: {
     id: "minotarumon_signature",
@@ -541,7 +541,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 96,
     spCost: 10,
     critBonus: 0.1,
-    description: "A signature earth attack used by Minotarumon.",
+    description: "A signature earth attack used by Minotarumon. +10% crit chance.",
   },
   mojyamon_signature: {
     id: "mojyamon_signature",
@@ -553,7 +553,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 11,
     statusChance: 0.12,
     statusEffect: "freeze",
-    description: "A signature water attack used by Mojyamon.",
+    description: "A signature water attack used by Mojyamon. 12% chance to freeze.",
   },
   monochromon_signature: {
     id: "monochromon_signature",
@@ -565,7 +565,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 8,
     statusChance: 0.15,
     statusEffect: "burn",
-    description: "A signature fire attack used by Monochromon.",
+    description: "A signature fire attack used by Monochromon. 15% chance to burn.",
   },
   morishellmon_signature: {
     id: "morishellmon_signature",
@@ -577,7 +577,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 9,
     statusChance: 0.12,
     statusEffect: "freeze",
-    description: "A signature water attack used by MoriShellmon.",
+    description: "A signature water attack used by MoriShellmon. 12% chance to freeze.",
   },
   mudfrigimon_signature: {
     id: "mudfrigimon_signature",
@@ -588,7 +588,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 93,
     spCost: 10,
     critBonus: 0.1,
-    description: "A signature earth attack used by MudFrigimon.",
+    description: "A signature earth attack used by MudFrigimon. +10% crit chance.",
   },
   musyamon_signature: {
     id: "musyamon_signature",
@@ -600,7 +600,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 11,
     statusChance: 0.15,
     statusEffect: "poison",
-    description: "A signature dark attack used by Musyamon.",
+    description: "A signature dark attack used by Musyamon. 15% chance to poison.",
   },
   nanimon_signature: {
     id: "nanimon_signature",
@@ -621,7 +621,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 96,
     spCost: 9,
     critBonus: 0.1,
-    description: "A signature earth attack used by NiseDrimogemon.",
+    description: "A signature earth attack used by NiseDrimogemon. +10% crit chance.",
   },
   numemon_signature: {
     id: "numemon_signature",
@@ -632,7 +632,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 97,
     spCost: 10,
     critBonus: 0.1,
-    description: "A signature earth attack used by Numemon.",
+    description: "A signature earth attack used by Numemon. +10% crit chance.",
   },
   octomon_signature: {
     id: "octomon_signature",
@@ -644,7 +644,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 11,
     statusChance: 0.12,
     statusEffect: "freeze",
-    description: "A signature water attack used by Octomon.",
+    description: "A signature water attack used by Octomon. 12% chance to freeze.",
   },
   ogremon_signature: {
     id: "ogremon_signature",
@@ -656,7 +656,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 8,
     statusChance: 0.15,
     statusEffect: "poison",
-    description: "A signature dark attack used by Ogremon.",
+    description: "A signature dark attack used by Ogremon. 15% chance to poison.",
   },
   omekamon_signature: {
     id: "omekamon_signature",
@@ -668,7 +668,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 9,
     statusChance: 0.15,
     statusEffect: "paralyze",
-    description: "A signature steel attack used by Omekamon.",
+    description: "A signature steel attack used by Omekamon. 15% chance to paralyze.",
   },
   peckmon_signature: {
     id: "peckmon_signature",
@@ -690,7 +690,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 11,
     statusChance: 0.15,
     statusEffect: "paralyze",
-    description: "A signature steel attack used by PlatinumSukamon.",
+    description: "A signature steel attack used by PlatinumSukamon. 15% chance to paralyze.",
   },
   raremon_signature: {
     id: "raremon_signature",
@@ -702,7 +702,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 8,
     statusChance: 0.15,
     statusEffect: "poison",
-    description: "A signature dark attack used by Raremon.",
+    description: "A signature dark attack used by Raremon. 15% chance to poison.",
   },
   redveggiemon_signature: {
     id: "redveggiemon_signature",
@@ -714,7 +714,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 9,
     statusChance: 0.18,
     statusEffect: "poison",
-    description: "A signature plant attack used by RedVeggiemon.",
+    description: "A signature plant attack used by RedVeggiemon. 18% chance to poison.",
   },
   roachmon_signature: {
     id: "roachmon_signature",
@@ -726,7 +726,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 10,
     statusChance: 0.18,
     statusEffect: "poison",
-    description: "A signature plant attack used by Roachmon.",
+    description: "A signature plant attack used by Roachmon. 18% chance to poison.",
   },
   saberdramon_signature: {
     id: "saberdramon_signature",
@@ -738,7 +738,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 11,
     statusChance: 0.15,
     statusEffect: "poison",
-    description: "A signature dark attack used by Saberdramon.",
+    description: "A signature dark attack used by Saberdramon. 15% chance to poison.",
   },
   sandyanmamon_signature: {
     id: "sandyanmamon_signature",
@@ -760,7 +760,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 9,
     statusChance: 0.15,
     statusEffect: "poison",
-    description: "A signature dark attack used by Sangloupmon.",
+    description: "A signature dark attack used by Sangloupmon. 15% chance to poison.",
   },
   seadramon_signature: {
     id: "seadramon_signature",
@@ -772,7 +772,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 10,
     statusChance: 0.12,
     statusEffect: "freeze",
-    description: "A signature water attack used by Seadramon.",
+    description: "A signature water attack used by Seadramon. 12% chance to freeze.",
   },
   seasarmon_signature: {
     id: "seasarmon_signature",
@@ -784,7 +784,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 11,
     statusChance: 0.12,
     statusEffect: "sleep",
-    description: "A signature light attack used by Seasarmon.",
+    description: "A signature light attack used by Seasarmon. 12% chance to sleep.",
   },
   shellmon_signature: {
     id: "shellmon_signature",
@@ -796,7 +796,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 8,
     statusChance: 0.12,
     statusEffect: "freeze",
-    description: "A signature water attack used by Shellmon.",
+    description: "A signature water attack used by Shellmon. 12% chance to freeze.",
   },
   snimon_signature: {
     id: "snimon_signature",
@@ -808,7 +808,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 9,
     statusChance: 0.18,
     statusEffect: "poison",
-    description: "A signature plant attack used by Snimon.",
+    description: "A signature plant attack used by Snimon. 18% chance to poison.",
   },
   sorcerymon_signature: {
     id: "sorcerymon_signature",
@@ -820,7 +820,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 10,
     statusChance: 0.12,
     statusEffect: "sleep",
-    description: "A signature light attack used by Sorcerymon.",
+    description: "A signature light attack used by Sorcerymon. 12% chance to sleep.",
   },
   starmon_signature: {
     id: "starmon_signature",
@@ -832,7 +832,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 11,
     statusChance: 0.12,
     statusEffect: "sleep",
-    description: "A signature light attack used by Starmon.",
+    description: "A signature light attack used by Starmon. 12% chance to sleep.",
   },
   sukamon_signature: {
     id: "sukamon_signature",
@@ -843,7 +843,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 94,
     spCost: 8,
     critBonus: 0.1,
-    description: "A signature earth attack used by Sukamon.",
+    description: "A signature earth attack used by Sukamon. +10% crit chance.",
   },
   sunflowmon_signature: {
     id: "sunflowmon_signature",
@@ -855,7 +855,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 9,
     statusChance: 0.18,
     statusEffect: "poison",
-    description: "A signature plant attack used by Sunflowmon.",
+    description: "A signature plant attack used by Sunflowmon. 18% chance to poison.",
   },
   tankmon_signature: {
     id: "tankmon_signature",
@@ -867,7 +867,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 10,
     statusChance: 0.15,
     statusEffect: "paralyze",
-    description: "A signature steel attack used by Tankmon.",
+    description: "A signature steel attack used by Tankmon. 15% chance to paralyze.",
   },
   thundermon_signature: {
     id: "thundermon_signature",
@@ -879,7 +879,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 11,
     statusChance: 0.18,
     statusEffect: "paralyze",
-    description: "A signature electric attack used by Thundermon.",
+    description: "A signature electric attack used by Thundermon. 18% chance to paralyze.",
   },
   tortomon_signature: {
     id: "tortomon_signature",
@@ -891,7 +891,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 8,
     statusChance: 0.12,
     statusEffect: "freeze",
-    description: "A signature water attack used by Tortomon.",
+    description: "A signature water attack used by Tortomon. 12% chance to freeze.",
   },
   veggiemon_signature: {
     id: "veggiemon_signature",
@@ -903,7 +903,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 9,
     statusChance: 0.18,
     statusEffect: "poison",
-    description: "A signature plant attack used by Veggiemon.",
+    description: "A signature plant attack used by Veggiemon. 18% chance to poison.",
   },
   weedmon_signature: {
     id: "weedmon_signature",
@@ -915,7 +915,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 10,
     statusChance: 0.18,
     statusEffect: "poison",
-    description: "A signature plant attack used by Weedmon.",
+    description: "A signature plant attack used by Weedmon. 18% chance to poison.",
   },
   wendimon_signature: {
     id: "wendimon_signature",
@@ -927,7 +927,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 11,
     statusChance: 0.15,
     statusEffect: "poison",
-    description: "A signature dark attack used by Wendimon.",
+    description: "A signature dark attack used by Wendimon. 15% chance to poison.",
   },
   wizarmon_signature: {
     id: "wizarmon_signature",
@@ -939,7 +939,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 8,
     statusChance: 0.15,
     statusEffect: "poison",
-    description: "A signature dark attack used by Wizarmon.",
+    description: "A signature dark attack used by Wizarmon. 15% chance to poison.",
   },
   woodmon_signature: {
     id: "woodmon_signature",
@@ -951,7 +951,7 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 9,
     statusChance: 0.18,
     statusEffect: "poison",
-    description: "A signature plant attack used by Woodmon.",
+    description: "A signature plant attack used by Woodmon. 18% chance to poison.",
   },
   yanmamon_signature: {
     id: "yanmamon_signature",

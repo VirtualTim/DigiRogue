@@ -12,7 +12,7 @@ export const IN_TRAINING_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 3,
     statusChance: 0.1,
     statusEffect: 'burn',
-    description: 'A warm puff of embers that may leave the target burning.',
+    description: 'A warm puff of embers. 10% chance to burn.',
   },
   budmon_signature: {
     id: 'budmon_signature',
@@ -33,7 +33,7 @@ export const IN_TRAINING_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 100,
     spCost: 5,
     healRatio: 0.2,
-    description: 'Restores a small amount of HP with a burst of holy data.',
+    description: 'Restores 20% of maximum HP with a burst of holy data.',
   },
   chicchimon_signature: {
     id: 'chicchimon_signature',
@@ -55,7 +55,7 @@ export const IN_TRAINING_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 3,
     statusChance: 0.1,
     statusEffect: 'sleep',
-    description: 'A drowsy cloud of data that may lull the target to sleep.',
+    description: 'A drowsy cloud of data. 10% chance to sleep.',
   },
   kapurimon_signature: {
     id: 'kapurimon_signature',
@@ -77,7 +77,7 @@ export const IN_TRAINING_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 3,
     statusChance: 0.12,
     statusEffect: 'poison',
-    description: 'Scatters unstable data fragments that may poison the target.',
+    description: 'Scatters unstable data fragments. 12% chance to poison.',
   },
   minomon_signature: {
     id: 'minomon_signature',
@@ -99,7 +99,7 @@ export const IN_TRAINING_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 3,
     statusChance: 0.15,
     statusEffect: 'poison',
-    description: 'Exhales a foul cloud of dark data that may poison the target.',
+    description: 'Exhales a foul cloud of dark data. 15% chance to poison.',
   },
   poyomon_signature: {
     id: 'poyomon_signature',

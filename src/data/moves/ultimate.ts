@@ -11,7 +11,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 13,
     buff: {atk:-1,int:-1},
     buffTarget: 'enemy',
-    description: "A hypnotic melody that lowers the target's Attack and Spirit.",
+    description: "A hypnotic melody (target ATK -1, INT -1).",
   },
   dark_spirits: {
     id: 'dark_spirits',
@@ -23,7 +23,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 15,
     statusChance: 0.2,
     statusEffect: 'poison',
-    description: "Forms a consuming sphere of darkness around the target.",
+    description: "Forms a consuming sphere of darkness around the target. 20% chance to poison.",
   },
   erase_claw: {
     id: 'erase_claw',
@@ -34,7 +34,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 94,
     spCost: 18,
     critBonus: 0.18,
-    description: "Sends super-oscillatory waves through the target with a data-erasing claw strike.",
+    description: "Sends super-oscillatory waves through the target with a data-erasing claw strike. +18% crit chance.",
   },
   rapid_fire: {
     id: 'rapid_fire',
@@ -46,7 +46,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 14,
     statusChance: 0.2,
     statusEffect: 'paralyze',
-    description: "Fires a rapid succession of homing missiles from the arms and revolver.",
+    description: "Fires a rapid succession of homing missiles from the arms and revolver. 20% chance to paralyze.",
   },
   golden_triangle: {
     id: 'golden_triangle',
@@ -67,7 +67,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 95,
     spCost: 17,
     critBonus: 0.15,
-    description: "Brings a massive Chrome Digizoid greatsword down in a single crushing stroke.",
+    description: "Brings a massive Chrome Digizoid greatsword down in a single crushing stroke. +15% crit chance.",
   },
   genocide_attack: {
     id: 'genocide_attack',
@@ -98,7 +98,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 94,
     spCost: 17,
     critBonus: 0.15,
-    description: "Creates vacuum blades that slice through the target.",
+    description: "Creates vacuum blades that slice through the target. +15% crit chance.",
   },
   energy_bomb: {
     id: 'energy_bomb',
@@ -120,7 +120,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 16,
     statusChance: 0.25,
     statusEffect: 'paralyze',
-    description: "Discharges a powerful lightning strike from a sharpened head blade.",
+    description: "Discharges a powerful lightning strike from a sharpened head blade. 25% chance to paralyze.",
   },
   maelstrom: {
     id: 'maelstrom',
@@ -132,7 +132,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 16,
     statusChance: 0.2,
     statusEffect: 'freeze',
-    description: "Summons a frigid tidal wave that engulfs and freezes the target.",
+    description: "Summons a frigid tidal wave that engulfs the target. 20% chance to freeze.",
   },
   fire_rocket: {
     id: 'fire_rocket',
@@ -144,7 +144,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 15,
     statusChance: 0.15,
     statusEffect: 'burn',
-    description: "Drives a blazing punch into the target at high speed.",
+    description: "Drives a blazing punch into the target at high speed. 15% chance to burn.",
   },
   deadly_bomb: {
     id: 'deadly_bomb',
@@ -155,7 +155,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 92,
     spCost: 16,
     critBonus: 0.12,
-    description: "Throws a compact explosive designed to detonate on impact.",
+    description: "Throws a compact explosive designed to detonate on impact. +12% crit chance.",
   },
   beast_king_fist: {
     id: 'beast_king_fist',
@@ -166,7 +166,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 95,
     spCost: 17,
     critBonus: 0.15,
-    description: "Focuses the strength of a beast king into a devastating martial strike.",
+    description: "Focuses the strength of a beast king into a devastating martial strike. +15% crit chance.",
   },
   petal_storm: {
     id: 'petal_storm',
@@ -178,7 +178,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 15,
     statusChance: 0.15,
     statusEffect: 'sleep',
-    description: "Creates a blizzard of razor-edged petals and pollen.",
+    description: "Creates a blizzard of razor-edged petals and pollen. 15% chance to sleep.",
   },
   spider_thread: {
     id: 'spider_thread',
@@ -190,7 +190,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 12,
     buff: {spd:-2},
     buffTarget: 'enemy',
-    description: "Binds the target in sticky webbing, sharply lowering Speed.",
+    description: "Binds the target in sticky webbing (target SPD -2).",
   },
   trash_heap: {
     id: 'trash_heap',
@@ -202,7 +202,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 14,
     statusChance: 0.2,
     statusEffect: 'poison',
-    description: "Hurls a toxic mass of refuse at the target.",
+    description: "Hurls a toxic mass of refuse at the target. 20% chance to poison.",
   },
   depth_charge: {
     id: 'depth_charge',
@@ -224,7 +224,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 17,
     statusChance: 0.15,
     statusEffect: 'burn',
-    description: "Crushes the target beneath a flaming dinosaur charge.",
+    description: "Crushes the target beneath a flaming dinosaur charge. 15% chance to burn.",
   },
   smiley_bomb: {
     id: 'smiley_bomb',
@@ -246,7 +246,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 14,
     statusChance: 0.15,
     statusEffect: 'sleep',
-    description: "Overwhelms the target with a burst of affectionate energy.",
+    description: "Overwhelms the target with a burst of affectionate energy. 15% chance to sleep.",
   },
   necromagic: {
     id: 'necromagic',
@@ -258,7 +258,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 16,
     statusChance: 0.2,
     statusEffect: 'poison',
-    description: "Channels forbidden magic through ancient funerary bandages.",
+    description: "Channels forbidden magic through ancient funerary bandages. 20% chance to poison.",
   },
   scissor_arm: {
     id: 'scissor_arm',
@@ -269,7 +269,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 94,
     spCost: 18,
     critBonus: 0.16,
-    description: "Snaps forward with enormous mantis-like blades.",
+    description: "Snaps forward with enormous mantis-like blades. +16% crit chance.",
   },
   feather_slash: {
     id: 'feather_slash',
@@ -280,7 +280,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 96,
     spCost: 15,
     critBonus: 0.12,
-    description: "Sends a razor-sharp feather slicing through the air.",
+    description: "Sends a razor-sharp feather slicing through the air. +12% crit chance.",
   },
   magic_trick: {
     id: 'magic_trick',
@@ -292,7 +292,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 13,
     buff: {int:1,spd:1},
     buffTarget: 'self',
-    description: "A dazzling illusion that raises Intelligence and Speed.",
+    description: "A dazzling illusion (self INT +1, SPD +1).",
   },
   justice_beam: {
     id: 'justice_beam',
@@ -304,7 +304,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 16,
     statusChance: 0.15,
     statusEffect: 'burn',
-    description: "Fires purifying beams from both eyes.",
+    description: "Fires purifying beams from both eyes. 15% chance to burn.",
   },
   top_gun: {
     id: 'top_gun',
@@ -326,7 +326,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 18,
     statusChance: 0.25,
     statusEffect: 'paralyze',
-    description: "Releases an intense lightning strike from a sacred thunder weapon.",
+    description: "Releases an intense lightning strike from a sacred thunder weapon. 25% chance to paralyze.",
   },
   star_blaster: {
     id: 'star_blaster',
@@ -347,7 +347,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 94,
     spCost: 18,
     critBonus: 0.12,
-    description: "Rams the target with three reinforced horns.",
+    description: "Rams the target with three reinforced horns. +12% crit chance.",
   },
   abduction_beam: {
     id: 'abduction_beam',
@@ -359,7 +359,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 16,
     statusChance: 0.15,
     statusEffect: 'sleep',
-    description: "Draws the target into a disorienting beam of alien energy.",
+    description: "Draws the target into a disorienting beam of alien energy. 15% chance to sleep.",
   },
   whale_wave: {
     id: 'whale_wave',
@@ -400,7 +400,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 95,
     spCost: 18,
     critBonus: 0.12,
-    description: "Brings a sacred vajra axe down in a crushing arc.",
+    description: "Brings a sacred vajra axe down in a crushing arc. +12% crit chance.",
   },
   volcanic_blow: {
     id: 'volcanic_blow',
@@ -412,7 +412,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 18,
     statusChance: 0.2,
     statusEffect: 'burn',
-    description: "Delivers a superheated punch that erupts like a volcano.",
+    description: "Delivers a superheated punch that erupts like a volcano. 20% chance to burn.",
   },
   x_slash: {
     id: 'x_slash',
@@ -423,7 +423,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 95,
     spCost: 17,
     critBonus: 0.15,
-    description: "Crosses reinforced claws in a powerful X-shaped cut.",
+    description: "Crosses reinforced claws in a powerful X-shaped cut. +15% crit chance.",
   },
   kusanagi: {
     id: 'kusanagi',
@@ -434,7 +434,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 96,
     spCost: 16,
     critBonus: 0.12,
-    description: "Throws a giant shuriken from above with pinpoint accuracy.",
+    description: "Throws a giant shuriken from above with pinpoint accuracy. +12% crit chance.",
   },
   grand_cross: {
     id: 'grand_cross',
@@ -455,7 +455,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 94,
     spCost: 17,
     critBonus: 0.15,
-    description: "A rapid series of crimson blade strikes.",
+    description: "A rapid series of crimson blade strikes. +15% crit chance.",
   },
   scorpion_sting: {
     id: 'scorpion_sting',
@@ -467,7 +467,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 15,
     statusChance: 0.25,
     statusEffect: 'poison',
-    description: "Pierces the target with a venomous tail strike.",
+    description: "Pierces the target with a venomous tail strike. 25% chance to poison.",
   },
   soul_chopper: {
     id: 'soul_chopper',
@@ -478,7 +478,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 94,
     spCost: 18,
     critBonus: 0.15,
-    description: "Cuts through the target with a spectral scythe.",
+    description: "Cuts through the target with a spectral scythe. +15% crit chance.",
   },
   bird_of_paradise: {
     id: 'bird_of_paradise',
@@ -499,7 +499,7 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 96,
     spCost: 13,
     critBonus: 0.1,
-    description: "Throws a volley of sharpened metal stars at the target.",
+    description: "Throws a volley of sharpened metal stars at the target. +10% crit chance.",
   },
   great_wall: {
     id: 'great_wall',
@@ -511,6 +511,6 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 15,
     buff: {def:2,res:1},
     buffTarget: 'self',
-    description: "Raises a strong defensive wall, greatly increasing Defense and Resistance.",
+    description: "Raises a strong defensive wall (self DEF +2, RES +1).",
   },
 };

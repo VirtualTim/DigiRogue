@@ -12,7 +12,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 5,
     statusChance: 0.14,
     statusEffect: "poison",
-    description: "A signature plant technique used by Alraumon.",
+    description: "A signature plant technique used by Alraumon. 14% chance to poison.",
   },
   armademon_signature: {
     id: "armademon_signature",
@@ -23,7 +23,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 95,
     spCost: 6,
     critBonus: 0.08,
-    description: "A signature earth technique used by Armademon.",
+    description: "A signature earth technique used by Armademon. +8% crit chance.",
   },
   bakumon_signature: {
     id: "bakumon_signature",
@@ -35,7 +35,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 7,
     statusChance: 0.1,
     statusEffect: "sleep",
-    description: "A signature light technique used by Bakumon.",
+    description: "A signature light technique used by Bakumon. 10% chance to sleep.",
   },
   bearmon_signature: {
     id: "bearmon_signature",
@@ -46,7 +46,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 97,
     spCost: 5,
     critBonus: 0.08,
-    description: "A signature earth technique used by Bearmon.",
+    description: "A signature earth technique used by Bearmon. +8% crit chance.",
   },
   betamon_signature: {
     id: "betamon_signature",
@@ -58,7 +58,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 6,
     statusChance: 0.1,
     statusEffect: "freeze",
-    description: "A signature water technique used by Betamon.",
+    description: "A signature water technique used by Betamon. 10% chance to freeze.",
   },
   candmon_signature: {
     id: "candmon_signature",
@@ -70,7 +70,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 7,
     statusChance: 0.12,
     statusEffect: "burn",
-    description: "A signature fire technique used by Candmon.",
+    description: "A signature fire technique used by Candmon. 12% chance to burn.",
   },
   dokunemon_signature: {
     id: "dokunemon_signature",
@@ -82,7 +82,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 5,
     statusChance: 0.14,
     statusEffect: "poison",
-    description: "A signature plant technique used by Dokunemon.",
+    description: "A signature plant technique used by Dokunemon. 14% chance to poison.",
   },
   dotagumon_signature: {
     id: "dotagumon_signature",
@@ -94,7 +94,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 6,
     statusChance: 0.12,
     statusEffect: "burn",
-    description: "A signature fire technique used by DotAgumon.",
+    description: "A signature fire technique used by DotAgumon. 12% chance to burn.",
   },
   dotfalcomon_signature: {
     id: "dotfalcomon_signature",
@@ -116,7 +116,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 5,
     statusChance: 0.12,
     statusEffect: "poison",
-    description: "A signature dark technique used by Dracmon.",
+    description: "A signature dark technique used by Dracmon. 12% chance to poison.",
   },
   falcomon_signature: {
     id: "falcomon_signature",
@@ -138,7 +138,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 7,
     statusChance: 0.14,
     statusEffect: "poison",
-    description: "A signature plant technique used by Floramon.",
+    description: "A signature plant technique used by Floramon. 14% chance to poison.",
   },
   ganimon_signature: {
     id: "ganimon_signature",
@@ -150,7 +150,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 5,
     statusChance: 0.1,
     statusEffect: "freeze",
-    description: "A signature water technique used by Ganimon.",
+    description: "A signature water technique used by Ganimon. 10% chance to freeze.",
   },
   gizamon_signature: {
     id: "gizamon_signature",
@@ -162,7 +162,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 6,
     statusChance: 0.1,
     statusEffect: "freeze",
-    description: "A signature water technique used by Gizamon.",
+    description: "A signature water technique used by Gizamon. 10% chance to freeze.",
   },
   goblimon_signature: {
     id: "goblimon_signature",
@@ -173,7 +173,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 98,
     spCost: 7,
     critBonus: 0.08,
-    description: "A signature earth technique used by Goblimon.",
+    description: "A signature earth technique used by Goblimon. +8% crit chance.",
   },
   gotsumon_signature: {
     id: "gotsumon_signature",
@@ -184,7 +184,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 94,
     spCost: 5,
     critBonus: 0.08,
-    description: "A signature earth technique used by Gotsumon.",
+    description: "A signature earth technique used by Gotsumon. +8% crit chance.",
   },
   hagurumon_signature: {
     id: "hagurumon_signature",
@@ -196,7 +196,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 6,
     statusChance: 0.1,
     statusEffect: "paralyze",
-    description: "A signature steel technique used by Hagurumon.",
+    description: "A signature steel technique used by Hagurumon. 10% chance to paralyze.",
   },
   hawkmon_signature: {
     id: "hawkmon_signature",
@@ -218,7 +218,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 5,
     statusChance: 0.1,
     statusEffect: "freeze",
-    description: "A signature water technique used by Kamemon.",
+    description: "A signature water technique used by Kamemon. 10% chance to freeze.",
   },
   kokuwamon_signature: {
     id: "kokuwamon_signature",
@@ -230,7 +230,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 6,
     statusChance: 0.14,
     statusEffect: "paralyze",
-    description: "A signature electric technique used by Kokuwamon.",
+    description: "A signature electric technique used by Kokuwamon. 14% chance to paralyze.",
   },
   kotemon_signature: {
     id: "kotemon_signature",
@@ -242,7 +242,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 7,
     statusChance: 0.1,
     statusEffect: "paralyze",
-    description: "A signature steel technique used by Kotemon.",
+    description: "A signature steel technique used by Kotemon. 10% chance to paralyze.",
   },
   kudamon_signature: {
     id: "kudamon_signature",
@@ -254,7 +254,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 5,
     statusChance: 0.1,
     statusEffect: "sleep",
-    description: "A signature light technique used by Kudamon.",
+    description: "A signature light technique used by Kudamon. 10% chance to sleep.",
   },
   kunemon_signature: {
     id: "kunemon_signature",
@@ -266,7 +266,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 6,
     statusChance: 0.14,
     statusEffect: "poison",
-    description: "A signature plant technique used by Kunemon.",
+    description: "A signature plant technique used by Kunemon. 14% chance to poison.",
   },
   lopmon_signature: {
     id: "lopmon_signature",
@@ -278,7 +278,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 7,
     statusChance: 0.12,
     statusEffect: "poison",
-    description: "A signature dark technique used by Lopmon.",
+    description: "A signature dark technique used by Lopmon. 12% chance to poison.",
   },
   monodramon_signature: {
     id: "monodramon_signature",
@@ -289,7 +289,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 98,
     spCost: 5,
     critBonus: 0.08,
-    description: "A signature wind technique used by Monodramon.",
+    description: "A signature wind technique used by Monodramon. +8% crit chance.",
   },
   muchomon_signature: {
     id: "muchomon_signature",
@@ -301,7 +301,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 6,
     statusChance: 0.12,
     statusEffect: "burn",
-    description: "A signature fire technique used by Muchomon.",
+    description: "A signature fire technique used by Muchomon. 12% chance to burn.",
   },
   mushmon_signature: {
     id: "mushmon_signature",
@@ -313,7 +313,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 7,
     statusChance: 0.14,
     statusEffect: "poison",
-    description: "A signature plant technique used by Mushmon.",
+    description: "A signature plant technique used by Mushmon. 14% chance to poison.",
   },
   otamamon_signature: {
     id: "otamamon_signature",
@@ -325,7 +325,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 5,
     statusChance: 0.1,
     statusEffect: "freeze",
-    description: "A signature water technique used by Otamamon.",
+    description: "A signature water technique used by Otamamon. 10% chance to freeze.",
   },
   pawnchessmonblack_signature: {
     id: "pawnchessmonblack_signature",
@@ -337,7 +337,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 6,
     statusChance: 0.12,
     statusEffect: "poison",
-    description: "A signature dark technique used by PawnChessmon Black.",
+    description: "A signature dark technique used by PawnChessmon Black. 12% chance to poison.",
   },
   pawnchessmonwhite_signature: {
     id: "pawnchessmonwhite_signature",
@@ -349,7 +349,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 7,
     statusChance: 0.1,
     statusEffect: "sleep",
-    description: "A signature light technique used by PawnChessmon White.",
+    description: "A signature light technique used by PawnChessmon White. 10% chance to sleep.",
   },
   penmon_signature: {
     id: "penmon_signature",
@@ -361,7 +361,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 5,
     statusChance: 0.1,
     statusEffect: "freeze",
-    description: "A signature water technique used by Penmon.",
+    description: "A signature water technique used by Penmon. 10% chance to freeze.",
   },
   raramon_signature: {
     id: "raramon_signature",
@@ -373,7 +373,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 6,
     statusChance: 0.14,
     statusEffect: "poison",
-    description: "A signature plant technique used by Raramon.",
+    description: "A signature plant technique used by Raramon. 14% chance to poison.",
   },
   shakomon_signature: {
     id: "shakomon_signature",
@@ -385,7 +385,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 7,
     statusChance: 0.1,
     statusEffect: "freeze",
-    description: "A signature water technique used by Shakomon.",
+    description: "A signature water technique used by Shakomon. 10% chance to freeze.",
   },
   shamamon_signature: {
     id: "shamamon_signature",
@@ -396,7 +396,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 97,
     spCost: 5,
     critBonus: 0.08,
-    description: "A signature earth technique used by Shamamon.",
+    description: "A signature earth technique used by Shamamon. +8% crit chance.",
   },
   snowgoblimon_signature: {
     id: "snowgoblimon_signature",
@@ -408,7 +408,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 6,
     statusChance: 0.1,
     statusEffect: "freeze",
-    description: "A signature water technique used by SnowGoblimon.",
+    description: "A signature water technique used by SnowGoblimon. 10% chance to freeze.",
   },
   solarmon_signature: {
     id: "solarmon_signature",
@@ -420,7 +420,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 7,
     statusChance: 0.12,
     statusEffect: "burn",
-    description: "A signature fire technique used by Solarmon.",
+    description: "A signature fire technique used by Solarmon. 12% chance to burn.",
   },
   toyagumon_signature: {
     id: "toyagumon_signature",
@@ -432,7 +432,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 5,
     statusChance: 0.1,
     statusEffect: "paralyze",
-    description: "A signature steel technique used by ToyAgumon.",
+    description: "A signature steel technique used by ToyAgumon. 10% chance to paralyze.",
   },
   toyagumonblack_signature: {
     id: "toyagumonblack_signature",
@@ -444,7 +444,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 6,
     statusChance: 0.1,
     statusEffect: "paralyze",
-    description: "A signature steel technique used by ToyAgumon Black.",
+    description: "A signature steel technique used by ToyAgumon Black. 10% chance to paralyze.",
   },
   tsukaimon_signature: {
     id: "tsukaimon_signature",
@@ -456,7 +456,7 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 7,
     statusChance: 0.12,
     statusEffect: "poison",
-    description: "A signature dark technique used by Tsukaimon.",
+    description: "A signature dark technique used by Tsukaimon. 12% chance to poison.",
   },
   yukiagumon_signature: {
     id: "yukiagumon_signature",
@@ -468,6 +468,6 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 5,
     statusChance: 0.1,
     statusEffect: "freeze",
-    description: "A signature water technique used by YukiAgumon.",
+    description: "A signature water technique used by YukiAgumon. 10% chance to freeze.",
   },
 };

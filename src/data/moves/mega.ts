@@ -12,7 +12,7 @@ export const MEGA_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 14,
     buff: { atk: -1, spd: -1 },
     buffTarget: 'enemy',
-    description: 'Seals the target inside a pyramid of light, lowering Attack and Speed.',
+    description: 'Seals the target inside a pyramid of light (target ATK -1, SPD -1).',
   },
   ammit: {
     id: 'ammit',
@@ -24,7 +24,7 @@ export const MEGA_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 19,
     statusChance: 0.2,
     statusEffect: 'poison',
-    description: 'Summons a demonic devourer from the Dark Area.',
+    description: 'Summons a demonic devourer from the Dark Area. 20% chance to poison.',
   },
   darkness_zone: {
     id: 'darkness_zone',
@@ -56,7 +56,7 @@ export const MEGA_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 18,
     statusChance: 0.2,
     statusEffect: 'poison',
-    description: 'Bombards the battlefield with a storm of dark energy orbs.',
+    description: 'Bombards the battlefield with a storm of dark energy orbs. 20% chance to poison.',
   },
   ultimate_flare: {
     id: 'ultimate_flare',
@@ -78,7 +78,7 @@ export const MEGA_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 16,
     statusChance: 0.2,
     statusEffect: 'paralyze',
-    description: 'Hurls a concentrated spear of lightning at the target.',
+    description: 'Hurls a concentrated spear of lightning at the target. 20% chance to paralyze.',
   },
   heavens_judgment: {
     id: 'heavens_judgment',
@@ -90,7 +90,7 @@ export const MEGA_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 20,
     statusChance: 0.25,
     statusEffect: 'paralyze',
-    description: 'Calls down a thundercloud that rains lightning on the target.',
+    description: 'Calls down a thundercloud that rains lightning on the target. 25% chance to paralyze.',
   },
   demons_disaster: {
     id: 'demons_disaster',
@@ -101,7 +101,7 @@ export const MEGA_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 92,
     spCost: 19,
     critBonus: 0.15,
-    description: 'Unleashes a relentless barrage of lance thrusts and energy strikes.',
+    description: 'Unleashes a relentless barrage of lance thrusts and energy strikes. +15% crit chance.',
   },
   judecca_prison: {
     id: 'judecca_prison',
@@ -113,7 +113,7 @@ export const MEGA_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 20,
     statusChance: 0.2,
     statusEffect: 'poison',
-    description: 'Engulfs the target in a corrosive wave of darkness.',
+    description: 'Engulfs the target in a corrosive wave of darkness. 20% chance to poison.',
   },
   god_flame: {
     id: 'god_flame',
@@ -125,7 +125,7 @@ export const MEGA_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 20,
     statusChance: 0.2,
     statusEffect: 'burn',
-    description: 'Explodes with holy flame in every direction.',
+    description: 'Explodes with holy flame in every direction. 20% chance to burn.',
   },
   ultimate_stream: {
     id: 'ultimate_stream',
@@ -147,7 +147,7 @@ export const MEGA_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 16,
     statusChance: 0.2,
     statusEffect: 'poison',
-    description: 'Fires destructive energy arrows from the eyes in its hands.',
+    description: 'Fires destructive energy arrows from the eyes in its hands. 20% chance to poison.',
   },
   explosion_eye: {
     id: 'explosion_eye',
@@ -178,7 +178,7 @@ export const MEGA_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 96,
     spCost: 18,
     critBonus: 0.12,
-    description: 'Fires precise lasers released from a blown kiss.',
+    description: 'Fires precise lasers released from a blown kiss. +12% crit chance.',
   },
   atomic_ray: {
     id: 'atomic_ray',
@@ -199,7 +199,7 @@ export const MEGA_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 94,
     spCost: 18,
     critBonus: 0.15,
-    description: 'Tears into the target with enormous claws.',
+    description: 'Tears into the target with enormous claws. +15% crit chance.',
   },
   infinity_arrow: {
     id: 'infinity_arrow',
@@ -211,7 +211,7 @@ export const MEGA_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 16,
     statusChance: 0.3,
     statusEffect: 'paralyze',
-    description: 'Fires a barrage of hardened, venomous mane-spines.',
+    description: 'Fires a barrage of hardened, venomous mane-spines. 30% chance to paralyze.',
   },
   ocean_love: {
     id: 'ocean_love',
@@ -234,7 +234,7 @@ export const MEGA_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 21,
     statusChance: 0.2,
     statusEffect: 'sleep',
-    description: 'Traps the target in a dark dimension where time is compressed.',
+    description: 'Traps the target in a dark dimension where time is compressed. 20% chance to sleep.',
   },
   dimension_destroyer: {
     id: 'dimension_destroyer',
@@ -255,7 +255,7 @@ export const MEGA_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 95,
     spCost: 17,
     critBonus: 0.12,
-    description: 'Draws a volley of swords and hurls them at the target.',
+    description: 'Draws a volley of swords and hurls them at the target. +12% crit chance.',
   },
   puppet_pummel: {
     id: 'puppet_pummel',
@@ -277,7 +277,7 @@ export const MEGA_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 14,
     buff: { def: 1, res: 2 },
     buffTarget: 'self',
-    description: 'Raises a purifying mandala barrier, greatly improving Resistance.',
+    description: 'Raises a purifying mandala barrier (self DEF +1, RES +2).',
   },
   megaton_hydro_laser: {
     id: 'megaton_hydro_laser',
@@ -288,7 +288,7 @@ export const MEGA_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 94,
     spCost: 20,
     critBonus: 0.1,
-    description: 'Fires an extremely high-speed, armor-piercing water stream.',
+    description: 'Fires an extremely high-speed, armor-piercing water stream. +10% crit chance.',
   },
   invincible_sword: {
     id: 'invincible_sword',
@@ -299,7 +299,7 @@ export const MEGA_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 94,
     spCost: 22,
     critBonus: 0.2,
-    description: 'Cuts through the target with the divine sword Blutgang.',
+    description: 'Cuts through the target with the divine sword Blutgang. +20% crit chance.',
   },
   quo_vadis: {
     id: 'quo_vadis',
@@ -330,7 +330,7 @@ export const MEGA_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 92,
     spCost: 18,
     critBonus: 0.12,
-    description: 'Drives a reinforced lance through the target.',
+    description: 'Drives a reinforced lance through the target. +12% crit chance.',
   },
   pandemonium_flame: {
     id: 'pandemonium_flame',
@@ -342,7 +342,7 @@ export const MEGA_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 21,
     statusChance: 0.25,
     statusEffect: 'burn',
-    description: 'Fires a high-temperature beam from twin shoulder cannons.',
+    description: 'Fires a high-temperature beam from twin shoulder cannons. 25% chance to burn.',
   },
   sorrow_blue: {
     id: 'sorrow_blue',
@@ -354,7 +354,7 @@ export const MEGA_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 16,
     statusChance: 0.2,
     statusEffect: 'sleep',
-    description: 'Sings a haunting note that saps the target’s will to fight.',
+    description: 'Sings a haunting note that saps the target’s will to fight. 20% chance to sleep.',
   },
   dominion_blade: {
     id: 'dominion_blade',
@@ -365,7 +365,7 @@ export const MEGA_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 95,
     spCost: 17,
     critBonus: 0.12,
-    description: 'Sends a blade of air sweeping toward the target.',
+    description: 'Sends a blade of air sweeping toward the target. +12% crit chance.',
   },
   serpent_cure: {
     id: 'serpent_cure',
@@ -388,7 +388,7 @@ export const MEGA_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 18,
     statusChance: 0.2,
     statusEffect: 'poison',
-    description: 'Fires a destructive black aura that corrodes the target.',
+    description: 'Fires a destructive black aura that corrodes the target. 20% chance to poison.',
   },
   justice_kick: {
     id: 'justice_kick',
@@ -399,6 +399,6 @@ export const MEGA_SIGNATURE_MOVES: Record<string, MoveDef> = {
     accuracy: 94,
     spCost: 18,
     critBonus: 0.15,
-    description: 'Delivers a high-impact flying kick.',
+    description: 'Delivers a high-impact flying kick. +15% crit chance.',
   },
 };
