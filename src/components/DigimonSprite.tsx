@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { SPECIES } from '../data/species';
+import { DIGIMON_STAGES, SPECIES } from '../data/species';
 import { resolveSpriteCandidates } from '../engine/spriteResolver';
 import { CustomSpriteOverride } from '../engine/storage';
 import { SpriteAnimState, SpriteSourceMode, VariantTier } from '../types/game';
@@ -56,7 +56,7 @@ function PixelFallbackCanvas({
 
       // Tail / wings hint
       ctx.fillStyle = c3;
-      if (sp.stage === 'Mega' || sp.element === 'Wind' || sp.element === 'Light') {
+      if (sp.stage === DIGIMON_STAGES.MEGA || sp.element === 'Wind' || sp.element === 'Light') {
         ctx.fillRect(2, 6 + bob, 4, 7);
         ctx.fillRect(18, 6 + bob, 4, 7);
       } else {
@@ -70,7 +70,7 @@ function PixelFallbackCanvas({
 
       // Head
       ctx.fillRect(7, 4 + bob, 10, 6);
-      if (sp.stage !== 'In-Training') {
+      if (sp.stage !== DIGIMON_STAGES.IN_TRAINING) {
         ctx.fillStyle = c3;
         ctx.fillRect(8, 2 + bob, 2, 2);
         ctx.fillRect(14, 2 + bob, 2, 2);
