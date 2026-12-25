@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import {
+import { DIGIMON_STAGES,
   ArrowLeft,
   Backpack,
   KeyRound,
@@ -365,7 +365,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
   const bossShieldsBroken = enemy.bossShieldsBroken ?? 0;
   const unbrokenShields = Math.max(0, bossShieldsMax - 1 - bossShieldsBroken);
   const enemySpriteSize =
-    (enemySp.stage === 'Mega' ? 148 : enemySp.stage === 'Ultimate' ? 136 : 120) +
+    (enemySp.stage === DIGIMON_STAGES.MEGA ? 148 : enemySp.stage === DIGIMON_STAGES.ULTIMATE ? 136 : 120) +
     (isFinalBossEncounter ? 30 : isBossEncounter ? 20 : 0);
 
   return (
@@ -679,7 +679,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
             <div className={`${player.status ? `status-tint-${player.status}` : ''} ${player.status === 'freeze' ? 'sprite-frozen' : ''}`.trim()}>
               <DigimonSprite
                 speciesId={player.speciesId}
-                size={playerSp.stage === 'Mega' ? 156 : playerSp.stage === 'Ultimate' ? 142 : 128}
+                size={playerSp.stage === DIGIMON_STAGES.MEGA ? 156 : playerSp.stage === DIGIMON_STAGES.ULTIMATE ? 142 : 128}
                 flipX
                 anim={playerAnim}
                 spawnTone="cyan"
@@ -692,7 +692,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
             </div>
             <StatusVfxOverlay
               status={player.status}
-              size={playerSp.stage === 'Mega' ? 156 : playerSp.stage === 'Ultimate' ? 142 : 128}
+              size={playerSp.stage === DIGIMON_STAGES.MEGA ? 156 : playerSp.stage === DIGIMON_STAGES.ULTIMATE ? 142 : 128}
               flipX
             />
             <div
