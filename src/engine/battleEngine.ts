@@ -55,7 +55,6 @@ const BOSS_HELD_CORE_POOL: HeldCoreId[] = [
   'drain_core',
   'luck_charm',
   'focus_lens',
-  'bit_magnet',
 ];
 
 function rollBossHeldCores(wave: number): HeldCoreId[] {
