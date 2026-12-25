@@ -108,7 +108,8 @@ export function createInstance(
   } = {}
 ): DigimonInstance {
   const sp = SPECIES[speciesId] ?? SPECIES.agumon;
-  const aptitude = options.aptitude ?? Math.max(25, Math.min(99, sp.stage === 'In-Training' ? 25 : sp.stage === 'Rookie' ? 35 : sp.stage === 'Champion' ? 50 : sp.stage === 'Ultimate' ? 68 : 99));
+  const stageAptitudeCap = sp.stage === 'In-Training' ? 25 : sp.stage === 'Rookie' ? 35 : sp.stage === 'Champion' ? 50 : sp.stage === 'Ultimate' ? 68 : 85;
+  const aptitude = Math.min(options.aptitude ?? stageAptitudeCap, stageAptitudeCap);
   const learnedIds = new Set<string>();
   for (const entry of sp.learnset) {
     if (entry.level <= level || learnedIds.size === 0) {
@@ -627,7 +628,12 @@ export function applyDigivolution(mon: DigimonInstance, rule: EvolutionRule, bag
     if (moves.length < 4) moves.push({ moveId: sigMove });
     else moves[0] = { moveId: sigMove };
   }
-  const newAptitude = Math.min(99, Math.max(mon.aptitude + 8, target.stage === 'Champion' ? 50 : target.stage === 'Ultimate' ? 68 : 99));
+  const targetAptitudeCap =
+    target.stage === 'In-Training' ? 25 :
+    target.stage === 'Rookie' ? 35 :
+    target.stage === 'Champion' ? 50 :
+    target.stage === 'Ultimate' ? 68 : 85;
+  const newAptitude = Math.min(targetAptitudeCap, Math.max(mon.aptitude + 8, targetAptitudeCap));
   const updated: DigimonInstance = recalcInstanceVitals(
     {
       ...mon,
