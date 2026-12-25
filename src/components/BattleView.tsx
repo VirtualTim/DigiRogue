@@ -622,7 +622,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                 }}
               />
             )}
-            <div className={enemy.status ? `status-tint-${enemy.status}` : ''}>
+            <div className={`${enemy.status ? `status-tint-${enemy.status}` : ''} ${enemy.status === 'freeze' ? 'sprite-frozen' : ''}`.trim()}>
               <DigimonSprite
                 key={enemy.uid}
                 speciesId={enemy.speciesId}
@@ -676,7 +676,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
         {/* Player Sprite (lower-left) */}
         <div className="absolute left-[4%] sm:left-[9%] bottom-[6%] sm:bottom-[10%] flex flex-col items-center">
           <div ref={playerSpriteRef} className="relative flex flex-col items-center">
-            <div className={player.status ? `status-tint-${player.status}` : ''}>
+            <div className={`${player.status ? `status-tint-${player.status}` : ''} ${player.status === 'freeze' ? 'sprite-frozen' : ''}`.trim()}>
               <DigimonSprite
                 speciesId={player.speciesId}
                 size={playerSp.stage === 'Mega' ? 156 : playerSp.stage === 'Ultimate' ? 142 : 128}
