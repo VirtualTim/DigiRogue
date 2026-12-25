@@ -660,6 +660,11 @@ export default function App() {
           for (const ev of moveLearnedEvents) {
             pushMoveLearnedToast(ev.speciesId, ev.moveIds, ev.monUid);
           }
+          const playerFainted = nextParty[next.activeIdx].hp <= 0;
+          if (playerFainted) {
+            playSfx('faint');
+            setPlayerAnim('faint');
+          }
           triggerEnemySpawn();
           setRun(
             appendLog(
@@ -668,7 +673,9 @@ export default function App() {
                 party: nextParty,
                 enemy: incoming,
                 enemyTamer: { ...next.enemyTamer, team: nextTeam, activeIdx: nextIdx },
-                phase: 'PLAYER_CHOICE',
+                phase: playerFainted ? 'FORCE_SWITCH' : 'PLAYER_CHOICE',
+                activeMenu: playerFainted ? 'switch' : 'main',
+                faintedCount: playerFainted ? next.faintedCount + 1 : next.faintedCount,
               },
               `+${midExp} EXP! ${next.enemyTamer.name} sent out ${SPECIES[incoming.speciesId].name}!`
             )
