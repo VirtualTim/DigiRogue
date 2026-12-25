@@ -10,7 +10,25 @@ import {
   MoveLearnedEvent,
   recalcInstanceVitals,
 } from './battleEngine';
-import { HatchResult, MetaSave, RunState, ShopOffer, VoucherTier } from '../types/game';
+import { DigimonInstance, HatchResult, MetaSave, RunState, ShopOffer, VoucherTier } from '../types/game';
+
+export function canApplyShopOfferToMon(itemId: string, mon: DigimonInstance | undefined): boolean {
+  if (!mon) return false;
+  switch (itemId) {
+    case 'mini_hp_disk':
+    case 'hp_disk':
+    case 'super_hp_disk':
+      return mon.hp > 0 && mon.hp < mon.maxHp;
+    case 'sp_disk':
+      return mon.hp > 0 && mon.sp < mon.maxSp;
+    case 'revive_disk':
+      return mon.hp <= 0;
+    case 'rare_candy':
+      return mon.level < mon.aptitude;
+    default:
+      return true;
+  }
+}
 
 export interface WaveVictoryResult {
   nextRun: RunState;
@@ -251,14 +269,7 @@ export function applyShopPurchase(
   const nextBag = { ...cur.bag };
   const nextParty = [...cur.party];
   const targetMon = nextParty[targetIdx];
-  const isLivingHeal =
-    offer.itemId === 'mini_hp_disk' ||
-    offer.itemId === 'hp_disk' ||
-    offer.itemId === 'super_hp_disk' ||
-    offer.itemId === 'sp_disk';
-  if (isLivingHeal && (!targetMon || targetMon.hp <= 0)) return null;
-  if (offer.itemId === 'revive_disk' && (!targetMon || targetMon.hp > 0)) return null;
-  if (offer.itemId === 'rare_candy' && (!targetMon || targetMon.level >= targetMon.aptitude)) return null;
+  if (!canApplyShopOfferToMon(offer.itemId, targetMon)) return null;
   if (offer.itemId === 'rarer_candy' && !nextParty.some((m) => m.level < m.aptitude)) return null;
   if (offer.itemId === 'panacea' && !nextParty.some((m) => m.hp > 0 && Boolean(m.status))) return null;
 
