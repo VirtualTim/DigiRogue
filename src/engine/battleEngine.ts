@@ -393,10 +393,10 @@ export function calcScanChance(enemy: DigimonInstance, disc: ScanDiscTier): numb
   if (disc === 'master_disc') return 1;
   const sp = SPECIES[enemy.speciesId] ?? SPECIES.agumon;
   const stageBase =
-    sp.stage === 'In-Training' ? 0.82 :
-    sp.stage === 'Rookie' ? 0.62 :
-    sp.stage === 'Champion' ? 0.42 :
-    sp.stage === 'Ultimate' ? 0.25 : 0.14;
+    sp.stage === DIGIMON_STAGES.IN_TRAINING ? 0.82 :
+    sp.stage === DIGIMON_STAGES.ROOKIE ? 0.62 :
+    sp.stage === DIGIMON_STAGES.CHAMPION ? 0.42 :
+    sp.stage === DIGIMON_STAGES.ULTIMATE ? 0.25 : 0.14;
   const hpFactor = 0.45 + (1 - enemy.hp / Math.max(1, enemy.maxHp)) * 0.85;
   const statusBonus = enemy.status ? 1.25 : 1;
   const mult = SCAN_DISC_INFO[disc].multiplier;
@@ -785,13 +785,13 @@ export function grantPartyBattleExp(
 }
 
 function pickStageForWave(wave: number): Stage {
-  if (wave <= 2) return Math.random() < 0.7 ? 'In-Training' : 'Rookie';
-  if (wave <= 4) return Math.random() < 0.35 ? 'In-Training' : 'Rookie';
-  if (wave <= 12) return 'Rookie';
-  if (wave <= 24) return Math.random() < 0.72 ? 'Champion' : 'Rookie';
-  if (wave <= 38) return Math.random() < 0.7 ? 'Ultimate' : 'Champion';
-  if (wave <= 55) return Math.random() < 0.55 ? 'Ultimate' : 'Mega';
-  return 'Mega';
+  if (wave <= 2) return Math.random() < 0.7 ? DIGIMON_STAGES.IN_TRAINING : DIGIMON_STAGES.ROOKIE;
+  if (wave <= 4) return Math.random() < 0.35 ? DIGIMON_STAGES.IN_TRAINING : DIGIMON_STAGES.ROOKIE;
+  if (wave <= 12) return DIGIMON_STAGES.ROOKIE;
+  if (wave <= 24) return Math.random() < 0.72 ? DIGIMON_STAGES.CHAMPION : DIGIMON_STAGES.ROOKIE;
+  if (wave <= 38) return Math.random() < 0.7 ? DIGIMON_STAGES.ULTIMATE : DIGIMON_STAGES.CHAMPION;
+  if (wave <= 55) return Math.random() < 0.55 ? DIGIMON_STAGES.ULTIMATE : DIGIMON_STAGES.MEGA;
+  return DIGIMON_STAGES.MEGA;
 }
 
 export function applyDamageWithBossShields(
@@ -914,7 +914,7 @@ export function spawnWaveEncounter(
   }
 
   if (isMajorBoss) {
-    const pool = wave < 25 ? biome.wildPools.Champion : wave < 45 ? biome.wildPools.Ultimate : biome.bossPool;
+    const pool = wave < 25 ? biome.wildPools[DIGIMON_STAGES.CHAMPION] : wave < 45 ? biome.wildPools[DIGIMON_STAGES.ULTIMATE] : biome.bossPool;
     const spId = pool[Math.floor(Math.random() * pool.length)] ?? biome.bossPool[0];
     const baseEnemy = createInstance(spId, baseLevel, {
       isEnemy: true,
@@ -951,12 +951,12 @@ export function rollEgg(machine: GachaMachine, meta: MetaSave, forcedMinRarity?:
   const eligible = SPECIES_LIST.filter((s) => s.isStarterCandidate !== false);
   const pool =
     rarity === 'legendary'
-      ? eligible.filter((s) => s.isBoss || (s.stage === 'Mega' && s.starterCost >= 10))
+      ? eligible.filter((s) => s.isBoss || (s.stage === DIGIMON_STAGES.MEGA && s.starterCost >= 10))
       : rarity === 'epic'
-      ? eligible.filter((s) => s.stage === 'Rookie' && s.starterCost >= 4)
+      ? eligible.filter((s) => s.stage === DIGIMON_STAGES.ROOKIE && s.starterCost >= 4)
       : rarity === 'rare'
-      ? eligible.filter((s) => s.stage === 'Rookie')
-      : eligible.filter((s) => s.stage === 'In-Training' || (s.stage === 'Rookie' && s.starterCost <= 3));
+      ? eligible.filter((s) => s.stage === DIGIMON_STAGES.ROOKIE)
+      : eligible.filter((s) => s.stage === DIGIMON_STAGES.IN_TRAINING || (s.stage === DIGIMON_STAGES.ROOKIE && s.starterCost <= 3));
 
   const chosen = pool[Math.floor(Math.random() * pool.length)] ?? SPECIES.agumon;
   const variantRoll = Math.random();
