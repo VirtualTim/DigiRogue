@@ -1,10 +1,10 @@
 import React, { useMemo, useState } from 'react';
-import { DIGIMON_STAGES, ArrowLeft, Check, Egg, Lock, Play, Sparkles, Trash2 } from 'lucide-react';
+import { ArrowLeft, Check, Egg, Lock, Play, Sparkles, Trash2 } from 'lucide-react';
 import { ATTRIBUTE_STYLE, ELEMENT_COLOR, MOVES } from '../data/moves';
 import { SPECIES, STAGE_ORDER, STARTER_CANDIDATES } from '../data/species';
 import { getCostReductionCandyThreshold, getEffectiveCost } from '../engine/battleEngine';
 import { CustomSpriteOverride } from '../engine/storage';
-import { Attribute, GameMode, MetaSave, Stage, VariantTier } from '../types/game';
+import { Attribute, DIGIMON_STAGES, GameMode, MetaSave, Stage, VariantTier } from '../types/game';
 import { DigimonSprite } from './DigimonSprite';
 
 export interface SelectedStarterConfig {
