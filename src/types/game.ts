@@ -179,7 +179,6 @@ export interface BagState {
   master_disc: number;
   hp_disk: number;
   super_hp_disk: number;
-  full_hp_disk: number;
   sp_disk: number;
   revive_disk: number;
   sun_crest: number;
@@ -248,7 +247,6 @@ export interface MetaSave {
   bestWaveClassic: number;
   bestWaveEndless: number;
   classicClears: number;
-  clearedStarterIds: string[];
   totalRuns: number;
   totalScans: number;
   settings: MetaSettings;
@@ -361,15 +359,12 @@ export interface RunState {
   phase: BattlePhase;
   battleLog: string[];
   biomeChoices: BiomeId[];
-  pendingEvoUids: string[];
   newlyHatched: HatchResult[];
   wavesCleared: number;
   faintedCount: number;
   capturedCount: number;
   victory: boolean;
-  runSummarySaved?: boolean;
   activeMenu: 'main' | 'moves' | 'bag' | 'switch';
-  pendingHealItem?: string;
 }
 
 export interface HatchResult {

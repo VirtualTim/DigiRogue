@@ -35,7 +35,6 @@ export function createDefaultMetaSave(): MetaSave {
     bestWaveClassic: 0,
     bestWaveEndless: 0,
     classicClears: 0,
-    clearedStarterIds: [],
     totalRuns: 0,
     totalScans: 0,
     settings: {

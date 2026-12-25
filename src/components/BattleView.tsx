@@ -635,6 +635,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                 spriteMode={meta.settings.spriteMode}
                 mirrorBaseUrl={meta.settings.mirrorBaseUrl}
                 customSprites={customSprites}
+                frozen={enemy.status === 'freeze'}
               />
             </div>
             <StatusVfxOverlay status={enemy.status} size={enemySpriteSize} />
@@ -689,6 +690,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                 spriteMode={meta.settings.spriteMode}
                 mirrorBaseUrl={meta.settings.mirrorBaseUrl}
                 customSprites={customSprites}
+                frozen={player.status === 'freeze'}
               />
             </div>
             <StatusVfxOverlay

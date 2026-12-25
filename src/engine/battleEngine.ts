@@ -524,7 +524,6 @@ export function getEvoItemHints(
     master_disc: 0,
     hp_disk: 0,
     super_hp_disk: 0,
-    full_hp_disk: 0,
     sp_disk: 0,
     revive_disk: 0,
     sun_crest: 0,

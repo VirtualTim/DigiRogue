@@ -18,6 +18,7 @@ interface DigimonSpriteProps {
   alt?: string;
   spawnTone?: 'cyan' | 'amber' | 'rose';
   spawnDurationMs?: number;
+  frozen?: boolean;
 }
 
 function PixelFallbackCanvas({
@@ -25,11 +26,13 @@ function PixelFallbackCanvas({
   size,
   flipX,
   variantTier = 0,
+  frozen = false,
 }: {
   speciesId: string;
   size: number;
   flipX?: boolean;
   variantTier?: VariantTier;
+  frozen?: boolean;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const sp = SPECIES[speciesId] ?? SPECIES.agumon;
@@ -100,9 +103,10 @@ function PixelFallbackCanvas({
     };
 
     draw();
+    if (frozen) return;
     const id = window.setInterval(draw, 280);
     return () => window.clearInterval(id);
-  }, [sp, variantTier]);
+  }, [sp, variantTier, frozen]);
 
   return (
     <canvas
@@ -133,6 +137,7 @@ export const DigimonSprite: React.FC<DigimonSpriteProps> = React.memo(({
   alt,
   spawnTone = 'cyan',
   spawnDurationMs = 1560,
+  frozen = false,
 }) => {
   const sp = SPECIES[speciesId] ?? SPECIES.agumon;
   const resolved = useMemo(
@@ -143,7 +148,9 @@ export const DigimonSprite: React.FC<DigimonSpriteProps> = React.memo(({
   const [fallbackIdx, setFallbackIdx] = useState(0);
   const [useCanvas, setUseCanvas] = useState(resolved.kind === 'canvas');
   const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
+  const [frozenReady, setFrozenReady] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
+  const freezeCanvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     setFallbackIdx(0);
@@ -163,6 +170,34 @@ export const DigimonSprite: React.FC<DigimonSpriteProps> = React.memo(({
   }, [currentSrc]);
 
   const isImgReady = Boolean(currentSrc && loadedSrc === currentSrc);
+
+  useEffect(() => {
+    if (!frozen || useCanvas || !currentSrc || !isImgReady) {
+      setFrozenReady(false);
+      return;
+    }
+    const img = imgRef.current;
+    const canvas = freezeCanvasRef.current;
+    if (!img || !canvas || img.naturalWidth === 0 || img.naturalHeight === 0) {
+      setFrozenReady(false);
+      return;
+    }
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+      setFrozenReady(false);
+      return;
+    }
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    try {
+      ctx.drawImage(img, 0, 0);
+      setFrozenReady(true);
+    } catch {
+      setFrozenReady(false);
+    }
+  }, [frozen, useCanvas, currentSrc, isImgReady]);
 
   const animClass =
     anim === 'idle'
@@ -242,34 +277,56 @@ export const DigimonSprite: React.FC<DigimonSpriteProps> = React.memo(({
         }`}
       >
         {useCanvas || !currentSrc ? (
-          <PixelFallbackCanvas speciesId={speciesId} size={size} flipX={flipX} variantTier={variantTier} />
-        ) : (
-          <img
-            ref={imgRef}
-            key={currentSrc}
-            src={currentSrc}
-            alt={alt ?? sp.name}
-            referrerPolicy="no-referrer"
-            loading="lazy"
-            decoding="async"
-            draggable={false}
-            onLoad={() => setLoadedSrc(currentSrc)}
-            onError={() => {
-              if (fallbackIdx < resolved.fallbacks.length) {
-                setFallbackIdx((i) => i + 1);
-              } else {
-                setUseCanvas(true);
-              }
-            }}
-            className={`pixelated max-w-full max-h-full object-contain object-bottom drop-shadow-[0_6px_10px_rgba(0,0,0,0.55)] ${variantClass}`}
-            style={{
-              width: size,
-              height: size,
-              opacity: isImgReady ? 1 : 0,
-              transform: flipX ? 'scaleX(-1)' : undefined,
-              filter: silhouette ? 'brightness(0) contrast(1.4)' : undefined,
-            }}
+          <PixelFallbackCanvas
+            speciesId={speciesId}
+            size={size}
+            flipX={flipX}
+            variantTier={variantTier}
+            frozen={frozen}
           />
+        ) : (
+          <>
+            <img
+              ref={imgRef}
+              key={currentSrc}
+              src={currentSrc}
+              alt={alt ?? sp.name}
+              referrerPolicy="no-referrer"
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+              onLoad={() => setLoadedSrc(currentSrc)}
+              onError={() => {
+                if (fallbackIdx < resolved.fallbacks.length) {
+                  setFallbackIdx((i) => i + 1);
+                } else {
+                  setUseCanvas(true);
+                }
+              }}
+              className={`pixelated max-w-full max-h-full object-contain object-bottom drop-shadow-[0_6px_10px_rgba(0,0,0,0.55)] ${variantClass}`}
+              style={{
+                width: size,
+                height: size,
+                opacity: isImgReady && !(frozen && frozenReady) ? 1 : 0,
+                transform: flipX ? 'scaleX(-1)' : undefined,
+                filter: silhouette ? 'brightness(0) contrast(1.4)' : undefined,
+              }}
+            />
+            {frozen && isImgReady && (
+              <canvas
+                ref={freezeCanvasRef}
+                aria-hidden="true"
+                className={`pixelated absolute bottom-0 left-0 right-0 mx-auto max-w-full max-h-full object-contain object-bottom drop-shadow-[0_6px_10px_rgba(0,0,0,0.55)] ${variantClass}`}
+                style={{
+                  width: size,
+                  height: size,
+                  opacity: frozenReady ? 1 : 0,
+                  transform: flipX ? 'scaleX(-1)' : undefined,
+                  filter: silhouette ? 'brightness(0) contrast(1.4)' : undefined,
+                }}
+              />
+            )}
+          </>
         )}
       </div>
 

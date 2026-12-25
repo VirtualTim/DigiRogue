@@ -1261,11 +1261,8 @@
 }
 
 
-/* Pause only the frozen Digimon sprite; status VFX remain animated. */
-.sprite-frozen,
-.sprite-frozen *,
-.sprite-frozen *::before,
-.sprite-frozen *::after {
+/* Pause only the idle bob when frozen; spawn/hit/faint and status VFX keep animating. */
+.sprite-frozen .anim-idle {
   animation-play-state: paused !important;
 }
 

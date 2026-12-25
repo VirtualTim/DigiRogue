@@ -447,7 +447,6 @@ export default function App() {
       phase: 'PLAYER_CHOICE',
       battleLog: [`Entered ${BIOMES[biomeId].name}. A wild ${enemySp.name} appeared!`],
       biomeChoices: [],
-      pendingEvoUids: [],
       newlyHatched: [],
       wavesCleared: 0,
       faintedCount: 0,
