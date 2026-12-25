@@ -1162,12 +1162,15 @@ export const BattleView: React.FC<BattleViewProps> = ({
       {/* Evolution & Degenerate Modal */}
       {evoIdx !== null && run.party[evoIdx] && (
         <EvoModal
-          key={`${run.party[evoIdx].uid}_${evoInitialTab}`}
+          key={`evo_modal_${evoInitialTab}`}
           mon={run.party[evoIdx]}
           bag={run.bag}
           meta={meta}
           customSprites={customSprites}
           initialTab={evoInitialTab}
+          partyIndex={evoIdx}
+          partyCount={run.party.length}
+          onNavigateParty={(nextIdx) => setEvoIdx(nextIdx)}
           onDigivolve={(rule) => {
             onDigivolve(evoIdx, rule);
             setEvoIdx(null);

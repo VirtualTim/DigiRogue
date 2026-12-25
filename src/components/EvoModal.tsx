@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { ArrowDownRight, ArrowUpRight, Lock, Shield, Sparkles, Swords, X } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowDownRight, ArrowUpRight, ChevronLeft, ChevronRight, Lock, Shield, Sparkles, Swords, X } from 'lucide-react';
 import { EVO_KEY_LABELS } from '../data/items';
 import { ATTRIBUTE_STYLE, ELEMENT_COLOR, MOVES } from '../data/moves';
 import { SPECIES } from '../data/species';
@@ -19,6 +19,9 @@ interface EvoModalProps {
   meta: MetaSave;
   customSprites: Record<string, CustomSpriteOverride>;
   initialTab?: 'evolve' | 'moves';
+  partyIndex?: number;
+  partyCount?: number;
+  onNavigateParty?: (nextIdx: number) => void;
   onDigivolve: (rule: EvolutionRule) => void;
   onDegenerate: (targetId: string) => void;
   onReplaceMove: (slotIdx: number, moveId: string) => void;
@@ -31,6 +34,9 @@ export const EvoModal: React.FC<EvoModalProps> = ({
   meta,
   customSprites,
   initialTab = 'evolve',
+  partyIndex = 0,
+  partyCount = 1,
+  onNavigateParty,
   onDigivolve,
   onDegenerate,
   onReplaceMove,
@@ -40,6 +46,42 @@ export const EvoModal: React.FC<EvoModalProps> = ({
   const stats = computeStats(mon);
   const [tab, setTab] = useState<'evolve' | 'moves'>(initialTab);
   const [selectedMoveSlot, setSelectedMoveSlot] = useState<number>(0);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const canNavigateParty = Boolean(onNavigateParty && partyCount > 1);
+
+  useEffect(() => {
+    setSelectedMoveSlot(0);
+  }, [mon.uid]);
+
+  const navigateBy = (delta: number) => {
+    if (!onNavigateParty || partyCount <= 1) return;
+    onNavigateParty((partyIndex + delta + partyCount) % partyCount);
+  };
+
+  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    if (!canNavigateParty || e.touches.length !== 1) {
+      touchStartRef.current = null;
+      return;
+    }
+    const touch = e.touches[0];
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start || !canNavigateParty || e.changedTouches.length !== 1) return;
+    const touch = e.changedTouches[0];
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+      navigateBy(dx < 0 ? -1 : 1);
+    }
+  };
+
+  const handleTouchCancel = () => {
+    touchStartRef.current = null;
+  };
 
   const renderCategoryIcon = (category: 'physical' | 'special' | 'status') => {
     const label = category === 'physical' ? 'Physical' : category === 'special' ? 'Special' : 'Status';
@@ -57,8 +99,13 @@ export const EvoModal: React.FC<EvoModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 bg-black/75 backdrop-blur-sm">
-      <div className="w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-xl bg-[#0D1626] border-2 border-[#228DB8] shadow-2xl">
+    <div
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      onTouchCancel={handleTouchCancel}
+      className="fixed inset-0 z-50 flex items-center justify-center p-2 bg-black/75 backdrop-blur-sm"
+    >
+      <div className="w-full max-w-3xl max-h-[92vh] overflow-y-auto touch-pan-y rounded-xl bg-[#0D1626] border-2 border-[#228DB8] shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between gap-2 px-3 py-2 border-b-2 border-[#228DB8]">
           <div className="flex items-center gap-2 min-w-0">
@@ -103,6 +150,47 @@ export const EvoModal: React.FC<EvoModalProps> = ({
             <X className="w-4 h-4" />
           </button>
         </div>
+
+        {/* Party Swipe / Quick Switch Strip */}
+        {canNavigateParty && onNavigateParty && (
+          <div className="flex items-center justify-between gap-2 px-3 py-1 border-b border-[#228DB8]/50 bg-[#070B12]/60">
+            <button
+              type="button"
+              onClick={() => navigateBy(-1)}
+              aria-label="Previous party Digimon"
+              className="p-1 rounded-md text-slate-300 hover:text-white hover:bg-[#132033] transition-colors"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
+                {Array.from({ length: partyCount }).map((_, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => onNavigateParty(i)}
+                    aria-label={`Inspect party slot ${i + 1}`}
+                    aria-current={i === partyIndex ? 'true' : undefined}
+                    className={`h-1.5 rounded-full transition-all ${
+                      i === partyIndex ? 'w-4 bg-[#FF7A1A]' : 'w-1.5 bg-slate-600 hover:bg-slate-400'
+                    }`}
+                  />
+                ))}
+              </div>
+              <span className="font-mono-nums text-[10px] text-slate-400">
+                {partyIndex + 1}/{partyCount}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigateBy(1)}
+              aria-label="Next party Digimon"
+              className="p-1 rounded-md text-slate-300 hover:text-white hover:bg-[#132033] transition-colors"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        )}
 
         {/* Tab Switch */}
         <div className="flex items-center gap-2 px-3 pt-2">
@@ -385,9 +473,16 @@ export const EvoModal: React.FC<EvoModalProps> = ({
                   return (
                     <button
                       key={moveId}
-                      disabled={alreadyEquipped}
-                      onClick={() => onReplaceMove(selectedMoveSlot, moveId)}
-                      className="px-2 py-1 rounded-lg bg-[#070B12] border-2 border-[#228DB8] hover:border-cyan-300 disabled:opacity-45 disabled:cursor-not-allowed text-left transition-colors leading-tight"
+                      type="button"
+                      aria-disabled={alreadyEquipped}
+                      onClick={() => {
+                        if (!alreadyEquipped) onReplaceMove(selectedMoveSlot, moveId);
+                      }}
+                      className={`px-2 py-1 rounded-lg bg-[#070B12] border-2 border-[#228DB8] text-left transition-colors leading-tight ${
+                        alreadyEquipped
+                          ? 'opacity-45 cursor-not-allowed'
+                          : 'hover:border-cyan-300'
+                      }`}
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-1.5 min-w-0">
