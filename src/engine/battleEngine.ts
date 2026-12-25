@@ -53,7 +53,6 @@ const BOSS_HELD_CORE_POOL: HeldCoreId[] = [
   'target_core',
   'exp_chip',
   'drain_core',
-  'luck_charm',
   'focus_lens',
 ];
 
