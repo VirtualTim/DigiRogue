@@ -136,10 +136,17 @@ export function playSfx(sfx: SfxType): void {
       tone(ac, 220, 110, 0.48, 'square', 0.05, 0.18);
       break;
     case 'tamer_intro':
-      tone(ac, 392, 392, 0.09, 'square', 0.045, 0);
-      tone(ac, 523, 523, 0.09, 'square', 0.045, 0.08);
-      tone(ac, 659, 659, 0.11, 'triangle', 0.06, 0.16);
-      tone(ac, 784, 784, 0.24, 'triangle', 0.065, 0.25);
+      // Warning chirp
+      tone(ac, 988, 1319, 0.06, 'square', 0.045, 0);
+      tone(ac, 1319, 988, 0.055, 'square', 0.04, 0.065);
+      // Rising challenger sting
+      tone(ac, 392, 392, 0.08, 'square', 0.045, 0.14);
+      tone(ac, 523, 523, 0.08, 'square', 0.045, 0.21);
+      tone(ac, 659, 659, 0.1, 'triangle', 0.06, 0.29);
+      // Silhouette -> Full-color snap impact
+      tone(ac, 185, 68, 0.22, 'sawtooth', 0.085, 0.42);
+      tone(ac, 784, 1046, 0.32, 'triangle', 0.075, 0.42);
+      tone(ac, 523, 523, 0.28, 'sine', 0.05, 0.46);
       break;
     case 'shield_break':
       tone(ac, 520, 140, 0.2, 'sawtooth', 0.09, 0);

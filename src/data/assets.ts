@@ -13,3 +13,12 @@ export const GAME_BACKGROUNDS = {
   deep_net_sea: './src/assets/images/biome_deep_net_sea_1797775074594.jpg',
   zero_plaza: './src/assets/images/biome_zero_plaza_1797860825085.jpg',
 } as const;
+
+export const TAMER_PORTRAITS = {
+  Koh: './src/assets/images/tamer_koh_1798274058210.jpg',
+  Sayo: './src/assets/images/tamer_sayo_1798274060540.jpg',
+  Kaito: './src/assets/images/tamer_kaito_1798274059050.jpg',
+  Mirei: './src/assets/images/tamer_mirei_1798274059857.jpg',
+  Rina: './src/assets/images/tamer_rina_1798274059293.jpg',
+  Takuya: './src/assets/images/tamer_takuya_1798274062263.jpg',
+} as const;

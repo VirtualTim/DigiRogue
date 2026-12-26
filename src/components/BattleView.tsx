@@ -27,12 +27,14 @@ import {
 import { preloadSpeciesSprites } from '../engine/spriteResolver';
 import { VfxShake } from '../data/moveVfx';
 import { CustomSpriteOverride } from '../engine/storage';
+import { preloadAllTamerCutouts } from '../engine/tamerPortrait';
 import {
   BiomeId,
   DIGIMON_STAGES,
   CapturedInfo,
   DamagePopup,
   DigimonInstance,
+  EnemyTamer,
   EvolutionRule,
   EvoRevealInfo,
   MetaSave,
@@ -55,6 +57,7 @@ import { ItemTypeIcon } from './ItemTypeIcon';
 import { KeyItemsModal } from './KeyItemsModal';
 import { RunEndModal } from './RunEndModal';
 import { ShopModal } from './ShopModal';
+import { TamerIntroOverlay } from './TamerIntroOverlay';
 
 interface BattleViewProps {
   run: RunState;
@@ -71,6 +74,8 @@ interface BattleViewProps {
     isFinal: boolean;
     kind?: 'boss' | 'tamer';
   } | null;
+  tamerIntro: { tamer: EnemyTamer; wave: number; nonce: number } | null;
+  onDismissTamerIntro: () => void;
   shieldBreakPulse: boolean;
   popups: DamagePopup[];
   scanDiscThrowing: boolean;
@@ -108,6 +113,8 @@ export const BattleView: React.FC<BattleViewProps> = ({
   vfxEvents,
   arenaShake,
   bossBanner,
+  tamerIntro,
+  onDismissTamerIntro,
   shieldBreakPulse,
   popups,
   scanDiscThrowing,
@@ -149,6 +156,10 @@ export const BattleView: React.FC<BattleViewProps> = ({
     }
     onConsumeEvoRequest?.();
   }, [evoRequest, run.party, onConsumeEvoRequest]);
+
+  useEffect(() => {
+    preloadAllTamerCutouts();
+  }, []);
 
   useEffect(() => {
     const syncFullscreen = () => setIsFullscreen(Boolean(document.fullscreenElement));
@@ -482,6 +493,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
           run.newlyHatched.length > 0 ||
           Boolean(newlyCaptured) ||
           Boolean(evoReveal) ||
+          Boolean(tamerIntro) ||
           evoIdx !== null ||
           showKeyItems
             ? 'arena-paused'
@@ -1209,6 +1221,17 @@ export const BattleView: React.FC<BattleViewProps> = ({
           meta={meta}
           customSprites={customSprites}
           onClose={() => setShowKeyItems(false)}
+        />
+      )}
+
+      {/* Signal Hijack Rival Tamer Entrance Overlay */}
+      {tamerIntro && (
+        <TamerIntroOverlay
+          key={`tamer_intro_${tamerIntro.nonce}`}
+          tamer={tamerIntro.tamer}
+          wave={tamerIntro.wave}
+          battleSpeed={meta.settings.battleSpeed}
+          onComplete={onDismissTamerIntro}
         />
       )}
     </div>

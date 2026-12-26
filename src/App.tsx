@@ -48,6 +48,7 @@ import {
   AppScreen,
   BiomeId,
   DamagePopup,
+  EnemyTamer,
   EvolutionRule,
   EvoRevealInfo,
   GameMode,
@@ -78,6 +79,11 @@ export default function App() {
     detail?: string;
     isFinal: boolean;
     kind?: 'boss' | 'tamer';
+  } | null>(null);
+  const [tamerIntro, setTamerIntro] = useState<{
+    tamer: EnemyTamer;
+    wave: number;
+    nonce: number;
   } | null>(null);
   const [shieldBreakPulse, setShieldBreakPulse] = useState(false);
   const [popups, setPopups] = useState<DamagePopup[]>([]);
@@ -289,6 +295,7 @@ export default function App() {
     setShieldBreakPulse(false);
     setArenaShake('none');
     setBossBanner(null);
+    setTamerIntro(null);
     setPlayerAnim('idle');
     setEnemyAnim('idle');
     setNewlyCaptured(null);
@@ -1098,19 +1105,11 @@ export default function App() {
         }, 2200);
       } else if (tamer) {
         playSfx('tamer_intro');
-        setBossBanner({
-          kind: 'tamer',
-          title: `Tamer Challenge · Wave ${nextWave}`,
-          subtitle: `${tamer.title} ${tamer.name}`,
-          detail: `${tamer.team.length} Digimon · Scanning disabled`,
-          isFinal: false,
-        });
-        bossBannerTimerRef.current = window.setTimeout(() => {
-          bossBannerTimerRef.current = null;
-          setBossBanner(null);
-        }, 2200);
+        setBossBanner(null);
+        setTamerIntro({ tamer, wave: nextWave, nonce: Date.now() });
       } else {
         setBossBanner(null);
+        setTamerIntro(null);
       }
       commitRun({
         ...baseRun,
@@ -1309,6 +1308,8 @@ export default function App() {
           vfxEvents={vfxEvents}
           arenaShake={arenaShake}
           bossBanner={bossBanner}
+          tamerIntro={tamerIntro}
+          onDismissTamerIntro={() => setTamerIntro(null)}
           shieldBreakPulse={shieldBreakPulse}
           popups={popups}
           scanDiscThrowing={scanDiscThrowing}
