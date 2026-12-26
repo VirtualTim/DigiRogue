@@ -26,6 +26,18 @@ export const MEGA_SIGNATURE_MOVES: Record<string, MoveDef> = {
     statusEffect: 'poison',
     description: 'Summons a demonic devourer from the Dark Area. 20% chance to poison.',
   },
+  eye_of_the_gorgon: {
+    id: 'eye_of_the_gorgon',
+    name: 'Eye of the Gorgon',
+    element: 'Dark',
+    category: 'status',
+    power: 0,
+    accuracy: 100,
+    spCost: 14,
+    buff: { atk: -1, int: -1 },
+    buffTarget: 'enemy',
+    description: 'Freezes the target under a hypnotic gaze (target ATK -1, INT -1).',
+  },
   darkness_zone: {
     id: 'darkness_zone',
     name: 'Darkness Zone',

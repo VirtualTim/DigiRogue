@@ -379,7 +379,22 @@ export function chooseEnemyMove(enemy: DigimonInstance, target: DigimonInstance)
 
   const scored = usable.map((m) => {
     if (m.category === 'status') {
-      if (m.healRatio && enemy.hp / enemy.maxHp < 0.4) return { m, s: 95 };
+      if (m.healRatio) {
+        const hpRatio = enemy.hp / Math.max(1, enemy.maxHp);
+        if (hpRatio < 0.45) return { m, s: 175 * (0.85 + Math.random() * 0.3) };
+        if (hpRatio < 0.65) return { m, s: 90 * (0.8 + Math.random() * 0.4) };
+        return { m, s: 5 };
+      }
+      if (m.buff) {
+        const targetStages = m.buffTarget === 'enemy' ? target.statStages : enemy.statStages;
+        const canShift = Object.entries(m.buff).some(([stat, delta]) => {
+          const cur = targetStages[stat as keyof StatStages] ?? 0;
+          const d = delta ?? 0;
+          return d > 0 ? cur < 2 : d < 0 ? cur > -2 : false;
+        });
+        if (!canShift) return { m, s: 5 };
+        return { m, s: 120 * (0.65 + Math.random() * 0.75) };
+      }
       return { m, s: 25 };
     }
     const eff = getTotalEffectiveness(m.element, enemySp.attribute, targetSp.element, targetSp.attribute);

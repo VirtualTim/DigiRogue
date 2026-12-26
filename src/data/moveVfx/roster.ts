@@ -4,6 +4,7 @@ export const ROSTER_MOVE_VFX: Record<string, MoveVfxSpec> = {
   // === MEGA ROSTER SIGNATURE MOVES ===
   pyramid_power: makeMoveVfx('buff_aura', 'aura', 'Light', { count: 5, durationMs: 680, impactMs: 250, shake: 'none' }),
   ammit: makeMoveVfx('swarm', 'bat', 'Dark', { count: 5, scale: 1.18, durationMs: 700, impactMs: 270, shake: 'heavy', flashTint: 'rgba(124, 58, 237, 0.2)' }),
+  eye_of_the_gorgon: makeMoveVfx('buff_aura', 'curse', 'Dark', { count: 5, durationMs: 680, impactMs: 250, shake: 'none' }),
   darkness_zone: makeMoveVfx('vortex_nova', 'vortex', 'Dark', { count: 5, scale: 1.48, durationMs: 780, impactMs: 300, shake: 'heavy', flashTint: 'rgba(76, 29, 149, 0.28)' }),
   grand_death_big_bang: makeMoveVfx('sky_strike', 'sun', 'Fire', { scale: 1.55, durationMs: 820, impactMs: 330, shake: 'heavy', flashTint: 'rgba(249, 115, 22, 0.28)' }),
   black_rain: makeMoveVfx('swarm', 'spheres', 'Dark', { count: 7, scale: 1.08, durationMs: 700, impactMs: 280, shake: 'medium' }),
