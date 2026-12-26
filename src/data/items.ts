@@ -31,22 +31,22 @@ export const SCAN_DISC_INFO: Record<ScanDiscTier, { name: string; multiplier: nu
 export const HELD_CORE_INFO: Record<HeldCoreId, { name: string; description: string; short: string }> = {
   power_core: {
     name: 'Power Core',
-    description: '+18% Physical Attack damage per stack.',
+    description: '+10% Attack per stack.',
     short: 'ATK+',
   },
   guard_core: {
     name: 'Guard Core',
-    description: '+15% Defense & Resistance per stack.',
+    description: '+10% Defense & Resistance per stack.',
     short: 'DEF+',
   },
   mind_core: {
     name: 'Spirit Core',
-    description: '+18% Special Attack damage per stack.',
+    description: '+10% Intelligence per stack.',
     short: 'INT+',
   },
   speed_core: {
     name: 'Quick Core',
-    description: '+18% Speed per stack.',
+    description: '+10% Speed per stack.',
     short: 'SPD+',
   },
   target_core: {

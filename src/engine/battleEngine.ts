@@ -90,11 +90,11 @@ export function computeStats(mon: DigimonInstance): StatBlock {
   const bonus = mon.evoBonusStats * 0.35;
 
   const hp = Math.max(24, Math.round((sp.baseStats.hp * stageScale * (1 + (mon.level - 1) * 0.092) + bonus) * talentMult));
-  const atk = Math.max(8, Math.round((sp.baseStats.atk * lvScale * (1 + countCore(mon, 'power_core') * 0.18) + bonus) * talentMult));
-  const def = Math.max(8, Math.round((sp.baseStats.def * lvScale * (1 + countCore(mon, 'guard_core') * 0.15) + bonus) * talentMult));
-  const int = Math.max(8, Math.round((sp.baseStats.int * lvScale * (1 + countCore(mon, 'mind_core') * 0.18) + bonus) * talentMult));
-  const res = Math.max(8, Math.round((sp.baseStats.res * lvScale * (1 + countCore(mon, 'guard_core') * 0.15) + bonus) * talentMult));
-  const spd = Math.max(8, Math.round((sp.baseStats.spd * lvScale * (1 + countCore(mon, 'speed_core') * 0.18) + bonus) * talentMult));
+  const atk = Math.max(8, Math.round((sp.baseStats.atk * lvScale * (1 + countCore(mon, 'power_core') * 0.1) + bonus) * talentMult));
+  const def = Math.max(8, Math.round((sp.baseStats.def * lvScale * (1 + countCore(mon, 'guard_core') * 0.1) + bonus) * talentMult));
+  const int = Math.max(8, Math.round((sp.baseStats.int * lvScale * (1 + countCore(mon, 'mind_core') * 0.1) + bonus) * talentMult));
+  const res = Math.max(8, Math.round((sp.baseStats.res * lvScale * (1 + countCore(mon, 'guard_core') * 0.1) + bonus) * talentMult));
+  const spd = Math.max(8, Math.round((sp.baseStats.spd * lvScale * (1 + countCore(mon, 'speed_core') * 0.1) + bonus) * talentMult));
 
   return { hp, atk, def, int, res, spd };
 }
