@@ -26,7 +26,7 @@ export const KeyItemsModal: React.FC<KeyItemsModalProps> = ({
   const ownedEvoCount = EVO_KEY_INFO.reduce((sum, k) => sum + (run.bag[k.id] > 0 ? 1 : 0), 0);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 bg-black/75 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 bg-black/75">
       <div className="w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-xl bg-[#0D1626] border-2 border-[#228DB8] shadow-2xl">
         <div className="flex items-center justify-between gap-2 px-3 py-2 border-b-2 border-[#228DB8] sticky top-0 bg-[#0D1626] z-10">
           <div className="flex items-center gap-2">
