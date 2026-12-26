@@ -75,7 +75,7 @@ export const EvoModal: React.FC<EvoModalProps> = ({
     const dx = touch.clientX - start.x;
     const dy = touch.clientY - start.y;
     if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
-      navigateBy(dx < 0 ? -1 : 1);
+      navigateBy(dx < 0 ? 1 : -1);
     }
   };
 
