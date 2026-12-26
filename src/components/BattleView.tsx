@@ -374,6 +374,43 @@ export const BattleView: React.FC<BattleViewProps> = ({
 
   const enemyStages = getActiveStatStages(enemy);
   const playerStages = getActiveStatStages(player);
+  const renderHudEffects = (
+    stages: typeof enemyStages,
+    heldCores: DigimonInstance['heldCores']
+  ) => {
+    if (stages.length === 0 && heldCores.length === 0) return null;
+    return (
+      <div className="mt-1.5 pt-1 border-t border-cyan-400/25 flex flex-col gap-0.5 text-[10px] leading-tight font-mono-nums">
+        {stages.length > 0 && (
+          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+            {stages.map((s, i) => (
+              <React.Fragment key={s.key}>
+                {i > 0 && <span aria-hidden="true" className="text-slate-600">·</span>}
+                <span
+                  title={`${s.label} ${s.stage > 0 ? '+' : ''}${s.stage} stage (${s.multText})`}
+                  className={s.stage > 0 ? 'text-emerald-300' : 'text-rose-300'}
+                >
+                  {s.label} {s.pctText}
+                </span>
+              </React.Fragment>
+            ))}
+          </div>
+        )}
+        {heldCores.length > 0 && (
+          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-amber-200">
+            {groupHeldCores(heldCores).map(({ id, count }, i) => (
+              <React.Fragment key={id}>
+                {i > 0 && <span aria-hidden="true" className="text-slate-600">·</span>}
+                <span title={`${HELD_CORE_INFO[id].name}${count > 1 ? ` ×${count}` : ''}: ${HELD_CORE_INFO[id].description}`}>
+                  {count > 1 ? `${HELD_CORE_INFO[id].short}×${count}` : HELD_CORE_INFO[id].short}
+                </span>
+              </React.Fragment>
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  };
   const isBossEncounter = Boolean(enemy.isBoss || (!run.enemyTamer && run.wave % 10 === 0));
   const isFinalBossEncounter = isBossEncounter && run.mode === 'classic' && run.wave === 100;
   const bossShieldsMax = enemy.bossShieldsMax ?? (isBossEncounter ? (isFinalBossEncounter ? 4 : run.wave >= 50 ? 3 : 2) : 0);
@@ -604,21 +641,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
               </div>
             </div>
           </div>
-          {enemyStages.length > 0 && (
-            <div className="mt-1.5 pt-1 border-t border-cyan-400/25 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px] leading-tight font-mono-nums">
-              {enemyStages.map((s, i) => (
-                <React.Fragment key={s.key}>
-                  {i > 0 && <span aria-hidden="true" className="text-slate-600">·</span>}
-                  <span
-                    title={`${s.label} ${s.stage > 0 ? '+' : ''}${s.stage} stage (${s.multText})`}
-                    className={s.stage > 0 ? 'text-emerald-300' : 'text-rose-300'}
-                  >
-                    {s.label} {s.pctText}
-                  </span>
-                </React.Fragment>
-              ))}
-            </div>
-          )}
+          {renderHudEffects(enemyStages, enemy.heldCores)}
         </div>
 
         {/* Enemy Sprite (upper-right) */}
@@ -803,37 +826,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
               </div>
             </div>
           </div>
-          {(playerStages.length > 0 || player.heldCores.length > 0) && (
-            <div className="mt-1.5 pt-1 border-t border-cyan-400/25 flex flex-col gap-0.5 text-[10px] leading-tight font-mono-nums">
-              {playerStages.length > 0 && (
-                <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
-                  {playerStages.map((s, i) => (
-                    <React.Fragment key={s.key}>
-                      {i > 0 && <span aria-hidden="true" className="text-slate-600">·</span>}
-                      <span
-                        title={`${s.label} ${s.stage > 0 ? '+' : ''}${s.stage} stage (${s.multText})`}
-                        className={s.stage > 0 ? 'text-emerald-300' : 'text-rose-300'}
-                      >
-                        {s.label} {s.pctText}
-                      </span>
-                    </React.Fragment>
-                  ))}
-                </div>
-              )}
-              {player.heldCores.length > 0 && (
-                <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-amber-200">
-                  {groupHeldCores(player.heldCores).map(({ id, count }, i) => (
-                    <React.Fragment key={id}>
-                      {i > 0 && <span aria-hidden="true" className="text-slate-600">·</span>}
-                      <span title={`${HELD_CORE_INFO[id].name}${count > 1 ? ` ×${count}` : ''}: ${HELD_CORE_INFO[id].description}`}>
-                        {count > 1 ? `${HELD_CORE_INFO[id].short}×${count}` : HELD_CORE_INFO[id].short}
-                      </span>
-                    </React.Fragment>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
+          {renderHudEffects(playerStages, player.heldCores)}
         </div>
       </div>
 
