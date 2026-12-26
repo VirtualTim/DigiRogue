@@ -14,7 +14,7 @@ export const RunEndModal: React.FC<RunEndModalProps> = ({
   onRestartRun,
 }) => {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 bg-black/80 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 bg-black/80">
       <div className="w-full max-w-md rounded-xl bg-[#0D1626] border-2 border-[#228DB8] p-3 text-center">
         <Shield className={`w-9 h-9 mx-auto mb-1 ${run.victory ? 'text-amber-400' : 'text-rose-400'}`} />
         <h2 className="font-display text-2xl font-bold text-white">
