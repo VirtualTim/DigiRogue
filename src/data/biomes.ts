@@ -170,7 +170,7 @@ export const BIOMES: Record<BiomeId, BiomeDef> = {
       [DIGIMON_STAGES.ULTIMATE]: ['skullgreymon', 'metaltyrannomon', 'infermon', 'vamdemon', 'ladydevimon', 'metalgreymon', 'allomon', 'blackwargrowlmon', 'flamedramon', 'lynxmon', 'shadramon', 'volcamon'],
       [DIGIMON_STAGES.MEGA]: ['blackwargreymon', 'machinedramon', 'diaboromon', 'beelzebumon', 'megidramon', 'lilithmon', 'apocalymon', 'armageddemon', 'belialvamdemon', 'creepymon', 'deathmon', 'deathmonblack', 'devitamon'],
     },
-    bossPool: ['machinedramon', 'beelzebumonblaster', 'zeedmillenniummon', 'apocalymon', 'armageddemon', 'belialvamdemon', 'creepymon'],
+    bossPool: ['machinedramon', 'beelzebumonblaster', 'apocalymon', 'armageddemon', 'belialvamdemon', 'creepymon'],
   },
   twilight_citadel: {
     id: 'twilight_citadel',
@@ -299,7 +299,7 @@ export const BIOMES: Record<BiomeId, BiomeDef> = {
       [DIGIMON_STAGES.ULTIMATE]: ['ladydevimon', 'vamdemon', 'skullgreymon', 'weregarurumonblack', 'infermon', 'crescemon', 'arachnemon', 'chimeramon', 'digitamamon', 'etemon', 'lucemonfdm', 'marinedevimon', 'matadormon', 'megadramon', 'mummymon', 'phantomon', 'pipismon', 'vademon', 'yatagaramonoriginal'],
       [DIGIMON_STAGES.MEGA]: ['beelzebumon', 'lilithmon', 'venommyotismon', 'blackwargreymon', 'megidramon', 'diaboromon', 'chaosdukemon', 'chaosmon', 'cherubimonvirus', 'duftmon1', 'galfmon', 'kuzuhamon', 'lampmon', 'milleniummon', 'moonmilleniummon', 'parasimon', 'piedmon', 'skullmammon'],
     },
-    bossPool: ['beelzebumonblaster', 'lilithmon', 'zeedmillenniummon', 'grimmon', 'chaosmon', 'galfmon', 'milleniummon', 'moonmilleniummon'],
+    bossPool: ['beelzebumonblaster', 'lilithmon', 'grimmon', 'chaosmon', 'galfmon', 'milleniummon', 'moonmilleniummon'],
   },
   chrome_foundry: {
     id: 'chrome_foundry',
@@ -563,9 +563,9 @@ export const BIOMES: Record<BiomeId, BiomeDef> = {
       [DIGIMON_STAGES.ROOKIE]: ['dokunemon', 'dracmon', 'ganimon', 'gizamon', 'goblimon', 'kokuwamon', 'kunemon', 'mushmon', 'shamamon', 'snowgoblimon', 'toyagumonblack', 'tsukaimon'],
       [DIGIMON_STAGES.CHAMPION]: ['bakemon', 'bombernanimon', 'darklizardmon', 'devidramon', 'dokugumon', 'ebidramon', 'evilmon', 'flarelizardmon', 'fugamon', 'geremon', 'gesomon', 'hyogamon', 'knightchessmonblack', 'kougamon', 'musyamon', 'platinumsukamon', 'raremon', 'saberdramon', 'sangloupmon', 'tankmon', 'wendimon', 'yanmamon'],
       [DIGIMON_STAGES.ULTIMATE]: ['arachnemon', 'argomonperfect', 'cherrymon', 'chimeramon', 'kabukimon', 'lucemonfdm', 'marinedevimon', 'matadormon', 'megadramon', 'mummymon', 'okuwamon', 'phantomon', 'pipismon', 'sinduramon', 'wargrowlmon', 'weregarurumonblack', 'yatagaramonoriginal'],
-      [DIGIMON_STAGES.MEGA]: ['beelzebumonblaster', 'grimmon', 'zeedmillenniummon', 'apocalymon', 'armageddemon', 'chaosdukemon', 'cherubimonvirus', 'chronomondm', 'darkdramon', 'deathmon', 'deathmonblack', 'devitamon', 'dsgreymon', 'dukemoncm', 'ebemon', 'galfmon', 'imperialdramondmblack', 'lampmon', 'metaletemon', 'parasimon', 'piedmon', 'ravemonburst', 'shinegreymonruin', 'skullmammon', 'zanbamon'],
+      [DIGIMON_STAGES.MEGA]: ['beelzebumonblaster', 'grimmon', 'apocalymon', 'armageddemon', 'chaosdukemon', 'cherubimonvirus', 'chronomondm', 'darkdramon', 'deathmon', 'deathmonblack', 'devitamon', 'dsgreymon', 'dukemoncm', 'ebemon', 'galfmon', 'imperialdramondmblack', 'lampmon', 'metaletemon', 'parasimon', 'piedmon', 'ravemonburst', 'shinegreymonruin', 'skullmammon', 'zanbamon'],
     },
-    bossPool: ['zeedmillenniummon', 'grimmon', 'beelzebumonblaster', 'chronomondm', 'ravemonburst', 'deathmonblack'],
+    bossPool: ['grimmon', 'beelzebumonblaster', 'chronomondm', 'ravemonburst', 'deathmonblack'],
   },
   data_nexus: {
     id: 'data_nexus',

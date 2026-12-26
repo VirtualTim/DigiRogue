@@ -855,6 +855,15 @@ function attachBossSignature(mon: DigimonInstance, shieldsMax: number, wave: num
   return next;
 }
 
+export const FINAL_BOSS_POOL = [
+  'zeedmillenniummon',
+  'grandracmon',
+  'ophanimoncore',
+  'exogrimmon',
+] as const;
+
+const FINAL_BOSS_ID_SET = new Set<string>(FINAL_BOSS_POOL);
+
 export function spawnWaveEncounter(
   wave: number,
   biomeId: BiomeId,
@@ -888,7 +897,8 @@ export function spawnWaveEncounter(
   };
 
   if (isFinalBoss) {
-    const baseEnemy = createInstance('zeedmillenniummon', 99, {
+    const finalBossId = FINAL_BOSS_POOL[Math.floor(Math.random() * FINAL_BOSS_POOL.length)];
+    const baseEnemy = createInstance(finalBossId, 99, {
       isEnemy: true,
       waveScale: scaleFactor,
       aptitude: 99,
@@ -947,7 +957,7 @@ export function rollEgg(machine: GachaMachine, meta: MetaSave, forcedMinRarity?:
     rarity = 'rare';
   }
 
-  const eligible = SPECIES_LIST.filter((s) => s.isStarterCandidate !== false);
+  const eligible = SPECIES_LIST.filter((s) => s.isStarterCandidate !== false && !FINAL_BOSS_ID_SET.has(s.id));
   const pool =
     rarity === 'legendary'
       ? eligible.filter((s) => s.isBoss || (s.stage === DIGIMON_STAGES.MEGA && s.starterCost >= 10))
