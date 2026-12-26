@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { SPECIES } from '../data/species';
-import { resolveSpriteCandidates } from '../engine/spriteResolver';
+import { isSpriteUrlLoaded, markSpriteUrlLoaded, resolveSpriteCandidates } from '../engine/spriteResolver';
 import { CustomSpriteOverride } from '../engine/storage';
 import { DIGIMON_STAGES, SpriteAnimState, SpriteSourceMode, VariantTier } from '../types/game';
 
@@ -19,6 +19,7 @@ interface DigimonSpriteProps {
   spawnTone?: 'cyan' | 'amber' | 'rose';
   spawnDurationMs?: number;
   frozen?: boolean;
+  eager?: boolean;
 }
 
 function PixelFallbackCanvas({
@@ -138,6 +139,7 @@ export const DigimonSprite: React.FC<DigimonSpriteProps> = React.memo(({
   spawnTone = 'cyan',
   spawnDurationMs = 1560,
   frozen = false,
+  eager = false,
 }) => {
   const sp = SPECIES[speciesId] ?? SPECIES.agumon;
   const resolved = useMemo(
@@ -165,11 +167,12 @@ export const DigimonSprite: React.FC<DigimonSpriteProps> = React.memo(({
 
   useEffect(() => {
     if (currentSrc && imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+      markSpriteUrlLoaded(currentSrc);
       setLoadedSrc(currentSrc);
     }
   }, [currentSrc]);
 
-  const isImgReady = Boolean(currentSrc && loadedSrc === currentSrc);
+  const isImgReady = Boolean(currentSrc && (loadedSrc === currentSrc || isSpriteUrlLoaded(currentSrc)));
 
   useEffect(() => {
     if (!frozen || useCanvas || !currentSrc || !isImgReady) {
@@ -292,10 +295,13 @@ export const DigimonSprite: React.FC<DigimonSpriteProps> = React.memo(({
               src={currentSrc}
               alt={alt ?? sp.name}
               referrerPolicy="no-referrer"
-              loading="lazy"
-              decoding="async"
+              loading={eager ? 'eager' : 'lazy'}
+              decoding={eager ? 'sync' : 'async'}
               draggable={false}
-              onLoad={() => setLoadedSrc(currentSrc)}
+              onLoad={() => {
+                if (currentSrc) markSpriteUrlLoaded(currentSrc);
+                setLoadedSrc(currentSrc);
+              }}
               onError={() => {
                 if (fallbackIdx < resolved.fallbacks.length) {
                   setFallbackIdx((i) => i + 1);

@@ -24,6 +24,7 @@ import {
   getStageMultiplier,
   hasAnyAvailableEvo,
 } from '../engine/battleEngine';
+import { preloadSpeciesSprites } from '../engine/spriteResolver';
 import { VfxShake } from '../data/moveVfx';
 import { CustomSpriteOverride } from '../engine/storage';
 import {
@@ -220,6 +221,19 @@ export const BattleView: React.FC<BattleViewProps> = ({
     [partyEvoReady]
   );
   const enemyScanPct = meta.scanProgress[enemy.speciesId] ?? 0;
+
+  const partySpeciesKey = run.party.map((m) => m.speciesId).join(',');
+  useEffect(() => {
+    const ids = new Set<string>();
+    for (const id of partySpeciesKey.split(',')) {
+      const sp = SPECIES[id];
+      if (!sp) continue;
+      ids.add(sp.id);
+      for (const evo of sp.evolutions) ids.add(evo.targetId);
+      for (const degId of sp.degenerateTo) ids.add(degId);
+    }
+    preloadSpeciesSprites(ids, meta.settings.spriteMode, meta.settings.mirrorBaseUrl, customSprites);
+  }, [partySpeciesKey, meta.settings.spriteMode, meta.settings.mirrorBaseUrl, customSprites]);
 
   // Keyboard shortcuts
   useEffect(() => {

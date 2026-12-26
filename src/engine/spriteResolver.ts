@@ -1,8 +1,68 @@
 import rawManifest from '../data/spriteManifest.json';
+import { SPECIES } from '../data/species';
 import { CustomSpriteOverride } from './storage';
 import { SpriteManifest, SpriteSourceMode } from '../types/game';
 
 export const SPRITE_MANIFEST = rawManifest as SpriteManifest;
+
+const MAX_CACHED_SPRITES = 300;
+const loadedSpriteUrls = new Set<string>();
+const spriteImageCache = new Map<string, HTMLImageElement>();
+
+export function isSpriteUrlLoaded(url: string): boolean {
+  return loadedSpriteUrls.has(url);
+}
+
+export function markSpriteUrlLoaded(url: string): void {
+  if (!url) return;
+  loadedSpriteUrls.add(url);
+}
+
+export function preloadSpriteUrl(url: string): void {
+  if (!url || typeof Image === 'undefined') return;
+  if (spriteImageCache.has(url)) return;
+
+  if (spriteImageCache.size >= MAX_CACHED_SPRITES) {
+    const oldestKey = spriteImageCache.keys().next().value;
+    if (oldestKey !== undefined) {
+      spriteImageCache.delete(oldestKey);
+      loadedSpriteUrls.delete(oldestKey);
+    }
+  }
+
+  const img = new Image();
+  img.referrerPolicy = 'no-referrer';
+  img.onload = () => {
+    loadedSpriteUrls.add(url);
+  };
+  img.onerror = () => {
+    spriteImageCache.delete(url);
+  };
+  spriteImageCache.set(url, img);
+  img.src = url;
+  if (img.complete && img.naturalWidth > 0) {
+    loadedSpriteUrls.add(url);
+  }
+}
+
+export function preloadSpeciesSprites(
+  speciesIds: Iterable<string>,
+  mode: SpriteSourceMode,
+  mirrorBaseUrl: string,
+  customSprites: Record<string, CustomSpriteOverride>
+): void {
+  const seen = new Set<string>();
+  for (const id of speciesIds) {
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    const sp = SPECIES[id];
+    if (!sp) continue;
+    const resolved = resolveSpriteCandidates(sp.spriteKey, mode, mirrorBaseUrl, customSprites);
+    if (resolved.kind === 'image' && resolved.src) {
+      preloadSpriteUrl(resolved.src);
+    }
+  }
+}
 
 export function normalizeSpriteKey(name: string): string {
   return name.toLowerCase().replace(/[^a-z0-9]/g, '');

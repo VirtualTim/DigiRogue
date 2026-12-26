@@ -116,6 +116,7 @@ export const EvoModal: React.FC<EvoModalProps> = ({
               spriteMode={meta.settings.spriteMode}
               mirrorBaseUrl={meta.settings.mirrorBaseUrl}
               customSprites={customSprites}
+              eager
             />
             <div className="min-w-0">
               <h2 className="font-display text-xl font-bold text-white truncate flex items-center gap-1.5">
@@ -328,6 +329,7 @@ export const EvoModal: React.FC<EvoModalProps> = ({
                             spriteMode={meta.settings.spriteMode}
                             mirrorBaseUrl={meta.settings.mirrorBaseUrl}
                             customSprites={customSprites}
+                            eager
                           />
                         </div>
                         <div className="relative z-10 flex-1 min-w-0">
@@ -410,6 +412,7 @@ export const EvoModal: React.FC<EvoModalProps> = ({
                           spriteMode={meta.settings.spriteMode}
                           mirrorBaseUrl={meta.settings.mirrorBaseUrl}
                           customSprites={customSprites}
+                          eager
                         />
                         <div className="flex-1 min-w-0">
                           <div className="font-display text-sm font-bold text-white truncate">
