@@ -13,7 +13,7 @@ export const BiomeSelectModal: React.FC<BiomeSelectModalProps> = ({
   onSelectBiome,
 }) => {
   return (
-    <div className="fixed inset-0 z-40 flex items-center justify-center p-2 bg-black/80 backdrop-blur-sm">
+    <div className="fixed inset-0 z-40 flex items-center justify-center p-2 bg-black/80">
       <div className="w-full max-w-2xl rounded-xl bg-[#0D1626] border-2 border-[#228DB8] p-3">
         <div className="flex items-center gap-2 mb-0.5">
           <Compass className="w-5 h-5 text-amber-400" />

@@ -1299,3 +1299,9 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #22d3ee;
 }
+
+
+/* Keep title-screen idle sprites still while the tutorial overlay is open. */
+.title-screen-modal-open .sprite-animation-paused.anim-idle {
+  animation-play-state: paused !important;
+}

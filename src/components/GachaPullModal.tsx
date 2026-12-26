@@ -161,7 +161,7 @@ export const GachaPullModal: React.FC<GachaPullModalProps> = ({
     .map((r) => `${rarityCounts[r]} ${RARITY_STYLE[r].label}`);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#04070D]/90 backdrop-blur-md overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#04070D]/90 overflow-hidden">
       {flashColor && (
         <div
           key={flashKey}

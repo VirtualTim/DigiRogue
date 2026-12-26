@@ -103,7 +103,7 @@ export const EvoModal: React.FC<EvoModalProps> = ({
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       onTouchCancel={handleTouchCancel}
-      className="fixed inset-0 z-50 flex items-center justify-center p-2 bg-black/75 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2 bg-black/75"
     >
       <div className="w-full max-w-3xl max-h-[92vh] overflow-y-auto touch-pan-y rounded-xl bg-[#0D1626] border-2 border-[#228DB8] shadow-2xl">
         {/* Header */}

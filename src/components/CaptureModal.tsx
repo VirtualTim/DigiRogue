@@ -49,7 +49,7 @@ export const CaptureModal: React.FC<CaptureModalProps> = ({
   }, [newlyCaptured, swapMode, onDismissCaptured]);
 
   return (
-    <div className="fixed inset-0 z-[60] flex items-center justify-center p-2 bg-black/80 backdrop-blur-sm">
+    <div className="fixed inset-0 z-[60] flex items-center justify-center p-2 bg-black/80">
       <div
         className={`w-full rounded-xl bg-[#0D1626] border border-amber-400/70 p-3 text-center shadow-[0_0_48px_rgba(245,158,11,0.28)] anim-capture-pop max-h-[92vh] flex flex-col overflow-hidden ${
           swapMode ? 'max-w-xl' : 'max-w-sm'

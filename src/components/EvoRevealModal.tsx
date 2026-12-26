@@ -70,7 +70,7 @@ export const EvoRevealModal: React.FC<EvoRevealModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center p-3 bg-[#04070D]/90 backdrop-blur-md overflow-hidden">
+    <div className="fixed inset-0 z-[70] flex items-center justify-center p-3 bg-[#04070D]/90 overflow-hidden">
       {phase === 'revealed' && (
         <div
           key={flashKey}

@@ -37,7 +37,7 @@ export const TitleView: React.FC<TitleViewProps> = ({
   const activeRunLead = activeRun ? SPECIES[activeRun.party[activeRun.activeIdx]?.speciesId] : null;
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden flex flex-col bg-[#070B12]">
+    <div className={`relative min-h-screen w-full overflow-hidden flex flex-col bg-[#070B12] ${showTutorial ? 'title-screen-modal-open' : ''}`}>
       {/* Atmospheric Digital World backdrop */}
       <div
         className="absolute inset-0 bg-cover bg-center"
@@ -106,6 +106,7 @@ export const TitleView: React.FC<TitleViewProps> = ({
             spriteMode={meta.settings.spriteMode}
             mirrorBaseUrl={meta.settings.mirrorBaseUrl}
             customSprites={customSprites}
+            paused={showTutorial}
             className="hidden sm:flex"
           />
           <DigimonSprite
@@ -114,6 +115,7 @@ export const TitleView: React.FC<TitleViewProps> = ({
             spriteMode={meta.settings.spriteMode}
             mirrorBaseUrl={meta.settings.mirrorBaseUrl}
             customSprites={customSprites}
+            paused={showTutorial}
           />
           <DigimonSprite
             speciesId="omegamon"
@@ -121,6 +123,7 @@ export const TitleView: React.FC<TitleViewProps> = ({
             spriteMode={meta.settings.spriteMode}
             mirrorBaseUrl={meta.settings.mirrorBaseUrl}
             customSprites={customSprites}
+            paused={showTutorial}
           />
           <DigimonSprite
             speciesId="agumon"
@@ -129,6 +132,7 @@ export const TitleView: React.FC<TitleViewProps> = ({
             spriteMode={meta.settings.spriteMode}
             mirrorBaseUrl={meta.settings.mirrorBaseUrl}
             customSprites={customSprites}
+            paused={showTutorial}
           />
           <DigimonSprite
             speciesId="coronamon"
@@ -137,6 +141,7 @@ export const TitleView: React.FC<TitleViewProps> = ({
             spriteMode={meta.settings.spriteMode}
             mirrorBaseUrl={meta.settings.mirrorBaseUrl}
             customSprites={customSprites}
+            paused={showTutorial}
             className="hidden sm:flex"
           />
         </div>

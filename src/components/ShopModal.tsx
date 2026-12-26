@@ -258,7 +258,7 @@ export const ShopModal: React.FC<ShopModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-40 flex items-center justify-center p-2 bg-black/75 backdrop-blur-sm">
+    <div className="fixed inset-0 z-40 flex items-center justify-center p-2 bg-black/75">
       <div
         className={`w-full max-w-3xl rounded-xl bg-[#0D1626] p-3 max-h-[92vh] overflow-y-auto ${
           run.wave % 10 === 0

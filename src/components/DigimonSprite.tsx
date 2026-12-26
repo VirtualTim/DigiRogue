@@ -20,6 +20,7 @@ interface DigimonSpriteProps {
   spawnDurationMs?: number;
   frozen?: boolean;
   eager?: boolean;
+  paused?: boolean;
 }
 
 function PixelFallbackCanvas({
@@ -28,12 +29,14 @@ function PixelFallbackCanvas({
   flipX,
   variantTier = 0,
   frozen = false,
+  paused = false,
 }: {
   speciesId: string;
   size: number;
   flipX?: boolean;
   variantTier?: VariantTier;
   frozen?: boolean;
+  paused?: boolean;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const sp = SPECIES[speciesId] ?? SPECIES.agumon;
@@ -104,10 +107,10 @@ function PixelFallbackCanvas({
     };
 
     draw();
-    if (frozen) return;
+    if (frozen || paused) return;
     const id = window.setInterval(draw, 280);
     return () => window.clearInterval(id);
-  }, [sp, variantTier, frozen]);
+  }, [sp, variantTier, frozen, paused]);
 
   return (
     <canvas
@@ -140,6 +143,7 @@ export const DigimonSprite: React.FC<DigimonSpriteProps> = React.memo(({
   spawnDurationMs = 1560,
   frozen = false,
   eager = false,
+  paused = false,
 }) => {
   const sp = SPECIES[speciesId] ?? SPECIES.agumon;
   const resolved = useMemo(
@@ -250,7 +254,7 @@ export const DigimonSprite: React.FC<DigimonSpriteProps> = React.memo(({
     <div
       className={`relative flex items-end justify-center select-none pointer-events-none ${animClass} ${
         isSpawning ? toneClass : ''
-      } ${className}`}
+      } ${paused && anim === 'idle' ? 'sprite-animation-paused' : ''} ${className}`}
       style={{
         width: size,
         height: size,
@@ -286,6 +290,7 @@ export const DigimonSprite: React.FC<DigimonSpriteProps> = React.memo(({
             flipX={flipX}
             variantTier={variantTier}
             frozen={frozen}
+            paused={paused}
           />
         ) : (
           <>
