@@ -1,11 +1,12 @@
-import React from 'react';
-import { BookOpen, Egg, Image as ImageIcon, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
+import React, { useState } from 'react';
+import { BookOpen, Egg, HelpCircle, Image as ImageIcon, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { GAME_BACKGROUNDS } from '../data/assets';
 import { SPECIES } from '../data/species';
 import { SPRITE_MANIFEST } from '../engine/spriteResolver';
 import { CustomSpriteOverride } from '../engine/storage';
 import { MetaSave, RunState } from '../types/game';
 import { DigimonSprite } from './DigimonSprite';
+import { TutorialModal } from './TutorialModal';
 
 interface TitleViewProps {
   meta: MetaSave;
@@ -30,6 +31,7 @@ export const TitleView: React.FC<TitleViewProps> = ({
   onOpenSprites,
   onToggleMute,
 }) => {
+  const [showTutorial, setShowTutorial] = useState(false);
   const totalVouchers =
     meta.vouchers.common + meta.vouchers.plus + meta.vouchers.premium + meta.vouchers.gold;
   const activeRunLead = activeRun ? SPECIES[activeRun.party[activeRun.activeIdx]?.speciesId] : null;
@@ -69,6 +71,12 @@ export const TitleView: React.FC<TitleViewProps> = ({
             className="hover:text-amber-400 transition-colors whitespace-nowrap shrink-0"
           >
             Sprite Manager
+          </button>
+          <button
+            onClick={() => setShowTutorial(true)}
+            className="hover:text-amber-400 transition-colors whitespace-nowrap shrink-0"
+          >
+            How to Play
           </button>
         </nav>
         <div className="flex items-center gap-3 shrink-0">
@@ -190,6 +198,13 @@ export const TitleView: React.FC<TitleViewProps> = ({
             Sprite Manager
             <span className="font-mono-nums text-slate-300">({SPRITE_MANIFEST.totalFiles})</span>
           </button>
+          <button
+            onClick={() => setShowTutorial(true)}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0D1626]/90 border-2 border-[#228DB8] text-slate-100 text-xs font-medium hover:border-cyan-300 transition-colors whitespace-nowrap shrink-0"
+          >
+            <HelpCircle className="w-3.5 h-3.5 text-cyan-400" />
+            How to Play
+          </button>
         </div>
 
         {/* Quiet unboxed summary line */}
@@ -213,6 +228,8 @@ export const TitleView: React.FC<TitleViewProps> = ({
       <footer className="relative z-10 px-6 py-3 border-t border-white/10 bg-[#070B12]/70 text-center text-xs text-slate-400">
         Sprites bundled from AngelOfHope / E-M-B-E-R archive for noncommercial fan prototype use · Keyboard: Enter, Esc, 1–4, S, M
       </footer>
+
+      {showTutorial && <TutorialModal onClose={() => setShowTutorial(false)} />}
     </div>
   );
 };
