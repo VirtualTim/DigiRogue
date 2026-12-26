@@ -82,14 +82,9 @@ export const TutorialModal: React.FC<TutorialModalProps> = ({ onClose }) => {
       >
         {/* Header */}
         <div className="flex items-center justify-between gap-3 px-4 py-3 border-b-2 border-[#228DB8] bg-[#070B12]/70 shrink-0">
-          <div>
-            <h2 className="font-display text-lg sm:text-xl font-bold text-white leading-tight">
-              Tamer&apos;s Field Manual
-            </h2>
-            <p className="text-[11px] text-slate-300">
-              Run structure, boss rules, and official Attribute &amp; Element matchups
-            </p>
-          </div>
+          <h2 className="font-display text-lg sm:text-xl font-bold text-white leading-tight">
+            Tamer&apos;s Field Manual
+          </h2>
           <button
             type="button"
             onClick={onClose}

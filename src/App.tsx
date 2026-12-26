@@ -420,7 +420,7 @@ export default function App() {
         extraMoves: cfg.selectedEggMove ? [cfg.selectedEggMove] : undefined,
       })
     );
-    const biomeId: BiomeId = 'file_forest';
+    const biomeId: BiomeId = Math.random() < 0.5 ? 'file_forest' : 'zero_plaza';
     const { enemy, tamer } = spawnWaveEncounter(1, biomeId, mode);
     const enemySp = SPECIES[enemy.speciesId];
 

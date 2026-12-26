@@ -144,7 +144,10 @@ export type BiomeId =
   | 'chrome_foundry'
   | 'sky_archive'
   | 'deep_net_sea'
-  | 'zero_plaza';
+  | 'zero_plaza'
+  | 'vaccine_sanctum'
+  | 'virus_core'
+  | 'data_nexus';
 
 export interface BiomeBackdropVariant {
   id: string;
@@ -165,6 +168,7 @@ export interface BiomeDef {
   fallbackGradient: string;
   floorTint: string;
   ambientElement: ElementType;
+  ambientAttribute?: Attribute;
   nextBiomes: BiomeId[];
   wildPools: Record<Stage, string[]>;
   bossPool: string[];

@@ -4,7 +4,13 @@ import { ELEMENT_COLOR } from '../data/moves';
 import { BiomeId } from '../types/game';
 import { ElementIcon } from './TutorialModal';
 
-const START_BIOME: BiomeId = 'file_forest';
+const START_BIOMES: BiomeId[] = ['file_forest', 'zero_plaza'];
+
+const ATTR_COLOR: Record<string, string> = {
+  Vaccine: '#fbbf24',
+  Virus: '#f43f5e',
+  Data: '#34d399',
+};
 
 const INCOMING_BIOMES: Record<BiomeId, BiomeId[]> = BIOME_ORDER.reduce((acc, id) => {
   acc[id] = [];
@@ -19,23 +25,30 @@ for (const fromId of BIOME_ORDER) {
   }
 }
 
-const NODE_W = 128;
+const NODE_W = 134;
 const NODE_H = 44;
 const FLOW_W = 924;
 const FLOW_H = 505;
 
 const NODE_POS: Record<BiomeId, { x: number; y: number }> = {
-  file_forest: { x: 462, y: 50 },
+  // START (W1, 50% / 50%)
+  file_forest: { x: 310, y: 50 },
+  zero_plaza: { x: 614, y: 50 },
+  // W11+ (Depth 1)
   amber_canyon: { x: 168, y: 170 },
-  frost_server: { x: 462, y: 170 },
-  sky_archive: { x: 756, y: 170 },
-  volcanic_core: { x: 92, y: 310 },
-  chrome_foundry: { x: 240, y: 310 },
-  circuit_grid: { x: 388, y: 310 },
-  deep_net_sea: { x: 536, y: 310 },
-  twilight_citadel: { x: 684, y: 310 },
-  zero_plaza: { x: 832, y: 310 },
-  shadow_abyss: { x: 462, y: 452 },
+  frost_server: { x: 364, y: 170 },
+  sky_archive: { x: 560, y: 170 },
+  chrome_foundry: { x: 756, y: 170 },
+  // W21+ (Depth 2)
+  volcanic_core: { x: 138, y: 310 },
+  deep_net_sea: { x: 300, y: 310 },
+  circuit_grid: { x: 462, y: 310 },
+  twilight_citadel: { x: 624, y: 310 },
+  shadow_abyss: { x: 786, y: 310 },
+  // W31+ (Depth 3 — Attribute sectors)
+  vaccine_sanctum: { x: 240, y: 452 },
+  data_nexus: { x: 462, y: 452 },
+  virus_core: { x: 684, y: 452 },
 };
 
 interface FlowEdge {
@@ -90,11 +103,9 @@ const FLOW_EDGES: FlowEdge[] = (() => {
       if (sameRow && Math.abs(dx) > 200) {
         // Arc skip edges beneath the row so they don't pass through middle nodes.
         cpy += 58 + (Math.abs(dx) > 300 ? 18 : 0);
-      } else if (fromId === 'deep_net_sea' && toId === 'file_forest') {
-        // Swing around Frost Server instead of cutting through it.
-        cpx += 78;
-      } else if (fromId === 'file_forest' && toId === 'deep_net_sea') {
-        cpx += 78;
+      } else if (dy < -250) {
+        // Long upward loop-back edges swing gently to the outer margin.
+        cpx += a.x < FLOW_W / 2 ? -96 : 96;
       } else if (isBidirectional) {
         // Offset reverse edges to opposite sides so both arrowheads stay visible.
         const offset = 16;
@@ -122,7 +133,7 @@ const FLOW_EDGES: FlowEdge[] = (() => {
 })();
 
 export const TutorialSectorMapTab: React.FC = () => {
-  const [selectedBiome, setSelectedBiome] = useState<BiomeId>(START_BIOME);
+  const [selectedBiome, setSelectedBiome] = useState<BiomeId>('file_forest');
   const [showAllEdges, setShowAllEdges] = useState(false);
 
   const active = BIOMES[selectedBiome];
@@ -187,17 +198,23 @@ export const TutorialSectorMapTab: React.FC = () => {
           </defs>
 
           {/* Subtle tier labels */}
-          <text x="18" y="54" fill="#fbbf24" fontSize="9.5" fontFamily="monospace" fontWeight="700" opacity="0.85">
+          <text x="16" y="47" fill="#fbbf24" fontSize="9.5" fontFamily="monospace" fontWeight="700" opacity="0.9">
             START
           </text>
-          <text x="18" y="174" fill="#94a3b8" fontSize="9.5" fontFamily="monospace" opacity="0.7">
+          <text x="16" y="59" fill="#fbbf24" fontSize="8.5" fontFamily="monospace" opacity="0.72">
+            50% / 50%
+          </text>
+          <text x="16" y="174" fill="#94a3b8" fontSize="9.5" fontFamily="monospace" opacity="0.7">
             W11+
           </text>
-          <text x="18" y="314" fill="#94a3b8" fontSize="9.5" fontFamily="monospace" opacity="0.7">
+          <text x="16" y="314" fill="#94a3b8" fontSize="9.5" fontFamily="monospace" opacity="0.7">
             W21+
           </text>
-          <text x="18" y="456" fill="#94a3b8" fontSize="9.5" fontFamily="monospace" opacity="0.7">
+          <text x="16" y="449" fill="#c4b5fd" fontSize="9.5" fontFamily="monospace" fontWeight="700" opacity="0.85">
             W31+
+          </text>
+          <text x="16" y="461" fill="#c4b5fd" fontSize="8.5" fontFamily="monospace" opacity="0.7">
+            ATTR
           </text>
 
           {/* Background edges */}
@@ -247,7 +264,11 @@ export const TutorialSectorMapTab: React.FC = () => {
             const isSelected = bId === selectedBiome;
             const isOut = outgoing.includes(bId);
             const isIn = incoming.includes(bId);
-            const elemColor = ELEMENT_COLOR[b.ambientElement];
+            const isStart = START_BIOMES.includes(bId);
+            const badgeLabel = (b.ambientAttribute ?? b.ambientElement).toUpperCase();
+            const elemColor = b.ambientAttribute
+              ? ATTR_COLOR[b.ambientAttribute]
+              : ELEMENT_COLOR[b.ambientElement];
             const border = isSelected
               ? '#FF7A1A'
               : isOut
@@ -308,14 +329,16 @@ export const TutorialSectorMapTab: React.FC = () => {
                   fontWeight="600"
                 >
                   {isSelected
-                    ? bId === START_BIOME
-                      ? 'START · HERE'
+                    ? isStart
+                      ? 'START 50% · HERE'
                       : 'SELECTED'
                     : isOut
-                    ? `NEXT · ${b.ambientElement.toUpperCase()}`
+                    ? `NEXT · ${badgeLabel}`
                     : isIn
-                    ? `PREV · ${b.ambientElement.toUpperCase()}`
-                    : b.ambientElement.toUpperCase()}
+                    ? `PREV · ${badgeLabel}`
+                    : isStart
+                    ? `START 50% · ${badgeLabel}`
+                    : badgeLabel}
                 </text>
               </g>
             );
@@ -334,14 +357,22 @@ export const TutorialSectorMapTab: React.FC = () => {
           <span
             className="w-6 h-6 rounded-md flex items-center justify-center border shrink-0"
             style={{
-              borderColor: `${ELEMENT_COLOR[active.ambientElement]}88`,
-              backgroundColor: `${ELEMENT_COLOR[active.ambientElement]}18`,
+              borderColor: `${active.ambientAttribute ? ATTR_COLOR[active.ambientAttribute] : ELEMENT_COLOR[active.ambientElement]}88`,
+              backgroundColor: `${active.ambientAttribute ? ATTR_COLOR[active.ambientAttribute] : ELEMENT_COLOR[active.ambientElement]}18`,
             }}
           >
             <ElementIcon element={active.ambientElement} className="w-3.5 h-3.5" />
           </span>
           <div className="min-w-0">
             <span className="font-display font-bold text-white">{active.name}</span>
+            {active.ambientAttribute && (
+              <span
+                className="ml-1.5 text-[10px] font-mono-nums uppercase font-semibold"
+                style={{ color: ATTR_COLOR[active.ambientAttribute] }}
+              >
+                {active.ambientAttribute}
+              </span>
+            )}
             <span className="text-slate-400"> · {active.subtitle}</span>
           </div>
         </div>

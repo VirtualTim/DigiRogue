@@ -23,6 +23,18 @@ export const BiomeSelectModal: React.FC<BiomeSelectModalProps> = ({
         <div className={`grid grid-cols-1 gap-2 ${biomeChoices.length >= 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
           {biomeChoices.map((bId) => {
             const b = BIOMES[bId];
+            const firstBackdrop = b.backdrops?.[0];
+            const tagColor =
+              b.ambientAttribute === 'Vaccine'
+                ? 'text-amber-300'
+                : b.ambientAttribute === 'Virus'
+                ? 'text-rose-300'
+                : b.ambientAttribute === 'Data'
+                ? 'text-emerald-300'
+                : 'text-cyan-300';
+            const sectorLabel = b.ambientAttribute
+              ? `${b.ambientAttribute} Sector`
+              : `${b.ambientElement} Sector`;
             return (
               <button
                 key={bId}
@@ -31,12 +43,21 @@ export const BiomeSelectModal: React.FC<BiomeSelectModalProps> = ({
               >
                 <div
                   className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-300"
-                  style={{ backgroundImage: `url(${b.image}), ${b.fallbackGradient}` }}
+                  style={{
+                    backgroundImage: `url(${b.image}), ${b.fallbackGradient}`,
+                    filter: firstBackdrop?.filter,
+                  }}
                 />
+                {firstBackdrop?.tintOverlay && (
+                  <div
+                    className="absolute inset-0"
+                    style={{ backgroundImage: firstBackdrop.tintOverlay }}
+                  />
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
                 <div className="relative h-full p-2.5 flex flex-col justify-end">
-                  <div className="text-[10px] font-mono-nums uppercase tracking-wider text-cyan-300">
-                    {b.ambientElement} Sector
+                  <div className={`text-[10px] font-mono-nums uppercase tracking-wider ${tagColor}`}>
+                    {sectorLabel}
                   </div>
                   <div className="font-display text-lg font-bold text-white leading-tight">{b.name}</div>
                   <div className="text-xs text-slate-200 leading-snug">{b.subtitle}</div>
