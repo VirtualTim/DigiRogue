@@ -30,31 +30,36 @@ export const GachaView: React.FC<GachaViewProps> = ({ meta, customSprites, onUpd
   const [hatchModal, setHatchModal] = useState<HatchResult[] | null>(null);
 
   const pullEggs = (tier: VoucherTier) => {
-    const count = VOUCHER_LABELS[tier].eggs;
-    if (meta.vouchers[tier] <= 0) return;
+    const owned = meta.vouchers[tier];
+    if (owned <= 0) return;
+    const perVoucher = VOUCHER_LABELS[tier].eggs;
+    const vouchersToSpend = owned >= 10 ? 10 : 1;
+    const count = perVoucher * vouchersToSpend;
 
     let nextMeta: MetaSave = {
       ...meta,
-      vouchers: { ...meta.vouchers, [tier]: meta.vouchers[tier] - 1 },
+      vouchers: { ...meta.vouchers, [tier]: owned - vouchersToSpend },
       eggs: [...meta.eggs],
     };
 
     const pulled: EggRecord[] = [];
     let bestRarity: EggRarity = 'common';
 
-    for (let i = 0; i < count; i++) {
-      const forcedMin: EggRarity | undefined =
-        tier === 'gold' && i === count - 1
-          ? 'epic'
-          : tier === 'premium' && i === count - 1
-          ? 'rare'
-          : undefined;
-      const { egg, nextPity } = rollEgg(machine, nextMeta, forcedMin);
-      nextMeta.gachaPity = nextPity;
-      nextMeta.eggs.push(egg);
-      pulled.push(egg);
-      if (EGG_RARITY_ORDER.indexOf(egg.rarity) > EGG_RARITY_ORDER.indexOf(bestRarity)) {
-        bestRarity = egg.rarity;
+    for (let v = 0; v < vouchersToSpend; v++) {
+      for (let i = 0; i < perVoucher; i++) {
+        const forcedMin: EggRarity | undefined =
+          tier === 'gold' && i === perVoucher - 1
+            ? 'epic'
+            : tier === 'premium' && i === perVoucher - 1
+            ? 'rare'
+            : undefined;
+        const { egg, nextPity } = rollEgg(machine, nextMeta, forcedMin);
+        nextMeta.gachaPity = nextPity;
+        nextMeta.eggs.push(egg);
+        pulled.push(egg);
+        if (EGG_RARITY_ORDER.indexOf(egg.rarity) > EGG_RARITY_ORDER.indexOf(bestRarity)) {
+          bestRarity = egg.rarity;
+        }
       }
     }
 
@@ -151,6 +156,8 @@ export const GachaView: React.FC<GachaViewProps> = ({ meta, customSprites, onUpd
             {(['common', 'plus', 'premium', 'gold'] as VoucherTier[]).map((tier) => {
               const info = VOUCHER_LABELS[tier];
               const count = meta.vouchers[tier];
+              const vouchersToSpend = count >= 10 ? 10 : 1;
+              const pullCount = info.eggs * vouchersToSpend;
               return (
                 <div
                   key={tier}
@@ -164,13 +171,20 @@ export const GachaView: React.FC<GachaViewProps> = ({ meta, customSprites, onUpd
                       {info.eggs} Egg{info.eggs > 1 ? 's' : ''} · Owned: {count}
                     </div>
                   </div>
-                  <button
-                    disabled={count <= 0}
-                    onClick={() => pullEggs(tier)}
-                    className="w-full py-2 rounded-lg bg-[#FF7A1A] text-slate-950 text-xs font-semibold hover:bg-[#FF9442] disabled:opacity-35 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
-                  >
-                    Pull {info.eggs}×
-                  </button>
+                  <div className="space-y-1">
+                    {vouchersToSpend > 1 && (
+                      <div className="text-[11px] text-amber-300 font-mono-nums text-center">
+                        Uses {vouchersToSpend} vouchers
+                      </div>
+                    )}
+                    <button
+                      disabled={count <= 0}
+                      onClick={() => pullEggs(tier)}
+                      className="w-full py-2 rounded-lg bg-[#FF7A1A] text-slate-950 text-xs font-semibold hover:bg-[#FF9442] disabled:opacity-35 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+                    >
+                      Pull {pullCount}×
+                    </button>
+                  </div>
                 </div>
               );
             })}

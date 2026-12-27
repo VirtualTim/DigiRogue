@@ -81,7 +81,12 @@ export const GachaPullModal: React.FC<GachaPullModalProps> = ({
 
   useEffect(() => {
     finishedRef.current = false;
+    const isBulk = plan.length > 25;
     let cursor = 140;
+    let maxEnd = 140;
+    let lastDropSfxAt = -Infinity;
+    let lastUpgradeSfxAt = -Infinity;
+    let lastHighSfxAt = -Infinity;
 
     const schedule = (delay: number, fn: () => void) => {
       const id = window.setTimeout(() => {
@@ -90,46 +95,71 @@ export const GachaPullModal: React.FC<GachaPullModalProps> = ({
       timersRef.current.push(id);
     };
 
+    const bulkStep = isBulk ? Math.max(10, Math.round(2400 / plan.length)) : 0;
+
     plan.forEach((item, idx) => {
       const startAt = cursor;
       schedule(startAt, () => {
-        playSfx('gacha_drop');
+        if (!isBulk || startAt - lastDropSfxAt >= 110) {
+          lastDropSfxAt = startAt;
+          playSfx('gacha_drop');
+        }
         setPhaseAt(idx, item.fakeStart ? 'disguised' : 'dropping');
       });
 
       if (item.fakeStart) {
-        const crackAt = startAt + (isSingle ? 680 : 420);
+        const crackAt = startAt + (isSingle ? 680 : isBulk ? 220 : 420);
         schedule(crackAt, () => {
-          playSfx('gacha_upgrade');
+          if (!isBulk || crackAt - lastUpgradeSfxAt >= 180) {
+            lastUpgradeSfxAt = crackAt;
+            playSfx('gacha_upgrade');
+          }
           setPhaseAt(idx, 'upgrading');
           triggerFlash(RARITY_STYLE[item.egg.rarity].color);
         });
-        const settleAt = crackAt + (isSingle ? 520 : 380);
+        const settleAt = crackAt + (isSingle ? 520 : isBulk ? 200 : 380);
         schedule(settleAt, () => {
           setPhaseAt(idx, 'revealed');
-          if (item.egg.rarity === 'legendary') playSfx('hatch_legendary');
-          else if (item.egg.rarity === 'epic') playSfx('hatch_epic');
+          if (!isBulk || settleAt - lastHighSfxAt >= 260) {
+            if (item.egg.rarity === 'legendary') {
+              lastHighSfxAt = settleAt;
+              playSfx('hatch_legendary');
+            } else if (item.egg.rarity === 'epic') {
+              lastHighSfxAt = settleAt;
+              playSfx('hatch_epic');
+            }
+          }
         });
-        cursor = settleAt + (isSingle ? 260 : 280);
+        maxEnd = Math.max(maxEnd, settleAt);
+        cursor = isBulk ? startAt + bulkStep : settleAt + (isSingle ? 260 : 280);
       } else {
-        const settleAt = startAt + (isSingle ? 520 : 300);
+        const settleAt = startAt + (isSingle ? 520 : isBulk ? 180 : 300);
         schedule(settleAt, () => {
           setPhaseAt(idx, 'revealed');
           if (item.egg.rarity === 'legendary') {
-            triggerFlash(RARITY_STYLE.legendary.color);
-            playSfx('hatch_legendary');
+            if (!isBulk || settleAt - lastHighSfxAt >= 260) {
+              lastHighSfxAt = settleAt;
+              triggerFlash(RARITY_STYLE.legendary.color);
+              playSfx('hatch_legendary');
+            }
           } else if (item.egg.rarity === 'epic') {
-            triggerFlash(RARITY_STYLE.epic.color);
-            playSfx('hatch_epic');
+            if (!isBulk || settleAt - lastHighSfxAt >= 260) {
+              lastHighSfxAt = settleAt;
+              triggerFlash(RARITY_STYLE.epic.color);
+              playSfx('hatch_epic');
+            }
           } else if (item.egg.rarity === 'rare' && isSingle) {
             playSfx('hatch_rare');
           }
         });
-        cursor = settleAt + (isSingle ? 200 : item.egg.rarity === 'legendary' || item.egg.rarity === 'epic' ? 320 : 120);
+        maxEnd = Math.max(maxEnd, settleAt);
+        cursor = isBulk
+          ? startAt + bulkStep
+          : settleAt + (isSingle ? 200 : item.egg.rarity === 'legendary' || item.egg.rarity === 'epic' ? 320 : 120);
       }
     });
 
-    schedule(cursor + 120, () => {
+    schedule(Math.max(cursor, maxEnd) + 120, () => {
       finishedRef.current = true;
       setDone(true);
     });
