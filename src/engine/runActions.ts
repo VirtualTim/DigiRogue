@@ -109,16 +109,18 @@ export function computeWaveVictory(
 
   const vouchers = { ...prevMeta.vouchers };
   const voucherGrants: { tier: VoucherTier; reason: string }[] = [];
-  if (baseRun.wave % 10 === 0) {
+  if (baseRun.mode === 'classic' && baseRun.wave === 100) {
+    vouchers.gold += 1;
+    voucherGrants.push({ tier: 'gold', reason: 'Classic Clear Reward' });
+  } else if (baseRun.wave % 50 === 0) {
+    vouchers.premium += 1;
+    voucherGrants.push({ tier: 'premium', reason: `Wave ${baseRun.wave} Milestone` });
+  } else if (baseRun.wave % 10 === 0) {
     vouchers.plus += 1;
     voucherGrants.push({ tier: 'plus', reason: `Wave ${baseRun.wave} Milestone` });
   } else if (baseRun.wave % 5 === 0) {
     vouchers.common += 1;
     voucherGrants.push({ tier: 'common', reason: `Wave ${baseRun.wave} Milestone` });
-  }
-  if (baseRun.wave % 50 === 0) {
-    vouchers.premium += 1;
-    voucherGrants.push({ tier: 'premium', reason: `Wave ${baseRun.wave} Milestone` });
   }
 
   const tickedEggs = prevMeta.eggs.map((e) => ({ ...e, wavesRemaining: e.wavesRemaining - 1 }));
@@ -139,8 +141,6 @@ export function computeWaveVictory(
   };
   if (baseRun.mode === 'classic' && baseRun.wave === 100) {
     nextMeta.classicClears += 1;
-    nextMeta.vouchers.gold += 1;
-    voucherGrants.push({ tier: 'gold', reason: 'Classic Clear Reward' });
   }
 
   const newlyHatched: HatchResult[] = [];
