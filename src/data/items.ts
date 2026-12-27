@@ -184,7 +184,7 @@ const SHOP_POOL: ShopTemplate[] = [
   { itemId: 'rarer_candy', name: 'Feast Meat', description: 'Instantly grant +1 Level to every party member.', baseCost: 680, rarity: 'master', category: 'upgrade', weight: 2.5 },
   { itemId: 'exp_share', name: 'EXP Share', description: 'Upgrade: Bench partners gain +10% more EXP (up to 100%).', baseCost: 420, rarity: 'rare', category: 'upgrade', weight: 5 },
   { itemId: 'exp_all', name: 'EXP All', description: 'Upgrade: Entire party earns +20% bonus EXP per stack.', baseCost: 480, rarity: 'ultra', category: 'upgrade', weight: 4 },
-  { itemId: 'aptitude_up', name: 'Aptitude Chip', description: 'Boost max level cap by +10 and +5% talent bonus.', baseCost: 460, rarity: 'rare', category: 'upgrade', weight: 4, targetNeeded: true },
+  { itemId: 'aptitude_up', name: 'Aptitude Chip', description: 'Boost max level cap by +5 and +5% talent bonus.', baseCost: 460, rarity: 'rare', category: 'upgrade', weight: 4, targetNeeded: true },
   { itemId: 'zone_map', name: 'Zone Map', description: 'Choose your next biome every 10 waves.', baseCost: 350, rarity: 'rare', category: 'upgrade', weight: 6 },
   { itemId: 'luck_boost', name: 'Shiny Scanner', description: '+2 Team Luck for higher rarity offers.', baseCost: 520, rarity: 'rare', category: 'upgrade', weight: 3 },
   { itemId: 'reroll_pass', name: 'Reroll Pass', description: 'Grants 1 free (0-Bit) reroll for post-battle rewards.', baseCost: 280, rarity: 'rare', category: 'upgrade', weight: 3 },

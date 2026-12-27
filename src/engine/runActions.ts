@@ -392,7 +392,7 @@ export function applyShopPurchase(
     case 'aptitude_up':
       nextParty[targetIdx] = recalcInstanceVitals({
         ...nextParty[targetIdx],
-        aptitude: Math.min(99, nextParty[targetIdx].aptitude + 10),
+        aptitude: Math.min(99, nextParty[targetIdx].aptitude + 5),
         talentBonus: nextParty[targetIdx].talentBonus + 5,
       });
       break;
