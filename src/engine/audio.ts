@@ -32,8 +32,8 @@ export function setAudioMuted(muted: boolean): void {
   mutedFlag = muted;
 }
 
-function getCtx(): AudioContext | null {
-  if (mutedFlag || typeof window === 'undefined') return null;
+export function getSharedAudioContext(): AudioContext | null {
+  if (typeof window === 'undefined') return null;
   if (!ctx) {
     const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     if (!AudioCtx) return null;
@@ -43,6 +43,11 @@ function getCtx(): AudioContext | null {
     ctx.resume().catch(() => {});
   }
   return ctx;
+}
+
+function getCtx(): AudioContext | null {
+  if (mutedFlag) return null;
+  return getSharedAudioContext();
 }
 
 function tone(

@@ -1,8 +1,18 @@
-import React, { useState } from 'react';
+import { Music } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { BGM_TRACKS } from '../data/bgmTracks';
 import { BIOME_ORDER, BIOMES } from '../data/biomes';
 import { ELEMENT_COLOR } from '../data/moves';
+import { BgmIntensity, clearBgmPreview, setBgmPreview } from '../engine/bgm';
 import { BiomeId } from '../types/game';
 import { ElementIcon } from './TutorialModal';
+
+const PREVIEW_LEVELS: readonly { level: BgmIntensity; label: string }[] = [
+  { level: 0, label: 'Calm' },
+  { level: 1, label: 'Battle' },
+  { level: 2, label: 'Boss' },
+  { level: 3, label: 'Overdrive' },
+];
 
 const START_BIOMES: BiomeId[] = ['file_forest', 'zero_plaza'];
 
@@ -135,8 +145,20 @@ const FLOW_EDGES: FlowEdge[] = (() => {
 export const TutorialSectorMapTab: React.FC = () => {
   const [selectedBiome, setSelectedBiome] = useState<BiomeId>('file_forest');
   const [showAllEdges, setShowAllEdges] = useState(false);
+  const [previewIntensity, setPreviewIntensity] = useState<BgmIntensity>(1);
+
+  useEffect(() => {
+    setBgmPreview(selectedBiome, previewIntensity);
+  }, [selectedBiome, previewIntensity]);
+
+  useEffect(() => {
+    return () => {
+      clearBgmPreview();
+    };
+  }, []);
 
   const active = BIOMES[selectedBiome];
+  const activeTrack = BGM_TRACKS[selectedBiome];
   const outgoing = active.nextBiomes;
   const incoming = INCOMING_BIOMES[selectedBiome] ?? [];
 
@@ -352,42 +374,74 @@ export const TutorialSectorMapTab: React.FC = () => {
       </p>
 
       {/* Selected Sector quick-info bar */}
-      <div className="rounded-lg bg-[#070B12] border border-[#228DB8]/70 p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-        <div className="flex items-center gap-2 min-w-0">
-          <span
-            className="w-6 h-6 rounded-md flex items-center justify-center border shrink-0"
-            style={{
-              borderColor: `${active.ambientAttribute ? ATTR_COLOR[active.ambientAttribute] : ELEMENT_COLOR[active.ambientElement]}88`,
-              backgroundColor: `${active.ambientAttribute ? ATTR_COLOR[active.ambientAttribute] : ELEMENT_COLOR[active.ambientElement]}18`,
-            }}
-          >
-            <ElementIcon element={active.ambientElement} className="w-3.5 h-3.5" />
-          </span>
-          <div className="min-w-0">
-            <span className="font-display font-bold text-white">{active.name}</span>
-            {active.ambientAttribute && (
-              <span
-                className="ml-1.5 text-[10px] font-mono-nums uppercase font-semibold"
-                style={{ color: ATTR_COLOR[active.ambientAttribute] }}
+      <div className="rounded-lg bg-[#070B12] border border-[#228DB8]/70 p-2.5 space-y-2 text-xs">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <span
+              className="w-6 h-6 rounded-md flex items-center justify-center border shrink-0"
+              style={{
+                borderColor: `${active.ambientAttribute ? ATTR_COLOR[active.ambientAttribute] : ELEMENT_COLOR[active.ambientElement]}88`,
+                backgroundColor: `${active.ambientAttribute ? ATTR_COLOR[active.ambientAttribute] : ELEMENT_COLOR[active.ambientElement]}18`,
+              }}
+            >
+              <ElementIcon element={active.ambientElement} className="w-3.5 h-3.5" />
+            </span>
+            <div className="min-w-0">
+              <span className="font-display font-bold text-white">{active.name}</span>
+              {active.ambientAttribute && (
+                <span
+                  className="ml-1.5 text-[10px] font-mono-nums uppercase font-semibold"
+                  style={{ color: ATTR_COLOR[active.ambientAttribute] }}
+                >
+                  {active.ambientAttribute}
+                </span>
+              )}
+              <span className="text-slate-400"> · {active.subtitle}</span>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-1 shrink-0">
+            <span className="text-[10px] font-mono-nums text-emerald-300 mr-0.5">→</span>
+            {outgoing.map((id) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setSelectedBiome(id)}
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-400/50 text-[11px] text-emerald-100 hover:border-emerald-300 transition-colors whitespace-nowrap"
               >
-                {active.ambientAttribute}
-              </span>
-            )}
-            <span className="text-slate-400"> · {active.subtitle}</span>
+                {BIOMES[id].name}
+              </button>
+            ))}
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-1 shrink-0">
-          <span className="text-[10px] font-mono-nums text-emerald-300 mr-0.5">→</span>
-          {outgoing.map((id) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => setSelectedBiome(id)}
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-400/50 text-[11px] text-emerald-100 hover:border-emerald-300 transition-colors whitespace-nowrap"
-            >
-              {BIOMES[id].name}
-            </button>
-          ))}
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-[#228DB8]/30">
+          <div className="inline-flex items-center gap-1.5 text-[11px] text-sky-300 min-w-0">
+            <Music className="w-3.5 h-3.5 shrink-0 text-amber-400" />
+            <span className="truncate font-medium text-slate-200">{activeTrack.title}</span>
+            <span className="text-[10px] font-mono-nums text-slate-400 shrink-0">{activeTrack.bpm} BPM</span>
+          </div>
+          <div className="flex items-center gap-1 shrink-0">
+            {PREVIEW_LEVELS.map(({ level, label }) => {
+              const isOn = previewIntensity === level;
+              return (
+                <button
+                  key={level}
+                  type="button"
+                  onClick={() => setPreviewIntensity(level)}
+                  className={`px-2 py-0.5 rounded-md border text-[10px] font-mono-nums font-semibold transition-colors whitespace-nowrap ${
+                    isOn
+                      ? level === 3
+                        ? 'bg-[#FF7A1A] border-[#FF7A1A] text-slate-950'
+                        : level === 2
+                        ? 'bg-rose-500/25 border-rose-400 text-rose-100'
+                        : 'bg-[#228DB8]/30 border-cyan-300 text-white'
+                      : 'bg-[#0B111C] border-[#228DB8]/50 text-slate-400 hover:text-slate-100 hover:border-cyan-300/70'
+                  }`}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
     </div>

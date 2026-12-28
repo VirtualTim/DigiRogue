@@ -387,7 +387,8 @@ export type AppScreen =
   | 'BATTLE'
   | 'GACHA'
   | 'FIELD_GUIDE'
-  | 'SPRITE_MANAGER';
+  | 'SPRITE_MANAGER'
+  | 'HOW_TO_PLAY';
 
 export interface SpriteManifestEntry {
   path: string;

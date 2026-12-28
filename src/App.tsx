@@ -6,12 +6,14 @@ import { SelectedStarterConfig, StarterSelectView } from './components/StarterSe
 import { SpriteManagerView } from './components/SpriteManagerView';
 import { TitleView } from './components/TitleView';
 import { AppToast, ToastStack } from './components/ToastStack';
+import { TutorialModal } from './components/TutorialModal';
 import { BIOMES } from './data/biomes';
 import { INITIAL_BAG, rollShopOffers, SCAN_DISC_INFO, VOUCHER_LABELS } from './data/items';
 import { MOVES } from './data/moves';
 import { getMoveVfx, VfxShake } from './data/moveVfx';
 import { SPECIES } from './data/species';
 import { playSfx, setAudioMuted } from './engine/audio';
+import { resolveBgmIntensity, resolveBgmTrack, setBgmIntensity, setBgmMuted, setBgmTrack, stopBgm, triggerBgmStinger } from './engine/bgm';
 import {
   applyDamageWithBossShields,
   applyDegenerate,
@@ -323,8 +325,25 @@ export default function App() {
 
   useEffect(() => {
     setAudioMuted(meta.settings.muted);
+    setBgmMuted(meta.settings.muted);
     saveMetaSave(meta);
   }, [meta]);
+
+  const activeBgmTrack = resolveBgmTrack(screen, run);
+  const activeBgmIntensity = resolveBgmIntensity(screen, run);
+  useEffect(() => {
+    setBgmTrack(activeBgmTrack);
+  }, [activeBgmTrack]);
+
+  useEffect(() => {
+    setBgmIntensity(activeBgmIntensity);
+  }, [activeBgmIntensity]);
+
+  useEffect(() => {
+    return () => {
+      stopBgm();
+    };
+  }, []);
 
   useEffect(() => {
     const prev = lastSavedRunRef.current;
@@ -1172,6 +1191,7 @@ export default function App() {
         seenSpecies: prev.seenSpecies.includes(rule.targetId) ? prev.seenSpecies : [...prev.seenSpecies, rule.targetId],
       }));
       commitRun(appendLog({ ...cur, party: nextParty, bag }, `${oldName} digivolved into ${targetSp.name}!`));
+      triggerBgmStinger('digivolve');
       setEvoReveal({
         kind: 'digivolve',
         fromSpeciesId: beforeMon.speciesId,
@@ -1297,6 +1317,10 @@ export default function App() {
       );
     }
 
+    if (screen === 'HOW_TO_PLAY') {
+      return <TutorialModal onClose={() => setScreen('TITLE')} />;
+    }
+
     if (screen === 'BATTLE' && run) {
       return (
         <BattleView
@@ -1381,6 +1405,7 @@ export default function App() {
         }}
         onOpenFieldGuide={() => setScreen('FIELD_GUIDE')}
         onOpenSprites={() => setScreen('SPRITE_MANAGER')}
+        onOpenHowToPlay={() => setScreen('HOW_TO_PLAY')}
         onToggleMute={handleToggleMute}
       />
     );

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { BookOpen, Egg, HelpCircle, Image as ImageIcon, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { GAME_BACKGROUNDS } from '../data/assets';
 import { SPECIES } from '../data/species';
@@ -6,7 +6,6 @@ import { SPRITE_MANIFEST } from '../engine/spriteResolver';
 import { CustomSpriteOverride } from '../engine/storage';
 import { MetaSave, RunState } from '../types/game';
 import { DigimonSprite } from './DigimonSprite';
-import { TutorialModal } from './TutorialModal';
 
 interface TitleViewProps {
   meta: MetaSave;
@@ -17,6 +16,7 @@ interface TitleViewProps {
   onOpenGacha: () => void;
   onOpenFieldGuide: () => void;
   onOpenSprites: () => void;
+  onOpenHowToPlay: () => void;
   onToggleMute: () => void;
 }
 
@@ -29,15 +29,15 @@ export const TitleView: React.FC<TitleViewProps> = ({
   onOpenGacha,
   onOpenFieldGuide,
   onOpenSprites,
+  onOpenHowToPlay,
   onToggleMute,
 }) => {
-  const [showTutorial, setShowTutorial] = useState(false);
   const totalVouchers =
     meta.vouchers.common + meta.vouchers.plus + meta.vouchers.premium + meta.vouchers.gold;
   const activeRunLead = activeRun ? SPECIES[activeRun.party[activeRun.activeIdx]?.speciesId] : null;
 
   return (
-    <div className={`relative min-h-screen w-full overflow-hidden flex flex-col bg-[#070B12] ${showTutorial ? 'title-screen-modal-open' : ''}`}>
+    <div className="relative min-h-screen w-full overflow-hidden flex flex-col bg-[#070B12]">
       {/* Atmospheric Digital World backdrop */}
       <div
         className="absolute inset-0 bg-cover bg-center"
@@ -73,7 +73,7 @@ export const TitleView: React.FC<TitleViewProps> = ({
             Sprite Manager
           </button>
           <button
-            onClick={() => setShowTutorial(true)}
+            onClick={onOpenHowToPlay}
             className="hover:text-amber-400 transition-colors whitespace-nowrap shrink-0"
           >
             How to Play
@@ -106,7 +106,6 @@ export const TitleView: React.FC<TitleViewProps> = ({
             spriteMode={meta.settings.spriteMode}
             mirrorBaseUrl={meta.settings.mirrorBaseUrl}
             customSprites={customSprites}
-            paused={showTutorial}
             className="hidden sm:flex"
           />
           <DigimonSprite
@@ -115,7 +114,6 @@ export const TitleView: React.FC<TitleViewProps> = ({
             spriteMode={meta.settings.spriteMode}
             mirrorBaseUrl={meta.settings.mirrorBaseUrl}
             customSprites={customSprites}
-            paused={showTutorial}
           />
           <DigimonSprite
             speciesId="omegamon"
@@ -123,7 +121,6 @@ export const TitleView: React.FC<TitleViewProps> = ({
             spriteMode={meta.settings.spriteMode}
             mirrorBaseUrl={meta.settings.mirrorBaseUrl}
             customSprites={customSprites}
-            paused={showTutorial}
           />
           <DigimonSprite
             speciesId="agumon"
@@ -132,7 +129,6 @@ export const TitleView: React.FC<TitleViewProps> = ({
             spriteMode={meta.settings.spriteMode}
             mirrorBaseUrl={meta.settings.mirrorBaseUrl}
             customSprites={customSprites}
-            paused={showTutorial}
           />
           <DigimonSprite
             speciesId="coronamon"
@@ -141,7 +137,6 @@ export const TitleView: React.FC<TitleViewProps> = ({
             spriteMode={meta.settings.spriteMode}
             mirrorBaseUrl={meta.settings.mirrorBaseUrl}
             customSprites={customSprites}
-            paused={showTutorial}
             className="hidden sm:flex"
           />
         </div>
@@ -204,7 +199,7 @@ export const TitleView: React.FC<TitleViewProps> = ({
             <span className="font-mono-nums text-slate-300">({SPRITE_MANIFEST.totalFiles})</span>
           </button>
           <button
-            onClick={() => setShowTutorial(true)}
+            onClick={onOpenHowToPlay}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0D1626]/90 border-2 border-[#228DB8] text-slate-100 text-xs font-medium hover:border-cyan-300 transition-colors whitespace-nowrap shrink-0"
           >
             <HelpCircle className="w-3.5 h-3.5 text-cyan-400" />
@@ -233,8 +228,6 @@ export const TitleView: React.FC<TitleViewProps> = ({
       <footer className="relative z-10 px-6 py-3 border-t border-white/10 bg-[#070B12]/70 text-center text-xs text-slate-400">
         Sprites bundled from AngelOfHope / E-M-B-E-R archive for noncommercial fan prototype use · Keyboard: Enter, Esc, 1–4, S, M
       </footer>
-
-      {showTutorial && <TutorialModal onClose={() => setShowTutorial(false)} />}
     </div>
   );
 };
