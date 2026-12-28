@@ -6,7 +6,6 @@ import {
   Maximize2,
   Minimize2,
   Repeat,
-  Shield,
   Sparkles,
   Swords,
   Volume2,
@@ -55,6 +54,7 @@ import { EvoRevealModal } from './EvoRevealModal';
 import { GachaHatchModal } from './GachaHatchModal';
 import { ItemTypeIcon } from './ItemTypeIcon';
 import { KeyItemsModal } from './KeyItemsModal';
+import { getMoveRoleMeta, MoveCategoryIcon } from './MoveCategoryIcon';
 import { RunEndModal } from './RunEndModal';
 import { ShopModal } from './ShopModal';
 import { TamerIntroOverlay } from './TamerIntroOverlay';
@@ -951,8 +951,9 @@ export const BattleView: React.FC<BattleViewProps> = ({
                       m.category === 'status'
                         ? null
                         : getEffectivenessInfo(m.element, playerSp.attribute, enemySp.element, enemySp.attribute);
-                    const effLabel = effInfo ? effInfo.label : 'Support';
-                    const effColor = effInfo ? effInfo.color : '#38bdf8';
+                    const roleMeta = m.category === 'status' ? getMoveRoleMeta(m) : null;
+                    const effLabel = effInfo ? effInfo.label : roleMeta!.label;
+                    const effColor = effInfo ? effInfo.color : roleMeta!.color;
                     const effEmphasis = effInfo?.tier === 'weak_plus' || effInfo?.tier === 'resist_plus';
 
                     return (
@@ -964,19 +965,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                       >
                         <div className="flex items-center justify-between gap-2 leading-tight shrink-0 w-full">
                           <span className="inline-flex items-center gap-1.5 min-w-0">
-                            <span
-                              title={m.category === 'physical' ? 'Physical' : m.category === 'special' ? 'Special' : 'Status'}
-                              aria-label={m.category === 'physical' ? 'Physical' : m.category === 'special' ? 'Special' : 'Status'}
-                              className="inline-flex shrink-0"
-                            >
-                              {m.category === 'physical' ? (
-                                <Swords className="w-3.5 h-3.5 text-orange-400" />
-                              ) : m.category === 'special' ? (
-                                <Sparkles className="w-3.5 h-3.5 text-sky-400" />
-                              ) : (
-                                <Shield className="w-3.5 h-3.5 text-emerald-400" />
-                              )}
-                            </span>
+                            <MoveCategoryIcon move={m} />
                             <span className="font-display text-sm font-bold text-white truncate">
                               {m.name}
                             </span>

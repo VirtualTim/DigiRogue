@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowDownRight, ArrowUpRight, ChevronLeft, ChevronRight, Lock, Shield, Sparkles, Swords, X } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, ChevronLeft, ChevronRight, Lock, Sparkles, X } from 'lucide-react';
 import { EVO_KEY_LABELS } from '../data/items';
 import { ATTRIBUTE_STYLE, ELEMENT_COLOR, MOVES } from '../data/moves';
 import { SPECIES } from '../data/species';
@@ -12,6 +12,7 @@ import {
 import { CustomSpriteOverride } from '../engine/storage';
 import { BagState, DigimonInstance, EvolutionRule, MetaSave } from '../types/game';
 import { DigimonSprite } from './DigimonSprite';
+import { MoveCategoryIcon } from './MoveCategoryIcon';
 
 interface EvoModalProps {
   mon: DigimonInstance;
@@ -81,21 +82,6 @@ export const EvoModal: React.FC<EvoModalProps> = ({
 
   const handleTouchCancel = () => {
     touchStartRef.current = null;
-  };
-
-  const renderCategoryIcon = (category: 'physical' | 'special' | 'status') => {
-    const label = category === 'physical' ? 'Physical' : category === 'special' ? 'Special' : 'Status';
-    return (
-      <span title={label} aria-label={label} className="inline-flex shrink-0">
-        {category === 'physical' ? (
-          <Swords className="w-3.5 h-3.5 text-orange-400" />
-        ) : category === 'special' ? (
-          <Sparkles className="w-3.5 h-3.5 text-sky-400" />
-        ) : (
-          <Shield className="w-3.5 h-3.5 text-emerald-400" />
-        )}
-      </span>
-    );
   };
 
   return (
@@ -454,7 +440,7 @@ export const EvoModal: React.FC<EvoModalProps> = ({
                       }`}
                     >
                       <div className="flex items-center gap-1.5 min-w-0">
-                        {renderCategoryIcon(m.category)}
+                        <MoveCategoryIcon move={m} />
                         <span className="font-display text-sm font-semibold text-white truncate">{m.name}</span>
                       </div>
                       <div className="text-[11px] font-mono-nums text-slate-400">
@@ -489,7 +475,7 @@ export const EvoModal: React.FC<EvoModalProps> = ({
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-1.5 min-w-0">
-                          {renderCategoryIcon(m.category)}
+                          <MoveCategoryIcon move={m} />
                           <span className="font-display text-sm font-semibold text-white truncate">{m.name}</span>
                         </span>
                         <span className="text-[11px] font-mono-nums text-slate-300 shrink-0">SP {m.spCost}</span>
