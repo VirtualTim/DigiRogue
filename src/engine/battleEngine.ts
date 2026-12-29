@@ -1,4 +1,5 @@
 import { BIOMES, RIVAL_TAMERS } from '../data/biomes';
+import { EffectiveMove } from '../data/corruptions';
 import { SCAN_DISC_INFO } from '../data/items';
 import { getTotalEffectiveness, MOVES } from '../data/moves';
 import { SPECIES, SPECIES_LIST, STAGE_MULTIPLIER } from '../data/species';
@@ -205,6 +206,7 @@ export interface DamageResult {
   crit: boolean;
   effectiveness: number;
   statusApplied: DigimonInstance['status'];
+  detonatedStatus?: DigimonInstance['status'];
   healed: number;
   buffNotes: string[];
 }
@@ -212,7 +214,7 @@ export interface DamageResult {
 export function resolveMove(
   attacker: DigimonInstance,
   defender: DigimonInstance,
-  move: MoveDef,
+  move: MoveDef | EffectiveMove,
   isEnemyAttacker = false
 ): DamageResult {
   const atkSp = SPECIES[attacker.speciesId] ?? SPECIES.agumon;
@@ -278,10 +280,24 @@ export function resolveMove(
 
   // Slight balance tweak so enemies don't one-shot early waves unfairly
   const enemyTweak = isEnemyAttacker ? 0.84 : 1.0;
-  const damage = Math.max(2, Math.round(raw * enemyTweak));
+  const detonateMult =
+    'detonateMult' in move && typeof move.detonateMult === 'number' && defender.status
+      ? move.detonateMult
+      : undefined;
+  const detonatedStatus: DigimonInstance['status'] | undefined = detonateMult ? defender.status : undefined;
+  const corruptionMult =
+    detonateMult ??
+    ('damageMult' in move && typeof move.damageMult === 'number' ? move.damageMult : 1);
+  const damage = Math.max(2, Math.round(raw * enemyTweak * corruptionMult));
 
   let statusApplied: DigimonInstance['status'] = null;
-  if (move.statusEffect && move.statusChance && !defender.status && Math.random() < move.statusChance) {
+  if (
+    !detonatedStatus &&
+    move.statusEffect &&
+    move.statusChance &&
+    !defender.status &&
+    Math.random() < move.statusChance
+  ) {
     statusApplied = move.statusEffect;
   }
 
@@ -302,6 +318,7 @@ export function resolveMove(
     crit,
     effectiveness,
     statusApplied,
+    detonatedStatus,
     healed,
     buffNotes,
   };
@@ -648,11 +665,14 @@ export function applyDigivolution(mon: DigimonInstance, rule: EvolutionRule, bag
     }
   }
   // Preserve the existing rule that the target species' first learnset move
-  // is always active, replacing the first slot only when the loadout is full.
+  // is always active, preferring a non-corrupted slot when replacing from a full loadout.
   const sigMove = target.learnset[0]?.moveId;
   if (sigMove && !moves.some((m) => m.moveId === sigMove)) {
     if (moves.length < 4) moves.push({ moveId: sigMove });
-    else moves[0] = { moveId: sigMove };
+    else {
+      const replaceIdx = moves.findIndex((m) => !m.corruption);
+      moves[replaceIdx >= 0 ? replaceIdx : 0] = { moveId: sigMove };
+    }
   }
   const newAptitude = Math.min(99, Math.max(mon.aptitude + 8, getStageAptitude(target.stage)));
   const updated: DigimonInstance = recalcInstanceVitals(

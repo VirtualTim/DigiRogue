@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, ChevronLeft, ChevronRight, Lock, Sparkles, X } from 'lucide-react';
+import { getEffectiveMove } from '../data/corruptions';
 import { EVO_KEY_LABELS } from '../data/items';
 import { ATTRIBUTE_STYLE, ELEMENT_COLOR, MOVES } from '../data/moves';
 import { SPECIES } from '../data/species';
@@ -118,7 +119,9 @@ export const EvoModal: React.FC<EvoModalProps> = ({
                 )}
               </h2>
               <p className="text-xs text-slate-300 font-mono-nums">
-                Lv.{mon.level} / Apt {mon.aptitude} · Talent +{mon.talentBonus}% · {sp.stage} · {sp.attribute} ·{' '}
+                Lv.{mon.level} / Apt {mon.aptitude} · Talent +{mon.talentBonus}% · {sp.stage} ·{' '}
+                <span style={{ color: ATTRIBUTE_STYLE[sp.attribute].color }}>{ATTRIBUTE_STYLE[sp.attribute].label}</span>{' '}
+                · <span style={{ color: ELEMENT_COLOR[sp.element] }}>{sp.element}</span> ·{' '}
                 {mon.variantTier > 0 ? (
                   <span className="text-amber-300">
                     Variant Tier {mon.variantTier} (+{mon.variantTier} Luck)
@@ -328,7 +331,8 @@ export const EvoModal: React.FC<EvoModalProps> = ({
                             <span className="truncate">{target.name}</span>
                           </div>
                           <div className="text-[11px] text-slate-400">
-                            {target.stage} · <span style={{ color: attr.color }}>{attr.label}</span> · {target.element}
+                            {target.stage} · <span style={{ color: attr.color }}>{attr.label}</span> ·{' '}
+                            <span style={{ color: ELEMENT_COLOR[target.element] }}>{target.element}</span>
                           </div>
                           <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px] font-mono-nums leading-tight">
                             <span className="text-slate-400">Req:</span>
@@ -386,6 +390,7 @@ export const EvoModal: React.FC<EvoModalProps> = ({
                   {sp.degenerateTo.map((targetId) => {
                     const target = SPECIES[targetId];
                     if (!target) return null;
+                    const attr = ATTRIBUTE_STYLE[target.attribute];
                     return (
                       <div
                         key={targetId}
@@ -404,8 +409,12 @@ export const EvoModal: React.FC<EvoModalProps> = ({
                           <div className="font-display text-sm font-bold text-white truncate">
                             {target.name}
                           </div>
-                          <div className="text-[11px] text-slate-400 font-mono-nums">
-                            {target.stage} · New Apt {Math.min(99, mon.aptitude + 14)}
+                          <div className="text-[11px] text-slate-400">
+                            {target.stage} · <span style={{ color: attr.color }}>{attr.label}</span> ·{' '}
+                            <span style={{ color: ELEMENT_COLOR[target.element] }}>{target.element}</span>
+                          </div>
+                          <div className="text-[10px] text-slate-400 font-mono-nums leading-tight mt-0.5">
+                            New Apt {Math.min(99, mon.aptitude + 14)}
                           </div>
                           <button
                             onClick={() => onDegenerate(targetId)}
@@ -427,25 +436,54 @@ export const EvoModal: React.FC<EvoModalProps> = ({
               <div className="text-xs text-slate-400 mb-1">1. Pick Active Move Slot to Replace</div>
               <div className="grid grid-cols-2 gap-1.5">
                 {mon.moves.map((slot, i) => {
-                  const m = MOVES[slot.moveId];
-                  if (!m) return null;
+                  const baseMove = MOVES[slot.moveId];
+                  if (!baseMove) return null;
+                  const m = getEffectiveMove(baseMove, slot.corruption);
+                  const isCorrupted = Boolean(m.corruption);
+                  const displayPower =
+                    m.category !== 'status'
+                      ? m.damageMult !== 1
+                        ? Math.max(1, Math.round(m.power * m.damageMult))
+                        : m.power
+                      : 0;
                   return (
                     <button
                       key={`${slot.moveId}_${i}`}
                       onClick={() => setSelectedMoveSlot(i)}
-                      className={`px-2 py-1 rounded-lg border text-left transition-colors leading-tight ${
-                        selectedMoveSlot === i
+                      title={
+                        m.corruption
+                          ? `${m.name} [${m.corruption.name}]: ${m.corruption.description}`
+                          : m.description
+                      }
+                      className={`px-2 py-1.5 rounded-lg border-2 text-left transition-colors leading-tight ${
+                        isCorrupted
+                          ? selectedMoveSlot === i
+                            ? 'move-corrupted ring-1 ring-amber-400/80'
+                            : 'move-corrupted'
+                          : selectedMoveSlot === i
                           ? 'bg-[#FF7A1A]/15 border-amber-400'
                           : 'bg-[#070B12] border-[#228DB8] hover:border-slate-500'
                       }`}
                     >
                       <div className="flex items-center gap-1.5 min-w-0">
                         <MoveCategoryIcon move={m} />
-                        <span className="font-display text-sm font-semibold text-white truncate">{m.name}</span>
+                        <span
+                          className={`font-display text-sm font-semibold truncate ${
+                            isCorrupted ? 'move-corrupted-text' : 'text-white'
+                          }`}
+                        >
+                          {m.name}
+                        </span>
                       </div>
-                      <div className="text-[11px] font-mono-nums text-slate-400">
-                        <span style={{ color: ELEMENT_COLOR[m.element] }}>{m.element}</span> · Pwr {m.power || '—'} · SP {m.spCost}
+                      <div className="text-[11px] font-mono-nums text-slate-400 truncate">
+                        <span style={{ color: ELEMENT_COLOR[m.element] }}>{m.element}</span>
+                        {` · Pwr ${displayPower ? `${displayPower}${m.hitCount > 1 ? ` ×${m.hitCount}` : ''}` : '—'} · SP ${m.spCost}`}
                       </div>
+                      {m.corruption && (
+                        <div className="text-[10px] font-mono-nums text-purple-300 truncate mt-0.5">
+                          {m.corruption.name} · {m.corruption.shortTag}
+                        </div>
+                      )}
                     </button>
                   );
                 })}
@@ -453,7 +491,14 @@ export const EvoModal: React.FC<EvoModalProps> = ({
             </div>
 
             <div>
-              <div className="text-xs text-slate-400 mb-1">2. Choose Move From Memory Pool</div>
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <span className="text-xs text-slate-400">2. Choose Move From Memory Pool</span>
+                {mon.moves[selectedMoveSlot]?.corruption && (
+                  <span className="text-[11px] font-mono-nums text-purple-300">
+                    Replacing this slot removes its corruption
+                  </span>
+                )}
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
                 {mon.learnedMoveIds.map((moveId) => {
                   const m = MOVES[moveId];

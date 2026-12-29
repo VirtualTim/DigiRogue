@@ -90,8 +90,24 @@ export interface StatStages {
   spd: number;
 }
 
+export type MoveCorruptionId =
+  | 'twin_strike'
+  | 'guaranteed_proc'
+  | 'overcharged_shift'
+  | 'volatile_burst'
+  | 'glass_edge'
+  | 'desperate_mend'
+  | 'echo_priority'
+  | 'cross_wired'
+  | 'sp_siphon'
+  | 'payload_detonate'
+  | 'feedback_loop'
+  | 'purge_mend'
+  | 'fault_transfer';
+
 export interface MoveSlot {
   moveId: string;
+  corruption?: MoveCorruptionId;
 }
 
 export type VariantTier = 0 | 1 | 2 | 3;
@@ -357,6 +373,8 @@ export interface RunState {
   shopOffers: ShopOffer[];
   freeOffers: ShopOffer[];
   freeRewardClaimed: boolean;
+  corruptionOffer?: MoveCorruptionId | null;
+  corruptionClaimed?: boolean;
   rerollCost: number;
   rerollCount: number;
   freeRerolls?: number;

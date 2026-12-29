@@ -12,6 +12,7 @@ import {
   VolumeX,
 } from 'lucide-react';
 import { BIOMES } from '../data/biomes';
+import { EffectiveMove, getEffectiveMove } from '../data/corruptions';
 import { groupHeldCores, HELD_CORE_INFO, SCAN_DISC_INFO } from '../data/items';
 import { ATTRIBUTE_STYLE, ELEMENT_COLOR, getEffectivenessInfo, MOVES } from '../data/moves';
 import { SPECIES } from '../data/species';
@@ -84,12 +85,13 @@ interface BattleViewProps {
   onSwapCaptured: (replaceIdx: number) => void;
   evoReveal: EvoRevealInfo | null;
   onDismissEvoReveal: () => void;
-  onSelectMove: (move: MoveDef) => void;
+  onSelectMove: (move: MoveDef | EffectiveMove) => void;
   onSwitchMon: (idx: number) => void;
   onThrowDisc: (tier: ScanDiscTier) => void;
   onSetMenu: (menu: RunState['activeMenu']) => void;
   onBuyOffer: (offer: ShopOffer, targetIdx?: number, isFree?: boolean) => void;
   onRerollShop: () => void;
+  onApplyCorruption: (partyIdx: number, slotIdx: number) => void;
   onContinueFromShop: () => void;
   onSelectBiome: (biomeId: BiomeId) => void;
   onDigivolve: (partyIdx: number, rule: EvolutionRule) => void;
@@ -129,6 +131,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
   onSetMenu,
   onBuyOffer,
   onRerollShop,
+  onApplyCorruption,
   onContinueFromShop,
   onSelectBiome,
   onDigivolve,
@@ -279,7 +282,8 @@ export const BattleView: React.FC<BattleViewProps> = ({
           onSetMenu('main');
         } else if (['1', '2', '3', '4'].includes(e.key) && run.activeMenu === 'moves') {
           const slot = player.moves[Number(e.key) - 1];
-          const move = slot ? MOVES[slot.moveId] : undefined;
+          const baseMove = slot ? MOVES[slot.moveId] : undefined;
+          const move = baseMove ? getEffectiveMove(baseMove, slot?.corruption) : undefined;
           if (move && move.spCost <= player.sp) onSelectMove(move);
         } else if (e.key === '1' && run.activeMenu === 'main') {
           onSetMenu('moves');
@@ -944,8 +948,10 @@ export const BattleView: React.FC<BattleViewProps> = ({
               <div className="flex flex-col h-full min-h-0 gap-1">
                 <div className="grid grid-cols-2 grid-rows-2 gap-1 flex-1 min-h-0">
                   {player.moves.map((slot, idx) => {
-                    const m = MOVES[slot.moveId];
-                    if (!m) return null;
+                    const baseMove = MOVES[slot.moveId];
+                    if (!baseMove) return null;
+                    const m = getEffectiveMove(baseMove, slot.corruption);
+                    const isCorrupted = Boolean(m.corruption);
                     const cantAfford = m.spCost > player.sp;
                     const effInfo =
                       m.category === 'status'
@@ -955,29 +961,56 @@ export const BattleView: React.FC<BattleViewProps> = ({
                     const effLabel = effInfo ? effInfo.label : roleMeta!.label;
                     const effColor = effInfo ? effInfo.color : roleMeta!.color;
                     const effEmphasis = effInfo?.tier === 'weak_plus' || effInfo?.tier === 'resist_plus';
+                    const effectiveMult =
+                      m.detonateMult && enemy.status ? m.detonateMult : m.damageMult;
+                    const displayPower =
+                      m.category !== 'status'
+                        ? effectiveMult !== 1
+                          ? Math.max(1, Math.round(m.power * effectiveMult))
+                          : m.power
+                        : 0;
 
                     return (
                       <button
                         key={`${slot.moveId}_${idx}`}
                         disabled={isBusy || cantAfford}
                         onClick={() => onSelectMove(m)}
-                        className="px-2.5 py-1 rounded-md bg-[#070B12] border-2 border-[#228DB8] hover:border-cyan-300 disabled:opacity-40 text-left transition-colors flex flex-col justify-center min-h-0 overflow-hidden"
+                        title={m.description}
+                        className={`px-2.5 py-1 rounded-md border-2 text-left transition-colors flex flex-col justify-center min-h-0 overflow-hidden disabled:opacity-40 ${
+                          isCorrupted
+                            ? 'move-corrupted'
+                            : 'bg-[#070B12] border-[#228DB8] hover:border-cyan-300'
+                        }`}
                       >
                         <div className="flex items-center justify-between gap-2 leading-tight shrink-0 w-full">
                           <span className="inline-flex items-center gap-1.5 min-w-0">
                             <MoveCategoryIcon move={m} />
-                            <span className="font-display text-sm font-bold text-white truncate">
+                            <span
+                              className={`font-display text-sm font-bold truncate ${
+                                isCorrupted ? 'move-corrupted-text' : 'text-white'
+                              }`}
+                            >
                               {m.name}
                             </span>
                           </span>
-                          <span className="text-[11px] font-mono-nums text-sky-300 shrink-0">
+                          <span
+                            className={`text-[11px] font-mono-nums shrink-0 ${
+                              isCorrupted && m.spCost !== baseMove.spCost
+                                ? 'text-rose-300'
+                                : 'text-sky-300'
+                            }`}
+                          >
                             {m.spCost} SP
                           </span>
                         </div>
                         <div className="flex items-center justify-between gap-2 text-[11px] leading-tight font-mono-nums mt-0.5 shrink-0 w-full">
                           <span className="truncate">
                             <span style={{ color: ELEMENT_COLOR[m.element] }}>{m.element}</span>
-                            {m.category !== 'status' && ` · Pwr ${m.power}`}
+                            {m.category !== 'status' && (
+                              <span className={effectiveMult > 1 ? 'text-emerald-300' : effectiveMult < 1 ? 'text-rose-300' : ''}>
+                                {` · Pwr ${displayPower}${m.hitCount > 1 ? ` ×${m.hitCount}` : ''}`}
+                              </span>
+                            )}
                           </span>
                           <span
                             className={`shrink-0 ${effEmphasis ? 'font-bold' : ''}`}
@@ -1118,6 +1151,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
           partyEvoReady={partyEvoReady}
           onBuyOffer={onBuyOffer}
           onRerollShop={onRerollShop}
+          onApplyCorruption={onApplyCorruption}
           onContinueFromShop={onContinueFromShop}
           onOpenPartyEvo={(partyIdx) => {
             setEvoInitialTab('evolve');

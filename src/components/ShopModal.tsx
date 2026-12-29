@@ -1,7 +1,12 @@
 import React, { useMemo, useState } from 'react';
-import { RefreshCw, Sparkles } from 'lucide-react';
+import { RefreshCw, Sparkles, Zap } from 'lucide-react';
+import {
+  formatCorruptionPreview,
+  getCorruptionIneligibilityReason,
+  MOVE_CORRUPTIONS,
+} from '../data/corruptions';
 import { groupHeldCores, HELD_CORE_INFO, RARITY_COLORS } from '../data/items';
-import { ATTRIBUTE_STYLE, ELEMENT_COLOR } from '../data/moves';
+import { ATTRIBUTE_STYLE, ELEMENT_COLOR, MOVES } from '../data/moves';
 import { SPECIES } from '../data/species';
 import { EvoItemHint, getEvoItemHints } from '../engine/battleEngine';
 import { canApplyShopOfferToMon } from '../engine/runActions';
@@ -9,6 +14,7 @@ import { CustomSpriteOverride } from '../engine/storage';
 import { HeldCoreId, MetaSave, RunState, ShopOffer } from '../types/game';
 import { DigimonSprite } from './DigimonSprite';
 import { ItemTypeIcon } from './ItemTypeIcon';
+import { MoveCategoryIcon } from './MoveCategoryIcon';
 
 interface ShopModalProps {
   run: RunState;
@@ -18,6 +24,7 @@ interface ShopModalProps {
   partyEvoReady: boolean[];
   onBuyOffer: (offer: ShopOffer, targetIdx: number, isFree: boolean) => void;
   onRerollShop: () => void;
+  onApplyCorruption: (partyIdx: number, slotIdx: number) => void;
   onContinueFromShop: () => void;
   onOpenPartyEvo: (partyIdx: number) => void;
 }
@@ -229,10 +236,14 @@ export const ShopModal: React.FC<ShopModalProps> = ({
   partyEvoReady,
   onBuyOffer,
   onRerollShop,
+  onApplyCorruption,
   onContinueFromShop,
   onOpenPartyEvo,
 }) => {
   const [pendingShopOffer, setPendingShopOffer] = useState<{ offer: ShopOffer; isFree: boolean } | null>(null);
+  const [selectingCorruption, setSelectingCorruption] = useState(false);
+
+  const corruptionDef = run.corruptionOffer ? MOVE_CORRUPTIONS[run.corruptionOffer] : null;
 
   const evoHintsByItemId = useMemo(() => {
     const map = new Map<string, EvoItemHint[] | null>();
@@ -283,7 +294,7 @@ export const ShopModal: React.FC<ShopModalProps> = ({
               )}
             </p>
           </div>
-          {!pendingShopOffer && (
+          {!pendingShopOffer && !selectingCorruption && (
             <div className="flex items-center gap-1.5">
               <button
                 disabled={(run.freeRerolls ?? 0) <= 0 && run.bits < run.rerollCost}
@@ -390,8 +401,180 @@ export const ShopModal: React.FC<ShopModalProps> = ({
               Cancel selection
             </button>
           </div>
+        ) : selectingCorruption && corruptionDef && run.corruptionOffer ? (
+          <div className="p-2.5 rounded-lg border-2 corrupt-reward-card space-y-2.5">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 font-display text-sm font-bold move-corrupted-text">
+                <Zap className="w-4 h-4 text-purple-300 shrink-0" />
+                <span>Corrupt a Move with {corruptionDef.name}</span>
+              </div>
+              <div className="text-[11px] font-mono-nums text-slate-300 mt-0.5">
+                <span className="text-emerald-300">{corruptionDef.positive}</span>
+                <span aria-hidden="true" className="text-slate-500"> · </span>
+                <span className="text-rose-300">{corruptionDef.negative}</span>
+              </div>
+            </div>
+
+            <div className="space-y-2 max-h-[54vh] overflow-y-auto pr-0.5">
+              {run.party.map((mon, partyIdx) => {
+                const mSp = SPECIES[mon.speciesId] ?? SPECIES.agumon;
+                const mAttr = ATTRIBUTE_STYLE[mSp.attribute];
+                return (
+                  <div
+                    key={mon.uid}
+                    className="p-2 rounded-lg bg-[#070B12]/90 border border-purple-500/35 space-y-1.5"
+                  >
+                    <div className="flex items-center gap-2">
+                      <DigimonSprite
+                        speciesId={mon.speciesId}
+                        size={32}
+                        variantTier={mon.variantTier}
+                        spriteMode={meta.settings.spriteMode}
+                        mirrorBaseUrl={meta.settings.mirrorBaseUrl}
+                        customSprites={customSprites}
+                      />
+                      <div className="min-w-0">
+                        <div className="text-xs font-display font-bold text-white truncate">
+                          {mSp.name}{' '}
+                          <span className="font-mono-nums font-normal text-[11px] text-slate-400">
+                            Lv.{mon.level}
+                          </span>
+                        </div>
+                        <div className="text-[10px]">
+                          <span style={{ color: mAttr.color }}>{mAttr.label}</span>
+                          <span className="text-slate-500"> · </span>
+                          <span style={{ color: ELEMENT_COLOR[mSp.element] }}>{mSp.element}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                      {mon.moves.map((slot, slotIdx) => {
+                        const baseMove = MOVES[slot.moveId];
+                        if (!baseMove) return null;
+                        const sameCorruption = slot.corruption === corruptionDef.id;
+                        const reason = sameCorruption
+                          ? 'Already applied'
+                          : getCorruptionIneligibilityReason(baseMove, corruptionDef.id);
+                        const eligible = reason === null;
+                        const preview = eligible
+                          ? formatCorruptionPreview(baseMove, slot, corruptionDef.id)
+                          : [];
+                        const existingCorruption = slot.corruption
+                          ? MOVE_CORRUPTIONS[slot.corruption]
+                          : null;
+
+                        return (
+                          <button
+                            key={`${slot.moveId}_${slotIdx}`}
+                            type="button"
+                            disabled={!eligible}
+                            onClick={() => {
+                              onApplyCorruption(partyIdx, slotIdx);
+                              setSelectingCorruption(false);
+                            }}
+                            className={`px-2.5 py-1.5 rounded-md border-2 text-left transition-colors ${
+                              eligible
+                                ? slot.corruption
+                                  ? 'move-corrupted hover:border-purple-300'
+                                  : 'bg-[#0D1626] border-[#228DB8] hover:border-purple-400'
+                                : 'bg-[#070B12]/50 border-slate-800 opacity-45 cursor-not-allowed'
+                            }`}
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="inline-flex items-center gap-1.5 min-w-0">
+                                <MoveCategoryIcon move={baseMove} />
+                                <span
+                                  className={`font-display text-xs font-bold truncate ${
+                                    slot.corruption ? 'move-corrupted-text' : 'text-white'
+                                  }`}
+                                >
+                                  {baseMove.name}
+                                </span>
+                              </span>
+                              <span className="text-[10px] font-mono-nums text-sky-300 shrink-0">
+                                {baseMove.spCost} SP
+                              </span>
+                            </div>
+                            <div className="text-[10px] font-mono-nums text-slate-400 mt-0.5 truncate">
+                              <span style={{ color: ELEMENT_COLOR[baseMove.element] }}>
+                                {baseMove.element}
+                              </span>
+                              {baseMove.category !== 'status' && ` · Pwr ${baseMove.power}`}
+                              {baseMove.statusEffect && ` · ${Math.round((baseMove.statusChance ?? 0) * 100)}% ${baseMove.statusEffect}`}
+                              {existingCorruption && !eligible && ` · ${existingCorruption.name}`}
+                            </div>
+                            {eligible ? (
+                              <div className="text-[10px] font-mono-nums text-purple-300 mt-0.5 truncate">
+                                {preview.join(' · ')}
+                              </div>
+                            ) : (
+                              <div className="text-[10px] font-mono-nums text-slate-500 mt-0.5 truncate">
+                                {reason}
+                              </div>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <button
+              type="button"
+              onClick={() => setSelectingCorruption(false)}
+              className="text-xs text-slate-300 underline"
+            >
+              Cancel selection
+            </button>
+          </div>
         ) : (
           <div className="space-y-2.5">
+            {corruptionDef && (
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <span className="font-display text-sm font-bold text-purple-300">
+                    Trainer Reward · Corrupt a Move
+                  </span>
+                  <span className="text-[11px] font-mono-nums text-slate-400">
+                    {run.corruptionClaimed ? 'Applied' : '1 remaining'}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  disabled={Boolean(run.corruptionClaimed)}
+                  onClick={() => setSelectingCorruption(true)}
+                  className={`w-full p-2.5 rounded-lg border-2 text-left transition-colors ${
+                    run.corruptionClaimed
+                      ? 'bg-purple-500/10 border-purple-500/40 opacity-65 cursor-default'
+                      : 'corrupt-reward-card hover:border-purple-300'
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                    <span className="inline-flex items-center gap-1.5 min-w-0">
+                      <Zap className="w-4 h-4 text-purple-300 shrink-0" />
+                      <span className="font-display text-sm font-bold move-corrupted-text">
+                        {corruptionDef.name}
+                      </span>
+                    </span>
+                    <span aria-hidden="true" className="text-purple-500/60">·</span>
+                    <span className="text-[11px] font-mono-nums text-purple-200">
+                      {corruptionDef.shortTag}
+                    </span>
+                  </div>
+                  <div className="text-xs mt-1 leading-snug">
+                    <span className="text-emerald-300">{corruptionDef.positive}</span>
+                    <span aria-hidden="true" className="text-slate-500"> · </span>
+                    <span className="text-rose-300">{corruptionDef.negative}</span>
+                  </div>
+                  <div className="text-xs font-mono-nums font-semibold text-purple-300 mt-1">
+                    {run.corruptionClaimed ? 'Applied' : 'Free'}
+                  </div>
+                </button>
+              </div>
+            )}
+
             {run.freeOffers.length > 0 && (
               <div>
                 <div className="flex items-center justify-between gap-2 mb-1">

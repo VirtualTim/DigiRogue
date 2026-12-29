@@ -1,4 +1,6 @@
+import { canCorruptMove, MOVE_CORRUPTIONS, rollCorruptionOffer } from '../data/corruptions';
 import { rollShopOffers } from '../data/items';
+import { MOVES } from '../data/moves';
 import { SPECIES } from '../data/species';
 import {
   applyEggHatch,
@@ -218,6 +220,8 @@ export function computeWaveVictory(
     hasStatus
   );
 
+  const corruptionOffer = baseRun.enemyTamer ? rollCorruptionOffer(nextParty) : null;
+
   return {
     nextRun: {
       ...baseRun,
@@ -226,6 +230,8 @@ export function computeWaveVictory(
       shopOffers,
       freeOffers,
       freeRewardClaimed: false,
+      corruptionOffer,
+      corruptionClaimed: false,
       rerollCost: Math.round(70 + baseRun.wave * 8),
       rerollCount: 0,
       wavesCleared: baseRun.wavesCleared + 1,
@@ -441,5 +447,37 @@ export function applyShopPurchase(
     },
     moveLearnedEvents,
     grantedVoucher,
+  };
+}
+
+export function applyCorruptionToMoveSlot(
+  cur: RunState,
+  partyIdx: number,
+  slotIdx: number
+): RunState | null {
+  const corruptionId = cur.corruptionOffer;
+  if (!corruptionId || cur.corruptionClaimed) return null;
+  const mon = cur.party[partyIdx];
+  if (!mon) return null;
+  const slot = mon.moves[slotIdx];
+  if (!slot || slot.corruption === corruptionId) return null;
+  const move = MOVES[slot.moveId];
+  if (!move || !canCorruptMove(move, corruptionId)) return null;
+
+  const nextParty = [...cur.party];
+  const nextMoves = [...mon.moves];
+  nextMoves[slotIdx] = { ...slot, corruption: corruptionId };
+  nextParty[partyIdx] = { ...mon, moves: nextMoves };
+  const def = MOVE_CORRUPTIONS[corruptionId];
+  const monName = SPECIES[mon.speciesId]?.name ?? 'Partner';
+
+  return {
+    ...cur,
+    party: nextParty,
+    corruptionClaimed: true,
+    battleLog: [
+      ...cur.battleLog.slice(-16),
+      `Corrupted ${monName}'s ${move.name} with ${def.name} (${def.shortTag}).`,
+    ],
   };
 }

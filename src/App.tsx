@@ -8,6 +8,7 @@ import { TitleView } from './components/TitleView';
 import { AppToast, ToastStack } from './components/ToastStack';
 import { TutorialModal } from './components/TutorialModal';
 import { BIOMES } from './data/biomes';
+import { EffectiveMove, rollCorruptionOffer } from './data/corruptions';
 import { INITIAL_BAG, rollShopOffers, SCAN_DISC_INFO, VOUCHER_LABELS } from './data/items';
 import { MOVES } from './data/moves';
 import { getMoveVfx, VfxShake } from './data/moveVfx';
@@ -37,7 +38,7 @@ import {
   spawnWaveEncounter,
   uid,
 } from './engine/battleEngine';
-import { applyShopPurchase, computeWaveVictory } from './engine/runActions';
+import { applyCorruptionToMoveSlot, applyShopPurchase, computeWaveVictory } from './engine/runActions';
 import {
   CustomSpriteOverride,
   loadActiveRun,
@@ -467,6 +468,8 @@ export default function App() {
       shopOffers: [],
       freeOffers: [],
       freeRewardClaimed: false,
+      corruptionOffer: null,
+      corruptionClaimed: false,
       rerollCost: 80,
       rerollCount: 0,
       freeRerolls: 0,
@@ -541,8 +544,9 @@ export default function App() {
     (
       state: RunState,
       actor: 'player' | 'enemy',
-      move: MoveDef,
-      res: ReturnType<typeof resolveMove>
+      move: MoveDef | EffectiveMove,
+      res: ReturnType<typeof resolveMove>,
+      options: { spCostOverride?: number; hitLabel?: string; skipSecondary?: boolean } = {}
     ): { next: RunState; ko: boolean } => {
       const attacker = actor === 'player' ? state.party[state.activeIdx] : state.enemy;
       const defender = actor === 'player' ? state.enemy : state.party[state.activeIdx];
@@ -550,9 +554,13 @@ export default function App() {
       const defSp = SPECIES[defender.speciesId] ?? SPECIES.agumon;
       const foeSide: 'player' | 'enemy' = actor === 'player' ? 'enemy' : 'player';
 
-      const nextAttacker = { ...attacker, sp: Math.max(0, attacker.sp - move.spCost) };
+      const spSpent = options.spCostOverride ?? move.spCost;
+      const nextAttacker = { ...attacker, sp: Math.max(0, attacker.sp - spSpent) };
       const nextDefender = { ...defender };
-      let msg = `${atkSp.name} used ${move.name}.`;
+      const corrName = 'corruption' in move && move.corruption ? ` [${move.corruption.name}]` : '';
+      let msg = options.hitLabel
+        ? `${atkSp.name} ${options.hitLabel}:`
+        : `${atkSp.name} used ${move.name}${corrName}.`;
 
       if (!res.hit) {
         playSfx('miss');
@@ -576,6 +584,46 @@ export default function App() {
           playSfx('confirm');
           pushPopup(isDebuff ? foeSide : actor, res.buffNotes.join(' '), 'status');
           msg += ` ${res.buffNotes.join(', ')}.`;
+        }
+        if (!options.skipSecondary && 'cureSelfStatus' in move && move.cureSelfStatus && nextAttacker.status) {
+          const oldStatus = nextAttacker.status;
+          nextAttacker.status = null;
+          nextAttacker.statusTurns = 0;
+          pushPopup(actor, 'CURED', 'heal');
+          msg += ` ${atkSp.name}'s ${oldStatus} was cured!`;
+        }
+        if (!options.skipSecondary && 'transferNegatives' in move && move.transferNegatives) {
+          if (nextAttacker.status && !nextDefender.status) {
+            const transferred = nextAttacker.status;
+            nextDefender.status = transferred;
+            nextDefender.statusTurns = Math.max(1, nextAttacker.statusTurns || 3);
+            nextAttacker.status = null;
+            nextAttacker.statusTurns = 0;
+            pushPopup(foeSide, transferred.toUpperCase(), 'status');
+            msg += ` Transferred ${transferred} to ${defSp.name}!`;
+          }
+          const negKeys = (Object.keys(nextAttacker.statStages) as Array<keyof typeof nextAttacker.statStages>).filter(
+            (k) => nextAttacker.statStages[k] < 0
+          );
+          if (negKeys.length > 0) {
+            nextAttacker.statStages = { ...nextAttacker.statStages };
+            nextDefender.statStages = { ...nextDefender.statStages };
+            const shiftedNotes: string[] = [];
+            for (const key of negKeys) {
+              const drop = nextAttacker.statStages[key];
+              nextDefender.statStages[key] = Math.max(-4, Math.min(4, nextDefender.statStages[key] + drop));
+              nextAttacker.statStages[key] = 0;
+              shiftedNotes.push(`${key.toUpperCase()} ${drop}`);
+            }
+            pushPopup(foeSide, shiftedNotes.join(' '), 'status');
+            msg += ` Shifted ${shiftedNotes.join(', ')} to ${defSp.name}!`;
+          }
+        }
+        if (!options.skipSecondary && 'recoilRatio' in move && move.recoilRatio && nextAttacker.hp > 0) {
+          const recoil = Math.max(1, Math.round(nextAttacker.maxHp * move.recoilRatio));
+          nextAttacker.hp = Math.max(1, nextAttacker.hp - recoil);
+          pushPopup(actor, `-${recoil}`, 'damage');
+          msg += ` ${atkSp.name} took ${recoil} recoil damage.`;
         }
       } else {
         const shieldRes =
@@ -615,6 +663,12 @@ export default function App() {
         else if (res.effectiveness >= 1.25) msg += ' Super effective!';
         else if (isResistPlus) msg += ' Resist+ (heavily resisted).';
         else if (res.effectiveness <= 0.85) msg += ' Resisted.';
+        if (res.detonatedStatus) {
+          nextDefender.status = null;
+          nextDefender.statusTurns = 0;
+          pushPopup(foeSide, 'DETONATED!', 'crit');
+          msg += ` Detonated ${res.detonatedStatus}!`;
+        }
         // Being hit wakes a sleeping Digimon before its next action.
         // Only successful damaging moves reach this branch; misses do not wake the target.
         if (nextDefender.status === 'sleep') {
@@ -622,17 +676,67 @@ export default function App() {
           nextDefender.statusTurns = 0;
           msg += ` ${defSp.name} woke up!`;
         }
-        if (res.statusApplied && nextDefender.hp > 0) {
+        if (!options.skipSecondary && 'transferNegatives' in move && move.transferNegatives) {
+          if (nextAttacker.status && !nextDefender.status && nextDefender.hp > 0) {
+            const transferred = nextAttacker.status;
+            nextDefender.status = transferred;
+            nextDefender.statusTurns = Math.max(1, nextAttacker.statusTurns || 3);
+            nextAttacker.status = null;
+            nextAttacker.statusTurns = 0;
+            pushPopup(foeSide, transferred.toUpperCase(), 'status');
+            msg += ` Transferred ${transferred} to ${defSp.name}!`;
+          }
+          const negKeys = (Object.keys(nextAttacker.statStages) as Array<keyof typeof nextAttacker.statStages>).filter(
+            (k) => nextAttacker.statStages[k] < 0
+          );
+          if (negKeys.length > 0 && nextDefender.hp > 0) {
+            nextAttacker.statStages = { ...nextAttacker.statStages };
+            nextDefender.statStages = { ...nextDefender.statStages };
+            const shiftedNotes: string[] = [];
+            for (const key of negKeys) {
+              const drop = nextAttacker.statStages[key];
+              nextDefender.statStages[key] = Math.max(-4, Math.min(4, nextDefender.statStages[key] + drop));
+              nextAttacker.statStages[key] = 0;
+              shiftedNotes.push(`${key.toUpperCase()} ${drop}`);
+            }
+            pushPopup(foeSide, shiftedNotes.join(' '), 'status');
+            msg += ` Shifted ${shiftedNotes.join(', ')} to ${defSp.name}!`;
+          }
+        }
+        if (res.statusApplied && !nextDefender.status && nextDefender.hp > 0) {
           nextDefender.status = res.statusApplied;
           nextDefender.statusTurns = 3;
           msg += ` ${defSp.name} is afflicted with ${res.statusApplied}!`;
         }
-        if (res.healed > 0 && nextAttacker.hp > 0) {
+        if (!options.skipSecondary && 'selfStatusOnHit' in move && move.selfStatusOnHit && move.statusEffect && !nextAttacker.status && nextAttacker.hp > 0) {
+          nextAttacker.status = move.statusEffect;
+          nextAttacker.statusTurns = 3;
+          pushPopup(actor, move.statusEffect.toUpperCase(), 'status');
+          msg += ` ${atkSp.name} caught ${move.statusEffect}!`;
+        }
+        if (!options.skipSecondary && 'spSiphonRatio' in move && move.spSiphonRatio && res.damage > 0 && nextAttacker.hp > 0) {
+          const spRestored = Math.max(4, Math.min(Math.round(nextAttacker.maxSp * 0.3), Math.round(res.damage * move.spSiphonRatio)));
+          const beforeSp = nextAttacker.sp;
+          nextAttacker.sp = Math.min(nextAttacker.maxSp, nextAttacker.sp + spRestored);
+          const actualSp = nextAttacker.sp - beforeSp;
+          if (actualSp > 0) {
+            pushPopup(actor, `+${actualSp} SP`, 'status');
+            msg += ` Siphoned ${actualSp} SP.`;
+          }
+        }
+        if (!options.skipSecondary && res.healed > 0 && nextAttacker.hp > 0) {
           nextAttacker.hp = Math.min(nextAttacker.maxHp, nextAttacker.hp + res.healed);
           pushPopup(actor, `+${res.healed}`, 'heal');
           msg += ` Restored ${res.healed} HP.`;
         }
-        if (move.buff) {
+        if (!options.skipSecondary && 'cureSelfStatus' in move && move.cureSelfStatus && nextAttacker.status && nextAttacker.hp > 0) {
+          const oldStatus = nextAttacker.status;
+          nextAttacker.status = null;
+          nextAttacker.statusTurns = 0;
+          pushPopup(actor, 'CURED', 'heal');
+          msg += ` ${atkSp.name}'s ${oldStatus} was cured!`;
+        }
+        if (!options.skipSecondary && move.buff) {
           const isDebuff = move.buffTarget === 'enemy';
           if (!isDebuff || nextDefender.hp > 0) {
             const targetObj = isDebuff ? nextDefender : nextAttacker;
@@ -644,6 +748,12 @@ export default function App() {
             pushPopup(isDebuff ? foeSide : actor, res.buffNotes.join(' '), 'status');
             msg += ` ${res.buffNotes.join(', ')}.`;
           }
+        }
+        if (!options.skipSecondary && 'recoilRatio' in move && move.recoilRatio && nextAttacker.hp > 0) {
+          const recoil = Math.max(1, Math.round(nextAttacker.maxHp * move.recoilRatio));
+          nextAttacker.hp = Math.max(1, nextAttacker.hp - recoil);
+          pushPopup(actor, `-${recoil}`, 'damage');
+          msg += ` ${atkSp.name} took ${recoil} recoil damage.`;
         }
       }
 
@@ -718,15 +828,15 @@ export default function App() {
     (
       state: RunState,
       actor: 'player' | 'enemy',
-      move: MoveDef,
+      move: MoveDef | EffectiveMove,
       onComplete: (next: RunState, ko: boolean, actorFainted: boolean) => void
     ) => {
       const attacker = actor === 'player' ? state.party[state.activeIdx] : state.enemy;
-      const defender = actor === 'player' ? state.enemy : state.party[state.activeIdx];
       const foeSide: 'player' | 'enemy' = actor === 'player' ? 'enemy' : 'player';
       const setActorAnim = actor === 'player' ? setPlayerAnim : setEnemyAnim;
       const setFoeAnim = actor === 'player' ? setEnemyAnim : setPlayerAnim;
       const atkSp = SPECIES[attacker.speciesId] ?? SPECIES.agumon;
+      const hitCount = 'hitCount' in move && move.hitCount > 1 ? move.hitCount : 1;
 
       const applyEndOfTurnStatus = (current: RunState) => {
         const currentMon = actor === 'player' ? current.party[current.activeIdx] : current.enemy;
@@ -777,62 +887,88 @@ export default function App() {
         return;
       }
 
-      const res = resolveMove(attacker, defender, move, actor === 'enemy');
-      const isSelfHeal = move.category === 'status' && Boolean(move.healRatio);
-      const isSelfBuff = move.category === 'status' && !isSelfHeal && move.buffTarget !== 'enemy';
-      const isDebuff = move.category === 'status' && move.buffTarget === 'enemy';
-      const vfxKind: MoveVfxEvent['kind'] = isSelfHeal
-        ? 'heal'
-        : isSelfBuff
-        ? 'buff'
-        : isDebuff
-        ? 'debuff'
-        : 'attack';
+      const executeHit = (hitState: RunState, hitIdx: number) => {
+        const curAttacker = actor === 'player' ? hitState.party[hitState.activeIdx] : hitState.enemy;
+        const curDefender = actor === 'player' ? hitState.enemy : hitState.party[hitState.activeIdx];
+        const res = resolveMove(curAttacker, curDefender, move, actor === 'enemy');
+        const isSelfHeal = move.category === 'status' && Boolean(move.healRatio);
+        const isSelfBuff = move.category === 'status' && !isSelfHeal && move.buffTarget !== 'enemy';
+        const isDebuff = move.category === 'status' && move.buffTarget === 'enemy';
+        const vfxKind: MoveVfxEvent['kind'] = isSelfHeal
+          ? 'heal'
+          : isSelfBuff
+          ? 'buff'
+          : isDebuff
+          ? 'debuff'
+          : 'attack';
 
-      const spec = triggerVfx(
-        move.id,
-        actor,
-        isSelfHeal || isSelfBuff ? actor : foeSide,
-        vfxKind,
-        res.hit,
-        res.crit
-      );
+        const spec = triggerVfx(
+          move.id,
+          actor,
+          isSelfHeal || isSelfBuff ? actor : foeSide,
+          vfxKind,
+          res.hit,
+          res.crit
+        );
 
-      // Set appropriate actor motion: buff/heal stay in place, ranged casts in place, melee lunges!
-      if (isSelfHeal) {
-        setActorAnim('heal');
-      } else if (isSelfBuff) {
-        setActorAnim('buff');
-      } else if (spec.actorMotion === 'lunge') {
-        setActorAnim(actor === 'player' ? 'attack-right' : 'attack-left');
-      } else {
-        setActorAnim(actor === 'player' ? 'cast-right' : 'cast-left');
-      }
-
-      const impactDelay = Math.max(160, spec.impactMs);
-      const settleDelay = Math.max(300, spec.durationMs - impactDelay + 80);
-
-      schedule(() => {
-        if (!isSelfHeal && !isSelfBuff && res.hit) {
-          setFoeAnim('hit');
-          const shakeLevel: VfxShake =
-            res.crit && spec.shake === 'light'
-              ? 'medium'
-              : res.crit && spec.shake === 'medium'
-              ? 'heavy'
-              : spec.shake;
-          triggerShake(shakeLevel);
+        // Set appropriate actor motion: buff/heal stay in place, ranged casts in place, melee lunges!
+        if (isSelfHeal) {
+          setActorAnim('heal');
+        } else if (isSelfBuff) {
+          setActorAnim('buff');
+        } else if (spec.actorMotion === 'lunge') {
+          setActorAnim(actor === 'player' ? 'attack-right' : 'attack-left');
+        } else {
+          setActorAnim(actor === 'player' ? 'cast-right' : 'cast-left');
         }
-        const { next: actionNext, ko } = commitActionResult(state, actor, move, res);
-        const { next, fainted } = applyEndOfTurnStatus(actionNext);
-        setRun(next);
+
+        const impactDelay = Math.max(160, spec.impactMs);
+        const isFinalHit = hitIdx + 1 >= hitCount;
+        const settleDelay = isFinalHit
+          ? Math.max(300, spec.durationMs - impactDelay + 80)
+          : Math.max(200, Math.round((spec.durationMs - impactDelay) * 0.65));
 
         schedule(() => {
-          setActorAnim('idle');
-          if (!ko) setFoeAnim('idle');
-          onComplete(next, ko, fainted);
-        }, settleDelay);
-      }, impactDelay);
+          if (!isSelfHeal && !isSelfBuff && res.hit) {
+            setFoeAnim('hit');
+            const shakeLevel: VfxShake =
+              res.crit && spec.shake === 'light'
+                ? 'medium'
+                : res.crit && spec.shake === 'medium'
+                ? 'heavy'
+                : spec.shake;
+            triggerShake(shakeLevel);
+          }
+
+          const { next: actionNext, ko } = commitActionResult(hitState, actor, move, res, {
+            spCostOverride: hitIdx === 0 ? move.spCost : 0,
+            hitLabel: hitIdx > 0 ? `hit #${hitIdx + 1}` : undefined,
+            skipSecondary: hitIdx > 0,
+          });
+
+          const canFollowUp = !ko && hitIdx + 1 < hitCount;
+          if (canFollowUp) {
+            setRun(actionNext);
+            schedule(() => {
+              setActorAnim('idle');
+              setFoeAnim('idle');
+              schedule(() => executeHit(actionNext, hitIdx + 1), 90);
+            }, settleDelay);
+            return;
+          }
+
+          const { next, fainted } = applyEndOfTurnStatus(actionNext);
+          setRun(next);
+
+          schedule(() => {
+            setActorAnim('idle');
+            if (!ko) setFoeAnim('idle');
+            onComplete(next, ko, fainted);
+          }, settleDelay);
+        }, impactDelay);
+      };
+
+      executeHit(state, 0);
     },
     [appendLog, commitActionResult, pushPopup, schedule, triggerShake, triggerVfx]
   );
@@ -857,7 +993,7 @@ export default function App() {
   );
 
   const handleSelectMove = useCallback(
-    (move: MoveDef) => {
+    (move: MoveDef | EffectiveMove) => {
       const cur = runRef.current;
       if (!cur || cur.phase !== 'PLAYER_CHOICE') return;
       const p = cur.party[cur.activeIdx];
@@ -1089,9 +1225,22 @@ export default function App() {
             cost: 0,
           })),
       shopOffers: rollShopOffers(cur.wave, luck, cur.hasZoneMap, 4, expShareCount, undefined, hasFainted, hasStatus),
+      corruptionOffer:
+        cur.corruptionOffer && !cur.corruptionClaimed
+          ? rollCorruptionOffer(cur.party, cur.corruptionOffer) ?? cur.corruptionOffer
+          : cur.corruptionOffer,
       rerollCount: cur.rerollCount + 1,
       rerollCost: useFree ? cur.rerollCost : Math.round(cur.rerollCost * 1.45),
     });
+  }, [commitRun]);
+
+  const handleApplyCorruption = useCallback((partyIdx: number, slotIdx: number) => {
+    const cur = runRef.current;
+    if (!cur) return;
+    const next = applyCorruptionToMoveSlot(cur, partyIdx, slotIdx);
+    if (!next) return;
+    playSfx('evo');
+    commitRun(next);
   }, [commitRun]);
 
   const spawnNextWave = useCallback(
@@ -1350,6 +1499,7 @@ export default function App() {
           onSetMenu={(menu) => setRun((prev) => (prev ? { ...prev, activeMenu: menu } : prev))}
           onBuyOffer={handleBuyOffer}
           onRerollShop={handleRerollShop}
+          onApplyCorruption={handleApplyCorruption}
           onContinueFromShop={handleContinueFromShop}
           onSelectBiome={(biomeId) => {
             const cur = runRef.current;
