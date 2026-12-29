@@ -1807,12 +1807,47 @@
   z-index: 2;
 }
 
+@keyframes vfx-corrupt-jitter {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  25% { transform: translate3d(-2px, 1px, 0); }
+  50% { transform: translate3d(3px, -1px, 0); }
+  75% { transform: translate3d(-1px, 0, 0); }
+}
+
+@keyframes vfx-corrupt-tear-slice {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scaleX(0.3);
+  }
+  20% {
+    opacity: 0.95;
+    transform: translate3d(var(--tear-dx, 16px), 0, 0) scaleX(1.1);
+  }
+  65% {
+    opacity: 0.7;
+    transform: translate3d(calc(var(--tear-dx, 16px) * -0.45), 0, 0) scaleX(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--tear-dx, 16px) * 0.6), 0, 0) scaleX(0.2);
+  }
+}
+
+.vfx-corrupted {
+  filter:
+    drop-shadow(-4px 0 0 rgba(244, 63, 94, 0.72))
+    drop-shadow(4px 0 0 rgba(34, 211, 238, 0.72));
+  will-change: transform;
+  animation: vfx-corrupt-jitter 220ms steps(2, end) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .move-corrupted::before,
   .move-corrupted::after,
   .move-corrupted-text,
   .corrupt-reward-card::before,
-  .corrupt-reward-card::after {
+  .corrupt-reward-card::after,
+  .vfx-corrupted {
     animation: none;
   }
 }

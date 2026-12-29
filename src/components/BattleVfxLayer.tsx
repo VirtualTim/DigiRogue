@@ -466,6 +466,61 @@ function ImpactBurst({
   );
 }
 
+const CORRUPT_TEARS: ReadonlyArray<{
+  y: number;
+  w: number;
+  h: number;
+  dx: number;
+  color: string;
+  delay: number;
+}> = [
+  { y: -38, w: 68, h: 4, dx: -26, color: '#f43f5e', delay: 0 },
+  { y: -20, w: 86, h: 3, dx: 24, color: '#22d3ee', delay: 20 },
+  { y: -4, w: 94, h: 5, dx: -18, color: '#d946ef', delay: 10 },
+  { y: 12, w: 72, h: 3, dx: 30, color: '#f8fafc', delay: 35 },
+  { y: 26, w: 82, h: 4, dx: -22, color: '#22d3ee', delay: 15 },
+  { y: 40, w: 58, h: 3, dx: 20, color: '#a855f7', delay: 40 },
+  { y: -28, w: 10, h: 10, dx: 52, color: '#22d3ee', delay: 25 },
+  { y: 22, w: 11, h: 11, dx: -54, color: '#f43f5e', delay: 30 },
+];
+
+function CorruptTearBurst({
+  x,
+  y,
+  dur,
+  delay,
+}: {
+  x: number;
+  y: number;
+  dur: (ms: number) => string;
+  delay: number;
+}) {
+  return (
+    <div
+      className="pointer-events-none absolute"
+      style={{ left: x, top: y }}
+      aria-hidden="true"
+    >
+      {CORRUPT_TEARS.map((t, i) => (
+        <div
+          key={i}
+          className="absolute"
+          style={{
+            left: -t.w / 2,
+            top: t.y - t.h / 2,
+            width: t.w,
+            height: t.h,
+            backgroundColor: t.color,
+            willChange: 'transform, opacity',
+            ['--tear-dx' as string]: `${t.dx}px`,
+            animation: `vfx-corrupt-tear-slice ${dur(280)} steps(4, end) ${dur(delay + t.delay)} both`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
 function SingleVfxEffect({
   event,
   from,
@@ -475,7 +530,16 @@ function SingleVfxEffect({
   from: ArenaAnchor;
   to: ArenaAnchor;
 }) {
-  const spec = getMoveVfx(event.moveId);
+  const baseSpec = getMoveVfx(event.moveId);
+  const spec = event.corrupted
+    ? {
+        ...baseSpec,
+        primary: '#d946ef',
+        secondary: '#7c3aed',
+        accent: '#22d3ee',
+        flashTint: baseSpec.flashTint ?? 'rgba(168, 85, 247, 0.14)',
+      }
+    : baseSpec;
   const spd = Math.max(1, event.speed);
   const dur = (ms: number) => `${Math.max(80, Math.round(ms / spd))}ms`;
 
@@ -500,6 +564,8 @@ function SingleVfxEffect({
           }}
         />
       )}
+
+      <div className={event.corrupted ? 'vfx-corrupted pointer-events-none absolute inset-0' : 'contents'}>
 
       {/* === SELF BUFF: POWER AURA === */}
       {spec.archetype === 'buff_aura' && (
@@ -1101,6 +1167,15 @@ function SingleVfxEffect({
             <ImpactBurst x={to.x} y={to.y} spec={spec} dur={dur} delay={spec.impactMs} crit={event.crit} />
           )}
         </>
+      )}
+      </div>
+      {event.corrupted && (isSelf || event.hit) && (
+        <CorruptTearBurst
+          x={anchor.x}
+          y={anchor.y}
+          dur={dur}
+          delay={isSelf ? 0 : spec.impactMs}
+        />
       )}
     </div>
   );

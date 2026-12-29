@@ -354,6 +354,7 @@ export interface MoveVfxEvent {
   hit: boolean;
   crit: boolean;
   speed: number;
+  corrupted?: boolean;
 }
 
 export interface RunState {

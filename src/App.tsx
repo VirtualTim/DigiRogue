@@ -401,12 +401,13 @@ export default function App() {
       target: 'player' | 'enemy',
       kind: MoveVfxEvent['kind'],
       hit: boolean,
-      crit: boolean
+      crit: boolean,
+      corrupted = false
     ) => {
       const speed = metaRef.current.settings.battleSpeed || 1;
       const spec = getMoveVfx(moveId);
       const id = uid('vfx');
-      setVfxEvents((prev) => [...prev, { id, moveId, actor, target, kind, hit, crit, speed }]);
+      setVfxEvents((prev) => [...prev, { id, moveId, actor, target, kind, hit, crit, speed, corrupted }]);
       const cleanMs = Math.max(260, Math.round((spec.durationMs + 220) / speed));
       trackTimeout(() => {
         setVfxEvents((prev) => prev.filter((e) => e.id !== id));
@@ -908,7 +909,8 @@ export default function App() {
           isSelfHeal || isSelfBuff ? actor : foeSide,
           vfxKind,
           res.hit,
-          res.crit
+          res.crit,
+          Boolean('corruption' in move && move.corruption)
         );
 
         // Set appropriate actor motion: buff/heal stay in place, ranged casts in place, melee lunges!
