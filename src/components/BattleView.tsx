@@ -707,10 +707,11 @@ export const BattleView: React.FC<BattleViewProps> = ({
             )}
             {popups
               .filter((p) => p.target === 'enemy')
-              .map((p) => (
+              .map((p, idx) => (
                 <div
                   key={p.id}
-                  className={`absolute -top-4 left-1/2 font-display font-bold text-xl sm:text-2xl whitespace-nowrap anim-dmg-pop drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] ${
+                  style={{ top: `${-16 - idx * 28}px` }}
+                  className={`pointer-events-none absolute left-1/2 font-display font-bold text-xl sm:text-2xl whitespace-nowrap anim-dmg-pop drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] ${
                     p.tone === 'crit'
                       ? 'text-amber-300'
                       : p.tone === 'weak'
@@ -757,10 +758,11 @@ export const BattleView: React.FC<BattleViewProps> = ({
             />
             {popups
               .filter((p) => p.target === 'player')
-              .map((p) => (
+              .map((p, idx) => (
                 <div
                   key={p.id}
-                  className={`absolute -top-4 left-1/2 font-display font-bold text-xl sm:text-2xl whitespace-nowrap anim-dmg-pop drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] ${
+                  style={{ top: `${-16 - idx * 28}px` }}
+                  className={`pointer-events-none absolute left-1/2 font-display font-bold text-xl sm:text-2xl whitespace-nowrap anim-dmg-pop drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)] ${
                     p.tone === 'heal'
                       ? 'text-emerald-300'
                       : p.tone === 'crit'

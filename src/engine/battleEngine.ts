@@ -1,5 +1,10 @@
 import { BIOMES, RIVAL_TAMERS } from '../data/biomes';
-import { EffectiveMove } from '../data/corruptions';
+import {
+  canCorruptMove,
+  EffectiveMove,
+  getEffectiveMove,
+  MOVE_CORRUPTION_LIST,
+} from '../data/corruptions';
 import { SCAN_DISC_INFO } from '../data/items';
 import { getTotalEffectiveness, MOVES } from '../data/moves';
 import { SPECIES, SPECIES_LIST, STAGE_MULTIPLIER } from '../data/species';
@@ -109,6 +114,88 @@ export function calcExpToNext(level: number): number {
   return Math.round(32 + level * level * 2.1 + level * 12);
 }
 
+function collectPriorFormMoves(speciesId: string, exclude: Set<string>): string[] {
+  const visited = new Set<string>([speciesId]);
+  const frontier: string[] = [];
+  const start = SPECIES[speciesId];
+  if (start) {
+    for (const prevId of start.degenerateTo) {
+      if (!visited.has(prevId)) {
+        visited.add(prevId);
+        frontier.push(prevId);
+      }
+    }
+  }
+
+  // Fallback for any evolution edge whose target omitted a degenerateTo back-link
+  if (frontier.length === 0) {
+    for (const cand of SPECIES_LIST) {
+      if (!visited.has(cand.id) && cand.evolutions.some((e) => e.targetId === speciesId)) {
+        visited.add(cand.id);
+        frontier.push(cand.id);
+      }
+    }
+  }
+
+  const pool = new Set<string>();
+  let idx = 0;
+  while (idx < frontier.length && visited.size < 40) {
+    const curId = frontier[idx++];
+    const cur = SPECIES[curId];
+    if (!cur) continue;
+    for (const entry of cur.learnset) {
+      if (MOVES[entry.moveId] && !exclude.has(entry.moveId)) {
+        pool.add(entry.moveId);
+      }
+    }
+    let addedPrev = false;
+    for (const prevId of cur.degenerateTo) {
+      if (!visited.has(prevId)) {
+        visited.add(prevId);
+        frontier.push(prevId);
+        addedPrev = true;
+      }
+    }
+    if (!addedPrev) {
+      for (const cand of SPECIES_LIST) {
+        if (!visited.has(cand.id) && cand.evolutions.some((e) => e.targetId === curId)) {
+          visited.add(cand.id);
+          frontier.push(cand.id);
+        }
+      }
+    }
+  }
+
+  return Array.from(pool);
+}
+
+function shuffleInPlace<T>(arr: T[]): T[] {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function corruptRandomMove(mon: DigimonInstance): DigimonInstance {
+  if (mon.moves.length === 0) return mon;
+  const slotIndices = shuffleInPlace(mon.moves.map((_, i) => i));
+  for (const idx of slotIndices) {
+    const slot = mon.moves[idx];
+    const baseMove = MOVES[slot.moveId];
+    if (!baseMove) continue;
+    const eligible = MOVE_CORRUPTION_LIST.filter(
+      (def) => def.id !== slot.corruption && canCorruptMove(baseMove, def.id)
+    );
+    if (eligible.length === 0) continue;
+    const chosen = eligible[Math.floor(Math.random() * eligible.length)];
+    const nextMoves = [...mon.moves];
+    nextMoves[idx] = { ...slot, corruption: chosen.id };
+    return { ...mon, moves: nextMoves };
+  }
+  return mon;
+}
+
 export function createInstance(
   speciesId: string,
   level: number,
@@ -132,6 +219,17 @@ export function createInstance(
   if (options.extraMoves) {
     for (const m of options.extraMoves) {
       if (MOVES[m]) learnedIds.add(m);
+    }
+  }
+  if (
+    options.isEnemy &&
+    (sp.stage === DIGIMON_STAGES.ULTIMATE || sp.stage === DIGIMON_STAGES.MEGA) &&
+    learnedIds.size < 4
+  ) {
+    const inherited = shuffleInPlace(collectPriorFormMoves(sp.id, learnedIds));
+    for (const moveId of inherited) {
+      if (learnedIds.size >= 4) break;
+      learnedIds.add(moveId);
     }
   }
   if (!learnedIds.size) learnedIds.add('tackle');
@@ -385,11 +483,14 @@ export function processStatusEndOfTurn(mon: DigimonInstance): StatusEndTurnResul
   };
 }
 
-export function chooseEnemyMove(enemy: DigimonInstance, target: DigimonInstance): MoveDef {
+export function chooseEnemyMove(enemy: DigimonInstance, target: DigimonInstance): EffectiveMove {
   const usable = enemy.moves
-    .map((m) => MOVES[m.moveId])
-    .filter((m): m is MoveDef => !!m && m.spCost <= enemy.sp);
-  if (usable.length === 0) return MOVES.tackle;
+    .map((slot) => {
+      const base = MOVES[slot.moveId];
+      return base ? getEffectiveMove(base, slot.corruption) : null;
+    })
+    .filter((m): m is EffectiveMove => !!m && m.spCost <= enemy.sp);
+  if (usable.length === 0) return getEffectiveMove(MOVES.tackle);
 
   const enemySp = SPECIES[enemy.speciesId] ?? SPECIES.agumon;
   const targetSp = SPECIES[target.speciesId] ?? SPECIES.agumon;
@@ -415,7 +516,8 @@ export function chooseEnemyMove(enemy: DigimonInstance, target: DigimonInstance)
       return { m, s: 25 };
     }
     const eff = getTotalEffectiveness(m.element, enemySp.attribute, targetSp.element, targetSp.attribute);
-    return { m, s: m.power * eff * (0.85 + Math.random() * 0.35) };
+    const dmgScale = m.detonateMult && target.status ? m.detonateMult : m.damageMult;
+    return { m, s: m.power * dmgScale * m.hitCount * eff * (0.85 + Math.random() * 0.35) };
   });
   scored.sort((a, b) => b.s - a.s);
   return scored[0].m;
@@ -952,7 +1054,8 @@ export function spawnWaveEncounter(
     const team: DigimonInstance[] = [];
     for (let i = 0; i < teamSize; i++) {
       const spId = pool[Math.floor(Math.random() * pool.length)];
-      team.push(createInstance(spId, baseLevel + (i === teamSize - 1 ? 1 : 0), { isEnemy: true, waveScale: scaleFactor }));
+      const mon = createInstance(spId, baseLevel + (i === teamSize - 1 ? 1 : 0), { isEnemy: true, waveScale: scaleFactor });
+      team.push(corruptRandomMove(mon));
     }
     return { enemy: team[0], tamer: { ...tInfo, team, activeIdx: 0 } };
   }
