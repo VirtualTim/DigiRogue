@@ -46,7 +46,7 @@ function formatOfferOwnedInfo(offer: ShopOffer, run: RunState, meta: MetaSave): 
       .map((mon) => {
         const count = mon.heldCores.filter((c) => c === offer.coreId).length;
         if (count <= 0) return null;
-        const name = SPECIES[mon.speciesId]?.name ?? mon.speciesId;
+        const name = SPECIES[mon.speciesId].name;
         return count > 1 ? `${name} ×${count}` : name;
       })
       .filter((v): v is string => Boolean(v));
@@ -68,28 +68,28 @@ function formatOfferOwnedInfo(offer: ShopOffer, run: RunState, meta: MetaSave): 
       };
     }
     case 'exp_share': {
-      const count = run.expShareCount ?? 0;
+      const count = run.expShareCount;
       return {
         text: `Owned: ${count}/4`,
         className: count > 0 ? 'text-amber-300' : 'text-slate-400',
       };
     }
     case 'exp_all': {
-      const count = run.expAllCount ?? 0;
+      const count = run.expAllCount;
       return {
         text: `Owned: ${count}`,
         className: count > 0 ? 'text-amber-300' : 'text-slate-400',
       };
     }
     case 'luck_boost': {
-      const count = Math.floor((run.luckBonus ?? 0) / 2);
+      const count = Math.floor(run.luckBonus / 2);
       return {
         text: `Owned: ${count}`,
         className: count > 0 ? 'text-amber-300' : 'text-slate-400',
       };
     }
     case 'reroll_pass': {
-      const count = run.freeRerolls ?? 0;
+      const count = run.freeRerolls;
       return {
         text: `Owned: ${count}`,
         className: count > 0 ? 'text-purple-300' : 'text-slate-400',
@@ -115,7 +115,28 @@ function formatOfferOwnedInfo(offer: ShopOffer, run: RunState, meta: MetaSave): 
       return { text: `Owned: ${meta.vouchers.common}`, className: 'text-pink-300' };
     case 'voucher_plus':
       return { text: `Owned: ${meta.vouchers.plus}`, className: 'text-pink-300' };
-    default:
+    case 'mini_hp_disk':
+    case 'mini_party_heal':
+    case 'hp_disk':
+    case 'super_hp_disk':
+    case 'sp_disk':
+    case 'sp_mist':
+    case 'panacea':
+    case 'party_heal':
+    case 'party_revive_heal':
+    case 'revive_disk':
+    case 'rare_candy':
+    case 'rarer_candy':
+    case 'aptitude_up':
+    case 'core_power':
+    case 'core_mind':
+    case 'core_guard':
+    case 'core_speed':
+    case 'core_target':
+    case 'core_drain':
+    case 'core_exp':
+    case 'core_focus':
+    case 'core_bit_magnet':
       return null;
   }
 }
@@ -297,16 +318,16 @@ export const ShopModal: React.FC<ShopModalProps> = ({
           {!pendingShopOffer && !selectingCorruption && (
             <div className="flex items-center gap-1.5">
               <button
-                disabled={(run.freeRerolls ?? 0) <= 0 && run.bits < run.rerollCost}
+                disabled={run.freeRerolls <= 0 && run.bits < run.rerollCost}
                 onClick={onRerollShop}
                 className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#070B12] border-2 text-xs font-semibold disabled:opacity-40 whitespace-nowrap ${
-                  (run.freeRerolls ?? 0) > 0
+                  run.freeRerolls > 0
                     ? 'border-purple-400 text-purple-200 hover:border-purple-300'
                     : 'border-[#228DB8] text-slate-200 hover:border-cyan-300'
                 }`}
               >
                 <RefreshCw className="w-3.5 h-3.5" />
-                {(run.freeRerolls ?? 0) > 0 ? `Reroll (Free ×${run.freeRerolls})` : `Reroll (${run.rerollCost})`}
+                {run.freeRerolls > 0 ? `Reroll (Free ×${run.freeRerolls})` : `Reroll (${run.rerollCost})`}
               </button>
               <button
                 onClick={onContinueFromShop}
@@ -417,7 +438,7 @@ export const ShopModal: React.FC<ShopModalProps> = ({
 
             <div className="space-y-2 max-h-[54vh] overflow-y-auto pr-0.5">
               {run.party.map((mon, partyIdx) => {
-                const mSp = SPECIES[mon.speciesId] ?? SPECIES.agumon;
+                const mSp = SPECIES[mon.speciesId];
                 const mAttr = ATTRIBUTE_STYLE[mSp.attribute];
                 return (
                   <div

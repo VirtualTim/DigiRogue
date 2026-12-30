@@ -1,7 +1,7 @@
 import React from 'react';
 import { Sparkles, X } from 'lucide-react';
 import { CustomSpriteOverride } from '../engine/storage';
-import { MetaSettings } from '../types/game';
+import { MetaSettings, SpeciesId } from '../types/game';
 import { DigimonSprite } from './DigimonSprite';
 import { ItemTypeIcon } from './ItemTypeIcon';
 
@@ -14,7 +14,7 @@ export interface AppToast {
   message: string;
   subtitle?: string;
   accentColor: string;
-  speciesId?: string;
+  speciesId?: SpeciesId;
   monUid?: string;
 }
 

@@ -1,5 +1,5 @@
 import { BiomeDef, BiomeId, DIGIMON_STAGES } from '../types/game';
-import { GAME_BACKGROUNDS } from './assets';
+import { GAME_BACKGROUNDS, TamerName } from './assets';
 
 export const BIOMES: Record<BiomeId, BiomeDef> = {
   file_forest: {
@@ -633,7 +633,7 @@ export const BIOME_ORDER: BiomeId[] = [
   'virus_core',
 ];
 
-export const RIVAL_TAMERS = [
+export const RIVAL_TAMERS: { name: TamerName; title: string }[] = [
   { name: 'Koh', title: 'Light Fang Tamer' },
   { name: 'Sayo', title: 'Night Crow Tamer' },
   { name: 'Kaito', title: 'Drift Courier' },

@@ -1,7 +1,7 @@
 import { DigimonSpecies } from '../../types/game';
 
 // === CHAMPION (109 species) ===
-export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
+export const CHAMPION_SPECIES = {
   greymon: {
     id: 'greymon',
     spriteKey: 'greymon',
@@ -2559,4 +2559,4 @@ export const CHAMPION_SPECIES: Record<string, DigimonSpecies> = {
     accentColor: "#ccfbf1",
     lore: "A wind-aligned insect or swarm attacker that protects its territory with disciplined signature attacks.",
   },
-};
+} satisfies Record<string, DigimonSpecies<string, string>>;

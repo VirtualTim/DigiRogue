@@ -5,21 +5,30 @@ import { CHAMPION_SPECIES } from './species/champion';
 import { ULTIMATE_SPECIES } from './species/ultimate';
 import { MEGA_SPECIES } from './species/mega';
 
-export const SPECIES: Record<string, DigimonSpecies> = {
+const RAW_SPECIES = {
   ...IN_TRAINING_SPECIES,
   ...ROOKIE_SPECIES,
   ...CHAMPION_SPECIES,
   ...ULTIMATE_SPECIES,
   ...MEGA_SPECIES,
-};
+} satisfies Record<string, DigimonSpecies<string, string>>;
 
-export const SPECIES_LIST = Object.values(SPECIES);
+export type SpeciesId = keyof typeof RAW_SPECIES;
+
+export const SPECIES: Record<SpeciesId, DigimonSpecies> =
+  RAW_SPECIES as Record<SpeciesId, DigimonSpecies>;
+
+export function isSpeciesId(id: string): id is SpeciesId {
+  return Object.hasOwn(SPECIES, id);
+}
+
+export const SPECIES_LIST: DigimonSpecies[] = Object.values(SPECIES);
 
 export const STARTER_CANDIDATES = SPECIES_LIST.filter((s) => s.isStarterCandidate !== false);
 
 // Only the original ten partners are available on a fresh save. Additional
 // In-Training Digimon enter the starter pool locked and must be hatched from eggs.
-export const DEFAULT_UNLOCKED_STARTERS = [
+export const DEFAULT_UNLOCKED_STARTERS: SpeciesId[] = [
   'koromon',
   'tsunomon',
   'tokomon',

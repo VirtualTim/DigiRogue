@@ -1,7 +1,7 @@
 import { DigimonSpecies } from '../../types/game';
 
 // === ULTIMATE (105 species) ===
-export const ULTIMATE_SPECIES: Record<string, DigimonSpecies> = {
+export const ULTIMATE_SPECIES = {
   allomon: {
     id: 'allomon',
     spriteKey: 'allomon',
@@ -2058,4 +2058,4 @@ export const ULTIMATE_SPECIES: Record<string, DigimonSpecies> = {
     accentColor: '#ef4444',
     lore: 'Skeletal network horror known to skip directly past champions.',
   },
-};
+} satisfies Record<string, DigimonSpecies<string, string>>;

@@ -1,9 +1,10 @@
-import { TAMER_PORTRAITS } from './assets';
+import { TAMER_PORTRAITS, TamerName } from './assets';
 
+export type { TamerName };
 export type TamerMotif = 'solar' | 'lunar' | 'speed' | 'hex' | 'lightning' | 'flame';
 
 export interface TamerTheme {
-  name: string;
+  name: TamerName;
   portrait: string;
   flipPortrait?: boolean;
   accent: string;
@@ -17,7 +18,7 @@ export interface TamerTheme {
   motif: TamerMotif;
 }
 
-export const TAMER_THEMES: Record<string, TamerTheme> = {
+export const TAMER_THEMES: Record<TamerName, TamerTheme> = {
   Koh: {
     name: 'Koh',
     portrait: TAMER_PORTRAITS.Koh,
@@ -99,6 +100,6 @@ export const TAMER_THEMES: Record<string, TamerTheme> = {
   },
 };
 
-export function getTamerTheme(name: string): TamerTheme {
-  return TAMER_THEMES[name] ?? TAMER_THEMES.Koh;
+export function isTamerName(name: string): name is TamerName {
+  return Object.prototype.hasOwnProperty.call(TAMER_THEMES, name);
 }

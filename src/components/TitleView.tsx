@@ -34,7 +34,9 @@ export const TitleView: React.FC<TitleViewProps> = ({
 }) => {
   const totalVouchers =
     meta.vouchers.common + meta.vouchers.plus + meta.vouchers.premium + meta.vouchers.gold;
-  const activeRunLead = activeRun ? SPECIES[activeRun.party[activeRun.activeIdx]?.speciesId] : null;
+  const activeRunLead = activeRun?.party[activeRun.activeIdx]
+    ? SPECIES[activeRun.party[activeRun.activeIdx].speciesId]
+    : null;
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden flex flex-col bg-[#070B12]">

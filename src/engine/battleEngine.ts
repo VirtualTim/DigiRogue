@@ -6,8 +6,8 @@ import {
   MOVE_CORRUPTION_LIST,
 } from '../data/corruptions';
 import { SCAN_DISC_INFO } from '../data/items';
-import { getTotalEffectiveness, MOVES } from '../data/moves';
-import { SPECIES, SPECIES_LIST, STAGE_MULTIPLIER } from '../data/species';
+import { getTotalEffectiveness, MoveId, MOVES } from '../data/moves';
+import { SPECIES, SPECIES_LIST, SpeciesId, STAGE_MULTIPLIER } from '../data/species';
 import {
   BagState,
   BiomeId,
@@ -22,6 +22,7 @@ import {
   HeldCoreId,
   MetaSave,
   MoveDef,
+  MoveSlot,
   ScanDiscTier,
   Stage,
   DIGIMON_STAGES,
@@ -89,7 +90,7 @@ function rollBossHeldCores(wave: number): HeldCoreId[] {
 }
 
 export function computeStats(mon: DigimonInstance): StatBlock {
-  const sp = SPECIES[mon.speciesId] ?? SPECIES.agumon;
+  const sp = SPECIES[mon.speciesId];
   const talentMult = 1 + mon.talentBonus * 0.01;
   const stageScale = STAGE_MULTIPLIER[sp.stage] ?? 1;
   const lvScale = 1 + (mon.level - 1) * 0.078;
@@ -114,16 +115,14 @@ export function calcExpToNext(level: number): number {
   return Math.round(32 + level * level * 2.1 + level * 12);
 }
 
-function collectPriorFormMoves(speciesId: string, exclude: Set<string>): string[] {
-  const visited = new Set<string>([speciesId]);
-  const frontier: string[] = [];
+function collectPriorFormMoves(speciesId: SpeciesId, exclude: Set<MoveId>): MoveId[] {
+  const visited = new Set<SpeciesId>([speciesId]);
+  const frontier: SpeciesId[] = [];
   const start = SPECIES[speciesId];
-  if (start) {
-    for (const prevId of start.degenerateTo) {
-      if (!visited.has(prevId)) {
-        visited.add(prevId);
-        frontier.push(prevId);
-      }
+  for (const prevId of start.degenerateTo) {
+    if (!visited.has(prevId)) {
+      visited.add(prevId);
+      frontier.push(prevId);
     }
   }
 
@@ -137,14 +136,13 @@ function collectPriorFormMoves(speciesId: string, exclude: Set<string>): string[
     }
   }
 
-  const pool = new Set<string>();
+  const pool = new Set<MoveId>();
   let idx = 0;
   while (idx < frontier.length && visited.size < 40) {
     const curId = frontier[idx++];
     const cur = SPECIES[curId];
-    if (!cur) continue;
     for (const entry of cur.learnset) {
-      if (MOVES[entry.moveId] && !exclude.has(entry.moveId)) {
+      if (!exclude.has(entry.moveId)) {
         pool.add(entry.moveId);
       }
     }
@@ -197,20 +195,20 @@ function corruptRandomMove(mon: DigimonInstance): DigimonInstance {
 }
 
 export function createInstance(
-  speciesId: string,
+  speciesId: SpeciesId,
   level: number,
   options: {
     aptitude?: number;
     talentBonus?: number;
     variantTier?: VariantTier;
-    extraMoves?: string[];
+    extraMoves?: MoveId[];
     isEnemy?: boolean;
     waveScale?: number;
   } = {}
 ): DigimonInstance {
-  const sp = SPECIES[speciesId] ?? SPECIES.agumon;
+  const sp = SPECIES[speciesId];
   const aptitude = Math.min(99, options.aptitude ?? getStageAptitude(sp.stage));
-  const learnedIds = new Set<string>();
+  const learnedIds = new Set<MoveId>();
   for (const entry of sp.learnset) {
     if (entry.level <= level || learnedIds.size === 0) {
       learnedIds.add(entry.moveId);
@@ -218,7 +216,7 @@ export function createInstance(
   }
   if (options.extraMoves) {
     for (const m of options.extraMoves) {
-      if (MOVES[m]) learnedIds.add(m);
+      learnedIds.add(m);
     }
   }
   if (
@@ -235,11 +233,11 @@ export function createInstance(
   if (!learnedIds.size) learnedIds.add('tackle');
 
   // Prefer strongest 4 moves for active slots
-  const moveArr = Array.from(learnedIds).sort((a, b) => (MOVES[b]?.power ?? 0) - (MOVES[a]?.power ?? 0));
-  const activeMoves = moveArr.slice(0, 4).map((moveId) => ({ moveId }));
+  const moveArr = Array.from(learnedIds).sort((a, b) => MOVES[b].power - MOVES[a].power);
+  const activeMoves: MoveSlot[] = moveArr.slice(0, 4).map((moveId) => ({ moveId }));
   // Keep at least one 0-SP move if possible for player starters
-  if (!options.isEnemy && !activeMoves.some((m) => (MOVES[m.moveId]?.spCost ?? 0) === 0)) {
-    const freeMove = moveArr.find((id) => (MOVES[id]?.spCost ?? 0) === 0) ?? 'tackle';
+  if (!options.isEnemy && !activeMoves.some((m) => MOVES[m.moveId].spCost === 0)) {
+    const freeMove: MoveId = moveArr.find((id) => MOVES[id].spCost === 0) ?? 'tackle';
     if (activeMoves.length === 4) activeMoves[3] = { moveId: freeMove };
     else activeMoves.push({ moveId: freeMove });
     learnedIds.add(freeMove);
@@ -281,7 +279,7 @@ export function recalcInstanceVitals(mon: DigimonInstance, preserveRatio = true)
   const oldMax = mon.maxHp || stats.hp;
   const ratio = mon.hp <= 0 ? 0 : Math.min(1, mon.hp / oldMax);
   const spRatio = mon.maxSp ? Math.min(1, mon.sp / mon.maxSp) : 1;
-  const sp = SPECIES[mon.speciesId] ?? SPECIES.agumon;
+  const sp = SPECIES[mon.speciesId];
   const newMaxSp = Math.max(24, Math.round(28 + mon.level * 2.2 + sp.baseStats.int * 0.12));
   return {
     ...mon,
@@ -315,8 +313,8 @@ export function resolveMove(
   move: MoveDef | EffectiveMove,
   isEnemyAttacker = false
 ): DamageResult {
-  const atkSp = SPECIES[attacker.speciesId] ?? SPECIES.agumon;
-  const defSp = SPECIES[defender.speciesId] ?? SPECIES.agumon;
+  const atkSp = SPECIES[attacker.speciesId];
+  const defSp = SPECIES[defender.speciesId];
 
   if (move.category === 'status') {
     const buffNotes: string[] = [];
@@ -492,8 +490,8 @@ export function chooseEnemyMove(enemy: DigimonInstance, target: DigimonInstance)
     .filter((m): m is EffectiveMove => !!m && m.spCost <= enemy.sp);
   if (usable.length === 0) return getEffectiveMove(MOVES.tackle);
 
-  const enemySp = SPECIES[enemy.speciesId] ?? SPECIES.agumon;
-  const targetSp = SPECIES[target.speciesId] ?? SPECIES.agumon;
+  const enemySp = SPECIES[enemy.speciesId];
+  const targetSp = SPECIES[target.speciesId];
 
   const scored = usable.map((m) => {
     if (m.category === 'status') {
@@ -548,8 +546,8 @@ function estimateAssumedIncoming(
   mon: DigimonInstance,
   player: DigimonInstance
 ): { assumedDmg: number; inRatio: number; inEff: number } {
-  const monSp = SPECIES[mon.speciesId] ?? SPECIES.agumon;
-  const playerSp = SPECIES[player.speciesId] ?? SPECIES.agumon;
+  const monSp = SPECIES[mon.speciesId];
+  const playerSp = SPECIES[player.speciesId];
   const inEff = getTotalEffectiveness(
     playerSp.element,
     playerSp.attribute,
@@ -585,8 +583,8 @@ function getOwnBestOffense(
   mon: DigimonInstance,
   player: DigimonInstance
 ): { outEff: number; outScale: number } {
-  const monSp = SPECIES[mon.speciesId] ?? SPECIES.agumon;
-  const playerSp = SPECIES[player.speciesId] ?? SPECIES.agumon;
+  const monSp = SPECIES[mon.speciesId];
+  const playerSp = SPECIES[player.speciesId];
   const usable = mon.moves
     .map((slot) => {
       const base = MOVES[slot.moveId];
@@ -768,7 +766,7 @@ export function chooseTamerForcedSwitch(
 
 export function calcScanChance(enemy: DigimonInstance, disc: ScanDiscTier): number {
   if (disc === 'master_disc') return 1;
-  const sp = SPECIES[enemy.speciesId] ?? SPECIES.agumon;
+  const sp = SPECIES[enemy.speciesId];
   const stageBase =
     sp.stage === DIGIMON_STAGES.IN_TRAINING ? 0.82 :
     sp.stage === DIGIMON_STAGES.ROOKIE ? 0.62 :
@@ -808,12 +806,12 @@ export function checkEvolutionEligible(
 }
 
 export function getEvolutionUnlockStatus(
-  sourceSpeciesId: string,
-  targetId: string,
+  sourceSpeciesId: SpeciesId,
+  targetId: SpeciesId,
   meta: MetaSave
 ): { unlocked: boolean; scanPct: number; unlockedBy: 'default' | 'scan' | 'egg' | null } {
   const sourceSp = SPECIES[sourceSpeciesId];
-  const firstIdx = sourceSp ? sourceSp.evolutions.findIndex((r) => r.targetId === targetId) : -1;
+  const firstIdx = sourceSp.evolutions.findIndex((r) => r.targetId === targetId);
   const rawScan = meta.scanProgress[targetId] ?? 0;
   const scanPct = Math.max(0, Math.min(100, rawScan));
 
@@ -829,24 +827,24 @@ export function getEvolutionUnlockStatus(
   return { unlocked: false, scanPct, unlockedBy: null };
 }
 
-const LOCKED_BRANCH_PARENTS: Record<string, string[]> = (() => {
-  const map: Record<string, string[]> = {};
-  for (const sp of Object.values(SPECIES)) {
-    const seen = new Set<string>();
+const LOCKED_BRANCH_PARENTS: Partial<Record<SpeciesId, SpeciesId[]>> = (() => {
+  const map: Partial<Record<SpeciesId, SpeciesId[]>> = {};
+  for (const sp of SPECIES_LIST) {
+    const seen = new Set<SpeciesId>();
     for (const rule of sp.evolutions) {
       if (seen.has(rule.targetId)) continue;
       seen.add(rule.targetId);
       const firstIdx = sp.evolutions.findIndex((r) => r.targetId === rule.targetId);
       if (firstIdx > 0) {
         if (!map[rule.targetId]) map[rule.targetId] = [];
-        map[rule.targetId].push(sp.id);
+        map[rule.targetId]!.push(sp.id);
       }
     }
   }
   return map;
 })();
 
-export function getLockedBranchParents(targetId: string): string[] {
+export function getLockedBranchParents(targetId: SpeciesId): SpeciesId[] {
   return LOCKED_BRANCH_PARENTS[targetId] ?? [];
 }
 
@@ -856,7 +854,6 @@ export function hasAnyAvailableEvo(
   meta?: MetaSave
 ): boolean {
   const sp = SPECIES[mon.speciesId];
-  if (!sp) return false;
   return sp.evolutions.some((r) => {
     if (meta && !getEvolutionUnlockStatus(mon.speciesId, r.targetId, meta).unlocked) {
       return false;
@@ -928,13 +925,11 @@ export function getEvoItemHints(
 
   for (const mon of party) {
     const sp = SPECIES[mon.speciesId];
-    if (!sp) continue;
 
     let foundDirect = false;
     for (const rule of sp.evolutions) {
       if (rule.requiresItem !== itemId) continue;
       const targetSp = SPECIES[rule.targetId];
-      if (!targetSp) continue;
       foundDirect = true;
       const check = checkEvolutionEligible(mon, rule, simulatedBag);
       pushUnique(`${sp.id}:${targetSp.id}`, {
@@ -949,8 +944,8 @@ export function getEvoItemHints(
     if (foundDirect) continue;
 
     // BFS up to 4 hops to find future branches in this partner's line using this key item
-    const visited = new Set<string>([sp.id]);
-    const queue: { id: string; depth: number }[] = sp.evolutions
+    const visited = new Set<SpeciesId>([sp.id]);
+    const queue: { id: SpeciesId; depth: number }[] = sp.evolutions
       .map((r) => ({ id: r.targetId, depth: 1 }));
 
     while (queue.length > 0) {
@@ -958,21 +953,18 @@ export function getEvoItemHints(
       if (cur.depth > 4 || visited.has(cur.id)) continue;
       visited.add(cur.id);
       const curSp = SPECIES[cur.id];
-      if (!curSp) continue;
 
       for (const rule of curSp.evolutions) {
         if (rule.requiresItem === itemId) {
           const targetSp = SPECIES[rule.targetId];
-          if (targetSp) {
-            pushUnique(`${sp.id}:${targetSp.id}`, {
-              status: 'future',
-              monName: sp.name,
-              viaName: curSp.name,
-              targetName: targetSp.name,
-              minLevel: rule.minLevel,
-              missingReasons: [],
-            });
-          }
+          pushUnique(`${sp.id}:${targetSp.id}`, {
+            status: 'future',
+            monName: sp.name,
+            viaName: curSp.name,
+            targetName: targetSp.name,
+            minLevel: rule.minLevel,
+            missingReasons: [],
+          });
         } else if (cur.depth < 4 && !visited.has(rule.targetId)) {
           queue.push({ id: rule.targetId, depth: cur.depth + 1 });
         }
@@ -992,7 +984,6 @@ export function getEvoItemHints(
 
 export function applyDigivolution(mon: DigimonInstance, rule: EvolutionRule, bag: BagState): { mon: DigimonInstance; bag: BagState } {
   const target = SPECIES[rule.targetId];
-  if (!target) return { mon, bag };
   const nextBag = { ...bag };
   if (rule.requiresItem && nextBag[rule.requiresItem] > 0) {
     nextBag[rule.requiresItem] -= 1;
@@ -1039,9 +1030,8 @@ export function applyDigivolution(mon: DigimonInstance, rule: EvolutionRule, bag
   return { mon: updated, bag: nextBag };
 }
 
-export function applyDegenerate(mon: DigimonInstance, targetId: string): DigimonInstance {
+export function applyDegenerate(mon: DigimonInstance, targetId: SpeciesId): DigimonInstance {
   const target = SPECIES[targetId];
-  if (!target) return mon;
   const nextLevel = Math.max(5, Math.floor(mon.level * 0.55));
   const newAptitude = Math.min(99, mon.aptitude + 14);
   const newTalent = Math.min(120, mon.talentBonus + 10);
@@ -1066,7 +1056,7 @@ export function applyDegenerate(mon: DigimonInstance, targetId: string): Digimon
   return updated;
 }
 
-function applyLevelUpLearnset(next: DigimonInstance, sp: DigimonSpecies, newMoves: string[]): void {
+function applyLevelUpLearnset(next: DigimonInstance, sp: DigimonSpecies, newMoves: MoveId[]): void {
   for (const l of sp.learnset) {
     if (l.level === next.level && !next.learnedMoveIds.includes(l.moveId)) {
       next.learnedMoveIds.push(l.moveId);
@@ -1088,11 +1078,11 @@ function finalizeLevelUp(next: DigimonInstance, levelsGained: number): DigimonIn
   return updated;
 }
 
-export function grantExp(mon: DigimonInstance, amount: number): { mon: DigimonInstance; levelsGained: number; newMoves: string[] } {
-  const sp = SPECIES[mon.speciesId] ?? SPECIES.agumon;
+export function grantExp(mon: DigimonInstance, amount: number): { mon: DigimonInstance; levelsGained: number; newMoves: MoveId[] } {
+  const sp = SPECIES[mon.speciesId];
   let next = { ...mon, exp: mon.exp + amount, learnedMoveIds: [...mon.learnedMoveIds], moves: [...mon.moves] };
   let levelsGained = 0;
-  const newMoves: string[] = [];
+  const newMoves: MoveId[] = [];
 
   while (next.level < next.aptitude && next.exp >= next.expToNext) {
     next.exp -= next.expToNext;
@@ -1108,11 +1098,11 @@ export function grantExp(mon: DigimonInstance, amount: number): { mon: DigimonIn
   return { mon: next, levelsGained, newMoves };
 }
 
-export function grantLevels(mon: DigimonInstance, levels = 1): { mon: DigimonInstance; levelsGained: number; newMoves: string[] } {
-  const sp = SPECIES[mon.speciesId] ?? SPECIES.agumon;
+export function grantLevels(mon: DigimonInstance, levels = 1): { mon: DigimonInstance; levelsGained: number; newMoves: MoveId[] } {
+  const sp = SPECIES[mon.speciesId];
   let next = { ...mon, learnedMoveIds: [...mon.learnedMoveIds], moves: [...mon.moves] };
   let levelsGained = 0;
-  const newMoves: string[] = [];
+  const newMoves: MoveId[] = [];
 
   for (let i = 0; i < levels; i++) {
     if (next.level >= next.aptitude) break;
@@ -1127,8 +1117,8 @@ export function grantLevels(mon: DigimonInstance, levels = 1): { mon: DigimonIns
 }
 
 export interface MoveLearnedEvent {
-  speciesId: string;
-  moveIds: string[];
+  speciesId: SpeciesId;
+  moveIds: MoveId[];
   monUid: string;
 }
 
@@ -1209,27 +1199,25 @@ function attachBossSignature(mon: DigimonInstance, shieldsMax: number, wave: num
     learnedMoveIds: [...mon.learnedMoveIds],
   };
 
-  if (sp) {
-    const candidates = sp.learnset
-      .map((l) => l.moveId)
-      .filter((id) => MOVES[id] && MOVES[id].category !== 'status');
-    const sigId = candidates.sort((a, b) => (MOVES[b]?.power ?? 0) - (MOVES[a]?.power ?? 0))[0];
-    if (sigId && !next.moves.some((m) => m.moveId === sigId)) {
-      if (!next.learnedMoveIds.includes(sigId)) next.learnedMoveIds.push(sigId);
-      if (next.moves.length < 4) {
-        next.moves.push({ moveId: sigId });
-      } else {
-        let weakestIdx = 0;
-        let weakestPwr = Infinity;
-        next.moves.forEach((slot, idx) => {
-          const pwr = MOVES[slot.moveId]?.power ?? 0;
-          if (pwr < weakestPwr) {
-            weakestPwr = pwr;
-            weakestIdx = idx;
-          }
-        });
-        next.moves[weakestIdx] = { moveId: sigId };
-      }
+  const candidates = sp.learnset
+    .map((l) => l.moveId)
+    .filter((id) => MOVES[id].category !== 'status');
+  const sigId = candidates.sort((a, b) => MOVES[b].power - MOVES[a].power)[0];
+  if (sigId && !next.moves.some((m) => m.moveId === sigId)) {
+    if (!next.learnedMoveIds.includes(sigId)) next.learnedMoveIds.push(sigId);
+    if (next.moves.length < 4) {
+      next.moves.push({ moveId: sigId });
+    } else {
+      let weakestIdx = 0;
+      let weakestPwr = Infinity;
+      next.moves.forEach((slot, idx) => {
+        const pwr = MOVES[slot.moveId].power;
+        if (pwr < weakestPwr) {
+          weakestPwr = pwr;
+          weakestIdx = idx;
+        }
+      });
+      next.moves[weakestIdx] = { moveId: sigId };
     }
   }
   return next;
@@ -1317,7 +1305,10 @@ export function spawnWaveEncounter(
 
   const stage = pickStageForWave(wave);
   const pool = biome.wildPools[stage].length ? biome.wildPools[stage] : biome.wildPools[DIGIMON_STAGES.ROOKIE];
-  const spId = pool[Math.floor(Math.random() * pool.length)] ?? 'agumon';
+  if (pool.length === 0) {
+    throw new Error(`No wild species configured for biome "${biome.id}" (stage: ${stage})`);
+  }
+  const spId = pool[Math.floor(Math.random() * pool.length)];
   const enemy = createInstance(spId, baseLevel, {
     isEnemy: true,
     waveScale: scaleFactor,
@@ -1348,7 +1339,10 @@ export function rollEgg(machine: GachaMachine, meta: MetaSave, forcedMinRarity?:
       ? eligible.filter((s) => s.stage === DIGIMON_STAGES.ROOKIE)
       : eligible.filter((s) => s.stage === DIGIMON_STAGES.IN_TRAINING || (s.stage === DIGIMON_STAGES.ROOKIE && s.starterCost <= 3));
 
-  const chosen = pool[Math.floor(Math.random() * pool.length)] ?? SPECIES.agumon;
+  if (pool.length === 0) {
+    throw new Error(`No eligible egg species found for rarity "${rarity}"`);
+  }
+  const chosen = pool[Math.floor(Math.random() * pool.length)];
   const variantRoll = Math.random();
   const variantOdds = machine === 'variant_up' ? 0.24 : 0.06;
   const variantTier: VariantTier =
@@ -1377,27 +1371,28 @@ export function rollEgg(machine: GachaMachine, meta: MetaSave, forcedMinRarity?:
 }
 
 export function applyEggHatch(egg: EggRecord, meta: MetaSave): { meta: MetaSave; result: HatchResult } {
-  const sp = SPECIES[egg.speciesId] ?? SPECIES.agumon;
+  const sp = SPECIES[egg.speciesId];
   const wasUnlocked = meta.unlockedStarters.includes(sp.id);
   const nextUnlocked = wasUnlocked ? meta.unlockedStarters : [...meta.unlockedStarters, sp.id];
   const nextSeen = meta.seenSpecies.includes(sp.id) ? meta.seenSpecies : [...meta.seenSpecies, sp.id];
   const candyGained = egg.rarity === 'legendary' ? 15 : egg.rarity === 'epic' ? 8 : egg.rarity === 'rare' ? 4 : 2;
-  const nextCandy = { ...meta.starterCandy, [sp.id]: (meta.starterCandy[sp.id] ?? 0) + candyGained };
+  let candyCount = (meta.starterCandy[sp.id] ?? 0) + candyGained;
 
   const nextCostReductions = { ...meta.costReductions };
   let currentReductions = nextCostReductions[sp.id] ?? 0;
   while (sp.starterCost - currentReductions > 1) {
     const threshold = getCostReductionCandyThreshold(currentReductions);
-    if (nextCandy[sp.id] < threshold) break;
-    nextCandy[sp.id] -= threshold;
+    if (candyCount < threshold) break;
+    candyCount -= threshold;
     currentReductions += 1;
   }
+  const nextCandy = { ...meta.starterCandy, [sp.id]: candyCount };
   if (currentReductions > 0) {
     nextCostReductions[sp.id] = currentReductions;
   }
 
   const nextEggMoves = { ...meta.unlockedEggMoves };
-  let eggMoveUnlocked: string | undefined;
+  let eggMoveUnlocked: MoveId | undefined;
   if (egg.eggMoveId) {
     const cur = nextEggMoves[sp.id] ?? [];
     if (!cur.includes(egg.eggMoveId)) {

@@ -1,6 +1,6 @@
 import { MoveDef } from '../../types/game';
 
-export const CORE_MOVES: Record<string, MoveDef> = {
+export const CORE_MOVES = {
   // Neutral / Starter
   tackle: {
     id: 'tackle',
@@ -613,4 +613,4 @@ export const CORE_MOVES: Record<string, MoveDef> = {
     spCost: 24,
     description: 'Rewrites time data to shatter the opponent.',
   },
-};
+} satisfies Record<string, MoveDef<string>>;

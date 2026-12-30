@@ -1,5 +1,5 @@
 import React from 'react';
-import { getMoveVfx, MoveVfxSpec, VfxShape } from '../data/moveVfx';
+import { MOVE_VFX, MoveVfxSpec, VfxShape } from '../data/moveVfx';
 import { MoveVfxEvent } from '../types/game';
 
 export interface ArenaAnchor {
@@ -530,7 +530,7 @@ function SingleVfxEffect({
   from: ArenaAnchor;
   to: ArenaAnchor;
 }) {
-  const baseSpec = getMoveVfx(event.moveId);
+  const baseSpec = MOVE_VFX[event.moveId];
   const spec = event.corrupted
     ? {
         ...baseSpec,

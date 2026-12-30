@@ -152,7 +152,6 @@ export const GachaHatchModal: React.FC<GachaHatchModalProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 min-h-0 flex-1 overflow-y-auto pr-1">
             {ordered.map((res) => {
               const sp = SPECIES[res.speciesId];
-              if (!sp) return null;
               const st = RARITY_STYLE[res.rarity];
               return (
                 <div
@@ -184,7 +183,7 @@ export const GachaHatchModal: React.FC<GachaHatchModalProps> = ({
                     )}
                     {res.eggMoveUnlocked && (
                       <div className="text-[11px] text-sky-300">
-                        Egg Move: {MOVES[res.eggMoveUnlocked]?.name ?? res.eggMoveUnlocked}
+                        Egg Move: {MOVES[res.eggMoveUnlocked].name}
                       </div>
                     )}
                   </div>
@@ -382,7 +381,7 @@ export const GachaHatchModal: React.FC<GachaHatchModalProps> = ({
                 )}
                 {current.eggMoveUnlocked && (
                   <span className="text-sky-300">
-                    EGG MOVE: {MOVES[current.eggMoveUnlocked]?.name ?? current.eggMoveUnlocked}
+                    EGG MOVE: {MOVES[current.eggMoveUnlocked].name}
                   </span>
                 )}
               </div>

@@ -1,6 +1,6 @@
 import { MoveDef } from '../../types/game';
 
-export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
+export const ROOKIE_SIGNATURE_MOVES = {
   // === ROOKIE ROSTER SIGNATURE MOVES ===
   alraumon_signature: {
     id: "alraumon_signature",
@@ -470,4 +470,4 @@ export const ROOKIE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     statusEffect: "freeze",
     description: "A signature water technique used by YukiAgumon. 10% chance to freeze.",
   },
-};
+} satisfies Record<string, MoveDef<string>>;

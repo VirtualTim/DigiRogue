@@ -1,6 +1,6 @@
 import { MoveVfxSpec } from './types';
 
-export const CORE_MOVE_VFX: Record<string, MoveVfxSpec> = {
+export const CORE_MOVE_VFX = {
   // === STATUS / BUFF / HEAL (self-focused, never attacks!) ===
   power_charge: {
     archetype: 'buff_aura',
@@ -819,4 +819,4 @@ export const CORE_MOVE_VFX: Record<string, MoveVfxSpec> = {
     shake: 'heavy',
     flashTint: 'rgba(232, 121, 249, 0.28)',
   },
-};
+} satisfies Record<string, MoveVfxSpec>;

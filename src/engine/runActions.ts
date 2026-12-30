@@ -1,7 +1,7 @@
 import { canCorruptMove, MOVE_CORRUPTIONS, rollCorruptionOffer } from '../data/corruptions';
 import { rollShopOffers } from '../data/items';
 import { MOVES } from '../data/moves';
-import { SPECIES } from '../data/species';
+import { SPECIES, SpeciesId } from '../data/species';
 import {
   applyEggHatch,
   calculateTeamLuck,
@@ -12,9 +12,9 @@ import {
   MoveLearnedEvent,
   recalcInstanceVitals,
 } from './battleEngine';
-import { DigimonInstance, HatchResult, MetaSave, RunState, ShopOffer, VoucherTier } from '../types/game';
+import { DigimonInstance, HatchResult, MetaSave, RunState, ShopItemId, ShopOffer, VoucherTier } from '../types/game';
 
-export function canApplyShopOfferToMon(itemId: string, mon: DigimonInstance | undefined): boolean {
+export function canApplyShopOfferToMon(itemId: ShopItemId, mon: DigimonInstance | undefined): boolean {
   if (!mon) return false;
   switch (itemId) {
     case 'mini_hp_disk':
@@ -37,8 +37,8 @@ export interface WaveVictoryResult {
   nextMeta: MetaSave;
   isClassicClear: boolean;
   moveLearnedEvents: MoveLearnedEvent[];
-  starterUnlockId: string | null;
-  branchUnlockIds: string[];
+  starterUnlockId: SpeciesId | null;
+  branchUnlockIds: SpeciesId[];
   voucherGrants: { tier: VoucherTier; reason: string }[];
 }
 
@@ -47,7 +47,7 @@ export function computeWaveVictory(
   prevMeta: MetaSave,
   captured: boolean
 ): WaveVictoryResult {
-  const enemySp = SPECIES[baseRun.enemy.speciesId] ?? SPECIES.agumon;
+  const enemySp = SPECIES[baseRun.enemy.speciesId];
   const isBoss = baseRun.wave % 10 === 0;
   const bitMagnetStacks = baseRun.party.reduce((acc, m) => acc + countCore(m, 'bit_magnet'), 0);
   const bitMagnetMult = 1 + bitMagnetStacks * 0.25;
@@ -64,8 +64,8 @@ export function computeWaveVictory(
     baseRun.party,
     baseRun.activeIdx,
     expReward,
-    baseRun.expShareCount ?? 0,
-    baseRun.expAllCount ?? 0,
+    baseRun.expShareCount,
+    baseRun.expAllCount,
     baseRun.enemy.level
   );
 
@@ -152,7 +152,7 @@ export function computeWaveVictory(
     newlyHatched.push(res.result);
   }
 
-  const branchUnlockIds: string[] = [];
+  const branchUnlockIds: SpeciesId[] = [];
   if (unlockedNewStarter && prevScan < 100) {
     branchUnlockIds.push(enemySp.id);
   }
@@ -187,7 +187,7 @@ export function computeWaveVictory(
   }
 
   const luck = calculateTeamLuck(nextParty, baseRun.luckBonus);
-  const expShareCount = baseRun.expShareCount ?? 0;
+  const expShareCount = baseRun.expShareCount;
   const hasFainted = nextParty.some((m) => m.hp <= 0);
   const hasStatus = nextParty.some((m) => m.hp > 0 && Boolean(m.status));
   const bossMinRarity: 'great' | 'ultra' | undefined = isBoss
@@ -281,9 +281,9 @@ export function applyShopPurchase(
 
   let hasZoneMap = cur.hasZoneMap;
   let luckBonus = cur.luckBonus;
-  let expShareCount = cur.expShareCount ?? 0;
-  let expAllCount = cur.expAllCount ?? 0;
-  let freeRerolls = cur.freeRerolls ?? 0;
+  let expShareCount = cur.expShareCount;
+  let expAllCount = cur.expAllCount;
+  let freeRerolls = cur.freeRerolls;
   let grantedVoucher: 'common' | 'plus' | null = null;
   const moveLearnedEvents: MoveLearnedEvent[] = [];
 
@@ -415,7 +415,15 @@ export function applyShopPurchase(
     case 'voucher_plus':
       grantedVoucher = 'plus';
       break;
-    default:
+    case 'core_power':
+    case 'core_mind':
+    case 'core_guard':
+    case 'core_speed':
+    case 'core_target':
+    case 'core_drain':
+    case 'core_exp':
+    case 'core_focus':
+    case 'core_bit_magnet':
       if (offer.coreId) {
         const updated = {
           ...nextParty[targetIdx],
@@ -424,6 +432,10 @@ export function applyShopPurchase(
         nextParty[targetIdx] = recalcInstanceVitals(updated, true);
       }
       break;
+    default: {
+      const _exhaustive: never = offer.itemId;
+      throw new Error(`Unhandled shop item: ${_exhaustive}`);
+    }
   }
 
   return {
@@ -469,7 +481,7 @@ export function applyCorruptionToMoveSlot(
   nextMoves[slotIdx] = { ...slot, corruption: corruptionId };
   nextParty[partyIdx] = { ...mon, moves: nextMoves };
   const def = MOVE_CORRUPTIONS[corruptionId];
-  const monName = SPECIES[mon.speciesId]?.name ?? 'Partner';
+  const monName = SPECIES[mon.speciesId].name;
 
   return {
     ...cur,

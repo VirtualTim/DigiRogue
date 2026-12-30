@@ -183,7 +183,7 @@ export const KeyItemsModal: React.FC<KeyItemsModalProps> = ({
             </div>
             <div className="space-y-1.5">
               {run.party.map((mon) => {
-                const sp = SPECIES[mon.speciesId] ?? SPECIES.agumon;
+                const sp = SPECIES[mon.speciesId];
                 const attr = ATTRIBUTE_STYLE[sp.attribute];
                 return (
                   <div

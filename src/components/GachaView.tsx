@@ -5,7 +5,7 @@ import { VOUCHER_LABELS } from '../data/items';
 import { applyEggHatch, rollEgg } from '../engine/battleEngine';
 import { playSfx } from '../engine/audio';
 import { CustomSpriteOverride } from '../engine/storage';
-import { EggRarity, EggRecord, GachaMachine, HatchResult, MetaSave, VoucherTier } from '../types/game';
+import { EggRarity, EggRecord, GachaMachine, HatchResult, MetaSave, SpeciesId, VoucherTier } from '../types/game';
 import { GachaHatchModal } from './GachaHatchModal';
 import { GachaPullModal } from './GachaPullModal';
 
@@ -13,7 +13,7 @@ interface GachaViewProps {
   meta: MetaSave;
   customSprites: Record<string, CustomSpriteOverride>;
   onUpdateMeta: (meta: MetaSave) => void;
-  onSpeciesUnlocked?: (speciesId: string) => void;
+  onSpeciesUnlocked?: (speciesId: SpeciesId) => void;
   onBack: () => void;
 }
 

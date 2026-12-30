@@ -1,6 +1,6 @@
 import { MoveDef } from '../../types/game';
 
-export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
+export const CHAMPION_SIGNATURE_MOVES = {
   // === CHAMPION ROSTER SIGNATURE MOVES ===
   airdramon_signature: {
     id: "airdramon_signature",
@@ -963,4 +963,4 @@ export const CHAMPION_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 10,
     description: "A signature wind attack used by Yanmamon.",
   },
-};
+} satisfies Record<string, MoveDef<string>>;

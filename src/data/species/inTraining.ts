@@ -1,7 +1,7 @@
 import { DigimonSpecies } from '../../types/game';
 
 // === IN-TRAINING (23 species) ===
-export const IN_TRAINING_SPECIES: Record<string, DigimonSpecies> = {
+export const IN_TRAINING_SPECIES = {
   koromon: {
     id: 'koromon',
     spriteKey: 'koromon',
@@ -504,4 +504,4 @@ export const IN_TRAINING_SPECIES: Record<string, DigimonSpecies> = {
     accentColor: '#1d4ed8',
     lore: 'Energetic pup-like slime that quickly bonds with tamers.',
   },
-};
+} satisfies Record<string, DigimonSpecies<string, string>>;

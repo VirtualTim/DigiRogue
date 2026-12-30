@@ -1,16 +1,16 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowLeft, Check, Egg, Lock, Play, Sparkles, Trash2 } from 'lucide-react';
-import { ATTRIBUTE_STYLE, ELEMENT_COLOR, MOVES } from '../data/moves';
-import { SPECIES, STAGE_ORDER, STARTER_CANDIDATES } from '../data/species';
+import { ATTRIBUTE_STYLE, ELEMENT_COLOR, MoveId, MOVES } from '../data/moves';
+import { SPECIES, SpeciesId, STAGE_ORDER, STARTER_CANDIDATES } from '../data/species';
 import { getCostReductionCandyThreshold, getEffectiveCost } from '../engine/battleEngine';
 import { CustomSpriteOverride } from '../engine/storage';
 import { Attribute, DIGIMON_STAGES, GameMode, MetaSave, Stage, VariantTier } from '../types/game';
 import { DigimonSprite } from './DigimonSprite';
 
 export interface SelectedStarterConfig {
-  speciesId: string;
+  speciesId: SpeciesId;
   variantTier: VariantTier;
-  selectedEggMove?: string;
+  selectedEggMove?: MoveId;
 }
 
 interface StarterSelectViewProps {
@@ -32,17 +32,16 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
   const [attrFilter, setAttrFilter] = useState<'ALL' | Attribute>('ALL');
   const [showLocked, setShowLocked] = useState(false);
   const [mode, setMode] = useState<GameMode>('classic');
-  const defaultStarterId =
-    (meta.unlockedStarters.includes('koromon') && SPECIES.koromon ? 'koromon' : undefined) ??
-    meta.unlockedStarters.find((id) => Boolean(SPECIES[id])) ??
-    STARTER_CANDIDATES[0]?.id ??
-    'koromon';
-  const getHighestUnlockedVariant = (speciesId: string): VariantTier => {
+  const defaultStarterId: SpeciesId =
+    (meta.unlockedStarters.includes('koromon') ? 'koromon' : undefined) ??
+    meta.unlockedStarters[0] ??
+    STARTER_CANDIDATES[0].id;
+  const getHighestUnlockedVariant = (speciesId: SpeciesId): VariantTier => {
     const unlocked = meta.unlockedVariants[speciesId] ?? [];
     if (unlocked.length === 0) return 0;
     return Math.max(0, ...unlocked) as VariantTier;
   };
-  const [focusedId, setFocusedId] = useState<string>(defaultStarterId);
+  const [focusedId, setFocusedId] = useState<SpeciesId>(defaultStarterId);
   const [squad, setSquad] = useState<SelectedStarterConfig[]>([]);
 
   const candidates = useMemo(() => {
@@ -59,12 +58,9 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
     });
   }, [stageFilter, attrFilter, showLocked, meta]);
 
-  const usedCost = squad.reduce((sum, entry) => {
-    const sp = SPECIES[entry.speciesId];
-    return sum + (sp ? getEffectiveCost(sp, meta) : 0);
-  }, 0);
+  const usedCost = squad.reduce((sum, entry) => sum + getEffectiveCost(SPECIES[entry.speciesId], meta), 0);
 
-  const focusedSpecies = SPECIES[focusedId] ?? SPECIES[defaultStarterId] ?? STARTER_CANDIDATES[0];
+  const focusedSpecies = SPECIES[focusedId];
   const focusedUnlocked = meta.unlockedStarters.includes(focusedSpecies.id);
   const focusedInSquad = squad.find((s) => s.speciesId === focusedSpecies.id);
   const focusedEggMoves = meta.unlockedEggMoves[focusedSpecies.id] ?? [];
@@ -73,10 +69,10 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
   ).sort((a, b) => a - b);
   const teamLuck = squad.reduce((acc, s) => acc + s.variantTier, 0);
 
-  const toggleStarter = (speciesId: string) => {
+  const toggleStarter = (speciesId: SpeciesId) => {
     setFocusedId(speciesId);
     const sp = SPECIES[speciesId];
-    if (!sp || !meta.unlockedStarters.includes(speciesId)) return;
+    if (!meta.unlockedStarters.includes(speciesId)) return;
 
     const existing = squad.find((s) => s.speciesId === speciesId);
     if (existing) {
@@ -88,7 +84,7 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
     setSquad([...squad, { speciesId, variantTier: getHighestUnlockedVariant(speciesId) }]);
   };
 
-  const updateSquadEntry = (speciesId: string, patch: Partial<SelectedStarterConfig>) => {
+  const updateSquadEntry = (speciesId: SpeciesId, patch: Partial<SelectedStarterConfig>) => {
     setSquad(squad.map((s) => (s.speciesId === speciesId ? { ...s, ...patch } : s)));
   };
 
@@ -327,7 +323,7 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
                     <div className="flex flex-wrap gap-x-2 gap-y-1 text-xs text-slate-200">
                       {focusedSpecies.evolutions.map((evo) => (
                         <span key={`${evo.targetId}_${evo.minLevel}`}>
-                          {SPECIES[evo.targetId]?.name ?? evo.targetId} (Lv.{evo.minLevel})
+                          {SPECIES[evo.targetId].name} (Lv.{evo.minLevel})
                         </span>
                       ))}
                     </div>
@@ -420,7 +416,7 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
                                     : 'bg-[#070B12] text-slate-300 border-[#228DB8] hover:border-sky-400/60'
                                 }`}
                               >
-                                {MOVES[mid]?.name ?? mid}
+                                {MOVES[mid].name}
                               </button>
                             ))}
                           </div>
@@ -431,7 +427,7 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
                                 .map((mid) => (
                                   <span key={mid} className="inline-flex items-center gap-1">
                                     <Lock className="w-3 h-3" />
-                                    {MOVES[mid]?.name ?? mid}
+                                    {MOVES[mid].name}
                                   </span>
                                 ))}
                             </div>
@@ -449,7 +445,7 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
                                 }`}
                               >
                                 {has ? <Egg className="w-3 h-3" /> : <Lock className="w-3 h-3" />}
-                                {MOVES[mid]?.name ?? mid}
+                                {MOVES[mid].name}
                               </span>
                             );
                           })}
@@ -479,7 +475,6 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
               <div className="flex flex-col gap-2">
                 {squad.map((entry) => {
                   const sp = SPECIES[entry.speciesId];
-                  if (!sp) return null;
                   return (
                     <div
                       key={entry.speciesId}
@@ -507,7 +502,7 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
                             {entry.selectedEggMove && (
                               <span className="text-sky-300">
                                 {' '}
-                                · {MOVES[entry.selectedEggMove]?.name ?? entry.selectedEggMove}
+                                · {MOVES[entry.selectedEggMove].name}
                               </span>
                             )}
                           </div>

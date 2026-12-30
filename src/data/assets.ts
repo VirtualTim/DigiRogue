@@ -22,3 +22,5 @@ export const TAMER_PORTRAITS = {
   Rina: './src/assets/images/tamer_rina_1798274059293.jpg',
   Takuya: './src/assets/images/tamer_takuya_1798274062263.jpg',
 } as const;
+
+export type TamerName = keyof typeof TAMER_PORTRAITS;

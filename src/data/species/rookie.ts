@@ -1,7 +1,7 @@
 import { DigimonSpecies } from '../../types/game';
 
 // === ROOKIE (61 species) ===
-export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
+export const ROOKIE_SPECIES = {
   agumon: {
     id: 'agumon',
     spriteKey: 'agumon',
@@ -1673,4 +1673,4 @@ export const ROOKIE_SPECIES: Record<string, DigimonSpecies> = {
     accentColor: "#e0f2fe",
     lore: "A water-aligned powerful brawler with potential to grow into a powerful Champion.",
   },
-};
+} satisfies Record<string, DigimonSpecies<string, string>>;

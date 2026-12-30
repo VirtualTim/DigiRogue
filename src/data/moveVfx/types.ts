@@ -69,20 +69,6 @@ export interface MoveVfxSpec {
   flashTint?: string;
 }
 
-export const DEFAULT_SPEC: MoveVfxSpec = {
-  archetype: 'rush_impact',
-  shape: 'data',
-  primary: '#cbd5e1',
-  secondary: '#64748b',
-  accent: '#f8fafc',
-  count: 1,
-  scale: 1,
-  durationMs: 560,
-  impactMs: 220,
-  actorMotion: 'lunge',
-  shake: 'light',
-};
-
 type MoveVfxPalette = 'Fire' | 'Water' | 'Plant' | 'Electric' | 'Wind' | 'Earth' | 'Light' | 'Dark' | 'Steel';
 
 const MOVE_VFX_PALETTES: Record<MoveVfxPalette, [string, string, string]> = {

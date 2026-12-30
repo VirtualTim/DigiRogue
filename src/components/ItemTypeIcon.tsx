@@ -11,11 +11,11 @@ import {
   Ticket,
   TrendingUp,
 } from 'lucide-react';
-import { ShopItemCategory } from '../types/game';
+import { ShopItemCategory, ShopItemId } from '../types/game';
 
 interface ItemTypeIconProps {
   category?: ShopItemCategory | 'egg';
-  itemId?: string;
+  itemId?: ShopItemId;
   className?: string;
   color?: string;
 }

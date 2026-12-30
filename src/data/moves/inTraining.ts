@@ -1,6 +1,6 @@
 import { MoveDef } from '../../types/game';
 
-export const IN_TRAINING_SIGNATURE_MOVES: Record<string, MoveDef> = {
+export const IN_TRAINING_SIGNATURE_MOVES = {
   // === IN-TRAINING ROSTER SIGNATURE MOVES ===
   botamon_signature: {
     id: 'botamon_signature',
@@ -141,4 +141,4 @@ export const IN_TRAINING_SIGNATURE_MOVES: Record<string, MoveDef> = {
     spCost: 3,
     description: 'Snaps a sharp strand of dark data toward the target.',
   },
-};
+} satisfies Record<string, MoveDef<string>>;

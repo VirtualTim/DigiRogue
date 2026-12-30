@@ -1,5 +1,5 @@
 import rawManifest from '../data/spriteManifest.json';
-import { SPECIES } from '../data/species';
+import { SPECIES, SpeciesId } from '../data/species';
 import { CustomSpriteOverride } from './storage';
 import { SpriteManifest, SpriteSourceMode } from '../types/game';
 
@@ -46,17 +46,16 @@ export function preloadSpriteUrl(url: string): void {
 }
 
 export function preloadSpeciesSprites(
-  speciesIds: Iterable<string>,
+  speciesIds: Iterable<SpeciesId>,
   mode: SpriteSourceMode,
   mirrorBaseUrl: string,
   customSprites: Record<string, CustomSpriteOverride>
 ): void {
-  const seen = new Set<string>();
+  const seen = new Set<SpeciesId>();
   for (const id of speciesIds) {
-    if (!id || seen.has(id)) continue;
+    if (seen.has(id)) continue;
     seen.add(id);
     const sp = SPECIES[id];
-    if (!sp) continue;
     const resolved = resolveSpriteCandidates(sp.spriteKey, mode, mirrorBaseUrl, customSprites);
     if (resolved.kind === 'image' && resolved.src) {
       preloadSpriteUrl(resolved.src);

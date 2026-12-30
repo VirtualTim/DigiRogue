@@ -72,7 +72,7 @@ export const CaptureModal: React.FC<CaptureModalProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 min-h-0 flex-1 overflow-y-auto pr-1 text-left">
               {party.map((mon, idx) => {
-                const mSp = SPECIES[mon.speciesId] ?? SPECIES.agumon;
+                const mSp = SPECIES[mon.speciesId];
                 const mAttr = ATTRIBUTE_STYLE[mSp.attribute];
                 return (
                   <button

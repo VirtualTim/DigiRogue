@@ -1,7 +1,7 @@
 import { DigimonSpecies } from '../../types/game';
 
 // === MEGA (102 species) ===
-export const MEGA_SPECIES: Record<string, DigimonSpecies> = {
+export const MEGA_SPECIES = {
   wargreymon: {
     id: 'wargreymon',
     spriteKey: 'wargreymon',
@@ -1940,4 +1940,4 @@ export const MEGA_SPECIES: Record<string, DigimonSpecies> = {
     accentColor: '#dc2626',
     lore: "A ruthless swordsman whose cursed blade can cut through even the strongest defenses.",
   },
-};
+} satisfies Record<string, DigimonSpecies<string, string>>;

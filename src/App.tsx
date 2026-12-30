@@ -10,9 +10,9 @@ import { TutorialModal } from './components/TutorialModal';
 import { BIOMES } from './data/biomes';
 import { EffectiveMove, rollCorruptionOffer } from './data/corruptions';
 import { INITIAL_BAG, rollShopOffers, SCAN_DISC_INFO, VOUCHER_LABELS } from './data/items';
-import { MOVES } from './data/moves';
-import { getMoveVfx, VfxShake } from './data/moveVfx';
-import { SPECIES } from './data/species';
+import { MoveId, MOVES } from './data/moves';
+import { MOVE_VFX, MoveVfxId, VfxShake } from './data/moveVfx';
+import { SPECIES, SpeciesId } from './data/species';
 import { playSfx, setAudioMuted } from './engine/audio';
 import { resolveBgmIntensity, resolveBgmTrack, setBgmIntensity, setBgmMuted, setBgmTrack, stopBgm, triggerBgmStinger } from './engine/bgm';
 import {
@@ -156,14 +156,11 @@ export default function App() {
   );
 
   const pushBranchUnlockToast = useCallback(
-    (speciesId: string) => {
+    (speciesId: SpeciesId) => {
       const parents = getLockedBranchParents(speciesId);
       if (parents.length === 0) return;
       const targetSp = SPECIES[speciesId];
-      if (!targetSp) return;
-      const parentNames = parents
-        .map((id) => SPECIES[id]?.name)
-        .filter((n): n is string => Boolean(n));
+      const parentNames = parents.map((id) => SPECIES[id].name);
       const preview = parentNames.slice(0, 2).join(', ');
       const extra = parentNames.length > 2 ? ` +${parentNames.length - 2}` : '';
       pushToast({
@@ -179,9 +176,8 @@ export default function App() {
   );
 
   const pushStarterUnlockToast = useCallback(
-    (speciesId: string) => {
+    (speciesId: SpeciesId) => {
       const targetSp = SPECIES[speciesId];
-      if (!targetSp) return;
       pushToast({
         kind: 'starter_unlock',
         title: 'Starter Unlocked',
@@ -209,11 +205,10 @@ export default function App() {
   );
 
   const pushMoveLearnedToast = useCallback(
-    (speciesId: string, moveIds: string[], monUid?: string) => {
+    (speciesId: SpeciesId, moveIds: MoveId[], monUid?: string) => {
       if (moveIds.length === 0) return;
       const sp = SPECIES[speciesId];
-      if (!sp) return;
-      const names = moveIds.map((id) => MOVES[id]?.name ?? id).join(', ');
+      const names = moveIds.map((id) => MOVES[id].name).join(', ');
       pushToast({
         kind: 'move_learned',
         title: moveIds.length > 1 ? 'New Moves Learned' : 'New Move Learned',
@@ -399,7 +394,7 @@ export default function App() {
 
   const triggerVfx = useCallback(
     (
-      moveId: string,
+      moveId: MoveVfxId,
       actor: 'player' | 'enemy',
       target: 'player' | 'enemy',
       kind: MoveVfxEvent['kind'],
@@ -408,7 +403,7 @@ export default function App() {
       corrupted = false
     ) => {
       const speed = metaRef.current.settings.battleSpeed || 1;
-      const spec = getMoveVfx(moveId);
+      const spec = MOVE_VFX[moveId];
       const id = uid('vfx');
       setVfxEvents((prev) => [...prev, { id, moveId, actor, target, kind, hit, crit, speed, corrupted }]);
       const cleanMs = Math.max(260, Math.round((spec.durationMs + 220) / speed));
@@ -554,8 +549,8 @@ export default function App() {
     ): { next: RunState; ko: boolean } => {
       const attacker = actor === 'player' ? state.party[state.activeIdx] : state.enemy;
       const defender = actor === 'player' ? state.enemy : state.party[state.activeIdx];
-      const atkSp = SPECIES[attacker.speciesId] ?? SPECIES.agumon;
-      const defSp = SPECIES[defender.speciesId] ?? SPECIES.agumon;
+      const atkSp = SPECIES[attacker.speciesId];
+      const defSp = SPECIES[defender.speciesId];
       const foeSide: 'player' | 'enemy' = actor === 'player' ? 'enemy' : 'player';
 
       const spSpent = options.spCostOverride ?? move.spCost;
@@ -799,8 +794,8 @@ export default function App() {
               next.party,
               next.activeIdx,
               midExp,
-              next.expShareCount ?? 0,
-              next.expAllCount ?? 0
+              next.expShareCount,
+              next.expAllCount
             );
             for (const ev of moveLearnedEvents) {
               pushMoveLearnedToast(ev.speciesId, ev.moveIds, ev.monUid);
@@ -850,7 +845,7 @@ export default function App() {
       const foeSide: 'player' | 'enemy' = actor === 'player' ? 'enemy' : 'player';
       const setActorAnim = actor === 'player' ? setPlayerAnim : setEnemyAnim;
       const setFoeAnim = actor === 'player' ? setEnemyAnim : setPlayerAnim;
-      const atkSp = SPECIES[attacker.speciesId] ?? SPECIES.agumon;
+      const atkSp = SPECIES[attacker.speciesId];
       const hitCount = 'hitCount' in move && move.hitCount > 1 ? move.hitCount : 1;
 
       const applyEndOfTurnStatus = (current: RunState) => {
@@ -1023,7 +1018,7 @@ export default function App() {
         const swapIdx = chooseTamerSwitch(cur.enemyTamer, cur.enemy, p);
         if (swapIdx !== null) {
           const nextTeam = [...cur.enemyTamer.team];
-          const oldName = SPECIES[cur.enemy.speciesId]?.name ?? 'Digimon';
+          const oldName = SPECIES[cur.enemy.speciesId].name;
           nextTeam[cur.enemyTamer.activeIdx] = {
             ...cur.enemy,
             statStages: { ...EMPTY_STAGES },
@@ -1032,7 +1027,7 @@ export default function App() {
             ...nextTeam[swapIdx],
             statStages: { ...EMPTY_STAGES },
           };
-          const newName = SPECIES[incoming.speciesId]?.name ?? 'Digimon';
+          const newName = SPECIES[incoming.speciesId].name;
           const switchedState: RunState = appendLog(
             {
               ...cur,
@@ -1281,12 +1276,12 @@ export default function App() {
   const handleRerollShop = useCallback(() => {
     const cur = runRef.current;
     if (!cur) return;
-    const freeRerolls = cur.freeRerolls ?? 0;
+    const freeRerolls = cur.freeRerolls;
     const useFree = freeRerolls > 0;
     if (!useFree && cur.bits < cur.rerollCost) return;
     playSfx('cursor');
     const luck = calculateTeamLuck(cur.party, cur.luckBonus);
-    const expShareCount = cur.expShareCount ?? 0;
+    const expShareCount = cur.expShareCount;
     const hasFainted = cur.party.some((m) => m.hp <= 0);
     const hasStatus = cur.party.some((m) => m.hp > 0 && Boolean(m.status));
     const bossMinRarity: 'great' | 'ultra' | undefined =
@@ -1439,7 +1434,7 @@ export default function App() {
   );
 
   const handleDegenerate = useCallback(
-    (partyIdx: number, targetId: string) => {
+    (partyIdx: number, targetId: SpeciesId) => {
       const cur = runRef.current;
       if (!cur) return;
       const beforeMon = cur.party[partyIdx];
@@ -1481,9 +1476,9 @@ export default function App() {
     [appendLog, commitRun, schedule]
   );
 
-  const handleReplaceMove = useCallback((partyIdx: number, slotIdx: number, moveId: string) => {
+  const handleReplaceMove = useCallback((partyIdx: number, slotIdx: number, moveId: MoveId) => {
     const cur = runRef.current;
-    if (!cur || !MOVES[moveId]) return;
+    if (!cur) return;
     const party = [...cur.party];
     const mon = { ...party[partyIdx], moves: [...party[partyIdx].moves] };
     mon.moves[slotIdx] = { moveId };

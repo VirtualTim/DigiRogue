@@ -45,8 +45,8 @@ export const EvoRevealModal: React.FC<EvoRevealModalProps> = ({
   const timerRef = useRef<number | null>(null);
 
   const isDegen = info.kind === 'degenerate';
-  const fromSp = SPECIES[info.fromSpeciesId] ?? SPECIES.agumon;
-  const toSp = SPECIES[info.toSpeciesId] ?? SPECIES.agumon;
+  const fromSp = SPECIES[info.fromSpeciesId];
+  const toSp = SPECIES[info.toSpeciesId];
   const accent = isDegen ? '#38bdf8' : '#34d399';
   const glow = isDegen ? 'rgba(56, 189, 248, 0.5)' : 'rgba(52, 211, 153, 0.52)';
   const flashColor = isDegen ? '#7dd3fc' : '#fde68a';
@@ -306,7 +306,7 @@ export const EvoRevealModal: React.FC<EvoRevealModalProps> = ({
                 <Sparkles className="w-3.5 h-3.5 text-sky-400 shrink-0" />
                 <span className="text-slate-300">New move{info.newMoveIds.length > 1 ? 's' : ''}:</span>
                 <span className="font-semibold text-white">
-                  {info.newMoveIds.map((id) => MOVES[id]?.name ?? id).join(' · ')}
+                  {info.newMoveIds.map((id) => MOVES[id].name).join(' · ')}
                 </span>
               </div>
             )}

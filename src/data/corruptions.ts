@@ -221,8 +221,6 @@ export function getCorruptionIneligibilityReason(
       return hasHeal || isSelfBuff ? null : 'Heals & buffs only';
     case 'fault_transfer':
       return isAttack || isEnemyDebuff ? null : 'Attacks & debuffs only';
-    default:
-      return 'Incompatible';
   }
 }
 
@@ -238,7 +236,7 @@ export function getEffectiveMove(
     return { ...move, hitCount: 1, damageMult: 1 };
   }
   const corruption = MOVE_CORRUPTIONS[corruptionId];
-  if (!corruption || !canCorruptMove(move, corruptionId)) {
+  if (!canCorruptMove(move, corruptionId)) {
     return { ...move, hitCount: 1, damageMult: 1 };
   }
 
@@ -315,8 +313,7 @@ export function getEligibleCorruptionIdsForParty(
     party.some((mon) =>
       mon.moves.some((slot) => {
         if (slot.corruption === def.id) return false;
-        const move = MOVES[slot.moveId];
-        return move ? canCorruptMove(move, def.id) : false;
+        return canCorruptMove(MOVES[slot.moveId], def.id);
       })
     )
   ).map((def) => def.id);
@@ -397,8 +394,7 @@ export function formatCorruptionPreview(
     notes.push(`SP ${baseMove.spCost}→${eff.spCost}`);
   }
   if (slot.corruption && slot.corruption !== corruptionId) {
-    const oldDef = MOVE_CORRUPTIONS[slot.corruption];
-    if (oldDef) notes.push(`Replaces ${oldDef.name}`);
+    notes.push(`Replaces ${MOVE_CORRUPTIONS[slot.corruption].name}`);
   }
   return notes;
 }

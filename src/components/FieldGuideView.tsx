@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, Download, Upload } from 'lucide-react';
 import { ATTRIBUTE_STYLE, ELEMENT_COLOR } from '../data/moves';
-import { SPECIES, SPECIES_LIST, STAGE_ORDER } from '../data/species';
+import { SPECIES, SPECIES_LIST, SpeciesId, STAGE_ORDER } from '../data/species';
 import { CustomSpriteOverride, exportSaveJson, importSaveJson } from '../engine/storage';
 import { Attribute, MetaSave, RunState, Stage } from '../types/game';
 import { DigimonSprite } from './DigimonSprite';
@@ -24,9 +24,7 @@ export const FieldGuideView: React.FC<FieldGuideViewProps> = ({
   const [stageFilter, setStageFilter] = useState<'ALL' | Stage>('ALL');
   const [attrFilter, setAttrFilter] = useState<'ALL' | Attribute>('ALL');
   const [query, setQuery] = useState('');
-  const [selectedId, setSelectedId] = useState<string | null>(() =>
-    meta.seenSpecies.find((id) => Boolean(SPECIES[id])) ?? null
-  );
+  const [selectedId, setSelectedId] = useState<SpeciesId | null>(meta.seenSpecies[0] ?? null);
   const [backupMsg, setBackupMsg] = useState('');
   const fileRef = useRef<HTMLInputElement>(null);
   const detailsRef = useRef<HTMLElement>(null);
@@ -41,7 +39,7 @@ export const FieldGuideView: React.FC<FieldGuideViewProps> = ({
     };
   }, []);
 
-  const handleSelectSpecies = (id: string) => {
+  const handleSelectSpecies = (id: SpeciesId) => {
     if (!meta.seenSpecies.includes(id)) return;
     setSelectedId(id);
     if (window.innerWidth < 1024 && detailsRef.current) {
@@ -65,7 +63,7 @@ export const FieldGuideView: React.FC<FieldGuideViewProps> = ({
     }).sort((a, b) => STAGE_ORDER.indexOf(a.stage) - STAGE_ORDER.indexOf(b.stage) || a.name.localeCompare(b.name));
   }, [stageFilter, attrFilter, query]);
 
-  const selected = selectedId ? SPECIES[selectedId] ?? null : null;
+  const selected = selectedId ? SPECIES[selectedId] : null;
   const seen = Boolean(selected && meta.seenSpecies.includes(selected.id));
   const scanPct = selected ? meta.scanProgress[selected.id] ?? 0 : 0;
 
@@ -272,7 +270,6 @@ export const FieldGuideView: React.FC<FieldGuideViewProps> = ({
                   <div className="flex flex-wrap gap-2">
                     {selected.evolutions.map((evo) => {
                       const target = SPECIES[evo.targetId];
-                      if (!target) return null;
                       const targetSeen = meta.seenSpecies.includes(target.id);
                       return targetSeen ? (
                         <button
@@ -301,7 +298,6 @@ export const FieldGuideView: React.FC<FieldGuideViewProps> = ({
                   <div className="flex flex-wrap gap-2">
                     {selected.degenerateTo.map((id) => {
                       const target = SPECIES[id];
-                      if (!target) return null;
                       const targetSeen = meta.seenSpecies.includes(target.id);
                       return targetSeen ? (
                         <button

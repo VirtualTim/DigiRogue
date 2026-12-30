@@ -14,8 +14,8 @@ import {
 import { BIOMES } from '../data/biomes';
 import { EffectiveMove, getEffectiveMove } from '../data/corruptions';
 import { groupHeldCores, HELD_CORE_INFO, SCAN_DISC_INFO } from '../data/items';
-import { ATTRIBUTE_STYLE, ELEMENT_COLOR, getEffectivenessInfo, MOVES } from '../data/moves';
-import { SPECIES } from '../data/species';
+import { ATTRIBUTE_STYLE, ELEMENT_COLOR, getEffectivenessInfo, MoveId, MOVES } from '../data/moves';
+import { SPECIES, SpeciesId } from '../data/species';
 import {
   calcScanChance,
   calculateTeamLuck,
@@ -95,8 +95,8 @@ interface BattleViewProps {
   onContinueFromShop: () => void;
   onSelectBiome: (biomeId: BiomeId) => void;
   onDigivolve: (partyIdx: number, rule: EvolutionRule) => void;
-  onDegenerate: (partyIdx: number, targetId: string) => void;
-  onReplaceMove: (partyIdx: number, slotIdx: number, moveId: string) => void;
+  onDegenerate: (partyIdx: number, targetId: SpeciesId) => void;
+  onReplaceMove: (partyIdx: number, slotIdx: number, moveId: MoveId) => void;
   onCycleSpeed: () => void;
   onToggleMute: () => void;
   onDismissHatched: () => void;
@@ -215,9 +215,9 @@ export const BattleView: React.FC<BattleViewProps> = ({
       : '';
 
   const player = run.party[run.activeIdx];
-  const playerSp = SPECIES[player.speciesId] ?? SPECIES.agumon;
+  const playerSp = SPECIES[player.speciesId];
   const enemy = run.enemy;
-  const enemySp = SPECIES[enemy.speciesId] ?? SPECIES.agumon;
+  const enemySp = SPECIES[enemy.speciesId];
   const biome = BIOMES[run.biomeId];
   const activeBackdrop = biome.backdrops?.length
     ? biome.backdrops[(run.wave - 1) % biome.backdrops.length]
@@ -238,15 +238,15 @@ export const BattleView: React.FC<BattleViewProps> = ({
 
   const partySpeciesKey = run.party.map((m) => m.speciesId).join(',');
   useEffect(() => {
-    const ids = new Set<string>();
-    for (const id of partySpeciesKey.split(',')) {
-      const sp = SPECIES[id];
-      if (!sp) continue;
+    const ids = new Set<SpeciesId>();
+    for (const mon of run.party) {
+      const sp = SPECIES[mon.speciesId];
       ids.add(sp.id);
       for (const evo of sp.evolutions) ids.add(evo.targetId);
       for (const degId of sp.degenerateTo) ids.add(degId);
     }
     preloadSpeciesSprites(ids, meta.settings.spriteMode, meta.settings.mirrorBaseUrl, customSprites);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [partySpeciesKey, meta.settings.spriteMode, meta.settings.mirrorBaseUrl, customSprites]);
 
   // Keyboard shortcuts

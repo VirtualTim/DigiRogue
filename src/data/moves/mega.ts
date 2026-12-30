@@ -1,6 +1,6 @@
 import { MoveDef } from '../../types/game';
 
-export const MEGA_SIGNATURE_MOVES: Record<string, MoveDef> = {
+export const MEGA_SIGNATURE_MOVES = {
   // Signature attacks from the newly added Mega roster
   pyramid_power: {
     id: 'pyramid_power',
@@ -413,4 +413,4 @@ export const MEGA_SIGNATURE_MOVES: Record<string, MoveDef> = {
     critBonus: 0.15,
     description: 'Delivers a high-impact flying kick. +15% crit chance.',
   },
-};
+} satisfies Record<string, MoveDef<string>>;

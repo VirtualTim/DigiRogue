@@ -1,3 +1,11 @@
+import type { ShopItemId } from '../data/items';
+import type { MoveId } from '../data/moves';
+import type { MoveVfxId } from '../data/moveVfx';
+import type { SpeciesId } from '../data/species';
+import type { TamerName } from '../data/tamers';
+
+export type { MoveId, MoveVfxId, ShopItemId, SpeciesId, TamerName };
+
 export const DIGIMON_STAGES = {
   IN_TRAINING: 'In-Training',
   ROOKIE: 'Rookie',
@@ -34,8 +42,8 @@ export interface StatBlock {
   spd: number;
 }
 
-export interface MoveDef {
-  id: string;
+export interface MoveDef<TId extends string = MoveId> {
+  id: TId;
   name: string;
   element: ElementType;
   category: MoveCategory;
@@ -52,8 +60,8 @@ export interface MoveDef {
   description: string;
 }
 
-export interface EvolutionRule {
-  targetId: string;
+export interface EvolutionRule<TId extends string = SpeciesId> {
+  targetId: TId;
   minLevel: number;
   minAptitude?: number;
   requiredStat?: { stat: keyof StatBlock; value: number };
@@ -61,8 +69,8 @@ export interface EvolutionRule {
   label?: string;
 }
 
-export interface DigimonSpecies {
-  id: string;
+export interface DigimonSpecies<TId extends string = SpeciesId, TMoveId extends string = MoveId> {
+  id: TId;
   spriteKey: string;
   name: string;
   stage: Stage;
@@ -70,10 +78,10 @@ export interface DigimonSpecies {
   element: ElementType;
   starterCost: number;
   baseStats: StatBlock;
-  learnset: { level: number; moveId: string }[];
-  eggMoves: string[];
-  evolutions: EvolutionRule[];
-  degenerateTo: string[];
+  learnset: { level: number; moveId: TMoveId }[];
+  eggMoves: TMoveId[];
+  evolutions: EvolutionRule<TId>[];
+  degenerateTo: TId[];
   isStarterCandidate?: boolean;
   isBoss?: boolean;
   primaryColor: string;
@@ -106,7 +114,7 @@ export type MoveCorruptionId =
   | 'fault_transfer';
 
 export interface MoveSlot {
-  moveId: string;
+  moveId: MoveId;
   corruption?: MoveCorruptionId;
 }
 
@@ -126,7 +134,7 @@ export type HeldCoreId =
 
 export interface DigimonInstance {
   uid: string;
-  speciesId: string;
+  speciesId: SpeciesId;
   level: number;
   exp: number;
   expToNext: number;
@@ -137,7 +145,7 @@ export interface DigimonInstance {
   sp: number;
   maxSp: number;
   moves: MoveSlot[];
-  learnedMoveIds: string[];
+  learnedMoveIds: MoveId[];
   statStages: StatStages;
   status: StatusEffect;
   statusTurns: number;
@@ -186,8 +194,8 @@ export interface BiomeDef {
   ambientElement: ElementType;
   ambientAttribute?: Attribute;
   nextBiomes: BiomeId[];
-  wildPools: Record<Stage, string[]>;
-  bossPool: string[];
+  wildPools: Record<Stage, SpeciesId[]>;
+  bossPool: SpeciesId[];
 }
 
 export type ScanDiscTier = 'basic_disc' | 'data_disc' | 'digi_disc' | 'master_disc';
@@ -214,7 +222,7 @@ export type ItemRarity = 'common' | 'great' | 'ultra' | 'rare' | 'master';
 
 export interface ShopOffer {
   id: string;
-  itemId: string;
+  itemId: ShopItemId;
   name: string;
   description: string;
   cost: number;
@@ -234,13 +242,13 @@ export type EggRarity = 'common' | 'rare' | 'epic' | 'legendary';
 
 export interface EggRecord {
   id: string;
-  speciesId: string;
+  speciesId: SpeciesId;
   rarity: EggRarity;
   machine: GachaMachine;
   wavesRemaining: number;
   wavesTotal: number;
   variantTier: VariantTier;
-  eggMoveId?: string;
+  eggMoveId?: MoveId;
 }
 
 export type SpriteSourceMode = 'auto' | 'bundled' | 'mirror' | 'custom' | 'canvas';
@@ -254,13 +262,13 @@ export interface MetaSettings {
 
 export interface MetaSave {
   version: number;
-  unlockedStarters: string[];
-  scanProgress: Record<string, number>; // 0..200+
-  starterCandy: Record<string, number>;
-  costReductions: Record<string, number>;
-  unlockedEggMoves: Record<string, string[]>;
-  unlockedVariants: Record<string, VariantTier[]>;
-  seenSpecies: string[];
+  unlockedStarters: SpeciesId[];
+  scanProgress: Partial<Record<SpeciesId, number>>; // 0..200+
+  starterCandy: Partial<Record<SpeciesId, number>>;
+  costReductions: Partial<Record<SpeciesId, number>>;
+  unlockedEggMoves: Partial<Record<SpeciesId, MoveId[]>>;
+  unlockedVariants: Partial<Record<SpeciesId, VariantTier[]>>;
+  seenSpecies: SpeciesId[];
   vouchers: Record<VoucherTier, number>;
   eggs: EggRecord[];
   gachaPity: number;
@@ -273,7 +281,7 @@ export interface MetaSave {
 }
 
 export interface EnemyTamer {
-  name: string;
+  name: TamerName;
   title: string;
   team: DigimonInstance[];
   activeIdx: number;
@@ -300,7 +308,7 @@ export interface DamagePopup {
 }
 
 export interface CapturedInfo {
-  speciesId: string;
+  speciesId: SpeciesId;
   name: string;
   level: number;
   stage: string;
@@ -319,8 +327,8 @@ export interface CapturedInfo {
 
 export interface EvoRevealInfo {
   kind: 'digivolve' | 'degenerate';
-  fromSpeciesId: string;
-  toSpeciesId: string;
+  fromSpeciesId: SpeciesId;
+  toSpeciesId: SpeciesId;
   variantTier: VariantTier;
   fromLevel: number;
   toLevel: number;
@@ -330,7 +338,7 @@ export interface EvoRevealInfo {
   toTalent: number;
   beforeStats: StatBlock;
   afterStats: StatBlock;
-  newMoveIds: string[];
+  newMoveIds: MoveId[];
 }
 
 export type SpriteAnimState =
@@ -348,7 +356,7 @@ export type SpriteAnimState =
 
 export interface MoveVfxEvent {
   id: string;
-  moveId: string;
+  moveId: MoveVfxId;
   actor: 'player' | 'enemy';
   target: 'player' | 'enemy';
   kind: 'attack' | 'buff' | 'heal' | 'debuff' | 'item_heal';
@@ -365,8 +373,8 @@ export interface RunState {
   hasZoneMap: boolean;
   bits: number;
   luckBonus: number;
-  expShareCount?: number;
-  expAllCount?: number;
+  expShareCount: number;
+  expAllCount: number;
   party: DigimonInstance[];
   activeIdx: number;
   enemy: DigimonInstance;
@@ -379,7 +387,7 @@ export interface RunState {
   corruptionClaimed?: boolean;
   rerollCost: number;
   rerollCount: number;
-  freeRerolls?: number;
+  freeRerolls: number;
   phase: BattlePhase;
   battleLog: string[];
   biomeChoices: BiomeId[];
@@ -393,11 +401,11 @@ export interface RunState {
 
 export interface HatchResult {
   eggId: string;
-  speciesId: string;
+  speciesId: SpeciesId;
   rarity: EggRarity;
   variantTier: VariantTier;
   unlockedNew: boolean;
-  eggMoveUnlocked?: string;
+  eggMoveUnlocked?: MoveId;
   candyGained: number;
 }
 

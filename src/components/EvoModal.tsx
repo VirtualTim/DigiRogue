@@ -2,8 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, ChevronLeft, ChevronRight, Lock, Sparkles, X } from 'lucide-react';
 import { getEffectiveMove } from '../data/corruptions';
 import { EVO_KEY_LABELS } from '../data/items';
-import { ATTRIBUTE_STYLE, ELEMENT_COLOR, MOVES } from '../data/moves';
-import { SPECIES } from '../data/species';
+import { ATTRIBUTE_STYLE, ELEMENT_COLOR, MoveId, MOVES } from '../data/moves';
+import { SPECIES, SpeciesId } from '../data/species';
 import {
   checkEvolutionEligible,
   computeStats,
@@ -25,8 +25,8 @@ interface EvoModalProps {
   partyCount?: number;
   onNavigateParty?: (nextIdx: number) => void;
   onDigivolve: (rule: EvolutionRule) => void;
-  onDegenerate: (targetId: string) => void;
-  onReplaceMove: (slotIdx: number, moveId: string) => void;
+  onDegenerate: (targetId: SpeciesId) => void;
+  onReplaceMove: (slotIdx: number, moveId: MoveId) => void;
   onClose: () => void;
 }
 
@@ -44,7 +44,7 @@ export const EvoModal: React.FC<EvoModalProps> = ({
   onReplaceMove,
   onClose,
 }) => {
-  const sp = SPECIES[mon.speciesId] ?? SPECIES.agumon;
+  const sp = SPECIES[mon.speciesId];
   const stats = computeStats(mon);
   const [tab, setTab] = useState<'evolve' | 'moves'>(initialTab);
   const [selectedMoveSlot, setSelectedMoveSlot] = useState<number>(0);
@@ -256,7 +256,6 @@ export const EvoModal: React.FC<EvoModalProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                   {sp.evolutions.map((rule) => {
                     const target = SPECIES[rule.targetId];
-                    if (!target) return null;
                     const { unlocked, scanPct } = getEvolutionUnlockStatus(mon.speciesId, rule.targetId, meta);
                     const clampedScanPct = Math.max(0, Math.min(100, scanPct));
                     const { eligible } = checkEvolutionEligible(mon, rule, bag);
@@ -389,7 +388,6 @@ export const EvoModal: React.FC<EvoModalProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                   {sp.degenerateTo.map((targetId) => {
                     const target = SPECIES[targetId];
-                    if (!target) return null;
                     const attr = ATTRIBUTE_STYLE[target.attribute];
                     return (
                       <div

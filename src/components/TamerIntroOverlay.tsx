@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { getTamerTheme, TamerMotif, TamerTheme } from '../data/tamers';
+import { TAMER_THEMES, TamerMotif, TamerTheme } from '../data/tamers';
 import { getCachedTamerCutout, loadTamerCutout } from '../engine/tamerPortrait';
 import { EnemyTamer } from '../types/game';
 
@@ -152,7 +152,7 @@ export const TamerIntroOverlay: React.FC<TamerIntroOverlayProps> = ({
   battleSpeed,
   onComplete,
 }) => {
-  const theme = useMemo(() => getTamerTheme(tamer.name), [tamer.name]);
+  const theme = TAMER_THEMES[tamer.name];
   const durationMs = battleSpeed === 4 ? 2950 : battleSpeed === 2 ? 3350 : 4000;
   const snapAtMs = Math.min(Math.round(durationMs * 0.14), 420);
 

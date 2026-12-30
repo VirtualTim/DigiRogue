@@ -1,6 +1,9 @@
-import { DEFAULT_UNLOCKED_STARTERS } from '../data/species';
+import { isShopItemId } from '../data/items';
+import { isMoveId } from '../data/moves';
+import { DEFAULT_UNLOCKED_STARTERS, isSpeciesId } from '../data/species';
 import { SPRITE_REPO } from '../data/spriteRepo';
-import { MetaSave, RunState } from '../types/game';
+import { isTamerName } from '../data/tamers';
+import { DigimonInstance, MetaSave, MoveId, RunState, SpeciesId } from '../types/game';
 
 const META_KEY = 'digirogue_meta_v1';
 const RUN_KEY = 'digirogue_run_v1';
@@ -46,19 +49,92 @@ export function createDefaultMetaSave(): MetaSave {
   };
 }
 
+function isValidInstance(mon: DigimonInstance | null | undefined): mon is DigimonInstance {
+  if (!mon || typeof mon.speciesId !== 'string' || !isSpeciesId(mon.speciesId)) return false;
+  if (!Array.isArray(mon.moves) || !mon.moves.every((s) => s && typeof s.moveId === 'string' && isMoveId(s.moveId))) {
+    return false;
+  }
+  if (!Array.isArray(mon.learnedMoveIds) || !mon.learnedMoveIds.every((id) => typeof id === 'string' && isMoveId(id))) {
+    return false;
+  }
+  return true;
+}
+
+function sanitizeMetaSave(raw: Partial<MetaSave>): MetaSave {
+  const defaults = createDefaultMetaSave();
+  const unlockedEggMoves: Partial<Record<SpeciesId, MoveId[]>> = {};
+  if (raw.unlockedEggMoves && typeof raw.unlockedEggMoves === 'object') {
+    for (const [spId, moves] of Object.entries(raw.unlockedEggMoves)) {
+      if (isSpeciesId(spId) && Array.isArray(moves)) {
+        unlockedEggMoves[spId] = moves.filter((id): id is MoveId => typeof id === 'string' && isMoveId(id));
+      }
+    }
+  }
+  return {
+    ...defaults,
+    ...raw,
+    vouchers: { ...defaults.vouchers, ...(raw.vouchers ?? {}) },
+    settings: { ...defaults.settings, ...(raw.settings ?? {}) },
+    unlockedEggMoves,
+    unlockedStarters: Array.from(
+      new Set([
+        ...DEFAULT_UNLOCKED_STARTERS,
+        ...(raw.unlockedStarters ?? []).filter((id) => typeof id === 'string' && isSpeciesId(id)),
+      ])
+    ),
+    seenSpecies: (raw.seenSpecies ?? defaults.seenSpecies).filter(
+      (id) => typeof id === 'string' && isSpeciesId(id)
+    ),
+    eggs: (raw.eggs ?? defaults.eggs).filter(
+      (egg) =>
+        egg &&
+        typeof egg.speciesId === 'string' &&
+        isSpeciesId(egg.speciesId) &&
+        (egg.eggMoveId === undefined || (typeof egg.eggMoveId === 'string' && isMoveId(egg.eggMoveId)))
+    ),
+  };
+}
+
+function isValidRunState(run: RunState | null | undefined): run is RunState {
+  if (!run || !Array.isArray(run.party) || run.party.length === 0) return false;
+  if (!isValidInstance(run.enemy)) return false;
+  if (!run.party.every(isValidInstance)) return false;
+  if (
+    run.enemyTamer &&
+    (typeof run.enemyTamer.name !== 'string' ||
+      !isTamerName(run.enemyTamer.name) ||
+      !Array.isArray(run.enemyTamer.team) ||
+      !run.enemyTamer.team.every(isValidInstance))
+  ) {
+    return false;
+  }
+  return true;
+}
+
+function normalizeLoadedRun(parsed: RunState): RunState {
+  return {
+    ...parsed,
+    activeIdx: Math.min(Math.max(0, parsed.activeIdx ?? 0), parsed.party.length - 1),
+    expShareCount: Number(parsed.expShareCount) || 0,
+    expAllCount: Number(parsed.expAllCount) || 0,
+    shopOffers: Array.isArray(parsed.shopOffers)
+      ? parsed.shopOffers.filter((o) => o && typeof o.itemId === 'string' && isShopItemId(o.itemId))
+      : [],
+    freeOffers: Array.isArray(parsed.freeOffers)
+      ? parsed.freeOffers.filter((o) => o && typeof o.itemId === 'string' && isShopItemId(o.itemId))
+      : [],
+    freeRewardClaimed: Boolean(parsed.freeRewardClaimed),
+    corruptionOffer: parsed.corruptionOffer ?? null,
+    corruptionClaimed: Boolean(parsed.corruptionClaimed),
+    freeRerolls: Number(parsed.freeRerolls) || 0,
+  };
+}
+
 export function loadMetaSave(): MetaSave {
   try {
     const raw = localStorage.getItem(META_KEY);
     if (!raw) return createDefaultMetaSave();
-    const parsed = JSON.parse(raw) as Partial<MetaSave>;
-    const defaults = createDefaultMetaSave();
-    return {
-      ...defaults,
-      ...parsed,
-      vouchers: { ...defaults.vouchers, ...(parsed.vouchers ?? {}) },
-      settings: { ...defaults.settings, ...(parsed.settings ?? {}) },
-      unlockedStarters: Array.from(new Set([...DEFAULT_UNLOCKED_STARTERS, ...(parsed.unlockedStarters ?? [])])),
-    };
+    return sanitizeMetaSave(JSON.parse(raw) as Partial<MetaSave>);
   } catch {
     return createDefaultMetaSave();
   }
@@ -77,17 +153,8 @@ export function loadActiveRun(): RunState | null {
     const raw = localStorage.getItem(RUN_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as RunState;
-    if (!parsed || !Array.isArray(parsed.party) || parsed.party.length === 0) return null;
-    return {
-      ...parsed,
-      expShareCount: Number(parsed.expShareCount) || 0,
-      expAllCount: Number(parsed.expAllCount) || 0,
-      freeOffers: Array.isArray(parsed.freeOffers) ? parsed.freeOffers : [],
-      freeRewardClaimed: Boolean(parsed.freeRewardClaimed),
-      corruptionOffer: parsed.corruptionOffer ?? null,
-      corruptionClaimed: Boolean(parsed.corruptionClaimed),
-      freeRerolls: Number(parsed.freeRerolls) || 0,
-    };
+    if (!isValidRunState(parsed)) return null;
+    return normalizeLoadedRun(parsed);
   } catch {
     return null;
   }
@@ -113,14 +180,8 @@ export function importSaveJson(text: string): { meta: MetaSave; run: RunState | 
   try {
     const parsed = JSON.parse(text);
     if (!parsed || !parsed.meta) return null;
-    const defaults = createDefaultMetaSave();
-    const meta: MetaSave = {
-      ...defaults,
-      ...parsed.meta,
-      vouchers: { ...defaults.vouchers, ...(parsed.meta.vouchers ?? {}) },
-      settings: { ...defaults.settings, ...(parsed.meta.settings ?? {}) },
-    };
-    const run = parsed.run && Array.isArray(parsed.run.party) ? (parsed.run as RunState) : null;
+    const meta = sanitizeMetaSave(parsed.meta as Partial<MetaSave>);
+    const run = isValidRunState(parsed.run) ? normalizeLoadedRun(parsed.run) : null;
     saveMetaSave(meta);
     saveActiveRun(run);
     return { meta, run };

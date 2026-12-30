@@ -1,6 +1,6 @@
 import { makeMoveVfx, MoveVfxSpec } from './types';
 
-export const ROSTER_MOVE_VFX: Record<string, MoveVfxSpec> = {
+export const ROSTER_MOVE_VFX = {
   // === MEGA ROSTER SIGNATURE MOVES ===
   pyramid_power: makeMoveVfx('buff_aura', 'aura', 'Light', { count: 5, durationMs: 680, impactMs: 250, shake: 'none' }),
   ammit: makeMoveVfx('swarm', 'bat', 'Dark', { count: 5, scale: 1.18, durationMs: 700, impactMs: 270, shake: 'heavy', flashTint: 'rgba(124, 58, 237, 0.2)' }),
@@ -229,4 +229,4 @@ export const ROSTER_MOVE_VFX: Record<string, MoveVfxSpec> = {
   puttimon_signature: makeMoveVfx("projectile_orb", "spheres", "Light", { count: 1, scale: 0.92, durationMs: 600, impactMs: 240, actorMotion: "cast", shake: "light" }),
   tanemon_signature: makeMoveVfx("projectile_orb", "spheres", "Plant", { count: 1, scale: 0.92, durationMs: 580, impactMs: 220, actorMotion: "cast", shake: "light" }),
   tsumemon_signature: makeMoveVfx("swarm", "web", "Dark", { count: 4, scale: 0.92, durationMs: 580, impactMs: 220, actorMotion: "cast", shake: "light" }),
-};
+} satisfies Record<string, MoveVfxSpec>;

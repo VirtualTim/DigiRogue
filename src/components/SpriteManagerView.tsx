@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, CheckCircle2, RefreshCw, Trash2, Upload } from 'lucide-react';
-import { SPECIES, SPECIES_LIST } from '../data/species';
+import { isSpeciesId, SPECIES, SPECIES_LIST, SpeciesId } from '../data/species';
 import { SPRITE_REPO } from '../data/spriteRepo';
 import { getManifestCoverage, normalizeSpriteKey, SPRITE_MANIFEST } from '../engine/spriteResolver';
 import {
@@ -39,7 +39,7 @@ export const SpriteManagerView: React.FC<SpriteManagerViewProps> = ({
   const [testResult, setTestResult] = useState<string>('');
   const [testing, setTesting] = useState(false);
   const [uploadStatus, setUploadStatus] = useState('');
-  const [previewId, setPreviewId] = useState('agumon');
+  const [previewId, setPreviewId] = useState<SpeciesId>('agumon');
   const [previewAnim, setPreviewAnim] = useState<SpriteAnimState>('idle');
   const [manualTarget, setManualTarget] = useState('agumon');
   const fileRef = useRef<HTMLInputElement>(null);
@@ -339,7 +339,9 @@ export const SpriteManagerView: React.FC<SpriteManagerViewProps> = ({
           <h2 className="font-display text-base font-bold text-white mb-3">Live Sprite Preview</h2>
           <select
             value={previewId}
-            onChange={(e) => setPreviewId(e.target.value)}
+            onChange={(e) => {
+              if (isSpeciesId(e.target.value)) setPreviewId(e.target.value);
+            }}
             className="w-full px-3 py-2 rounded-lg bg-[#070B12] border-2 border-[#228DB8] text-xs text-white mb-4"
           >
             {SPECIES_LIST.map((s) => (
@@ -394,7 +396,7 @@ export const SpriteManagerView: React.FC<SpriteManagerViewProps> = ({
           </div>
 
           <div className="mt-4 text-[11px] text-slate-400 font-mono-nums">
-            Key: {SPECIES[previewId]?.spriteKey}
+            Key: {SPECIES[previewId].spriteKey}
           </div>
         </aside>
       </main>

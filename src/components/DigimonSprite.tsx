@@ -1,11 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { SPECIES } from '../data/species';
+import { SPECIES, SpeciesId } from '../data/species';
 import { isSpriteUrlLoaded, markSpriteUrlLoaded, resolveSpriteCandidates } from '../engine/spriteResolver';
 import { CustomSpriteOverride } from '../engine/storage';
 import { DIGIMON_STAGES, SpriteAnimState, SpriteSourceMode, VariantTier } from '../types/game';
 
 interface DigimonSpriteProps {
-  speciesId: string;
+  speciesId: SpeciesId;
   size?: number;
   flipX?: boolean;
   anim?: SpriteAnimState;
@@ -31,7 +31,7 @@ function PixelFallbackCanvas({
   frozen = false,
   paused = false,
 }: {
-  speciesId: string;
+  speciesId: SpeciesId;
   size: number;
   flipX?: boolean;
   variantTier?: VariantTier;
@@ -39,7 +39,7 @@ function PixelFallbackCanvas({
   paused?: boolean;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
-  const sp = SPECIES[speciesId] ?? SPECIES.agumon;
+  const sp = SPECIES[speciesId];
 
   useEffect(() => {
     const canvas = ref.current;
@@ -145,7 +145,7 @@ export const DigimonSprite: React.FC<DigimonSpriteProps> = React.memo(({
   eager = false,
   paused = false,
 }) => {
-  const sp = SPECIES[speciesId] ?? SPECIES.agumon;
+  const sp = SPECIES[speciesId];
   const resolved = useMemo(
     () => resolveSpriteCandidates(sp.spriteKey, spriteMode, mirrorBaseUrl, customSprites),
     [sp.spriteKey, spriteMode, mirrorBaseUrl, customSprites]

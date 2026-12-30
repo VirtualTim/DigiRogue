@@ -6,14 +6,23 @@ import { CHAMPION_SIGNATURE_MOVES } from './moves/champion';
 import { ULTIMATE_SIGNATURE_MOVES } from './moves/ultimate';
 import { MEGA_SIGNATURE_MOVES } from './moves/mega';
 
-export const MOVES: Record<string, MoveDef> = {
+const RAW_MOVES = {
   ...CORE_MOVES,
   ...MEGA_SIGNATURE_MOVES,
   ...ULTIMATE_SIGNATURE_MOVES,
   ...CHAMPION_SIGNATURE_MOVES,
   ...ROOKIE_SIGNATURE_MOVES,
   ...IN_TRAINING_SIGNATURE_MOVES,
-};
+} satisfies Record<string, MoveDef<string>>;
+
+export type MoveId = keyof typeof RAW_MOVES;
+
+export const MOVES: Record<MoveId, MoveDef> =
+  RAW_MOVES as Record<MoveId, MoveDef>;
+
+export function isMoveId(id: string): id is MoveId {
+  return Object.hasOwn(MOVES, id);
+}
 
 // Classic Digimon Attribute Triangle: Vaccine > Virus > Data > Vaccine
 export function getAttributeMultiplier(attacker: Attribute, defender: Attribute): number {

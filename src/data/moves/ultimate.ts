@@ -1,6 +1,6 @@
 import { MoveDef } from '../../types/game';
 
-export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
+export const ULTIMATE_SIGNATURE_MOVES = {
   love_serenade: {
     id: 'love_serenade',
     name: "Love Serenade",
@@ -513,4 +513,4 @@ export const ULTIMATE_SIGNATURE_MOVES: Record<string, MoveDef> = {
     buffTarget: 'self',
     description: "Raises a strong defensive wall (self DEF +2, RES +1).",
   },
-};
+} satisfies Record<string, MoveDef<string>>;

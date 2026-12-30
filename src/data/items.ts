@@ -143,8 +143,8 @@ export const VOUCHER_LABELS: Record<VoucherTier, { name: string; eggs: number; c
   gold: { name: 'Voucher Gold', eggs: 25, color: '#f59e0b' },
 };
 
-interface ShopTemplate {
-  itemId: string;
+interface ShopTemplate<TId extends string = string> {
+  itemId: TId;
   name: string;
   description: string;
   baseCost: number;
@@ -156,7 +156,7 @@ interface ShopTemplate {
   voucherTier?: VoucherTier;
 }
 
-const SHOP_POOL: ShopTemplate[] = [
+const SHOP_POOL = [
   { itemId: 'mini_hp_disk', name: 'Mini HP Disk', description: 'Restore 20% HP to one living Digimon.', baseCost: 50, rarity: 'common', category: 'heal', weight: 18, targetNeeded: true },
   { itemId: 'mini_party_heal', name: 'Recovery Mist', description: 'Restore 20% HP to every living party member.', baseCost: 110, rarity: 'common', category: 'heal', weight: 12 },
   { itemId: 'hp_disk', name: 'HP Recovery', description: 'Restore 50% HP to one living Digimon.', baseCost: 120, rarity: 'common', category: 'heal', weight: 16, targetNeeded: true },
@@ -195,7 +195,15 @@ const SHOP_POOL: ShopTemplate[] = [
   { itemId: 'digi_egg_miracle', name: 'Egg of Miracles', description: 'Armor Digivolve Veemon, Wormmon, or Terriermon.', baseCost: 600, rarity: 'master', category: 'evo', weight: 2 },
   { itemId: 'voucher_common', name: 'Egg Voucher', description: 'Redeem in Digi-Egg Gacha for 1 egg.', baseCost: 340, rarity: 'great', category: 'voucher', voucherTier: 'common', weight: 4 },
   { itemId: 'voucher_plus', name: 'Voucher Plus (5×)', description: 'Redeem in Digi-Egg Gacha for 5 eggs.', baseCost: 850, rarity: 'rare', category: 'voucher', voucherTier: 'plus', weight: 1.5 },
-];
+] as const satisfies readonly ShopTemplate[];
+
+export type ShopItemId = (typeof SHOP_POOL)[number]['itemId'];
+
+const SHOP_ITEM_ID_SET: ReadonlySet<string> = new Set<string>(SHOP_POOL.map((t) => t.itemId));
+
+export function isShopItemId(id: string): id is ShopItemId {
+  return SHOP_ITEM_ID_SET.has(id);
+}
 
 const RARITY_RANK: Record<ItemRarity, number> = {
   common: 0,
@@ -245,7 +253,7 @@ export function rollShopOffers(
       !(item.itemId === 'panacea' && !hasStatus)
   );
   const picked: ShopOffer[] = [];
-  const used = new Set<string>();
+  const used = new Set<ShopItemId>();
 
   const getTierWeight = (tier: ItemRarity): number => {
     const base = TIER_WEIGHTS_AT_ZERO_LUCK[tier];
@@ -264,7 +272,7 @@ export function rollShopOffers(
       (tier) => RARITY_RANK[tier] >= minRank && available.some((c) => c.rarity === tier)
     );
 
-    let chosen: ShopTemplate;
+    let chosen: ShopTemplate<ShopItemId>;
     if (eligibleTiers.length > 0) {
       const rolledTier = pickWeighted(
         eligibleTiers.map((tier) => ({ tier, weight: getTierWeight(tier) }))
