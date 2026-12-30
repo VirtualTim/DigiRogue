@@ -1225,7 +1225,7 @@ function attachBossSignature(mon: DigimonInstance, shieldsMax: number, wave: num
 
 export const FINAL_BOSS_POOL = [
   'zeedmillenniummon',
-  'grandracmon',
+  'barbamon',
   'ophanimoncore',
   'exogrimmon',
 ] as const;
