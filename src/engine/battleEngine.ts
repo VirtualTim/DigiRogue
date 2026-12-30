@@ -1,4 +1,4 @@
-import { BIOMES, RIVAL_TAMERS } from '../data/biomes';
+import { BIOME_ORDER, BIOMES, RIVAL_TAMERS } from '../data/biomes';
 import {
   canCorruptMove,
   EffectiveMove,
@@ -360,9 +360,10 @@ export function resolveMove(
   const burnPenalty = attacker.status === 'burn' && move.category === 'physical' ? 0.8 : 1;
   const effectiveness = getTotalEffectiveness(move.element, atkSp.attribute, defSp.element, defSp.attribute);
   const stab = move.element === atkSp.element ? 1.15 : 1;
-  const critChance = 0.08 + (move.critBonus ?? 0) + countCore(attacker, 'focus_lens') * 0.12;
+  const focusLensStacks = countCore(attacker, 'focus_lens');
+  const critChance = 0.08 + (move.critBonus ?? 0) + focusLensStacks * 0.05;
   const crit = Math.random() < critChance;
-  const critMult = crit ? 1.45 : 1;
+  const critMult = crit ? 1.45 + focusLensStacks * 0.05 : 1;
   const rng = 0.9 + Math.random() * 0.18;
   const levelTerm = 0.55 + attacker.level * 0.04;
 
@@ -1282,9 +1283,23 @@ export function spawnWaveEncounter(
     const teamSize = wave >= 30 ? 3 : wave >= 15 ? 2 : 1;
     const stage = pickStageForWave(wave + 2);
     const pool = biome.wildPools[stage].length ? biome.wildPools[stage] : biome.wildPools[DIGIMON_STAGES.ROOKIE];
+    let otherBiomeBossId: SpeciesId | null = null;
+    if (teamSize > 1 && wave > 50) {
+      const otherBiomeIds = BIOME_ORDER.filter((id) => id !== biomeId && BIOMES[id].bossPool.length > 0);
+      if (otherBiomeIds.length > 0) {
+        const otherBiomeId = otherBiomeIds[Math.floor(Math.random() * otherBiomeIds.length)];
+        const otherBossPool = BIOMES[otherBiomeId].bossPool;
+        const distinct = otherBossPool.filter((id) => !biome.bossPool.includes(id));
+        const bossCandidates = distinct.length > 0 ? distinct : otherBossPool;
+        otherBiomeBossId = bossCandidates[Math.floor(Math.random() * bossCandidates.length)];
+      }
+    }
     const team: DigimonInstance[] = [];
     for (let i = 0; i < teamSize; i++) {
-      const spId = pool[Math.floor(Math.random() * pool.length)];
+      const spId =
+        otherBiomeBossId && i === teamSize - 1
+          ? otherBiomeBossId
+          : pool[Math.floor(Math.random() * pool.length)];
       const mon = createInstance(spId, baseLevel + (i === teamSize - 1 ? 1 : 0), { isEnemy: true, waveScale: scaleFactor });
       team.push(corruptRandomMove(mon));
     }

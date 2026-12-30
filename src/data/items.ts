@@ -71,7 +71,7 @@ export const HELD_CORE_INFO: Record<HeldCoreId, { name: string; description: str
   },
   focus_lens: {
     name: 'Scope Lens',
-    description: '+12% Critical Hit rate per stack.',
+    description: '+5% Critical Hit chance & damage per stack.',
     short: 'CRT+',
   },
   bit_magnet: {
