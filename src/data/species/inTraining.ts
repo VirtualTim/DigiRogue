@@ -229,7 +229,10 @@ export const IN_TRAINING_SPECIES = {
     baseStats: { hp: 42, atk: 30, def: 32, int: 35, res: 34, spd: 30 },
     learnset: [{ level: 1, moveId: 'bubble_pop' }, { level: 3, moveId: 'budmon_signature' }],
     eggMoves: ['poison_ivy', 'thorn_spray'],
-    evolutions: [{ targetId: 'floramon', minLevel: 6, label: 'Blooming Sprout Line' }],
+    evolutions: [
+      { targetId: 'floramon', minLevel: 6, label: 'Blooming Sprout Line' },
+      { targetId: 'raramon', minLevel: 6, label: 'Data Squad Line' },
+    ],
     degenerateTo: [],
     isStarterCandidate: true,
     primaryColor: '#84cc16',
