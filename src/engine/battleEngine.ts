@@ -523,6 +523,281 @@ export function chooseEnemyMove(enemy: DigimonInstance, target: DigimonInstance)
   return scored[0].m;
 }
 
+export interface AttackEstimate {
+  move: EffectiveMove;
+  expectedDmg: number;
+  highRollDmg: number;
+  effectiveness: number;
+}
+
+export function estimateMoveDamage(
+  attacker: DigimonInstance,
+  defender: DigimonInstance,
+  move: MoveDef | EffectiveMove,
+  isEnemyAttacker = false
+): { expectedDmg: number; highRollDmg: number; effectiveness: number } {
+  const atkSp = SPECIES[attacker.speciesId] ?? SPECIES.agumon;
+  const defSp = SPECIES[defender.speciesId] ?? SPECIES.agumon;
+  const effectiveness = getTotalEffectiveness(move.element, atkSp.attribute, defSp.element, defSp.attribute);
+
+  if (move.category === 'status' || move.power <= 0) {
+    return { expectedDmg: 0, highRollDmg: 0, effectiveness };
+  }
+
+  const atkStats = computeStats(attacker);
+  const defStats = computeStats(defender);
+
+  const offensive =
+    move.category === 'physical'
+      ? atkStats.atk * getStageMultiplier(attacker.statStages.atk)
+      : atkStats.int * getStageMultiplier(attacker.statStages.int);
+
+  const defensive =
+    move.category === 'physical'
+      ? defStats.def * getStageMultiplier(defender.statStages.def)
+      : defStats.res * getStageMultiplier(defender.statStages.res);
+
+  const burnPenalty = attacker.status === 'burn' && move.category === 'physical' ? 0.8 : 1;
+  const stab = move.element === atkSp.element ? 1.15 : 1;
+  const critChance = Math.min(1, 0.08 + (move.critBonus ?? 0) + countCore(attacker, 'focus_lens') * 0.12);
+  const avgCritMult = 1 + critChance * 0.45;
+  const levelTerm = 0.55 + attacker.level * 0.04;
+  const enemyTweak = isEnemyAttacker ? 0.84 : 1.0;
+
+  const detonateMult =
+    'detonateMult' in move && typeof move.detonateMult === 'number' && defender.status
+      ? move.detonateMult
+      : undefined;
+  const corruptionMult =
+    detonateMult ??
+    ('damageMult' in move && typeof move.damageMult === 'number' ? move.damageMult : 1);
+  const hitCount = 'hitCount' in move && move.hitCount > 1 ? move.hitCount : 1;
+  const effectiveAccuracy = Math.min(100, move.accuracy + countCore(attacker, 'target_core') * 5) / 100;
+
+  const baseRaw =
+    ((move.power * levelTerm * (offensive / Math.max(12, defensive))) * 0.62 + 6) *
+    stab *
+    effectiveness *
+    burnPenalty;
+
+  const expectedSingle = Math.max(2, baseRaw * 0.99 * avgCritMult * enemyTweak * corruptionMult);
+  const highRollSingle = Math.max(2, Math.round(baseRaw * 1.08 * enemyTweak * corruptionMult));
+
+  return {
+    expectedDmg: expectedSingle * hitCount * effectiveAccuracy,
+    highRollDmg: highRollSingle * hitCount,
+    effectiveness,
+  };
+}
+
+export function getBestAttackEstimate(
+  attacker: DigimonInstance,
+  defender: DigimonInstance,
+  isEnemyAttacker = false
+): AttackEstimate {
+  const usable = attacker.moves
+    .map((slot) => {
+      const base = MOVES[slot.moveId];
+      return base ? getEffectiveMove(base, slot.corruption) : null;
+    })
+    .filter((m): m is EffectiveMove => !!m && m.spCost <= attacker.sp && m.category !== 'status' && m.power > 0);
+
+  const fallback = getEffectiveMove(MOVES.tackle);
+  const candidates = usable.length > 0 ? usable : [fallback];
+
+  let best: AttackEstimate = {
+    move: candidates[0],
+    ...estimateMoveDamage(attacker, defender, candidates[0], isEnemyAttacker),
+  };
+
+  for (let i = 1; i < candidates.length; i++) {
+    const move = candidates[i];
+    const est = estimateMoveDamage(attacker, defender, move, isEnemyAttacker);
+    if (est.expectedDmg > best.expectedDmg) {
+      best = { move, ...est };
+    }
+  }
+  return best;
+}
+
+function getDisabledTurns(mon: DigimonInstance): number {
+  if (!mon.status || mon.statusTurns <= 0) return 0;
+  // Attacks do not break freeze, whereas damaging hits wake sleeping Digimon.
+  if (mon.status === 'freeze') return mon.statusTurns;
+  if (mon.status === 'sleep') return 1;
+  return 0;
+}
+
+function computeMatchupScore(
+  effectiveHp: number,
+  playerHp: number,
+  outEst: AttackEstimate,
+  inEst: AttackEstimate,
+  monSpd: number,
+  playerSpd: number,
+  disabledTurns = 0
+): number {
+  const baseTurnsToKoPlayer = Math.min(12, playerHp / Math.max(1, outEst.expectedDmg));
+  const turnsToKoPlayer = Math.min(14, baseTurnsToKoPlayer + disabledTurns);
+  const turnsToKoSelf = Math.min(12, effectiveHp / Math.max(1, inEst.expectedDmg));
+  const speedBonus = disabledTurns > 0 ? 0 : monSpd >= playerSpd ? 0.35 : 0;
+  return turnsToKoSelf - turnsToKoPlayer + speedBonus;
+}
+
+/**
+ * Decides if an enemy trainer should voluntarily swap out their active Digimon.
+ * Returns the bench team index to swap into, or null to stay in.
+ * Swapping only triggers when the active Digimon is at a significant disadvantage
+ * and a bench partner can absorb the incoming free hit and still meaningfully improve the matchup.
+ */
+export function chooseTamerSwitch(
+  tamer: EnemyTamer,
+  active: DigimonInstance,
+  player: DigimonInstance
+): number | null {
+  if ((tamer.swapCooldown ?? 0) > 0) return null;
+
+  const bench = tamer.team
+    .map((mon, idx) => ({ mon, idx }))
+    .filter(({ mon, idx }) => idx !== tamer.activeIdx && mon.hp > 0);
+  if (bench.length === 0) return null;
+
+  const activeOut = getBestAttackEstimate(active, player, true);
+  const activeIn = getBestAttackEstimate(player, active, false);
+
+  const activeSpd = computeStats(active).spd * getStageMultiplier(active.statStages.spd);
+  const playerSpd = computeStats(player).spd * getStageMultiplier(player.statStages.spd);
+  const activeDisabledTurns = getDisabledTurns(active);
+  const activeDisabled = activeDisabledTurns > 0;
+  const activeFrozen = active.status === 'freeze' && active.statusTurns > 0;
+
+  // Stay in if the active Digimon can act and finish the player this turn
+  const canFinishPlayerNow =
+    !activeDisabled &&
+    activeOut.expectedDmg >= player.hp &&
+    (activeSpd >= playerSpd || active.hp > activeIn.highRollDmg);
+  if (canFinishPlayerNow) return null;
+
+  const activeInRatio = activeIn.expectedDmg / Math.max(1, active.maxHp);
+  const activeOutRatio = activeOut.expectedDmg / Math.max(1, player.maxHp);
+
+  const severeTypeDisadvantage =
+    activeIn.effectiveness >= 1.6 ||
+    (activeIn.effectiveness >= 1.25 && activeOut.effectiveness <= 0.85);
+  const severeDamageDisadvantage =
+    activeInRatio >= 0.45 && activeInRatio > activeOutRatio * 1.45;
+  const walledDisadvantage =
+    activeOut.effectiveness <= 0.65 && activeOutRatio < 0.25 && activeInRatio >= 0.25;
+  const disabledUnderPressure =
+    (activeFrozen && activeInRatio >= 0.25) ||
+    (activeDisabled && activeInRatio >= 0.35);
+
+  if (
+    !severeTypeDisadvantage &&
+    !severeDamageDisadvantage &&
+    !walledDisadvantage &&
+    !disabledUnderPressure
+  ) {
+    return null;
+  }
+
+  const activeScore = computeMatchupScore(
+    active.hp,
+    player.hp,
+    activeOut,
+    activeIn,
+    activeSpd,
+    playerSpd,
+    activeDisabledTurns
+  );
+
+  let bestIdx: number | null = null;
+  let bestScore = -Infinity;
+
+  for (const { mon: cand, idx } of bench) {
+    // Do not voluntarily swap into a Digimon that is asleep or frozen
+    if (getDisabledTurns(cand) > 0) {
+      continue;
+    }
+
+    const freshCand: DigimonInstance = { ...cand, statStages: { ...EMPTY_STAGES } };
+    const candOut = getBestAttackEstimate(freshCand, player, true);
+    const candIn = getBestAttackEstimate(player, freshCand, false);
+
+    // Must survive the free hit on switch-in (using high-roll non-crit safety margin)
+    const hpAfterHit = freshCand.hp - candIn.highRollDmg;
+    if (hpAfterHit <= 0) continue;
+
+    const candSpd = computeStats(freshCand).spd * getStageMultiplier(freshCand.statStages.spd);
+    const hpRatioAfterHit = hpAfterHit / Math.max(1, freshCand.maxHp);
+    const candCanFinishAfterHit =
+      candOut.expectedDmg >= player.hp &&
+      (candSpd >= playerSpd || hpAfterHit > candIn.highRollDmg);
+
+    // Don't absorb a crippling free hit unless the incoming Digimon can finish the KO next turn
+    if (hpRatioAfterHit < 0.4 && !candCanFinishAfterHit) continue;
+
+    const candInRatio = candIn.expectedDmg / Math.max(1, freshCand.maxHp);
+    const avoidsThreat =
+      candInRatio <= activeInRatio * (activeDisabled ? 0.9 : 0.85) ||
+      (activeIn.effectiveness >= 1.25 && candIn.effectiveness <= 1.05);
+    if (!avoidsThreat) continue;
+
+    const candScore = computeMatchupScore(
+      hpAfterHit,
+      player.hp,
+      candOut,
+      candIn,
+      candSpd,
+      playerSpd
+    );
+
+    const improvement = candScore - activeScore;
+    const worthHit =
+      (improvement >= 1.5 && candScore > -0.5) ||
+      (improvement >= 2.5 && candInRatio <= 0.35) ||
+      (activeDisabled && improvement >= 2.0 && candInRatio <= activeInRatio * 0.8);
+    if (!worthHit) continue;
+
+    if (candScore > bestScore) {
+      bestScore = candScore;
+      bestIdx = idx;
+    }
+  }
+
+  return bestIdx;
+}
+
+/** Picks the best living replacement Digimon for an enemy trainer after a KO. */
+export function chooseTamerForcedSwitch(
+  team: DigimonInstance[],
+  player: DigimonInstance
+): number {
+  const living = team
+    .map((mon, idx) => ({ mon, idx }))
+    .filter(({ mon }) => mon.hp > 0);
+  if (living.length === 0) return -1;
+  if (living.length === 1) return living[0].idx;
+
+  const playerSpd = computeStats(player).spd * getStageMultiplier(player.statStages.spd);
+  let bestIdx = living[0].idx;
+  let bestScore = -Infinity;
+
+  for (const { mon, idx } of living) {
+    const freshMon: DigimonInstance = { ...mon, statStages: { ...EMPTY_STAGES } };
+    const outEst = getBestAttackEstimate(freshMon, player, true);
+    const inEst = getBestAttackEstimate(player, freshMon, false);
+    const monSpd = computeStats(freshMon).spd * getStageMultiplier(freshMon.statStages.spd);
+    const score = computeMatchupScore(freshMon.hp, player.hp, outEst, inEst, monSpd, playerSpd);
+    if (score > bestScore) {
+      bestScore = score;
+      bestIdx = idx;
+    }
+  }
+
+  return bestIdx;
+}
+
 export function calcScanChance(enemy: DigimonInstance, disc: ScanDiscTier): number {
   if (disc === 'master_disc') return 1;
   const sp = SPECIES[enemy.speciesId] ?? SPECIES.agumon;

@@ -277,6 +277,7 @@ export interface EnemyTamer {
   title: string;
   team: DigimonInstance[];
   activeIdx: number;
+  swapCooldown?: number;
 }
 
 export type BattlePhase =

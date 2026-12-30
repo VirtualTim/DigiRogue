@@ -23,6 +23,8 @@ import {
   calculateTeamLuck,
   canCaptureEnemy,
   chooseEnemyMove,
+  chooseTamerForcedSwitch,
+  chooseTamerSwitch,
   checkStatusAction,
   computeStats,
   createInstance,
@@ -251,7 +253,7 @@ export default function App() {
     }, dur + 30);
   }, [getSpawnDurationMs]);
 
-  const triggerEnemySpawn = useCallback(() => {
+  const triggerEnemySpawn = useCallback((afterMs?: () => void) => {
     if (enemySpawnTimerRef.current !== null) {
       window.clearTimeout(enemySpawnTimerRef.current);
       enemySpawnTimerRef.current = null;
@@ -261,6 +263,7 @@ export default function App() {
     enemySpawnTimerRef.current = window.setTimeout(() => {
       enemySpawnTimerRef.current = null;
       setEnemyAnim('idle');
+      afterMs?.();
     }, dur + 30);
   }, [getSpawnDurationMs]);
 
@@ -781,45 +784,56 @@ export default function App() {
     (next: RunState) => {
       setEnemyAnim('faint');
       schedule(() => {
-        if (next.enemyTamer && next.enemyTamer.activeIdx + 1 < next.enemyTamer.team.length) {
-          const nextIdx = next.enemyTamer.activeIdx + 1;
+        if (next.enemyTamer) {
           const nextTeam = [...next.enemyTamer.team];
-          nextTeam[next.enemyTamer.activeIdx] = { ...next.enemy, hp: 0 };
-          const incoming = nextTeam[nextIdx];
-          const midExp = Math.round(45 + next.enemy.level * 18 + next.wave * 6);
-          const { party: nextParty, moveLearnedEvents } = grantPartyBattleExp(
-            next.party,
-            next.activeIdx,
-            midExp,
-            next.expShareCount ?? 0,
-            next.expAllCount ?? 0
-          );
-          for (const ev of moveLearnedEvents) {
-            pushMoveLearnedToast(ev.speciesId, ev.moveIds, ev.monUid);
+          nextTeam[next.enemyTamer.activeIdx] = {
+            ...next.enemy,
+            hp: 0,
+            statStages: { ...EMPTY_STAGES },
+          };
+          const nextIdx = chooseTamerForcedSwitch(nextTeam, next.party[next.activeIdx]);
+          if (nextIdx >= 0) {
+            const incoming = { ...nextTeam[nextIdx], statStages: { ...EMPTY_STAGES } };
+            const midExp = Math.round(45 + next.enemy.level * 18 + next.wave * 6);
+            const { party: nextParty, moveLearnedEvents } = grantPartyBattleExp(
+              next.party,
+              next.activeIdx,
+              midExp,
+              next.expShareCount ?? 0,
+              next.expAllCount ?? 0
+            );
+            for (const ev of moveLearnedEvents) {
+              pushMoveLearnedToast(ev.speciesId, ev.moveIds, ev.monUid);
+            }
+            const playerFainted = nextParty[next.activeIdx].hp <= 0;
+            if (playerFainted) {
+              playSfx('faint');
+              setPlayerAnim('faint');
+            }
+            triggerEnemySpawn();
+            setRun(
+              appendLog(
+                {
+                  ...next,
+                  party: nextParty,
+                  enemy: incoming,
+                  enemyTamer: {
+                    ...next.enemyTamer,
+                    team: nextTeam,
+                    activeIdx: nextIdx,
+                    swapCooldown: 0,
+                  },
+                  phase: playerFainted ? 'FORCE_SWITCH' : 'PLAYER_CHOICE',
+                  activeMenu: playerFainted ? 'switch' : 'main',
+                  faintedCount: playerFainted ? next.faintedCount + 1 : next.faintedCount,
+                },
+                `+${midExp} EXP! ${next.enemyTamer.name} sent out ${SPECIES[incoming.speciesId].name}!`
+              )
+            );
+            return;
           }
-          const playerFainted = nextParty[next.activeIdx].hp <= 0;
-          if (playerFainted) {
-            playSfx('faint');
-            setPlayerAnim('faint');
-          }
-          triggerEnemySpawn();
-          setRun(
-            appendLog(
-              {
-                ...next,
-                party: nextParty,
-                enemy: incoming,
-                enemyTamer: { ...next.enemyTamer, team: nextTeam, activeIdx: nextIdx },
-                phase: playerFainted ? 'FORCE_SWITCH' : 'PLAYER_CHOICE',
-                activeMenu: playerFainted ? 'switch' : 'main',
-                faintedCount: playerFainted ? next.faintedCount + 1 : next.faintedCount,
-              },
-              `+${midExp} EXP! ${next.enemyTamer.name} sent out ${SPECIES[incoming.speciesId].name}!`
-            )
-          );
-        } else {
-          finishWaveVictory(next, false);
         }
+        finishWaveVictory(next, false);
       }, 480);
     },
     [appendLog, finishWaveVictory, pushMoveLearnedToast, schedule, triggerEnemySpawn]
@@ -1003,15 +1017,77 @@ export default function App() {
 
       commitRun({ ...cur, phase: 'TURN_EXECUTION', activeMenu: 'main' });
 
-      const eMove = chooseEnemyMove(cur.enemy, p);
+      // Trainers may voluntarily swap before the player's move when severely disadvantaged
+      // and a bench partner can absorb the incoming hit and improve the matchup.
+      if (cur.enemyTamer) {
+        const swapIdx = chooseTamerSwitch(cur.enemyTamer, cur.enemy, p);
+        if (swapIdx !== null) {
+          const nextTeam = [...cur.enemyTamer.team];
+          const oldName = SPECIES[cur.enemy.speciesId]?.name ?? 'Digimon';
+          nextTeam[cur.enemyTamer.activeIdx] = {
+            ...cur.enemy,
+            statStages: { ...EMPTY_STAGES },
+          };
+          const incoming = {
+            ...nextTeam[swapIdx],
+            statStages: { ...EMPTY_STAGES },
+          };
+          const newName = SPECIES[incoming.speciesId]?.name ?? 'Digimon';
+          const switchedState: RunState = appendLog(
+            {
+              ...cur,
+              enemy: incoming,
+              enemyTamer: {
+                ...cur.enemyTamer,
+                team: nextTeam,
+                activeIdx: swapIdx,
+                swapCooldown: 1,
+              },
+              phase: 'TURN_EXECUTION',
+              activeMenu: 'main',
+            },
+            `${cur.enemyTamer.name} withdrew ${oldName} and sent out ${newName}!`
+          );
+          playSfx('confirm');
+          commitRun(switchedState);
+          triggerEnemySpawn(() => {
+            performMoveAnimated(switchedState, 'player', move, (afterPlayer, ko, actorFainted) => {
+              if (ko) {
+                if (afterPlayer.party.some((mon) => mon.hp > 0)) handleEnemyKoSequence(afterPlayer);
+                else handlePlayerDefeat(afterPlayer);
+              } else if (actorFainted) {
+                handlePlayerDefeat(afterPlayer);
+              } else {
+                setPlayerAnim('idle');
+                setEnemyAnim('idle');
+                setRun((st) => (st ? { ...st, phase: 'PLAYER_CHOICE', activeMenu: 'main' } : st));
+              }
+            });
+          });
+          return;
+        }
+      }
+
+      const turnState: RunState =
+        cur.enemyTamer && (cur.enemyTamer.swapCooldown ?? 0) > 0
+          ? {
+              ...cur,
+              enemyTamer: {
+                ...cur.enemyTamer,
+                swapCooldown: Math.max(0, (cur.enemyTamer.swapCooldown ?? 0) - 1),
+              },
+            }
+          : cur;
+
+      const eMove = chooseEnemyMove(turnState.enemy, p);
       const pSpd = computeStats(p).spd * getStageMultiplier(p.statStages.spd);
-      const eSpd = computeStats(cur.enemy).spd * getStageMultiplier(cur.enemy.statStages.spd);
+      const eSpd = computeStats(turnState.enemy).spd * getStageMultiplier(turnState.enemy.statStages.spd);
       const pPrio = move.priority ?? 0;
       const ePrio = eMove.priority ?? 0;
       const playerFirst = pPrio !== ePrio ? pPrio > ePrio : pSpd >= eSpd;
 
       if (playerFirst) {
-        performMoveAnimated(cur, 'player', move, (afterPlayer, ko, actorFainted) => {
+        performMoveAnimated(turnState, 'player', move, (afterPlayer, ko, actorFainted) => {
           if (ko) {
             if (afterPlayer.party.some((mon) => mon.hp > 0)) handleEnemyKoSequence(afterPlayer);
             else handlePlayerDefeat(afterPlayer);
@@ -1022,7 +1098,7 @@ export default function App() {
           }
         });
       } else {
-        performMoveAnimated(cur, 'enemy', eMove, (afterEnemy, ko, actorFainted) => {
+        performMoveAnimated(turnState, 'enemy', eMove, (afterEnemy, ko, actorFainted) => {
           if (actorFainted) {
             if (afterEnemy.party.some((mon) => mon.hp > 0)) handleEnemyKoSequence(afterEnemy);
             else handlePlayerDefeat(afterEnemy);
@@ -1045,7 +1121,7 @@ export default function App() {
         });
       }
     },
-    [commitRun, handleEnemyKoSequence, handleEnemyTurnAfterAction, handlePlayerDefeat, performMoveAnimated]
+    [appendLog, commitRun, handleEnemyKoSequence, handleEnemyTurnAfterAction, handlePlayerDefeat, performMoveAnimated, triggerEnemySpawn]
   );
 
   const handleSwitchMon = useCallback(
