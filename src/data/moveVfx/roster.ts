@@ -39,6 +39,20 @@ export const ROSTER_MOVE_VFX = {
   serpent_cure: makeMoveVfx('heal_bloom', 'cross', 'Light', { count: 7, scale: 1.08, durationMs: 740, impactMs: 260, actorMotion: 'heal', shake: 'none' }),
   serpent_ruin: makeMoveVfx('vortex_nova', 'curse', 'Dark', { count: 4, scale: 1.24, durationMs: 700, impactMs: 270, shake: 'medium' }),
   justice_kick: makeMoveVfx('rush_impact', 'fist', 'Steel', { scale: 1.18, durationMs: 600, impactMs: 220, actorMotion: 'lunge', shake: 'heavy' }),
+  kongou: makeMoveVfx('vortex_nova', 'vortex', 'Steel', { count: 4, scale: 1.38, durationMs: 740, impactMs: 280, shake: 'heavy', flashTint: 'rgba(148, 163, 184, 0.22)' }),
+  pandemonium_lost: makeMoveVfx('vortex_nova', 'curse', 'Dark', { count: 5, scale: 1.44, durationMs: 780, impactMs: 300, shake: 'heavy', flashTint: 'rgba(153, 27, 27, 0.24)' }),
+  gift_of_darkness: makeMoveVfx('lunge_slash', 'claw', 'Dark', { count: 3, scale: 1.38, durationMs: 680, impactMs: 240, actorMotion: 'lunge', shake: 'heavy', flashTint: 'rgba(162, 28, 175, 0.22)' }),
+  chaos_balmung: makeMoveVfx('lunge_slash', 'lance', 'Dark', { count: 2, scale: 1.4, durationMs: 680, impactMs: 240, actorMotion: 'lunge', shake: 'heavy', flashTint: 'rgba(99, 102, 241, 0.24)' }),
+  chrono_destruction: makeMoveVfx('vortex_nova', 'clock', 'Dark', { count: 4, scale: 1.44, durationMs: 780, impactMs: 300, shake: 'heavy', flashTint: 'rgba(250, 204, 21, 0.2)' }),
+  flame_inferno: makeMoveVfx('sky_strike', 'sun', 'Fire', { scale: 1.52, durationMs: 800, impactMs: 310, shake: 'heavy', flashTint: 'rgba(220, 38, 38, 0.28)' }),
+  gaia_reactor: makeMoveVfx('sky_strike', 'sun', 'Fire', { scale: 1.4, durationMs: 740, impactMs: 290, shake: 'heavy', flashTint: 'rgba(249, 115, 22, 0.24)' }),
+  destroy_crash: makeMoveVfx('rush_impact', 'rock', 'Steel', { scale: 1.42, durationMs: 640, impactMs: 230, actorMotion: 'lunge', shake: 'heavy' }),
+  rostrum: makeMoveVfx('lunge_slash', 'claw', 'Water', { count: 2, scale: 1.46, durationMs: 680, impactMs: 240, actorMotion: 'lunge', shake: 'heavy', flashTint: 'rgba(220, 38, 38, 0.2)' }),
+  thousand_fist: makeMoveVfx('multi_strike', 'fist', 'Wind', { count: 6, scale: 1.18, durationMs: 680, impactMs: 220, actorMotion: 'lunge', shake: 'heavy' }),
+  souri_rai: makeMoveVfx('sky_strike', 'bolt', 'Electric', { count: 4, scale: 1.38, durationMs: 740, impactMs: 280, shake: 'heavy', flashTint: 'rgba(56, 189, 248, 0.22)' }),
+  blue_prominence: makeMoveVfx('beam_cannon', 'beam', 'Steel', { scale: 1.34, durationMs: 700, impactMs: 260, shake: 'heavy', flashTint: 'rgba(56, 189, 248, 0.18)' }),
+  mugen_haze: makeMoveVfx('vortex_nova', 'vortex', 'Water', { count: 4, scale: 1.34, durationMs: 740, impactMs: 290, shake: 'medium', flashTint: 'rgba(6, 95, 70, 0.2)' }),
+  kouen: makeMoveVfx('swarm', 'feather', 'Fire', { count: 7, scale: 1.24, durationMs: 720, impactMs: 260, shake: 'heavy', flashTint: 'rgba(249, 115, 22, 0.22)' }),
 
   // === ULTIMATE ROSTER SIGNATURE MOVES ===
   love_serenade: makeMoveVfx('buff_aura', 'note', 'Dark', { count: 5, durationMs: 680, impactMs: 250, shake: 'none' }),
@@ -87,6 +101,8 @@ export const ROSTER_MOVE_VFX = {
   bird_of_paradise: makeMoveVfx('swarm', 'feather', 'Wind', { count: 6, scale: 1.14, durationMs: 680, impactMs: 260, shake: 'medium' }),
   metal_star: makeMoveVfx('swarm', 'crystal', 'Steel', { count: 5, scale: 1.02, durationMs: 660, impactMs: 250, shake: 'medium' }),
   great_wall: makeMoveVfx('buff_shield', 'shield', 'Steel', { scale: 1.18, durationMs: 760, impactMs: 240, actorMotion: 'buff', shake: 'none' }),
+  grave_bone: makeMoveVfx('vortex_nova', 'curse', 'Dark', { count: 4, scale: 1.22, durationMs: 700, impactMs: 270, shake: 'medium', flashTint: 'rgba(168, 85, 247, 0.18)' }),
+  dark_maelstrom: makeMoveVfx('vortex_nova', 'vortex', 'Water', { count: 4, scale: 1.3, durationMs: 720, impactMs: 280, shake: 'heavy', flashTint: 'rgba(56, 189, 248, 0.18)' }),
 
   // === CHAMPION ROSTER SIGNATURE MOVES ===
   airdramon_signature: makeMoveVfx("sky_strike", "windring", "Wind", {"count":2,"scale":1.05,"durationMs":620,"impactMs":230,"actorMotion":"cast","shake":"medium"}),

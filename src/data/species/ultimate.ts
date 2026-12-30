@@ -2135,7 +2135,7 @@ export const ULTIMATE_SPECIES = {
     starterCost: 8,
     baseStats: { hp: 118, atk: 120, def: 98, int: 100, res: 86, spd: 86 },
     learnset: [
-      { level: 1, moveId: 'dark_spirits' },
+      { level: 1, moveId: 'grave_bone' },
       { level: 34, moveId: 'phantom_pain' },
       { level: 42, moveId: 'night_raid' },
     ],
@@ -2160,7 +2160,7 @@ export const ULTIMATE_SPECIES = {
     starterCost: 8,
     baseStats: { hp: 108, atk: 112, def: 92, int: 116, res: 94, spd: 104 },
     learnset: [
-      { level: 1, moveId: 'maelstrom' },
+      { level: 1, moveId: 'dark_maelstrom' },
       { level: 34, moveId: 'cocytus_breath' },
       { level: 42, moveId: 'dark_roar' },
     ],

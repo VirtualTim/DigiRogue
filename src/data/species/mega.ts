@@ -1956,7 +1956,7 @@ export const MEGA_SPECIES = {
     starterCost: 11,
     baseStats: { hp: 162, atk: 160, def: 140, int: 146, res: 132, spd: 138 },
     learnset: [
-      { level: 1, moveId: 'metal_claw' },
+      { level: 1, moveId: 'kongou' },
       { level: 48, moveId: 'supreme_cannon' },
       { level: 60, moveId: 'lightning_spear' },
       { level: 70, moveId: 'great_wall' },
@@ -1980,7 +1980,7 @@ export const MEGA_SPECIES = {
     starterCost: 11,
     baseStats: { hp: 168, atk: 148, def: 134, int: 170, res: 146, spd: 134 },
     learnset: [
-      { level: 1, moveId: 'darkness_zone' },
+      { level: 1, moveId: 'pandemonium_lost' },
       { level: 48, moveId: 'pandemonium_flame' },
       { level: 62, moveId: 'phantom_pain' },
       { level: 72, moveId: 'necromagic' },
@@ -2004,7 +2004,7 @@ export const MEGA_SPECIES = {
     starterCost: 11,
     baseStats: { hp: 166, atk: 168, def: 136, int: 148, res: 128, spd: 126 },
     learnset: [
-      { level: 1, moveId: 'demons_disaster' },
+      { level: 1, moveId: 'gift_of_darkness' },
       { level: 48, moveId: 'dark_roar' },
       { level: 62, moveId: 'catastrophe_cannon' },
       { level: 72, moveId: 'power_charge' },
@@ -2028,7 +2028,7 @@ export const MEGA_SPECIES = {
     starterCost: 11,
     baseStats: { hp: 164, atk: 162, def: 142, int: 156, res: 136, spd: 136 },
     learnset: [
-      { level: 1, moveId: 'judecca_prison' },
+      { level: 1, moveId: 'chaos_balmung' },
       { level: 50, moveId: 'darkness_zone' },
       { level: 62, moveId: 'royal_saber' },
       { level: 72, moveId: 'chrono_breaker' },
@@ -2052,7 +2052,7 @@ export const MEGA_SPECIES = {
     starterCost: 11,
     baseStats: { hp: 166, atk: 156, def: 136, int: 160, res: 134, spd: 135 },
     learnset: [
-      { level: 1, moveId: 'chrono_breaker' },
+      { level: 1, moveId: 'chrono_destruction' },
       { level: 48, moveId: 'dimension_destroyer' },
       { level: 60, moveId: 'heavens_judgment' },
       { level: 70, moveId: 'dark_roar' },
@@ -2076,7 +2076,7 @@ export const MEGA_SPECIES = {
     starterCost: 11,
     baseStats: { hp: 170, atk: 164, def: 140, int: 166, res: 140, spd: 134 },
     learnset: [
-      { level: 1, moveId: 'grand_death_big_bang' },
+      { level: 1, moveId: 'flame_inferno' },
       { level: 50, moveId: 'pandemonium_flame' },
       { level: 62, moveId: 'darkness_zone' },
       { level: 72, moveId: 'demons_disaster' },
@@ -2100,7 +2100,7 @@ export const MEGA_SPECIES = {
     starterCost: 11,
     baseStats: { hp: 158, atk: 164, def: 132, int: 138, res: 118, spd: 138 },
     learnset: [
-      { level: 1, moveId: 'terra_force' },
+      { level: 1, moveId: 'gaia_reactor' },
       { level: 48, moveId: 'royal_saber' },
       { level: 58, moveId: 'berserk_sword' },
       { level: 68, moveId: 'ultimate_flare' },
@@ -2124,7 +2124,7 @@ export const MEGA_SPECIES = {
     starterCost: 10,
     baseStats: { hp: 154, atk: 148, def: 146, int: 120, res: 114, spd: 130 },
     learnset: [
-      { level: 1, moveId: 'infinity_cannon' },
+      { level: 1, moveId: 'destroy_crash' },
       { level: 48, moveId: 'mega_gatling' },
       { level: 58, moveId: 'atomic_ray' },
       { level: 66, moveId: 'genocide_gear' },
@@ -2147,7 +2147,7 @@ export const MEGA_SPECIES = {
     starterCost: 11,
     baseStats: { hp: 172, atk: 162, def: 142, int: 150, res: 136, spd: 120 },
     learnset: [
-      { level: 1, moveId: 'megaton_hydro_laser' },
+      { level: 1, moveId: 'rostrum' },
       { level: 48, moveId: 'darkness_zone' },
       { level: 60, moveId: 'cocytus_breath' },
       { level: 70, moveId: 'serpent_ruin' },
@@ -2171,7 +2171,7 @@ export const MEGA_SPECIES = {
     starterCost: 10,
     baseStats: { hp: 144, atk: 150, def: 116, int: 130, res: 114, spd: 154 },
     learnset: [
-      { level: 1, moveId: 'ultimate_slicer' },
+      { level: 1, moveId: 'thousand_fist' },
       { level: 48, moveId: 'dominion_blade' },
       { level: 58, moveId: 'beast_king_fist' },
       { level: 66, moveId: 'speed_boost' },
@@ -2194,7 +2194,7 @@ export const MEGA_SPECIES = {
     starterCost: 11,
     baseStats: { hp: 162, atk: 146, def: 134, int: 164, res: 144, spd: 138 },
     learnset: [
-      { level: 1, moveId: 'heavens_judgment' },
+      { level: 1, moveId: 'souri_rai' },
       { level: 48, moveId: 'thunder_javelin' },
       { level: 60, moveId: 'diamond_storm' },
       { level: 70, moveId: 'data_recover' },
@@ -2218,7 +2218,7 @@ export const MEGA_SPECIES = {
     starterCost: 10,
     baseStats: { hp: 148, atk: 156, def: 136, int: 120, res: 110, spd: 122 },
     learnset: [
-      { level: 1, moveId: 'genocide_gear' },
+      { level: 1, moveId: 'blue_prominence' },
       { level: 48, moveId: 'x_slash' },
       { level: 58, moveId: 'infinity_cannon' },
       { level: 66, moveId: 'atomic_blaster' },
@@ -2241,7 +2241,7 @@ export const MEGA_SPECIES = {
     starterCost: 11,
     baseStats: { hp: 176, atk: 138, def: 162, int: 152, res: 154, spd: 104 },
     learnset: [
-      { level: 1, moveId: 'ultimate_stream' },
+      { level: 1, moveId: 'mugen_haze' },
       { level: 48, moveId: 'cocytus_breath' },
       { level: 60, moveId: 'great_wall' },
       { level: 70, moveId: 'sorrow_blue' },
@@ -2265,7 +2265,7 @@ export const MEGA_SPECIES = {
     starterCost: 11,
     baseStats: { hp: 160, atk: 150, def: 130, int: 166, res: 136, spd: 144 },
     learnset: [
-      { level: 1, moveId: 'god_flame' },
+      { level: 1, moveId: 'kouen' },
       { level: 48, moveId: 'ultimate_flare' },
       { level: 60, moveId: 'bird_of_paradise' },
       { level: 70, moveId: 'terra_force' },

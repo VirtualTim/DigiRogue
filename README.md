@@ -11,8 +11,8 @@
   <a href="https://github.com/VirtualTim/DigiRogue/actions/workflows/deploy.yml">
     <img src="https://img.shields.io/github/actions/workflow/status/VirtualTim/DigiRogue/deploy.yml?branch=main&style=for-the-badge&label=Deploy" alt="Deploy Status" />
   </a>
-  <img src="https://img.shields.io/badge/Species-403-f59e0b?style=for-the-badge" alt="403 Digimon Species" />
-  <img src="https://img.shields.io/badge/Moves-274-8b5cf6?style=for-the-badge" alt="274 Moves" />
+  <img src="https://img.shields.io/badge/Species-419-f59e0b?style=for-the-badge" alt="419 Digimon Species" />
+  <img src="https://img.shields.io/badge/Moves-290-8b5cf6?style=for-the-badge" alt="290 Moves" />
   <img src="https://img.shields.io/badge/Sectors-14-10b981?style=for-the-badge" alt="14 Sectors" />
 </p>
 
@@ -64,8 +64,8 @@ DigiRogue is built around a few core design goals:
 
 | Category | Highlights |
 | :--- | :--- |
-| **Roster** | **403 Digimon species**. |
-| **Combat & Moves** | **274 moves** with custom battle VFX, status effects, stat stages, elemental & attribute matchups. |
+| **Roster** | **419 Digimon species**. |
+| **Combat & Moves** | **290 moves** with custom battle VFX, status effects, stat stages, elemental & attribute matchups. |
 | **Evolution System** | Multi-branch **Digivolution**, **Degenerate** reversion mastery, Aptitude gating. |
 | **Capture & Items** | **Scan Data** capture with **4 Scan Disc tiers** and **10 stackable Held Cores** (stat boosts, etc.). |
 | **Digi-Egg Gacha** | Rotating egg banners across **4 rarity tiers**. |
