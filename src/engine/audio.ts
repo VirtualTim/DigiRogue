@@ -27,6 +27,7 @@ type SfxType =
 
 let ctx: AudioContext | null = null;
 let mutedFlag = false;
+let sfxBus: { ctx: AudioContext; gain: GainNode } | null = null;
 
 export function setAudioMuted(muted: boolean): void {
   mutedFlag = muted;
@@ -45,9 +46,33 @@ export function getSharedAudioContext(): AudioContext | null {
   return ctx;
 }
 
-function getCtx(): AudioContext | null {
+export function getSfxContext(): AudioContext | null {
   if (mutedFlag) return null;
   return getSharedAudioContext();
+}
+
+export function getSfxDestination(ac: AudioContext): AudioNode {
+  if (sfxBus && sfxBus.ctx === ac) return sfxBus.gain;
+  const gain = ac.createGain();
+  gain.gain.value = 1.0;
+  if (typeof ac.createDynamicsCompressor === 'function') {
+    const comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -4;
+    comp.knee.value = 8;
+    comp.ratio.value = 8;
+    comp.attack.value = 0.002;
+    comp.release.value = 0.12;
+    gain.connect(comp);
+    comp.connect(ac.destination);
+  } else {
+    gain.connect(ac.destination);
+  }
+  sfxBus = { ctx: ac, gain };
+  return gain;
+}
+
+function getCtx(): AudioContext | null {
+  return getSfxContext();
 }
 
 function tone(
@@ -71,7 +96,7 @@ function tone(
   gain.gain.linearRampToValueAtTime(gainPeak, now + 0.01);
   gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
   osc.connect(gain);
-  gain.connect(ac.destination);
+  gain.connect(getSfxDestination(ac));
   osc.start(now);
   osc.stop(now + duration + 0.02);
 }

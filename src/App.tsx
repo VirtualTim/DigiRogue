@@ -14,6 +14,7 @@ import { MoveId, MOVES } from './data/moves';
 import { MOVE_VFX, MoveVfxId, VfxShake } from './data/moveVfx';
 import { SPECIES, SpeciesId } from './data/species';
 import { playSfx, setAudioMuted } from './engine/audio';
+import { playMoveSfx } from './engine/moveSfx';
 import { resolveBgmIntensity, resolveBgmTrack, setBgmIntensity, setBgmMuted, setBgmTrack, stopBgm, triggerBgmStinger } from './engine/bgm';
 import {
   applyDamageWithBossShields,
@@ -545,7 +546,7 @@ export default function App() {
       actor: 'player' | 'enemy',
       move: MoveDef | EffectiveMove,
       res: ReturnType<typeof resolveMove>,
-      options: { spCostOverride?: number; hitLabel?: string; skipSecondary?: boolean } = {}
+      options: { spCostOverride?: number; hitLabel?: string; skipSecondary?: boolean; suppressImpactSfx?: boolean } = {}
     ): { next: RunState; ko: boolean } => {
       const attacker = actor === 'player' ? state.party[state.activeIdx] : state.enemy;
       const defender = actor === 'player' ? state.enemy : state.party[state.activeIdx];
@@ -568,7 +569,7 @@ export default function App() {
       } else if (move.category === 'status') {
         if (res.healed > 0) {
           nextAttacker.hp = Math.min(nextAttacker.maxHp, nextAttacker.hp + res.healed);
-          playSfx('heal');
+          if (!options.suppressImpactSfx) playSfx('heal');
           pushPopup(actor, `+${res.healed}`, 'heal');
           msg += ` Restored ${res.healed} HP.`;
         }
@@ -580,7 +581,7 @@ export default function App() {
             const key = k as keyof typeof targetObj.statStages;
             targetObj.statStages[key] = Math.max(-4, Math.min(4, targetObj.statStages[key] + (delta ?? 0)));
           }
-          playSfx('confirm');
+          if (!options.suppressImpactSfx) playSfx('confirm');
           pushPopup(isDebuff ? foeSide : actor, res.buffNotes.join(' '), 'status');
           msg += ` ${res.buffNotes.join(', ')}.`;
         }
@@ -644,7 +645,10 @@ export default function App() {
           pushPopup(foeSide, 'SHIELD BREAK!', 'crit');
           msg += ` ${defSp.name}'s barrier shattered!`;
         } else {
-          playSfx(res.crit ? 'crit' : res.effectiveness >= 1.25 ? 'weak' : res.effectiveness <= 0.85 ? 'resist' : 'hit');
+          if (res.crit) playSfx('crit');
+          else if (res.effectiveness >= 1.25) playSfx('weak');
+          else if (res.effectiveness <= 0.85) playSfx('resist');
+          else if (!options.suppressImpactSfx) playSfx('hit');
           const baseText = res.crit ? `${res.damage}!` : String(res.damage);
           const popText = isWeakPlus
             ? `${baseText} Weak+`
@@ -921,6 +925,16 @@ export default function App() {
           res.crit,
           Boolean('corruption' in move && move.corruption)
         );
+        const speed = metaRef.current.settings.battleSpeed || 1;
+        const moveSfxPlayed = playMoveSfx({
+          move,
+          spec,
+          actor,
+          speed,
+          hit: res.hit,
+          crit: res.crit,
+          hitIdx,
+        });
 
         // Set appropriate actor motion: buff/heal stay in place, ranged casts in place, melee lunges!
         if (isSelfHeal) {
@@ -955,6 +969,7 @@ export default function App() {
             spCostOverride: hitIdx === 0 ? move.spCost : 0,
             hitLabel: hitIdx > 0 ? `hit #${hitIdx + 1}` : undefined,
             skipSecondary: hitIdx > 0,
+            suppressImpactSfx: moveSfxPlayed,
           });
 
           const canFollowUp = !ko && hitIdx + 1 < hitCount;
