@@ -22,6 +22,12 @@ interface StarterSelectViewProps {
 
 const BUDGET_LIMIT = 10;
 
+function getVariantTierTextClass(tier: number): string {
+  if (tier >= 3) return 'text-rose-500';
+  if (tier === 2) return 'text-sky-400';
+  return 'text-amber-300';
+}
+
 export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
   meta,
   customSprites,
@@ -207,7 +213,7 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
                       {unlocked && highestVariant > 0 && (
                         <span
                           title={`Variant Tier ${highestVariant} unlocked`}
-                          className="inline-flex items-center text-amber-300"
+                          className={`inline-flex items-center ${getVariantTierTextClass(highestVariant)}`}
                         >
                           <Sparkles className="w-3.5 h-3.5" />
                         </span>
@@ -366,7 +372,7 @@ export const StarterSelectView: React.FC<StarterSelectViewProps> = ({
                             <span
                               key={vt}
                               className={`inline-flex items-center gap-1 ${
-                                has ? 'text-amber-300' : 'text-slate-500'
+                                has ? getVariantTierTextClass(vt) : 'text-slate-500'
                               }`}
                             >
                               {has ? (
