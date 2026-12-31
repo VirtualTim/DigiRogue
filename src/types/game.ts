@@ -234,7 +234,7 @@ export interface ShopOffer {
   sold?: boolean;
 }
 
-export type VoucherTier = 'common' | 'plus' | 'premium' | 'gold';
+export type VoucherTier = 'common' | 'plus' | 'premium' | 'gold' | 'boss';
 
 export type GachaMachine = 'move_up' | 'apex_up' | 'variant_up';
 
@@ -249,6 +249,7 @@ export interface EggRecord {
   wavesTotal: number;
   variantTier: VariantTier;
   eggMoveId?: MoveId;
+  isBossEgg?: boolean;
 }
 
 export type SpriteSourceMode = 'auto' | 'bundled' | 'mirror' | 'custom' | 'canvas';
@@ -407,6 +408,7 @@ export interface HatchResult {
   unlockedNew: boolean;
   eggMoveUnlocked?: MoveId;
   candyGained: number;
+  isBossEgg?: boolean;
 }
 
 export type AppScreen =

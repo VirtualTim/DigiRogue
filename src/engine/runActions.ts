@@ -39,7 +39,7 @@ export interface WaveVictoryResult {
   moveLearnedEvents: MoveLearnedEvent[];
   starterUnlockId: SpeciesId | null;
   branchUnlockIds: SpeciesId[];
-  voucherGrants: { tier: VoucherTier; reason: string }[];
+  voucherGrants: { tier: VoucherTier; count: number; reason: string }[];
 }
 
 export function computeWaveVictory(
@@ -110,19 +110,26 @@ export function computeWaveVictory(
   }
 
   const vouchers = { ...prevMeta.vouchers };
-  const voucherGrants: { tier: VoucherTier; reason: string }[] = [];
+  const voucherGrants: { tier: VoucherTier; count: number; reason: string }[] = [];
   if (baseRun.mode === 'classic' && baseRun.wave === 100) {
     vouchers.gold += 1;
-    voucherGrants.push({ tier: 'gold', reason: 'Classic Clear Reward' });
+    voucherGrants.push({ tier: 'gold', count: 1, reason: 'Classic Clear Reward' });
+    const bossVoucherCount = captured ? 2 : 1;
+    vouchers.boss += bossVoucherCount;
+    voucherGrants.push({
+      tier: 'boss',
+      count: bossVoucherCount,
+      reason: captured ? 'Final Boss Capture Bonus' : 'Final Boss Clear Reward',
+    });
   } else if (baseRun.wave % 50 === 0) {
     vouchers.premium += 1;
-    voucherGrants.push({ tier: 'premium', reason: `Wave ${baseRun.wave} Milestone` });
+    voucherGrants.push({ tier: 'premium', count: 1, reason: `Wave ${baseRun.wave} Milestone` });
   } else if (baseRun.wave % 10 === 0) {
     vouchers.plus += 1;
-    voucherGrants.push({ tier: 'plus', reason: `Wave ${baseRun.wave} Milestone` });
+    voucherGrants.push({ tier: 'plus', count: 1, reason: `Wave ${baseRun.wave} Milestone` });
   } else if (baseRun.wave % 5 === 0) {
     vouchers.common += 1;
-    voucherGrants.push({ tier: 'common', reason: `Wave ${baseRun.wave} Milestone` });
+    voucherGrants.push({ tier: 'common', count: 1, reason: `Wave ${baseRun.wave} Milestone` });
   }
 
   const tickedEggs = prevMeta.eggs.map((e) => ({ ...e, wavesRemaining: e.wavesRemaining - 1 }));

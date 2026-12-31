@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Egg, FastForward, Sparkles } from 'lucide-react';
-import { EGG_RARITY_ORDER as RARITY_ORDER, EGG_RARITY_STYLE as RARITY_STYLE } from '../data/gacha';
+import { BOSS_EGG_STYLE, EGG_RARITY_ORDER as RARITY_ORDER, EGG_RARITY_STYLE as RARITY_STYLE } from '../data/gacha';
 import { playSfx } from '../engine/audio';
 import { EggRarity, EggRecord } from '../types/game';
 
@@ -22,12 +22,14 @@ function buildPullPlan(eggs: EggRecord[]): PreparedPull[] {
   return eggs.map((egg) => {
     const r = Math.random();
     let fakeStart: EggRarity | null = null;
-    if (egg.rarity === 'legendary' && r < 0.58) {
-      fakeStart = r < 0.3 ? 'rare' : 'epic';
-    } else if (egg.rarity === 'epic' && r < 0.42) {
-      fakeStart = r < 0.16 ? 'common' : 'rare';
-    } else if (egg.rarity === 'rare' && r < 0.2) {
-      fakeStart = 'common';
+    if (!egg.isBossEgg) {
+      if (egg.rarity === 'legendary' && r < 0.58) {
+        fakeStart = r < 0.3 ? 'rare' : 'epic';
+      } else if (egg.rarity === 'epic' && r < 0.42) {
+        fakeStart = r < 0.16 ? 'common' : 'rare';
+      } else if (egg.rarity === 'rare' && r < 0.2) {
+        fakeStart = 'common';
+      }
     }
     return {
       egg,
@@ -235,9 +237,10 @@ export const GachaPullModal: React.FC<GachaPullModalProps> = ({
             const phase = phases[idx] ?? 'hidden';
             const shownRarity =
               phase === 'disguised' && item.fakeStart ? item.fakeStart : item.egg.rarity;
-            const style = RARITY_STYLE[shownRarity];
+            const style =
+              item.egg.isBossEgg && phase !== 'disguised' ? BOSS_EGG_STYLE : RARITY_STYLE[shownRarity];
             const isUpgraded = Boolean(item.fakeStart) && (phase === 'upgrading' || phase === 'revealed');
-            const isHigh = shownRarity === 'epic' || shownRarity === 'legendary';
+            const isHigh = Boolean(item.egg.isBossEgg) || shownRarity === 'epic' || shownRarity === 'legendary';
             const isHidden = phase === 'hidden';
 
             return (
@@ -343,9 +346,16 @@ export const GachaPullModal: React.FC<GachaPullModalProps> = ({
           <div className="text-xs font-mono-nums text-slate-300 flex-1 min-w-0">
             {done ? (
               <>
-                <span style={{ color: RARITY_STYLE[bestRarity].color }} className="font-semibold">
-                  Best: {RARITY_STYLE[bestRarity].label}
-                </span>
+                {(() => {
+                  const hasBossEgg = plan.some((p) => p.egg.isBossEgg);
+                  const bestColor = hasBossEgg ? BOSS_EGG_STYLE.color : RARITY_STYLE[bestRarity].color;
+                  const bestLabel = hasBossEgg ? BOSS_EGG_STYLE.label : RARITY_STYLE[bestRarity].label;
+                  return (
+                    <span style={{ color: bestColor }} className="font-semibold">
+                      Best: {bestLabel}
+                    </span>
+                  );
+                })()}
                 <span className="text-slate-500"> · </span>
                 <span>{summaryParts.join(' · ')}</span>
               </>

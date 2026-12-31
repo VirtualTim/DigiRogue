@@ -192,12 +192,12 @@ export default function App() {
   );
 
   const pushVoucherToast = useCallback(
-    (tier: VoucherTier, reason: string) => {
+    (tier: VoucherTier, reason: string, count = 1) => {
       const info = VOUCHER_LABELS[tier];
       pushToast({
         kind: 'voucher',
         title: 'Voucher Granted',
-        message: `${info.name} ×1`,
+        message: `${info.name} ×${count}`,
         subtitle: reason,
         accentColor: info.color,
       });
@@ -506,7 +506,7 @@ export default function App() {
       pushStarterUnlockToast(res.starterUnlockId);
     }
     for (const grant of res.voucherGrants) {
-      pushVoucherToast(grant.tier, grant.reason);
+      pushVoucherToast(grant.tier, grant.reason, grant.count);
     }
     for (const branchId of res.branchUnlockIds) {
       pushBranchUnlockToast(branchId);

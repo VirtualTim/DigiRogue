@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowLeft, Egg, Sparkles } from 'lucide-react';
-import { EGG_RARITY_ORDER, EGG_RARITY_STYLE } from '../data/gacha';
-import { VOUCHER_LABELS } from '../data/items';
+import { BOSS_EGG_STYLE, EGG_RARITY_ORDER, EGG_RARITY_STYLE } from '../data/gacha';
+import { VOUCHER_LABELS, VOUCHER_TIER_ORDER } from '../data/items';
 import { applyEggHatch, rollEgg } from '../engine/battleEngine';
 import { playSfx } from '../engine/audio';
 import { CustomSpriteOverride } from '../engine/storage';
@@ -25,7 +25,7 @@ const MACHINES: { id: GachaMachine; name: string; desc: string; accent: string }
 
 export const GachaView: React.FC<GachaViewProps> = ({ meta, customSprites, onUpdateMeta, onSpeciesUnlocked, onBack }) => {
   const [machine, setMachine] = useState<GachaMachine>('variant_up');
-  const [lastPulled, setLastPulled] = useState<{ rarity: EggRarity; count: number } | null>(null);
+  const [lastPulled, setLastPulled] = useState<{ rarity: EggRarity; count: number; isBoss?: boolean } | null>(null);
   const [pullReveal, setPullReveal] = useState<{ eggs: EggRecord[]; machineName: string } | null>(null);
   const [hatchModal, setHatchModal] = useState<HatchResult[] | null>(null);
 
@@ -53,7 +53,7 @@ export const GachaView: React.FC<GachaViewProps> = ({ meta, customSprites, onUpd
             : tier === 'premium' && i === perVoucher - 1
             ? 'rare'
             : undefined;
-        const { egg, nextPity } = rollEgg(machine, nextMeta, forcedMin);
+        const { egg, nextPity } = rollEgg(machine, nextMeta, forcedMin, tier === 'boss');
         nextMeta.gachaPity = nextPity;
         nextMeta.eggs.push(egg);
         pulled.push(egg);
@@ -63,12 +63,13 @@ export const GachaView: React.FC<GachaViewProps> = ({ meta, customSprites, onUpd
       }
     }
 
+    const baseMachineName = MACHINES.find((m) => m.id === machine)?.name ?? 'Digi-Egg Gacha';
     playSfx('confirm');
     onUpdateMeta(nextMeta);
-    setLastPulled({ rarity: bestRarity, count });
+    setLastPulled({ rarity: bestRarity, count, isBoss: tier === 'boss' });
     setPullReveal({
       eggs: pulled,
-      machineName: MACHINES.find((m) => m.id === machine)?.name ?? 'Digi-Egg Gacha',
+      machineName: tier === 'boss' ? `${baseMachineName} · Final Boss` : baseMachineName,
     });
   };
 
@@ -147,28 +148,36 @@ export const GachaView: React.FC<GachaViewProps> = ({ meta, customSprites, onUpd
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <h2 className="font-display text-lg font-bold text-white">Spend Vouchers on {MACHINES.find((m) => m.id === machine)?.name}</h2>
             {lastPulled && (
-              <span className="text-xs font-mono-nums" style={{ color: EGG_RARITY_STYLE[lastPulled.rarity].color }}>
-                Added {lastPulled.count} egg(s) · Best: {lastPulled.rarity.toUpperCase()}
+              <span
+                className="text-xs font-mono-nums"
+                style={{ color: lastPulled.isBoss ? BOSS_EGG_STYLE.color : EGG_RARITY_STYLE[lastPulled.rarity].color }}
+              >
+                Added {lastPulled.count} egg(s) · Best: {lastPulled.isBoss ? BOSS_EGG_STYLE.label : lastPulled.rarity.toUpperCase()}
               </span>
             )}
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-            {(['common', 'plus', 'premium', 'gold'] as VoucherTier[]).map((tier) => {
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            {VOUCHER_TIER_ORDER.map((tier) => {
               const info = VOUCHER_LABELS[tier];
+              const isBossTier = tier === 'boss';
               const count = meta.vouchers[tier];
               const vouchersToSpend = count >= 10 ? 10 : 1;
               const pullCount = info.eggs * vouchersToSpend;
               return (
                 <div
                   key={tier}
-                  className="p-4 rounded-lg bg-[#070B12] border-2 border-[#228DB8] flex flex-col justify-between gap-3"
+                  className={`p-4 rounded-lg bg-[#070B12] border-2 flex flex-col justify-between gap-3 ${
+                    isBossTier && count > 0 ? 'border-rose-500' : isBossTier ? 'border-rose-900/80' : 'border-[#228DB8]'
+                  }`}
                 >
                   <div>
                     <div className="font-display text-sm font-bold" style={{ color: info.color }}>
                       {info.name}
                     </div>
                     <div className="text-xs text-slate-400 font-mono-nums mt-0.5">
-                      {info.eggs} Egg{info.eggs > 1 ? 's' : ''} · Owned: {count}
+                      {isBossTier
+                        ? `${info.eggs} Boss Egg · Owned: ${count}`
+                        : `${info.eggs} Egg${info.eggs > 1 ? 's' : ''} · Owned: ${count}`}
                     </div>
                   </div>
                   <div className="space-y-1">
@@ -180,7 +189,11 @@ export const GachaView: React.FC<GachaViewProps> = ({ meta, customSprites, onUpd
                     <button
                       disabled={count <= 0}
                       onClick={() => pullEggs(tier)}
-                      className="w-full py-2 rounded-lg bg-[#FF7A1A] text-slate-950 text-xs font-semibold hover:bg-[#FF9442] disabled:opacity-35 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+                      className={`w-full py-2 rounded-lg text-xs font-semibold disabled:opacity-35 disabled:cursor-not-allowed transition-colors whitespace-nowrap ${
+                        isBossTier
+                          ? 'bg-rose-500 text-slate-950 hover:bg-rose-400'
+                          : 'bg-[#FF7A1A] text-slate-950 hover:bg-[#FF9442]'
+                      }`}
                     >
                       Pull {pullCount}×
                     </button>
@@ -219,18 +232,20 @@ export const GachaView: React.FC<GachaViewProps> = ({ meta, customSprites, onUpd
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
               {meta.eggs.map((egg) => {
                 const progress = Math.max(0, Math.min(100, ((egg.wavesTotal - egg.wavesRemaining) / egg.wavesTotal) * 100));
-                const color = EGG_RARITY_STYLE[egg.rarity].color;
+                const color = egg.isBossEgg ? BOSS_EGG_STYLE.color : EGG_RARITY_STYLE[egg.rarity].color;
                 return (
                   <div
                     key={egg.id}
-                    className="p-4 rounded-lg bg-[#070B12] border-2 border-[#228DB8] flex flex-col items-center gap-2"
+                    className={`p-4 rounded-lg bg-[#070B12] border-2 flex flex-col items-center gap-2 ${
+                      egg.isBossEgg ? 'border-rose-500/80' : 'border-[#228DB8]'
+                    }`}
                   >
                     <Egg
                       className={`w-10 h-10 ${egg.wavesRemaining <= 0 ? 'anim-egg-wobble' : ''}`}
                       style={{ color }}
                     />
                     <div className="text-xs font-semibold capitalize" style={{ color }}>
-                      {egg.rarity} Egg
+                      {egg.isBossEgg ? 'Boss Egg' : `${egg.rarity} Egg`}
                     </div>
                     <div className="w-full h-1.5 rounded-full bg-[#0D1626] overflow-hidden">
                       <div className="h-full transition-all" style={{ width: `${progress}%`, backgroundColor: color }} />

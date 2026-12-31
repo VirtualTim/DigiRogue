@@ -136,11 +136,14 @@ export const RARITY_COLORS: Record<ItemRarity, string> = {
   master: '#fb7185',
 };
 
+export const VOUCHER_TIER_ORDER: VoucherTier[] = ['common', 'plus', 'premium', 'gold', 'boss'];
+
 export const VOUCHER_LABELS: Record<VoucherTier, { name: string; eggs: number; color: string }> = {
   common: { name: 'Egg Voucher', eggs: 1, color: '#cbd5e1' },
   plus: { name: 'Voucher Plus', eggs: 5, color: '#38bdf8' },
   premium: { name: 'Voucher Premium', eggs: 10, color: '#c084fc' },
   gold: { name: 'Voucher Gold', eggs: 25, color: '#f59e0b' },
+  boss: { name: 'Boss Voucher', eggs: 1, color: '#fb7185' },
 };
 
 interface ShopTemplate<TId extends string = string> {

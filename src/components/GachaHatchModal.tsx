@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Egg, FastForward, Sparkles, X } from 'lucide-react';
-import { EGG_RARITY_RANK as RARITY_RANK, EGG_RARITY_STYLE as RARITY_STYLE } from '../data/gacha';
+import { BOSS_EGG_STYLE, EGG_RARITY_RANK as RARITY_RANK, EGG_RARITY_STYLE as RARITY_STYLE } from '../data/gacha';
 import { MOVES } from '../data/moves';
 import { SPECIES } from '../data/species';
 import { playSfx } from '../engine/audio';
@@ -16,8 +16,13 @@ interface GachaHatchModalProps {
   onClose: () => void;
 }
 
+function getHatchStyle(res: HatchResult) {
+  return res.isBossEgg ? BOSS_EGG_STYLE : RARITY_STYLE[res.rarity];
+}
+
 function isSpotlightHatch(res: HatchResult): boolean {
   return (
+    Boolean(res.isBossEgg) ||
     res.rarity === 'epic' ||
     res.rarity === 'legendary' ||
     res.variantTier > 0 ||
@@ -48,6 +53,8 @@ export const GachaHatchModal: React.FC<GachaHatchModalProps> = ({
   // Build drama from lowest to highest rarity / special hatches
   const ordered = useMemo(() => {
     return [...results].sort((a, b) => {
+      const bossDiff = (a.isBossEgg ? 1 : 0) - (b.isBossEgg ? 1 : 0);
+      if (bossDiff !== 0) return bossDiff;
       const rankDiff = RARITY_RANK[a.rarity] - RARITY_RANK[b.rarity];
       if (rankDiff !== 0) return rankDiff;
       const specA = (a.unlockedNew ? 2 : 0) + (a.variantTier > 0 ? 3 : 0) + (a.eggMoveUnlocked ? 1 : 0);
@@ -65,7 +72,7 @@ export const GachaHatchModal: React.FC<GachaHatchModalProps> = ({
 
   const current = ordered[index];
   const currentSpecies = current ? SPECIES[current.speciesId] : undefined;
-  const currentStyle = current ? RARITY_STYLE[current.rarity] : RARITY_STYLE.common;
+  const currentStyle = current ? getHatchStyle(current) : RARITY_STYLE.common;
   const currentSpotlight = current ? isSpotlightHatch(current) : false;
 
   const clearTimer = useCallback(() => {
@@ -79,9 +86,9 @@ export const GachaHatchModal: React.FC<GachaHatchModalProps> = ({
     (res: HatchResult) => {
       clearTimer();
       setPhase('revealed');
-      const st = RARITY_STYLE[res.rarity];
-      if (res.rarity === 'legendary') {
-        setFlashColor('#fbbf24');
+      const st = getHatchStyle(res);
+      if (res.isBossEgg || res.rarity === 'legendary') {
+        setFlashColor(st.color);
         setFlashKey((k) => k + 1);
         playSfx('hatch_legendary');
       } else if (res.rarity === 'epic') {
@@ -102,12 +109,16 @@ export const GachaHatchModal: React.FC<GachaHatchModalProps> = ({
   const advance = useCallback(() => {
     clearTimer();
     if (index + 1 >= ordered.length) {
-      setShowSummary(true);
+      if (ordered.length === 1) {
+        onClose();
+      } else {
+        setShowSummary(true);
+      }
       return;
     }
     setPhase('shaking');
     setIndex((i) => i + 1);
-  }, [clearTimer, index, ordered.length]);
+  }, [clearTimer, index, onClose, ordered.length]);
 
   useEffect(() => {
     if (showSummary || !current) return;
@@ -152,14 +163,14 @@ export const GachaHatchModal: React.FC<GachaHatchModalProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 min-h-0 flex-1 overflow-y-auto pr-1">
             {ordered.map((res) => {
               const sp = SPECIES[res.speciesId];
-              const st = RARITY_STYLE[res.rarity];
+              const st = getHatchStyle(res);
               return (
                 <div
                   key={res.eggId}
                   className="flex items-center gap-2 p-2 rounded-lg bg-[#070B12] border"
                   style={{
-                    borderColor: res.rarity === 'common' ? '#228DB8' : st.border,
-                    boxShadow: res.rarity === 'legendary' || res.rarity === 'epic' ? `inset 0 0 18px ${st.glow}33` : 'none',
+                    borderColor: !res.isBossEgg && res.rarity === 'common' ? '#228DB8' : st.border,
+                    boxShadow: res.isBossEgg || res.rarity === 'legendary' || res.rarity === 'epic' ? `inset 0 0 18px ${st.glow}33` : 'none',
                   }}
                 >
                   <DigimonSprite
@@ -204,7 +215,7 @@ export const GachaHatchModal: React.FC<GachaHatchModalProps> = ({
 
   if (!current || !currentSpecies) return null;
 
-  const isHigh = current.rarity === 'epic' || current.rarity === 'legendary';
+  const isHigh = Boolean(current.isBossEgg) || current.rarity === 'epic' || current.rarity === 'legendary';
   const showRays = (phase === 'revealed' && (isHigh || current.variantTier > 0)) || (phase === 'shaking' && isHigh);
   const accentColor = current.variantTier > 0 && phase === 'revealed' ? '#fbbf24' : currentStyle.color;
 
@@ -286,7 +297,7 @@ export const GachaHatchModal: React.FC<GachaHatchModalProps> = ({
                   >
                     <path
                       d={
-                        current.rarity === 'legendary'
+                        current.isBossEgg || current.rarity === 'legendary'
                           ? 'M50 18 L43 34 L56 44 L44 62 L58 76 M43 34 L28 42 M56 44 L72 38 M44 62 L28 66'
                           : current.rarity === 'epic'
                           ? 'M50 20 L44 38 L56 50 L46 68 M56 50 L70 46'
@@ -388,7 +399,7 @@ export const GachaHatchModal: React.FC<GachaHatchModalProps> = ({
             </>
           ) : (
             <div className="text-xs text-slate-400 mt-4">
-              {current.rarity === 'legendary'
+              {current.isBossEgg || current.rarity === 'legendary'
                 ? 'Massive digital energy surging...'
                 : current.rarity === 'epic'
                 ? 'Strong aura radiating inside!'

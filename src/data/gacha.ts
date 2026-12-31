@@ -46,3 +46,12 @@ export const EGG_RARITY_STYLE: Record<
     label: 'LEGENDARY',
   },
 };
+
+export const BOSS_EGG_STYLE = {
+  color: '#fb7185',
+  glow: 'rgba(251, 113, 133, 0.72)',
+  border: '#e11d48',
+  bg: 'rgba(76, 5, 25, 0.94)',
+  crackMs: 1700,
+  label: 'BOSS',
+};

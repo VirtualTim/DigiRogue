@@ -1332,30 +1332,48 @@ export function spawnWaveEncounter(
   return { enemy, tamer: null };
 }
 
-export function rollEgg(machine: GachaMachine, meta: MetaSave, forcedMinRarity?: EggRarity): { egg: EggRecord; nextPity: number } {
-  const pity = meta.gachaPity + 1;
-  let rarity: EggRarity = 'common';
-  const r = Math.random();
-  if (pity >= 30 || forcedMinRarity === 'legendary' || r < (machine === 'apex_up' ? 0.045 : 0.015)) {
-    rarity = 'legendary';
-  } else if (forcedMinRarity === 'epic' || r < 0.14) {
-    rarity = 'epic';
-  } else if (forcedMinRarity === 'rare' || r < 0.44) {
-    rarity = 'rare';
+export function getFinalBossPoolSpecies(): DigimonSpecies[] {
+  return FINAL_BOSS_POOL.map((id) => SPECIES[id]).filter((s): s is DigimonSpecies => Boolean(s));
+}
+
+export function rollEgg(
+  machine: GachaMachine,
+  meta: MetaSave,
+  forcedMinRarity?: EggRarity,
+  finalBossOnly = false
+): { egg: EggRecord; nextPity: number } {
+  const pity = finalBossOnly ? meta.gachaPity : meta.gachaPity + 1;
+  let rarity: EggRarity = finalBossOnly ? 'legendary' : 'common';
+  if (!finalBossOnly) {
+    const r = Math.random();
+    if (pity >= 30 || forcedMinRarity === 'legendary' || r < (machine === 'apex_up' ? 0.045 : 0.015)) {
+      rarity = 'legendary';
+    } else if (forcedMinRarity === 'epic' || r < 0.14) {
+      rarity = 'epic';
+    } else if (forcedMinRarity === 'rare' || r < 0.44) {
+      rarity = 'rare';
+    }
   }
 
-  const eligible = SPECIES_LIST.filter((s) => s.isStarterCandidate !== false && !FINAL_BOSS_ID_SET.has(s.id));
-  const pool =
-    rarity === 'legendary'
-      ? eligible.filter((s) => s.isBoss || (s.stage === DIGIMON_STAGES.MEGA && s.starterCost >= 10))
-      : rarity === 'epic'
-      ? eligible.filter((s) => s.stage === DIGIMON_STAGES.ROOKIE && s.starterCost >= 4)
-      : rarity === 'rare'
-      ? eligible.filter((s) => s.stage === DIGIMON_STAGES.ROOKIE)
-      : eligible.filter((s) => s.stage === DIGIMON_STAGES.IN_TRAINING || (s.stage === DIGIMON_STAGES.ROOKIE && s.starterCost <= 3));
+  const pool = finalBossOnly
+    ? getFinalBossPoolSpecies()
+    : (() => {
+        const eligible = SPECIES_LIST.filter((s) => s.isStarterCandidate !== false && !FINAL_BOSS_ID_SET.has(s.id));
+        return rarity === 'legendary'
+          ? eligible.filter((s) => s.isBoss || (s.stage === DIGIMON_STAGES.MEGA && s.starterCost >= 10))
+          : rarity === 'epic'
+          ? eligible.filter((s) => s.stage === DIGIMON_STAGES.ROOKIE && s.starterCost >= 4)
+          : rarity === 'rare'
+          ? eligible.filter((s) => s.stage === DIGIMON_STAGES.ROOKIE)
+          : eligible.filter((s) => s.stage === DIGIMON_STAGES.IN_TRAINING || (s.stage === DIGIMON_STAGES.ROOKIE && s.starterCost <= 3));
+      })();
 
   if (pool.length === 0) {
-    throw new Error(`No eligible egg species found for rarity "${rarity}"`);
+    throw new Error(
+      finalBossOnly
+        ? 'No eligible final boss species found in FINAL_BOSS_POOL'
+        : `No eligible egg species found for rarity "${rarity}"`
+    );
   }
   const chosen = pool[Math.floor(Math.random() * pool.length)];
   const variantRoll = Math.random();
@@ -1368,7 +1386,7 @@ export function rollEgg(machine: GachaMachine, meta: MetaSave, forcedMinRarity?:
   const hasEggMove = chosen.eggMoves.length > 0 && (machine === 'move_up' ? Math.random() < 0.72 : Math.random() < 0.28);
   const eggMoveId = hasEggMove ? chosen.eggMoves[Math.floor(Math.random() * chosen.eggMoves.length)] : undefined;
 
-  const wavesTotal = rarity === 'legendary' ? 12 : rarity === 'epic' ? 9 : rarity === 'rare' ? 6 : 4;
+  const wavesTotal = finalBossOnly ? 18 : rarity === 'legendary' ? 12 : rarity === 'epic' ? 9 : rarity === 'rare' ? 6 : 4;
 
   return {
     egg: {
@@ -1380,8 +1398,9 @@ export function rollEgg(machine: GachaMachine, meta: MetaSave, forcedMinRarity?:
       wavesTotal,
       variantTier,
       eggMoveId,
+      ...(finalBossOnly ? { isBossEgg: true } : {}),
     },
-    nextPity: rarity === 'legendary' ? 0 : pity,
+    nextPity: finalBossOnly ? meta.gachaPity : rarity === 'legendary' ? 0 : pity,
   };
 }
 
@@ -1390,7 +1409,7 @@ export function applyEggHatch(egg: EggRecord, meta: MetaSave): { meta: MetaSave;
   const wasUnlocked = meta.unlockedStarters.includes(sp.id);
   const nextUnlocked = wasUnlocked ? meta.unlockedStarters : [...meta.unlockedStarters, sp.id];
   const nextSeen = meta.seenSpecies.includes(sp.id) ? meta.seenSpecies : [...meta.seenSpecies, sp.id];
-  const candyGained = egg.rarity === 'legendary' ? 15 : egg.rarity === 'epic' ? 8 : egg.rarity === 'rare' ? 4 : 2;
+  const candyGained = egg.isBossEgg || egg.rarity === 'legendary' ? 10 : egg.rarity === 'epic' ? 8 : egg.rarity === 'rare' ? 4 : 2;
   let candyCount = (meta.starterCandy[sp.id] ?? 0) + candyGained;
 
   const nextCostReductions = { ...meta.costReductions };
@@ -1442,6 +1461,7 @@ export function applyEggHatch(egg: EggRecord, meta: MetaSave): { meta: MetaSave;
       unlockedNew: !wasUnlocked,
       eggMoveUnlocked,
       candyGained,
+      ...(egg.isBossEgg ? { isBossEgg: true } : {}),
     },
   };
 }

@@ -32,6 +32,7 @@ export function createDefaultMetaSave(): MetaSave {
       plus: 1,
       premium: 0,
       gold: 0,
+      boss: 0,
     },
     eggs: [],
     gachaPity: 0,

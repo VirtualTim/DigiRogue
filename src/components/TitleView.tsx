@@ -1,6 +1,7 @@
 import React from 'react';
 import { BookOpen, Egg, HelpCircle, Image as ImageIcon, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { GAME_BACKGROUNDS } from '../data/assets';
+import { VOUCHER_TIER_ORDER } from '../data/items';
 import { SPECIES } from '../data/species';
 import { SPRITE_MANIFEST } from '../engine/spriteResolver';
 import { CustomSpriteOverride } from '../engine/storage';
@@ -32,8 +33,7 @@ export const TitleView: React.FC<TitleViewProps> = ({
   onOpenHowToPlay,
   onToggleMute,
 }) => {
-  const totalVouchers =
-    meta.vouchers.common + meta.vouchers.plus + meta.vouchers.premium + meta.vouchers.gold;
+  const totalVouchers = VOUCHER_TIER_ORDER.reduce((sum, tier) => sum + (meta.vouchers[tier] ?? 0), 0);
   const activeRunLead = activeRun?.party[activeRun.activeIdx]
     ? SPECIES[activeRun.party[activeRun.activeIdx].speciesId]
     : null;

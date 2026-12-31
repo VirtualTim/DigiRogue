@@ -1,11 +1,11 @@
 import React from 'react';
 import { Compass, KeyRound, Sparkles, X } from 'lucide-react';
-import { EVO_KEY_INFO, groupHeldCores, HELD_CORE_INFO, SCAN_DISC_INFO, VOUCHER_LABELS } from '../data/items';
+import { EVO_KEY_INFO, groupHeldCores, HELD_CORE_INFO, SCAN_DISC_INFO, VOUCHER_LABELS, VOUCHER_TIER_ORDER } from '../data/items';
 import { ATTRIBUTE_STYLE, ELEMENT_COLOR } from '../data/moves';
 import { SPECIES } from '../data/species';
 import { calculateTeamLuck, getEvoItemHints } from '../engine/battleEngine';
 import { CustomSpriteOverride } from '../engine/storage';
-import { MetaSave, RunState, ScanDiscTier, VoucherTier } from '../types/game';
+import { MetaSave, RunState, ScanDiscTier } from '../types/game';
 import { DigimonSprite } from './DigimonSprite';
 import { ItemTypeIcon } from './ItemTypeIcon';
 
@@ -240,8 +240,13 @@ export const KeyItemsModal: React.FC<KeyItemsModalProps> = ({
                 Digi-Egg Vouchers
               </div>
               <div className="grid grid-cols-2 gap-1 text-xs font-mono-nums">
-                {(['common', 'plus', 'premium', 'gold'] as VoucherTier[]).map((tier) => (
-                  <div key={tier} className="flex items-center justify-between gap-1">
+                {VOUCHER_TIER_ORDER.map((tier) => (
+                  <div
+                    key={tier}
+                    className={`flex items-center justify-between gap-1 ${
+                      tier === 'boss' ? 'col-span-2 pt-1 mt-0.5 border-t border-[#228DB8]/50' : ''
+                    }`}
+                  >
                     <span className="inline-flex items-center gap-1 min-w-0" style={{ color: VOUCHER_LABELS[tier].color }}>
                       <ItemTypeIcon category="voucher" color={VOUCHER_LABELS[tier].color} className="w-3 h-3 shrink-0" />
                       <span className="truncate">{VOUCHER_LABELS[tier].name.replace('Voucher ', '')}</span>
