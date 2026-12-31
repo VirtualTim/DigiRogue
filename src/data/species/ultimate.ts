@@ -1558,10 +1558,10 @@ export const ULTIMATE_SPECIES = {
     learnset: [{ level: 1, moveId: 'kusanagi' }, { level: 35, moveId: 'feather_slash' }],
     eggMoves: ['phantom_pain'],
     evolutions: [
+      { targetId: 'varodurumon', minLevel: 46, label: 'Aurora Wing' },
       { targetId: 'ravemon', minLevel: 46, label: "Raven Warrior" },
       { targetId: 'chronomon', minLevel: 48, label: 'Dawn Sovereign' },
       { targetId: 'zhuqiaomon', minLevel: 50, label: 'Southern Sovereign' },
-      { targetId: 'susanoomon', minLevel: 54, minAptitude: 75, requiresItem: 'holy_ring', label: 'Ancient Fusion' },
     ],
     degenerateTo: ['diatrymon', 'peckmon', 'saberdramon'],
     primaryColor: '#1f2937',

@@ -1229,6 +1229,7 @@ export const FINAL_BOSS_POOL = [
   'barbamon',
   'ophanimoncore',
   'exogrimmon',
+  'susanoomon',
 ] as const;
 
 const FINAL_BOSS_ID_SET = new Set<string>(FINAL_BOSS_POOL);
