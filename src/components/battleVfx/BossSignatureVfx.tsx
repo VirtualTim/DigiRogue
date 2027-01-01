@@ -1,7 +1,7 @@
 import React from 'react';
-import { MoveVfxSpec } from '../data/moveVfx';
-import { MoveVfxEvent } from '../types/game';
-import { ArenaAnchor } from './BattleVfxLayer';
+import { MoveVfxSpec } from '../../data/moveVfx';
+import { MoveVfxEvent } from '../../types/game';
+import { ArenaAnchor } from './types';
 
 const BOSS_SIG_IDS = new Set([
   'omega_blade',
@@ -29,6 +29,7 @@ interface BossSignatureVfxProps {
  * Bespoke multi-stage animated VFX for final boss signature moves:
  * - omega_blade: initialization-code cleave + radiant seam + shattering hex shards
  * - pandemonium_lost: sweeping Dark Area scythe wave + gold-red curse seal + poison miasma
+ * - time_destroyer: jagged space-time rift tear + lightweight shattering shards
  * - darkness_zone: expanding abyssal eclipse that visibly drags surrounding sparks inward
  */
 export const BossSignatureVfx: React.FC<BossSignatureVfxProps> = ({
@@ -53,21 +54,20 @@ export const BossSignatureVfx: React.FC<BossSignatureVfxProps> = ({
       { label: '00', rx: -4, ry: 66, rr: -110, delay: 30, color: spec.secondary },
     ];
     const shards = [
-      { sx: -74, sy: -52, sr: -24, size: 15, delay: 225, color: spec.primary },
-      { sx: 78, sy: -48, sr: 28, size: 14, delay: 235, color: spec.secondary },
-      { sx: -68, sy: 56, sr: 42, size: 13, delay: 245, color: spec.accent },
-      { sx: 72, sy: 58, sr: -36, size: 16, delay: 230, color: spec.primary },
-      { sx: -28, sy: -78, sr: -68, size: 12, delay: 250, color: spec.secondary },
-      { sx: 30, sy: 76, sr: 72, size: 12, delay: 255, color: spec.accent },
-      { sx: -86, sy: 4, sr: 12, size: 11, delay: 240, color: spec.secondary },
-      { sx: 88, sy: -6, sr: -14, size: 11, delay: 248, color: spec.primary },
+      { sx: -74, sy: -52, sr: -24, size: 14, delay: 225, color: spec.primary },
+      { sx: 78, sy: -48, sr: 28, size: 13, delay: 235, color: spec.secondary },
+      { sx: -68, sy: 56, sr: 42, size: 12, delay: 245, color: spec.accent },
+      { sx: 72, sy: 58, sr: -36, size: 15, delay: 230, color: spec.primary },
+      { sx: -28, sy: -78, sr: -68, size: 11, delay: 250, color: spec.secondary },
+      { sx: 30, sy: 76, sr: 72, size: 11, delay: 255, color: spec.accent },
+      { sx: -86, sy: 4, sr: 12, size: 10, delay: 240, color: spec.secondary },
+      { sx: 88, sy: -6, sr: -14, size: 10, delay: 248, color: spec.primary },
     ];
     const bladeSize = unit * 1.48;
     const gradId = `vfx-omega-grad-${event.id}`;
 
     return (
       <>
-        {/* Stage 1: converging initialization-code glyphs */}
         {glyphs.map((g, i) => (
           <div
             key={`g-${i}`}
@@ -77,18 +77,19 @@ export const BossSignatureVfx: React.FC<BossSignatureVfxProps> = ({
               top: to.y,
               fontSize: g.label === 'Ω' ? 20 : g.label === 'INIT' ? 11 : 12,
               color: g.color,
-              textShadow: `0 0 10px ${g.color}, 0 0 4px #ffffff`,
+              textShadow: `0 0 8px ${g.color}`,
               ['--rx' as string]: `${g.rx}px`,
               ['--ry' as string]: `${g.ry}px`,
               ['--rr' as string]: `${g.rr}deg`,
               animation: `vfx-omega-rune-pull ${dur(280)} cubic-bezier(0.22, 0.9, 0.3, 1) ${dur(g.delay)} both`,
+              willChange: 'transform, opacity',
             }}
           >
             {g.label}
           </div>
         ))}
 
-        {/* Stage 2: sweeping celestial greatsword crescent */}
+        {/* Hero greatsword crescent (single light glow filter) */}
         <svg
           className="absolute overflow-visible"
           width={bladeSize}
@@ -97,8 +98,9 @@ export const BossSignatureVfx: React.FC<BossSignatureVfxProps> = ({
           style={{
             left: to.x,
             top: to.y,
-            filter: `drop-shadow(0 0 16px ${spec.primary}) drop-shadow(0 0 6px ${spec.secondary})`,
+            filter: `drop-shadow(0 0 12px ${spec.primary})`,
             animation: `vfx-omega-slash ${dur(440)} cubic-bezier(0.14, 0.94, 0.24, 1) ${dur(125)} both`,
+            willChange: 'transform, opacity',
           }}
         >
           <defs>
@@ -109,31 +111,11 @@ export const BossSignatureVfx: React.FC<BossSignatureVfxProps> = ({
               <stop offset="100%" stopColor={spec.secondary} stopOpacity="0.2" />
             </linearGradient>
           </defs>
-          {/* Wide outer blade crescent */}
-          <path
-            d="M12 104 Q90 22 168 96 Q92 56 12 104 Z"
-            fill={`url(#${gradId})`}
-          />
-          {/* Razor white core edge */}
-          <path
-            d="M22 100 Q90 36 160 94"
-            fill="none"
-            stroke={spec.accent}
-            strokeWidth="4.5"
-            strokeLinecap="round"
-          />
-          {/* Cyan init-code rune trim along the spine */}
-          <path
-            d="M34 94 Q90 50 148 92"
-            fill="none"
-            stroke={spec.secondary}
-            strokeWidth="2.4"
-            strokeDasharray="10 6 4 6"
-            strokeLinecap="round"
-          />
+          <path d="M12 104 Q90 22 168 96 Q92 56 12 104 Z" fill={`url(#${gradId})`} />
+          <path d="M22 100 Q90 36 160 94" fill="none" stroke={spec.accent} strokeWidth="4.5" strokeLinecap="round" />
+          <path d="M34 94 Q90 50 148 92" fill="none" stroke={spec.secondary} strokeWidth="2.4" strokeDasharray="10 6 4 6" strokeLinecap="round" />
         </svg>
 
-        {/* Stage 3: glowing diagonal initialization seam */}
         <div
           className="absolute rounded-full"
           style={{
@@ -142,35 +124,35 @@ export const BossSignatureVfx: React.FC<BossSignatureVfxProps> = ({
             width: bladeSize * 1.18,
             height: 6,
             background: `linear-gradient(to right, transparent, ${spec.secondary} 18%, ${spec.accent} 50%, ${spec.primary} 82%, transparent)`,
-            boxShadow: `0 0 18px ${spec.primary}, 0 0 8px ${spec.accent}`,
+            boxShadow: `0 0 14px ${spec.primary}`,
             animation: `vfx-omega-seam ${dur(420)} cubic-bezier(0.16, 1, 0.3, 1) ${dur(205)} both`,
+            willChange: 'transform, opacity',
           }}
         />
 
-        {/* Shattering diamond/hex code shards blasting outward */}
+        {/* Lightweight shattering diamond/hex shards (no per-shard SVG filters) */}
         {shards.map((s, i) => (
-          <svg
+          <div
             key={`sh-${i}`}
-            className="absolute overflow-visible"
-            width={s.size}
-            height={s.size}
-            viewBox="0 0 20 20"
+            className="absolute"
             style={{
               left: to.x,
               top: to.y,
+              width: s.size,
+              height: s.size,
+              backgroundColor: i % 2 === 0 ? s.color : 'transparent',
+              border: `2px solid ${i % 2 === 0 ? '#ffffff' : s.color}`,
+              clipPath:
+                i % 2 === 0
+                  ? 'polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)'
+                  : 'polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%)',
               ['--sx' as string]: `${s.sx}px`,
               ['--sy' as string]: `${s.sy}px`,
               ['--sr' as string]: `${s.sr}deg`,
-              filter: `drop-shadow(0 0 8px ${s.color})`,
               animation: `vfx-omega-shard ${dur(440)} cubic-bezier(0.16, 0.88, 0.28, 1) ${dur(s.delay)} both`,
+              willChange: 'transform, opacity',
             }}
-          >
-            {i % 2 === 0 ? (
-              <polygon points="10,1 18,10 10,19 2,10" fill={s.color} stroke="#ffffff" strokeWidth="1.2" />
-            ) : (
-              <polygon points="10,1 18,5.5 18,14.5 10,19 2,14.5 2,5.5" fill="none" stroke={s.color} strokeWidth="2.4" />
-            )}
-          </svg>
+          />
         ))}
       </>
     );
@@ -189,7 +171,7 @@ export const BossSignatureVfx: React.FC<BossSignatureVfxProps> = ({
 
     return (
       <>
-        {/* Stage 1: sweeping obsidian-crimson-gold scythe wave from caster across target */}
+        {/* Hero scythe wave (single light glow filter) */}
         <svg
           className="absolute overflow-visible"
           width={scytheSize}
@@ -201,8 +183,9 @@ export const BossSignatureVfx: React.FC<BossSignatureVfxProps> = ({
             ['--dx' as string]: `${dx}px`,
             ['--dy' as string]: `${dy}px`,
             ['--angle' as string]: `${angleDeg}deg`,
-            filter: `drop-shadow(0 0 16px ${spec.primary}) drop-shadow(0 0 6px ${spec.accent})`,
+            filter: `drop-shadow(0 0 12px ${spec.primary})`,
             animation: `vfx-scythe-sweep ${dur(420)} cubic-bezier(0.2, 0.9, 0.25, 1) both`,
+            willChange: 'transform, opacity',
           }}
         >
           <defs>
@@ -213,21 +196,11 @@ export const BossSignatureVfx: React.FC<BossSignatureVfxProps> = ({
               <stop offset="100%" stopColor={spec.accent} stopOpacity="0.95" />
             </linearGradient>
           </defs>
-          <path
-            d="M28 6 C96 28 118 70 96 112 Q84 128 28 134 Q78 88 70 54 Q62 28 28 6 Z"
-            fill={`url(#${scytheGradId})`}
-          />
-          <path
-            d="M40 12 C94 34 110 72 90 112 Q82 122 50 130"
-            fill="none"
-            stroke={spec.accent}
-            strokeWidth="2.6"
-            strokeLinecap="round"
-            opacity="0.9"
-          />
+          <path d="M28 6 C96 28 118 70 96 112 Q84 128 28 134 Q78 88 70 54 Q62 28 28 6 Z" fill={`url(#${scytheGradId})`} />
+          <path d="M40 12 C94 34 110 72 90 112 Q82 122 50 130" fill="none" stroke={spec.accent} strokeWidth="2.6" strokeLinecap="round" opacity="0.9" />
         </svg>
 
-        {/* Stage 2: Death Lure cursed diamond-sigil erupting around target */}
+        {/* Ground seal (filter-free) */}
         <svg
           className="absolute overflow-visible"
           width={sealSize}
@@ -236,9 +209,9 @@ export const BossSignatureVfx: React.FC<BossSignatureVfxProps> = ({
           style={{
             left: to.x,
             top: to.y + to.h * 0.3,
-            filter: `drop-shadow(0 0 12px ${spec.primary})`,
             animation: `vfx-ring-expand ${dur(540)} ease-out ${dur(190)} both`,
             ['--max-scale' as string]: 1.48,
+            willChange: 'transform, opacity',
           }}
         >
           <ellipse cx="80" cy="38" rx="68" ry="26" fill={spec.secondary} opacity="0.45" />
@@ -246,7 +219,7 @@ export const BossSignatureVfx: React.FC<BossSignatureVfxProps> = ({
           <polygon points="80,10 136,38 80,66 24,38" fill="none" stroke={spec.primary} strokeWidth="2.8" />
         </svg>
 
-        {/* Rising Dark Area miasma wisps */}
+        {/* Rising Dark Area miasma wisps (filter-free) */}
         {wisps.map((w, i) => (
           <svg
             key={`w-${i}`}
@@ -258,27 +231,15 @@ export const BossSignatureVfx: React.FC<BossSignatureVfxProps> = ({
               left: to.x + w.x,
               top: to.y + to.h * 0.25,
               ['--mx' as string]: `${w.mx}px`,
-              filter: `drop-shadow(0 0 10px ${spec.primary})`,
               animation: `vfx-miasma-wisp ${dur(520)} ease-out ${dur(w.delay)} both`,
+              willChange: 'transform, opacity',
             }}
           >
-            <path
-              d="M20 108 C6 82 34 62 14 38 C6 28 16 14 22 4 C26 18 36 32 26 52 C18 68 38 84 20 108 Z"
-              fill={w.color}
-              opacity="0.88"
-            />
-            <path
-              d="M20 100 C12 78 28 60 18 36"
-              fill="none"
-              stroke={spec.accent}
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              opacity="0.72"
-            />
+            <path d="M20 108 C6 82 34 62 14 38 C6 28 16 14 22 4 C26 18 36 32 26 52 C18 68 38 84 20 108 Z" fill={w.color} opacity="0.88" />
+            <path d="M20 100 C12 78 28 60 18 36" fill="none" stroke={spec.accent} strokeWidth="1.8" strokeLinecap="round" opacity="0.72" />
           </svg>
         ))}
 
-        {/* Poisonous cursed sparks drifting up */}
         {sparks.map((ox, i) => (
           <div
             key={`sp-${i}`}
@@ -289,9 +250,9 @@ export const BossSignatureVfx: React.FC<BossSignatureVfxProps> = ({
               width: i % 2 === 0 ? 7 : 5,
               height: i % 2 === 0 ? 7 : 5,
               backgroundColor: i % 3 === 0 ? spec.accent : i % 3 === 1 ? '#a855f7' : spec.primary,
-              boxShadow: `0 0 9px ${i % 3 === 0 ? spec.accent : '#a855f7'}`,
               ['--drift' as string]: `${(i % 2 === 0 ? 1 : -1) * (14 + i * 3)}px`,
               animation: `vfx-rise-mote ${dur(480)} ease-out ${dur(240 + i * 38)} both`,
+              willChange: 'transform, opacity',
             }}
           />
         ))}
@@ -312,7 +273,6 @@ export const BossSignatureVfx: React.FC<BossSignatureVfxProps> = ({
 
     return (
       <>
-        {/* Jagged space-time rift tearing open and snapping shut */}
         <svg
           className="absolute overflow-visible"
           width={riftWidth}
@@ -343,7 +303,6 @@ export const BossSignatureVfx: React.FC<BossSignatureVfxProps> = ({
           <line x1="45" y1="16" x2="45" y2="164" stroke="#ffffff" strokeWidth="1.8" strokeDasharray="16 8 6 8" opacity="0.7" />
         </svg>
 
-        {/* Lightweight shattering shards (compositor-only divs, no SVG filters) */}
         {shards.map((s, i) => (
           <div
             key={`rs-${i}`}
@@ -385,7 +344,7 @@ export const BossSignatureVfx: React.FC<BossSignatureVfxProps> = ({
 
   return (
     <>
-      {/* Outer jagged counter-rotating violet/crimson corona */}
+      {/* Outer jagged counter-rotating corona (single light glow filter) */}
       <svg
         className="absolute overflow-visible"
         width={voidSize * 1.38}
@@ -397,41 +356,18 @@ export const BossSignatureVfx: React.FC<BossSignatureVfxProps> = ({
           ['--cr1' as string]: '65deg',
           ['--cr2' as string]: '170deg',
           ['--cr3' as string]: '260deg',
-          filter: `drop-shadow(0 0 16px ${spec.primary})`,
+          filter: `drop-shadow(0 0 12px ${spec.primary})`,
           animation: `vfx-void-corona ${dur(760)} cubic-bezier(0.2, 0.86, 0.24, 1) both`,
+          willChange: 'transform, opacity',
         }}
       >
-        <path
-          d="M90 14 A76 76 0 0 1 160 62"
-          fill="none"
-          stroke={spec.primary}
-          strokeWidth="6"
-          strokeLinecap="round"
-        />
-        <path
-          d="M164 108 A76 76 0 0 1 104 164"
-          fill="none"
-          stroke={spec.accent}
-          strokeWidth="5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M66 162 A76 76 0 0 1 16 102"
-          fill="none"
-          stroke={spec.primary}
-          strokeWidth="6"
-          strokeLinecap="round"
-        />
-        <path
-          d="M22 60 A76 76 0 0 1 72 16"
-          fill="none"
-          stroke={spec.accent}
-          strokeWidth="4"
-          strokeLinecap="round"
-        />
+        <path d="M90 14 A76 76 0 0 1 160 62" fill="none" stroke={spec.primary} strokeWidth="6" strokeLinecap="round" />
+        <path d="M164 108 A76 76 0 0 1 104 164" fill="none" stroke={spec.accent} strokeWidth="5" strokeLinecap="round" />
+        <path d="M66 162 A76 76 0 0 1 16 102" fill="none" stroke={spec.primary} strokeWidth="6" strokeLinecap="round" />
+        <path d="M22 60 A76 76 0 0 1 72 16" fill="none" stroke={spec.accent} strokeWidth="4" strokeLinecap="round" />
       </svg>
 
-      {/* Secondary reverse-spinning jagged accretion ring */}
+      {/* Secondary reverse-spinning accretion ring (filter-free) */}
       <svg
         className="absolute overflow-visible"
         width={voidSize * 1.18}
@@ -443,23 +379,13 @@ export const BossSignatureVfx: React.FC<BossSignatureVfxProps> = ({
           ['--cr1' as string]: '-55deg',
           ['--cr2' as string]: '-150deg',
           ['--cr3' as string]: '-220deg',
-          filter: `drop-shadow(0 0 10px ${spec.accent})`,
           animation: `vfx-void-corona ${dur(720)} cubic-bezier(0.2, 0.86, 0.24, 1) ${dur(35)} both`,
+          willChange: 'transform, opacity',
         }}
       >
-        <circle
-          cx="80"
-          cy="80"
-          r="64"
-          fill="none"
-          stroke={spec.accent}
-          strokeWidth="3"
-          strokeDasharray="24 14 8 18"
-          opacity="0.9"
-        />
+        <circle cx="80" cy="80" r="64" fill="none" stroke={spec.accent} strokeWidth="3" strokeDasharray="24 14 8 18" opacity="0.9" />
       </svg>
 
-      {/* Inward-pulled energy streaks being swallowed into the void */}
       {pullSparks.map((s, i) => (
         <div
           key={`ps-${i}`}
@@ -470,16 +396,15 @@ export const BossSignatureVfx: React.FC<BossSignatureVfxProps> = ({
             width: s.len,
             height: 3.5,
             background: `linear-gradient(to left, ${s.color}, transparent)`,
-            boxShadow: `0 0 10px ${s.color}`,
             ['--px' as string]: `${s.px}px`,
             ['--py' as string]: `${s.py}px`,
             ['--pa' as string]: `${s.pa}deg`,
             animation: `vfx-void-pull ${dur(420)} cubic-bezier(0.55, 0.05, 0.9, 0.35) ${dur(s.delay)} both`,
+            willChange: 'transform, opacity',
           }}
         />
       ))}
 
-      {/* Core swallowing pitch-black eclipse sphere */}
       <div
         className="absolute rounded-full"
         style={{
@@ -488,9 +413,10 @@ export const BossSignatureVfx: React.FC<BossSignatureVfxProps> = ({
           width: voidSize,
           height: voidSize,
           background: `radial-gradient(circle, #020008 54%, ${spec.secondary} 72%, ${spec.primary} 88%, transparent 100%)`,
-          boxShadow: `0 0 28px ${spec.primary}, inset 0 0 18px ${spec.accent}aa`,
+          boxShadow: `0 0 22px ${spec.primary}, inset 0 0 14px ${spec.accent}aa`,
           border: `2px solid ${spec.accent}cc`,
           animation: `vfx-void-sphere ${dur(760)} cubic-bezier(0.22, 0.9, 0.25, 1) both`,
+          willChange: 'transform, opacity',
         }}
       />
     </>
