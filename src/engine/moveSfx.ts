@@ -151,6 +151,7 @@ const MOVE_SFX_OVERRIDES: Record<string, MoveSfxFamily> = {
   clockmon_signature: 'clock_time',
   chrono_breaker: 'clock_time',
   time_unlimited: 'clock_time',
+  time_destroyer: 'clock_time',
 
   // Water / Ice / Bubbles
   bubble_pop: 'bubble',

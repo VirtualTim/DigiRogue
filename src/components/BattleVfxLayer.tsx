@@ -1,6 +1,7 @@
 import React from 'react';
 import { MOVE_VFX, MoveVfxSpec, VfxShape } from '../data/moveVfx';
 import { MoveVfxEvent } from '../types/game';
+import { BossSignatureVfx, isBossSignatureVfx } from './BossSignatureVfx';
 
 export interface ArenaAnchor {
   x: number;
@@ -667,6 +668,24 @@ function SingleVfxEffect({
 
       <div className={event.corrupted ? 'vfx-corrupted pointer-events-none absolute inset-0' : 'contents'}>
 
+      {isBossSignatureVfx(event.moveId) ? (
+        <>
+          <BossSignatureVfx
+            event={event}
+            from={from}
+            to={to}
+            spec={spec}
+            dur={dur}
+            angleDeg={angleDeg}
+            dx={dx}
+            dy={dy}
+          />
+          {event.hit && (
+            <ImpactBurst x={to.x} y={to.y} spec={spec} dur={dur} delay={spec.impactMs} crit={event.crit} />
+          )}
+        </>
+      ) : (
+        <>
       {/* === SELF BUFF: POWER AURA === */}
       {spec.archetype === 'buff_aura' && (
         <div className="absolute" style={{ left: anchor.x, top: anchor.y }}>
@@ -1597,6 +1616,8 @@ function SingleVfxEffect({
           </>
         );
       })()}
+        </>
+      )}
       </div>
       {event.corrupted && (isSelf || event.hit) && (
         <CorruptTearBurst

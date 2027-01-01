@@ -869,7 +869,9 @@ export const BattleView: React.FC<BattleViewProps> = ({
             {run.phase === 'FORCE_SWITCH' ? (
               <div className="flex flex-col h-full min-h-0 gap-1">
                 <div className="text-[11px] font-semibold text-rose-300 leading-none shrink-0">
-                  {playerSp.name} fainted. Choose the next partner to deploy.
+                  {player.hp <= 0
+                    ? `${playerSp.name} fainted. Choose the next partner to deploy.`
+                    : `${playerSp.name} was forced out! Choose another partner to deploy.`}
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-3 sm:grid-rows-2 gap-1 flex-1 min-h-0">
                   {run.party.map((mon, idx) => {

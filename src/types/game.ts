@@ -57,6 +57,7 @@ export interface MoveDef<TId extends string = MoveId> {
   buff?: Partial<Record<'atk' | 'def' | 'int' | 'res' | 'spd', number>>;
   buffTarget?: 'self' | 'enemy';
   healRatio?: number;
+  forceSwitch?: boolean;
   description: string;
 }
 

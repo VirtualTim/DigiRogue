@@ -735,6 +735,209 @@
   }
 }
 
+/* === Omega Blade (initialization code cleave) === */
+@keyframes vfx-omega-rune-pull {
+  0% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--rx, 0px)), calc(-50% + var(--ry, 0px))) rotate(0deg) scale(1.1);
+  }
+  28% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--rr, 90deg)) scale(0.2);
+  }
+}
+
+@keyframes vfx-omega-slash {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-36deg) scale(0.35, 0.72) skewX(-18deg);
+  }
+  24% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(-36deg) scale(1.12, 1.05) skewX(0deg);
+  }
+  58% {
+    opacity: 0.96;
+    transform: translate(-50%, -50%) rotate(-36deg) scale(1.18, 0.95) skewX(6deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-36deg) scale(1.32, 0.4) skewX(12deg);
+  }
+}
+
+@keyframes vfx-omega-seam {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-38deg) scaleX(0.08) scaleY(1);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(-38deg) scaleX(1.06) scaleY(2.2);
+  }
+  52% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(-38deg) scaleX(1.12) scaleY(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-38deg) scaleX(1.22) scaleY(0.08);
+  }
+}
+
+@keyframes vfx-omega-shard {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--sr, 0deg)) scale(0.45);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--sx, 40px)), calc(-50% + var(--sy, -40px))) rotate(calc(var(--sr, 0deg) + 140deg)) scale(0.25);
+  }
+}
+
+/* === Pandemonium Lost (Dark Area scythe sweep + cursed miasma) === */
+@keyframes vfx-scythe-sweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) rotate(var(--angle, 0deg)) scale(0.48, 0.72);
+  }
+  18% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 0.96;
+    transform: translate3d(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px)), 0) rotate(var(--angle, 0deg)) scale(1.16, 1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(-50% + var(--dx, 0px) * 1.12), calc(-50% + var(--dy, 0px) * 1.12), 0) rotate(var(--angle, 0deg)) scale(1.42, 0.82);
+  }
+}
+
+@keyframes vfx-miasma-wisp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -15%) scaleY(0.35) scaleX(0.6);
+  }
+  26% {
+    opacity: 0.92;
+    transform: translate(-50%, -56%) scaleY(1.05) scaleX(1.04);
+  }
+  68% {
+    opacity: 0.78;
+    transform: translate(calc(-50% + var(--mx, 8px)), -86%) scaleY(1.14) scaleX(1.18);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--mx, 8px) * 1.4), -114%) scaleY(0.9) scaleX(1.38);
+  }
+}
+
+/* === Darkness Zone (expanding void eclipse + inward spark pull) === */
+@keyframes vfx-void-sphere {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.14);
+  }
+  26% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.02);
+  }
+  64% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+  84% {
+    opacity: 0.92;
+    transform: translate(-50%, -50%) scale(0.32);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.04);
+  }
+}
+
+@keyframes vfx-void-corona {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.24) rotate(0deg);
+  }
+  24% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.05) rotate(var(--cr1, 70deg));
+  }
+  68% {
+    opacity: 0.94;
+    transform: translate(-50%, -50%) scale(1.18) rotate(var(--cr2, 165deg));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.12) rotate(var(--cr3, 240deg));
+  }
+}
+
+@keyframes vfx-void-pull {
+  0% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--px, 50px)), calc(-50% + var(--py, -40px))) rotate(var(--pa, 0deg)) scale(1.05);
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(calc(var(--pa, 0deg) + 60deg)) scale(0.18);
+  }
+}
+
+/* === Time Destroyer (space-time rift banishment) === */
+@keyframes vfx-rift-tear {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(8deg) scaleY(0.12) scaleX(0.18);
+  }
+  22% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(8deg) scaleY(1.08) scaleX(1.06);
+  }
+  64% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(8deg) scaleY(1.12) scaleX(1.18);
+  }
+  84% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) rotate(8deg) scaleY(0.95) scaleX(0.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(8deg) scaleY(0.1) scaleX(0.02);
+  }
+}
+
+@keyframes vfx-rift-shard {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--rr, 0deg)) scale(0.4);
+  }
+  22% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--rx, 40px)), calc(-50% + var(--ry, -30px))) rotate(calc(var(--rr, 0deg) + 125deg)) scale(0.2);
+  }
+}
+
 @keyframes vfx-beam-fire {
   0% {
     transform: translateY(-50%) scaleX(0) scaleY(0.35);

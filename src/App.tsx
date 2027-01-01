@@ -846,7 +846,7 @@ export default function App() {
       state: RunState,
       actor: 'player' | 'enemy',
       move: MoveDef | EffectiveMove,
-      onComplete: (next: RunState, ko: boolean, actorFainted: boolean) => void
+      onComplete: (next: RunState, ko: boolean, actorFainted: boolean, forcedSwitch: boolean) => void
     ) => {
       const attacker = actor === 'player' ? state.party[state.activeIdx] : state.enemy;
       const foeSide: 'player' | 'enemy' = actor === 'player' ? 'enemy' : 'player';
@@ -900,7 +900,7 @@ export default function App() {
         const { next, fainted } = applyEndOfTurnStatus(skipped);
         setActorAnim('idle');
         setRun(next);
-        schedule(() => onComplete(next, false, fainted), 220);
+        schedule(() => onComplete(next, false, fainted, false), 220);
         return;
       }
 
@@ -987,12 +987,20 @@ export default function App() {
           }
 
           const { next, fainted } = applyEndOfTurnStatus(actionNext);
+          const defenderCanSwitch =
+            actor === 'enemy'
+              ? next.party.some((m, i) => i !== next.activeIdx && m.hp > 0)
+              : Boolean(
+                  next.enemyTamer &&
+                    next.enemyTamer.team.some((m, i) => i !== next.enemyTamer!.activeIdx && m.hp > 0)
+                );
+          const shouldForceSwitch = Boolean(move.forceSwitch && res.hit && !ko && !fainted && defenderCanSwitch);
           setRun(next);
 
           schedule(() => {
             setActorAnim('idle');
             if (!ko) setFoeAnim('idle');
-            onComplete(next, ko, fainted);
+            onComplete(next, ko, fainted, shouldForceSwitch);
           }, settleDelay);
         }, impactDelay);
       };
@@ -1002,15 +1010,75 @@ export default function App() {
     [appendLog, commitActionResult, pushPopup, schedule, triggerShake, triggerVfx]
   );
 
+  const applyForcedSwitch = useCallback(
+    (next: RunState, target: 'player' | 'enemy') => {
+      if (target === 'player') {
+        const nextParty = [...next.party];
+        const outMon = nextParty[next.activeIdx];
+        const outName = SPECIES[outMon.speciesId].name;
+        nextParty[next.activeIdx] = { ...outMon, statStages: { ...EMPTY_STAGES } };
+        const forced = appendLog(
+          { ...next, party: nextParty, phase: 'FORCE_SWITCH', activeMenu: 'switch' },
+          `${outName} was banished through space-time! Choose another partner.`
+        );
+        setPlayerAnim('idle');
+        setEnemyAnim('idle');
+        commitRun(forced);
+        return;
+      }
+      if (!next.enemyTamer) {
+        setPlayerAnim('idle');
+        setEnemyAnim('idle');
+        setRun((cur) => (cur ? { ...cur, phase: 'PLAYER_CHOICE', activeMenu: 'main' } : cur));
+        return;
+      }
+      const benchIndices = next.enemyTamer.team
+        .map((m, i) => ({ m, i }))
+        .filter(({ m, i }) => i !== next.enemyTamer!.activeIdx && m.hp > 0)
+        .map(({ i }) => i);
+      if (benchIndices.length === 0) {
+        setPlayerAnim('idle');
+        setEnemyAnim('idle');
+        setRun((cur) => (cur ? { ...cur, phase: 'PLAYER_CHOICE', activeMenu: 'main' } : cur));
+        return;
+      }
+      const swapIdx = benchIndices[Math.floor(Math.random() * benchIndices.length)];
+      const nextTeam = [...next.enemyTamer.team];
+      const oldName = SPECIES[next.enemy.speciesId].name;
+      nextTeam[next.enemyTamer.activeIdx] = { ...next.enemy, statStages: { ...EMPTY_STAGES } };
+      const incoming = { ...nextTeam[swapIdx], statStages: { ...EMPTY_STAGES } };
+      const newName = SPECIES[incoming.speciesId].name;
+      const switched = appendLog(
+        {
+          ...next,
+          enemy: incoming,
+          enemyTamer: { ...next.enemyTamer, team: nextTeam, activeIdx: swapIdx, swapCooldown: 1 },
+          phase: 'TURN_EXECUTION',
+          activeMenu: 'main',
+        },
+        `${next.enemyTamer.name}'s ${oldName} was torn out of battle! ${newName} was dragged in!`
+      );
+      setPlayerAnim('idle');
+      setEnemyAnim('idle');
+      commitRun(switched);
+      triggerEnemySpawn(() => {
+        setRun((cur) => (cur ? { ...cur, phase: 'PLAYER_CHOICE', activeMenu: 'main' } : cur));
+      });
+    },
+    [appendLog, commitRun, triggerEnemySpawn]
+  );
+
   const handleEnemyTurnAfterAction = useCallback(
     (state: RunState) => {
       const eMove = chooseEnemyMove(state.enemy, state.party[state.activeIdx]);
-      performMoveAnimated(state, 'enemy', eMove, (next, ko, actorFainted) => {
+      performMoveAnimated(state, 'enemy', eMove, (next, ko, actorFainted, forcedSwitch) => {
         if (actorFainted) {
           if (next.party.some((mon) => mon.hp > 0)) handleEnemyKoSequence(next);
           else handlePlayerDefeat(next);
         } else if (ko) {
           handlePlayerDefeat(next);
+        } else if (forcedSwitch) {
+          applyForcedSwitch(next, 'player');
         } else {
           setPlayerAnim('idle');
           setEnemyAnim('idle');
@@ -1018,7 +1086,7 @@ export default function App() {
         }
       });
     },
-    [handleEnemyKoSequence, handlePlayerDefeat, performMoveAnimated]
+    [applyForcedSwitch, handleEnemyKoSequence, handlePlayerDefeat, performMoveAnimated]
   );
 
   const handleSelectMove = useCallback(
@@ -1064,12 +1132,14 @@ export default function App() {
           playSfx('confirm');
           commitRun(switchedState);
           triggerEnemySpawn(() => {
-            performMoveAnimated(switchedState, 'player', move, (afterPlayer, ko, actorFainted) => {
+            performMoveAnimated(switchedState, 'player', move, (afterPlayer, ko, actorFainted, forcedSwitch) => {
               if (ko) {
                 if (afterPlayer.party.some((mon) => mon.hp > 0)) handleEnemyKoSequence(afterPlayer);
                 else handlePlayerDefeat(afterPlayer);
               } else if (actorFainted) {
                 handlePlayerDefeat(afterPlayer);
+              } else if (forcedSwitch) {
+                applyForcedSwitch(afterPlayer, 'enemy');
               } else {
                 setPlayerAnim('idle');
                 setEnemyAnim('idle');
@@ -1100,30 +1170,36 @@ export default function App() {
       const playerFirst = pPrio !== ePrio ? pPrio > ePrio : pSpd >= eSpd;
 
       if (playerFirst) {
-        performMoveAnimated(turnState, 'player', move, (afterPlayer, ko, actorFainted) => {
+        performMoveAnimated(turnState, 'player', move, (afterPlayer, ko, actorFainted, forcedSwitch) => {
           if (ko) {
             if (afterPlayer.party.some((mon) => mon.hp > 0)) handleEnemyKoSequence(afterPlayer);
             else handlePlayerDefeat(afterPlayer);
           } else if (actorFainted) {
             handlePlayerDefeat(afterPlayer);
+          } else if (forcedSwitch) {
+            applyForcedSwitch(afterPlayer, 'enemy');
           } else {
             handleEnemyTurnAfterAction(afterPlayer);
           }
         });
       } else {
-        performMoveAnimated(turnState, 'enemy', eMove, (afterEnemy, ko, actorFainted) => {
+        performMoveAnimated(turnState, 'enemy', eMove, (afterEnemy, ko, actorFainted, forcedSwitch) => {
           if (actorFainted) {
             if (afterEnemy.party.some((mon) => mon.hp > 0)) handleEnemyKoSequence(afterEnemy);
             else handlePlayerDefeat(afterEnemy);
           } else if (ko) {
             handlePlayerDefeat(afterEnemy);
+          } else if (forcedSwitch) {
+            applyForcedSwitch(afterEnemy, 'player');
           } else {
-            performMoveAnimated(afterEnemy, 'player', move, (afterPlayer, eKo, playerFainted) => {
+            performMoveAnimated(afterEnemy, 'player', move, (afterPlayer, eKo, playerFainted, enemyForcedSwitch) => {
               if (eKo) {
                 if (afterPlayer.party.some((mon) => mon.hp > 0)) handleEnemyKoSequence(afterPlayer);
                 else handlePlayerDefeat(afterPlayer);
               } else if (playerFainted) {
                 handlePlayerDefeat(afterPlayer);
+              } else if (enemyForcedSwitch) {
+                applyForcedSwitch(afterPlayer, 'enemy');
               } else {
                 setPlayerAnim('idle');
                 setEnemyAnim('idle');
@@ -1134,7 +1210,7 @@ export default function App() {
         });
       }
     },
-    [appendLog, commitRun, handleEnemyKoSequence, handleEnemyTurnAfterAction, handlePlayerDefeat, performMoveAnimated, triggerEnemySpawn]
+    [appendLog, applyForcedSwitch, commitRun, handleEnemyKoSequence, handleEnemyTurnAfterAction, handlePlayerDefeat, performMoveAnimated, triggerEnemySpawn]
   );
 
   const handleSwitchMon = useCallback(

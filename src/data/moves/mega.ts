@@ -576,4 +576,15 @@ export const MEGA_SIGNATURE_MOVES = {
     statusEffect: 'burn',
     description: 'Sweeps the field in scorching crimson firestorms from sacred wings. 20% chance to burn.',
   },
+  time_destroyer: {
+    id: 'time_destroyer',
+    name: 'Time Destroyer',
+    element: 'Dark',
+    category: 'special',
+    power: 136,
+    accuracy: 90,
+    spCost: 26,
+    forceSwitch: true,
+    description: 'Consigns the target into a space-time rift, forcing a switch out.',
+  },
 } satisfies Record<string, MoveDef<string>>;
