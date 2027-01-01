@@ -138,7 +138,6 @@ export const ULTIMATE_SPECIES = {
     eggMoves: ['full_moon_blaster'],
     evolutions: [
       { targetId: 'kingchessmon', minLevel: 45, label: "Chess Monarch" },
-      { targetId: 'queenchessmon', minLevel: 46, label: 'Royal Gambit' },
     ],
     degenerateTo: ['knightchessmonwhite'],
     primaryColor: '#f8fafc',
@@ -1149,7 +1148,7 @@ export const ULTIMATE_SPECIES = {
     learnset: [{ level: 1, moveId: 'grand_cross' }, { level: 35, moveId: 'royal_saber' }],
     eggMoves: ['omega_blade'],
     evolutions: [
-      { targetId: 'kingchessmon', minLevel: 45, label: "Chess Monarch" },
+      { targetId: 'queenchessmon', minLevel: 46, label: 'Royal Gambit' },
     ],
     degenerateTo: ['knightchessmonblack'],
     primaryColor: '#1f2937',
