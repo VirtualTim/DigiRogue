@@ -127,7 +127,7 @@ export const CORE_MOVES = {
     accuracy: 88,
     spCost: 16,
     critBonus: 0.1,
-    description: 'Dual organic missile barrage. +10% crit chance.',
+    description: 'Launches two organic missiles from its chest. +10% crit chance.',
   },
   terra_force: {
     id: 'terra_force',
@@ -138,7 +138,7 @@ export const CORE_MOVES = {
     accuracy: 92,
     spCost: 20,
     critBonus: 0.15,
-    description: 'Condenses planetary energy into a blazing sun. +15% crit chance.',
+    description: 'Concentrates atmospheric energy into a dense, high-temperature shot. +15% crit chance.',
   },
   atomic_blaster: {
     id: 'atomic_blaster',
@@ -172,17 +172,18 @@ export const CORE_MOVES = {
     spCost: 10,
     description: 'Flaming feathers sweep the arena.',
   },
-  // Water / Ice
+  // Blue flame
   blue_blaster: {
     id: 'blue_blaster',
     name: 'Blue Blaster',
-    element: 'Water',
+    element: 'Fire',
     category: 'special',
     power: 54,
     accuracy: 95,
     spCost: 5,
-    description: 'Chilled stream of azure flame.',
+    description: 'Breathes a stream of blue, high-temperature flames.',
   },
+  // Water / Ice
   lunar_claw: {
     id: 'lunar_claw',
     name: 'Lunar Claw',
@@ -227,7 +228,7 @@ export const CORE_MOVES = {
     spCost: 18,
     statusChance: 0.25,
     statusEffect: 'freeze',
-    description: 'Absolute-zero tempest beam. 25% chance to freeze.',
+    description: 'Breathes absolute-zero cold air that freezes everything it hits. 25% chance to freeze.',
   },
   arrow_of_artemis: {
     id: 'arrow_of_artemis',
@@ -273,7 +274,7 @@ export const CORE_MOVES = {
     accuracy: 94,
     spCost: 17,
     critBonus: 0.15,
-    description: 'Razor-edged rose lash. +15% crit chance.',
+    description: 'Controls even ferocious Digimon with an electrically charged thorn whip. +15% crit chance.',
   },
   // Electric
   super_shocker: {
@@ -484,7 +485,7 @@ export const CORE_MOVES = {
     accuracy: 92,
     spCost: 18,
     critBonus: 0.2,
-    description: 'Rapid twin shotgun barrage. +20% crit chance.',
+    description: 'Rapid-fires Beelzemon’s twin Berenjena shotguns. +20% crit chance.',
   },
   phantom_pain: {
     id: 'phantom_pain',
@@ -579,7 +580,7 @@ export const CORE_MOVES = {
     accuracy: 94,
     spCost: 22,
     critBonus: 0.18,
-    description: 'Absolute-zero cannon paired with transcendent blade. +18% crit chance.',
+    description: 'Fires frigid, absolute-zero shots from the Garuru Cannon in its right arm. +18% crit chance.',
   },
   omega_blade: {
     id: 'omega_blade',
@@ -590,7 +591,7 @@ export const CORE_MOVES = {
     accuracy: 94,
     spCost: 22,
     critBonus: 0.2,
-    description: 'Legendary blade inscribed with initialization code. +20% crit chance.',
+    description: 'Slashes or stabs with the ultimate sword, resetting the target’s configuration data. +20% crit chance.',
   },
   digitalize_soul: {
     id: 'digitalize_soul',
