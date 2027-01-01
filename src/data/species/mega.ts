@@ -1282,7 +1282,7 @@ export const MEGA_SPECIES = {
     element: 'Steel',
     starterCost: 10,
     baseStats: { hp: 149, atk: 137, def: 149, int: 125, res: 127, spd: 90 },
-    learnset: [{ level: 1, moveId: 'atomic_ray' }, { level: 48, moveId: 'digitalize_soul' }],
+    learnset: [{ level: 1, moveId: 'energy_bomb' }, { level: 48, moveId: 'atomic_ray' }],
     eggMoves: ['guard_stance'],
     evolutions: [],
     degenerateTo: ['andromon', 'giromon'],

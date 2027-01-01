@@ -27,6 +27,7 @@ export type MoveSfxFamily =
   | 'gunshot'
   | 'missile_boom'
   | 'rail_beam'
+  | 'soul_beam'
   | 'holy_chime'
   | 'dark_void'
   | 'bat_swarm'
@@ -191,7 +192,7 @@ const MOVE_SFX_OVERRIDES: Record<string, MoveSfxFamily> = {
   fugamon_signature: 'wind_gust',
   sandyanmamon_signature: 'wind_gust',
   yanmamon_signature: 'wind_gust',
-  digitalize_soul: 'rail_beam',
+  digitalize_soul: 'soul_beam',
   sangloupmon_signature: 'dark_void',
 
   // Fire / Solar / Explosives
@@ -764,6 +765,29 @@ function playFamily(family: MoveSfxFamily, v: VoiceOut, count: number): number {
         makeOsc(v, 'triangle', 140, 44, imp, 0.24 * s, 0.12);
       }
       return imp + 0.4 * s;
+    }
+
+    case 'soul_beam': {
+      // Subtle arcane seal shimmer while summoning circle opens (0 -> fire),
+      // then a thick sustained energy-cannon beam blast starting right when the beam fires.
+      const fire = Math.max(0.06, imp * 0.63);
+      const beamLen = 0.52 * s;
+      // Soft mystic fifth during circle unfold
+      makeOsc(v, 'sine', 440, 444, 0, fire + 0.03 * s, 0.028);
+      makeOsc(v, 'triangle', 659, 665, 0.02 * s, Math.max(0.05, fire), 0.022);
+      // Heavy roaring beam chord timed to beam launch
+      const bg = 0.078 * hitGain;
+      makeOsc(v, 'sawtooth', 196, 132, fire, beamLen, bg);
+      makeOsc(v, 'sawtooth', 199.5, 134.5, fire, beamLen, bg * 0.9);
+      makeOsc(v, 'triangle', 392, 264, fire, beamLen * 0.92, bg * 0.72);
+      makeNoise(v, v.buf.pink, 'bandpass', 1500, 460, 0.9, fire, beamLen, 0.19 * hitGain, 0.022);
+      makeNoise(v, v.buf.white, 'highpass', 3000, 1400, 1.0, fire, beamLen * 0.85, 0.065 * hitGain, 0.02);
+      if (v.hit) {
+        // Weighty sub-bass slam as the beam hits ground
+        makeOsc(v, 'sine', 128, 38, imp, 0.34 * s, 0.16);
+        makeNoise(v, v.buf.crackle, 'bandpass', 1800, 620, 1.0, imp, 0.24 * s, 0.09, 0.008);
+      }
+      return fire + beamLen + 0.06 * s;
     }
 
     case 'holy_chime': {

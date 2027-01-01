@@ -1008,6 +1008,48 @@
   }
 }
 
+@keyframes vfx-ds-circle {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scaleY(0.42) scale(0.16) rotate(-75deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scaleY(0.42) scale(1.08) rotate(-18deg);
+  }
+  72% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scaleY(0.42) scale(1) rotate(32deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scaleY(0.42) scale(0.76) rotate(72deg);
+  }
+}
+
+@keyframes vfx-ds-beam {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scaleX(0.08) scaleY(0);
+  }
+  14% {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(1.14) scaleY(1);
+  }
+  56% {
+    opacity: 1;
+    transform: translateX(-50%) scaleX(0.96) scaleY(1);
+  }
+  76% {
+    opacity: 0.92;
+    transform: translateX(-50%) scaleX(1.08) scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) scaleX(0.12) scaleY(1);
+  }
+}
+
 @keyframes vfx-beam-fire {
   0% {
     transform: translateY(-50%) scaleX(0) scaleY(0.35);

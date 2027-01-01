@@ -7,6 +7,7 @@ import { CorruptTearBurst, ImpactBurst } from './battleVfx/VfxBursts';
 import { TornadoVfx } from './battleVfx/TornadoVfx';
 import { MistCloudVfx } from './battleVfx/MistCloudVfx';
 import { BreathStreamVfx } from './battleVfx/BreathStreamVfx';
+import { DigitalizeSoulVfx } from './battleVfx/DigitalizeSoulVfx';
 import { BossSignatureVfx, isBossSignatureVfx } from './battleVfx/BossSignatureVfx';
 
 export type { ArenaAnchor };
@@ -64,7 +65,14 @@ function SingleVfxEffect({
 
       <div className={event.corrupted ? 'vfx-corrupted pointer-events-none absolute inset-0' : 'contents'}>
 
-      {isBossSignatureVfx(event.moveId) ? (
+      {event.moveId === 'digitalize_soul' ? (
+        <>
+          <DigitalizeSoulVfx to={to} spec={spec} dur={dur} />
+          {event.hit && (
+            <ImpactBurst x={to.x} y={to.y} spec={spec} dur={dur} delay={spec.impactMs} crit={event.crit} />
+          )}
+        </>
+      ) : isBossSignatureVfx(event.moveId) ? (
         <>
           <BossSignatureVfx
             event={event}

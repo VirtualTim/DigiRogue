@@ -66,6 +66,7 @@ export const ROSTER_MOVE_VFX = {
   genocide_gear: makeMoveVfx('multi_strike', 'missile', 'Steel', { count: 5, scale: 1.18, durationMs: 740, impactMs: 240, shake: 'heavy', flashTint: 'rgba(203, 213, 225, 0.18)' }),
   ultimate_slicer: makeMoveVfx('lunge_slash', 'blade', 'Wind', { count: 3, scale: 1.22, durationMs: 620, impactMs: 220, actorMotion: 'lunge', shake: 'heavy' }),
   energy_bomb: makeMoveVfx('projectile_orb', 'spheres', 'Steel', { scale: 1.18, durationMs: 620, impactMs: 250, shake: 'medium' }),
+  digital_bomb: makeMoveVfx('projectile_orb', 'spheres', 'Steel', { primary: '#38bdf8', secondary: '#7c3aed', accent: '#fef08a', scale: 1.24, durationMs: 640, impactMs: 250, shake: 'medium', flashTint: 'rgba(124, 58, 237, 0.14)' }),
   thunder_javelin: makeMoveVfx('projectile_orb', 'lance', 'Electric', { scale: 1.18, durationMs: 620, impactMs: 250, shake: 'medium' }),
   maelstrom: makeMoveVfx('tornado', 'vortex', 'Water', { count: 6, scale: 1.26, durationMs: 760, impactMs: 290, shake: 'heavy', flashTint: 'rgba(56, 189, 248, 0.16)' }),
   fire_rocket: makeMoveVfx('rush_impact', 'fist', 'Fire', { scale: 1.08, durationMs: 560, impactMs: 210, actorMotion: 'lunge', shake: 'medium' }),

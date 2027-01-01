@@ -537,4 +537,16 @@ export const ULTIMATE_SIGNATURE_MOVES = {
     statusEffect: 'paralyze',
     description: 'Unleashes an abyssal whirlpool charged with dark currents. 20% chance to paralyze.',
   },
+  digital_bomb: {
+    id: 'digital_bomb',
+    name: 'Digital Bomb',
+    element: 'Steel',
+    category: 'special',
+    power: 112,
+    accuracy: 95,
+    spCost: 17,
+    statusChance: 0.2,
+    statusEffect: 'paralyze',
+    description: 'Launches an electrified plug bomb that disrupts enemy data. 20% chance to paralyze.',
+  },
 } satisfies Record<string, MoveDef<string>>;

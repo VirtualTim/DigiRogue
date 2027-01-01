@@ -595,13 +595,13 @@ export const CORE_MOVES = {
   digitalize_soul: {
     id: 'digitalize_soul',
     name: 'Digitalize of Soul',
-    element: 'Steel',
+    element: 'Neutral',
     category: 'special',
     power: 130,
     accuracy: 94,
     spCost: 21,
     critBonus: 0.15,
-    description: 'Summons an energy vortex from another dimension. +15% crit chance.',
+    description: 'Deploys a towering summoning circle above the foe to unleash a legendary dimensional blast. +15% crit chance.',
   },
   chrono_breaker: {
     id: 'chrono_breaker',

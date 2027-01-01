@@ -918,7 +918,7 @@ export const ULTIMATE_SPECIES = {
     element: 'Steel',
     starterCost: 8,
     baseStats: { hp: 106, atk: 110, def: 88, int: 122, res: 96, spd: 104 },
-    learnset: [{ level: 1, moveId: 'digitalize_soul' }, { level: 35, moveId: 'energy_bomb' }],
+    learnset: [{ level: 1, moveId: 'energy_bomb' }, { level: 35, moveId: 'digital_bomb' }],
     eggMoves: ['full_moon_blaster'],
     evolutions: [
       { targetId: 'ebemon', minLevel: 45, label: "Alien Intelligence" },
