@@ -360,10 +360,10 @@ export function resolveMoveSfxFamily(
   switch (element) {
     case 'Fire':
       if (shape === 'sun' || archetype === 'sky_strike' || archetype === 'vortex_nova') return 'solar_boom';
-      if (archetype === 'beam_cannon') return 'flamethrower';
+      if (archetype === 'beam_cannon' || archetype === 'breath_stream') return 'flamethrower';
       return 'fireball';
     case 'Water':
-      if (archetype === 'beam_cannon' || archetype === 'vortex_nova' || archetype === 'tornado') return 'hydro_beam';
+      if (archetype === 'beam_cannon' || archetype === 'breath_stream' || archetype === 'vortex_nova' || archetype === 'tornado') return 'hydro_beam';
       return 'water_splash';
     case 'Plant':
       if (statusEffect === 'poison' && shape === 'curse') return 'poison_sludge';
@@ -374,17 +374,17 @@ export function resolveMoveSfxFamily(
       if (statusEffect === 'poison') return 'poison_sludge';
       return archetype === 'rush_impact' || shape === 'rock' ? 'earth_quake' : 'punch_impact';
     case 'Light':
-      return archetype === 'beam_cannon' ? 'rail_beam' : 'holy_chime';
+      return archetype === 'beam_cannon' || archetype === 'breath_stream' ? 'rail_beam' : 'holy_chime';
     case 'Dark':
       if (shape === 'curse' && statusEffect === 'poison') return 'poison_sludge';
-      if (archetype === 'beam_cannon') return 'rail_beam';
+      if (archetype === 'beam_cannon' || archetype === 'breath_stream') return 'rail_beam';
       return 'dark_void';
     case 'Steel':
-      if (archetype === 'beam_cannon') return 'rail_beam';
+      if (archetype === 'beam_cannon' || archetype === 'breath_stream') return 'rail_beam';
       if (shape === 'crystal') return 'blade_slash';
       return category === 'physical' ? 'punch_impact' : 'missile_boom';
     default:
-      return archetype === 'beam_cannon' ? 'rail_beam' : 'punch_impact';
+      return archetype === 'beam_cannon' || archetype === 'breath_stream' ? 'rail_beam' : 'punch_impact';
   }
 }
 

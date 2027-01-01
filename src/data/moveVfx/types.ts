@@ -8,6 +8,7 @@ export type VfxArchetype =
   | 'multi_strike'
   | 'projectile_orb'
   | 'beam_cannon'
+  | 'breath_stream'
   | 'sky_strike'
   | 'swarm'
   | 'vortex_nova'

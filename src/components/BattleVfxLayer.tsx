@@ -6,6 +6,7 @@ import { VfxMotif } from './battleVfx/VfxMotif';
 import { CorruptTearBurst, ImpactBurst } from './battleVfx/VfxBursts';
 import { TornadoVfx } from './battleVfx/TornadoVfx';
 import { MistCloudVfx } from './battleVfx/MistCloudVfx';
+import { BreathStreamVfx } from './battleVfx/BreathStreamVfx';
 import { BossSignatureVfx, isBossSignatureVfx } from './battleVfx/BossSignatureVfx';
 
 export type { ArenaAnchor };
@@ -270,7 +271,10 @@ function SingleVfxEffect({
       {spec.archetype === 'lunge_slash' && (
         <>
           {Array.from({ length: spec.count }).map((_, i) => {
-            const rot = -40 + i * 32 - (spec.count - 1) * 12;
+            const aimDir = spec.shape === 'drill' || spec.shape === 'lance' || spec.shape === 'icicle';
+            const rot = aimDir
+              ? angleDeg + (i - (spec.count - 1) / 2) * 14
+              : -40 + i * 32 - (spec.count - 1) * 12;
             const ox = (i - (spec.count - 1) / 2) * 14;
             const oy = (i - (spec.count - 1) / 2) * 10;
             return (
@@ -546,6 +550,16 @@ function SingleVfxEffect({
               </div>
             </>
           )}
+          {event.hit && (
+            <ImpactBurst x={to.x} y={to.y} spec={spec} dur={dur} delay={spec.impactMs} crit={event.crit} />
+          )}
+        </>
+      )}
+
+      {/* === ATTACK: BREATH STREAM / FLAMETHROWER (Mega Flame, Blue Blaster, Cocytus Breath) === */}
+      {spec.archetype === 'breath_stream' && (
+        <>
+          <BreathStreamVfx from={from} to={to} dist={dist} angleDeg={angleDeg} spec={spec} dur={dur} />
           {event.hit && (
             <ImpactBurst x={to.x} y={to.y} spec={spec} dur={dur} delay={spec.impactMs} crit={event.crit} />
           )}
