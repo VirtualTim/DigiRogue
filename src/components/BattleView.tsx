@@ -23,6 +23,7 @@ import {
   getSpawnDurationMs,
   getStageMultiplier,
   hasAnyAvailableEvo,
+  isFinalBossWave,
 } from '../engine/battleEngine';
 import { preloadSpeciesSprites } from '../engine/spriteResolver';
 import { VfxShake } from '../data/moveVfx';
@@ -427,7 +428,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
     );
   };
   const isBossEncounter = Boolean(enemy.isBoss || (!run.enemyTamer && run.wave % 10 === 0));
-  const isFinalBossEncounter = isBossEncounter && run.mode === 'classic' && run.wave === 100;
+  const isFinalBossEncounter = isBossEncounter && isFinalBossWave(run.wave, run.mode);
   const bossShieldsMax = enemy.bossShieldsMax ?? (isBossEncounter ? (isFinalBossEncounter ? 4 : run.wave >= 50 ? 3 : 2) : 0);
   const bossShieldsBroken = enemy.bossShieldsBroken ?? 0;
   const unbrokenShields = Math.max(0, bossShieldsMax - 1 - bossShieldsBroken);

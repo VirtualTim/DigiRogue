@@ -8,7 +8,7 @@ import {
 import { groupHeldCores, HELD_CORE_INFO, RARITY_COLORS } from '../data/items';
 import { ATTRIBUTE_STYLE, ELEMENT_COLOR, MOVES } from '../data/moves';
 import { SPECIES } from '../data/species';
-import { EvoItemHint, getEvoItemHints } from '../engine/battleEngine';
+import { EvoItemHint, getEvoItemHints, isFinalBossWave } from '../engine/battleEngine';
 import { canApplyShopOfferToMon } from '../engine/runActions';
 import { CustomSpriteOverride } from '../engine/storage';
 import { HeldCoreId, MetaSave, RunState, ShopOffer } from '../types/game';
@@ -305,7 +305,11 @@ export const ShopModal: React.FC<ShopModalProps> = ({
                 run.wave % 10 === 0 ? 'text-amber-300' : 'text-white'
               }`}
             >
-              {run.wave % 10 === 0 ? `Zone Guardian Defeated · Wave ${run.wave}` : `Wave ${run.wave} Cleared`}
+              {isFinalBossWave(run.wave, run.mode)
+                ? `Final Boss Defeated · Wave ${run.wave}`
+                : run.wave % 10 === 0
+                ? `Zone Guardian Defeated · Wave ${run.wave}`
+                : `Wave ${run.wave} Cleared`}
             </h2>
             <p className="text-xs text-slate-300 font-mono-nums">
               Bits: <span className="text-amber-400">{run.bits}</span> · Team Luck: +{teamLuck} · Incubating Eggs:{' '}

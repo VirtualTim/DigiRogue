@@ -77,13 +77,12 @@ const BOSS_HELD_CORE_POOL: HeldCoreId[] = [
 ];
 
 function rollBossHeldCores(wave: number): HeldCoreId[] {
-  const count = wave >= 80 ? 2 : wave >= 50 ? 1 : 0;
-  const available = [...BOSS_HELD_CORE_POOL];
+  const count = wave < 50 ? 0 : 1 + Math.floor((wave - 50) / 20);
   const heldCores: HeldCoreId[] = [];
 
   for (let i = 0; i < count; i++) {
-    const index = Math.floor(Math.random() * available.length);
-    heldCores.push(available.splice(index, 1)[0]);
+    const index = Math.floor(Math.random() * BOSS_HELD_CORE_POOL.length);
+    heldCores.push(BOSS_HELD_CORE_POOL[index]);
   }
 
   return heldCores;
@@ -1234,13 +1233,17 @@ export const FINAL_BOSS_POOL = [
 
 const FINAL_BOSS_ID_SET = new Set<string>(FINAL_BOSS_POOL);
 
+export function isFinalBossWave(wave: number, mode: 'classic' | 'endless'): boolean {
+  return mode === 'classic' ? wave === 100 : wave > 0 && wave % 50 === 0;
+}
+
 export function spawnWaveEncounter(
   wave: number,
   biomeId: BiomeId,
   mode: 'classic' | 'endless'
 ): { enemy: DigimonInstance; tamer: EnemyTamer | null } {
   const biome = BIOMES[biomeId];
-  const isFinalBoss = mode === 'classic' && wave === 100;
+  const isFinalBoss = isFinalBossWave(wave, mode);
   const isMajorBoss = wave % 10 === 0;
   const isRivalWave = !isMajorBoss && wave > 1 && wave % 5 === 0;
 
@@ -1249,11 +1252,14 @@ export function spawnWaveEncounter(
       ? wave <= 20
         ? Math.max(1, Math.round(1 + (wave - 1) * 0.9 + (isMajorBoss ? 2 : 0)))
         : Math.min(97, Math.round(18 + (wave - 20) * 0.98 + (isMajorBoss ? 2 : 0)))
-      : Math.max(1, Math.round(1 + (wave - 1) * 0.78 + (isMajorBoss ? 2 : 0)));
+      : Math.max(1, wave + (isMajorBoss && !isFinalBoss ? 2 : 0));
   // Put boss checks ahead of early-game wave caps so Wave 10 properly feels like a miniboss
   const scaleFactor =
-    isFinalBoss ? 1.38 :
-    isMajorBoss ? (wave <= 10 ? 1.04 : 1.14) :
+    isFinalBoss
+      ? mode === 'endless' && wave > 50
+        ? 1.38 + (wave - 50) * 0.014
+        : 1.38
+      : isMajorBoss ? (wave <= 10 ? 1.04 : 1.14) :
     wave <= 5 ? 0.72 :
     wave <= 15 ? 0.85 :
     mode === 'endless' && wave > 50 ? 1 + (wave - 50) * 0.014 : 0.95;
@@ -1268,7 +1274,8 @@ export function spawnWaveEncounter(
 
   if (isFinalBoss) {
     const finalBossId = FINAL_BOSS_POOL[Math.floor(Math.random() * FINAL_BOSS_POOL.length)];
-    const baseEnemy = createInstance(finalBossId, 99, {
+    const bossLevel = mode === 'classic' ? 99 : baseLevel;
+    const baseEnemy = createInstance(finalBossId, bossLevel, {
       isEnemy: true,
       waveScale: scaleFactor,
       aptitude: 99,

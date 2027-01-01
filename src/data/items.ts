@@ -246,7 +246,7 @@ export function rollShopOffers(
   hasFainted = false,
   hasStatus = false
 ): ShopOffer[] {
-  const scale = 1 + Math.floor(wave / 10) * 0.25;
+  const scale = 1 + Math.floor(wave / 10) * 0.4;
   const candidates = SHOP_POOL.filter(
     (item) =>
       !(item.itemId === 'zone_map' && hasZoneMap) &&

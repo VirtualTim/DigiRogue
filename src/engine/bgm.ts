@@ -18,6 +18,7 @@ import {
 } from '../data/bgmTracks';
 import { RunState } from '../types/game';
 import { getSharedAudioContext, suspendSharedAudioContext } from './audio';
+import { isFinalBossWave } from './battleEngine';
 
 const LOOKAHEAD_SEC = 0.22;
 const TICK_MS = 35;
@@ -2127,8 +2128,8 @@ export function resolveBgmIntensity(screen: string, run: RunState | null): BgmIn
   const playerLastStand =
     (aliveParty.length === 1 && activeHpRatio <= 0.4) || activeHpRatio <= 0.25;
 
-  // Wave 100 Classic Final Boss: starts fierce, erupts into Overdrive on first break or <= 65% HP
-  if (run.mode === 'classic' && run.wave === 100) {
+  // Final Boss (Classic Wave 100, Endless every 50 waves): starts fierce, erupts into Overdrive on first break or <= 65% HP
+  if (isFinalBossWave(run.wave, run.mode)) {
     return enemyHpRatio <= 0.65 || shieldsBroken > 0 || playerLastStand ? 3 : 2;
   }
 

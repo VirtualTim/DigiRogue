@@ -36,6 +36,7 @@ import {
   getSpawnDurationMs as computeSpawnDurationMs,
   getStageMultiplier,
   grantPartyBattleExp,
+  isFinalBossWave,
   recalcInstanceVitals,
   processStatusEndOfTurn,
   resolveMove,
@@ -1416,7 +1417,7 @@ export default function App() {
       const { enemy, tamer } = spawnWaveEncounter(nextWave, nextBiome, baseRun.mode);
       const sp = SPECIES[enemy.speciesId];
       const isBossWave = nextWave % 10 === 0;
-      const isFinalBossWave = baseRun.mode === 'classic' && nextWave === 100;
+      const isFinalBoss = isFinalBossWave(nextWave, baseRun.mode);
       setMeta((prev) => ({
         ...prev,
         seenSpecies: prev.seenSpecies.includes(enemy.speciesId) ? prev.seenSpecies : [...prev.seenSpecies, enemy.speciesId],
@@ -1430,9 +1431,9 @@ export default function App() {
         playSfx('boss_intro');
         setBossBanner({
           kind: 'boss',
-          title: isFinalBossWave ? 'Final Boss Encounter' : `Zone Guardian · Wave ${nextWave}`,
+          title: isFinalBoss ? 'Final Boss Encounter' : `Zone Guardian · Wave ${nextWave}`,
           subtitle: sp.name,
-          isFinal: isFinalBossWave,
+          isFinal: isFinalBoss,
         });
         bossBannerTimerRef.current = window.setTimeout(() => {
           bossBannerTimerRef.current = null;
@@ -1456,7 +1457,7 @@ export default function App() {
         activeMenu: 'main',
         battleLog: [
           isBossWave
-            ? `Wave ${nextWave} — ${BIOMES[nextBiome].name}: ${isFinalBossWave ? 'Final Boss' : 'Zone Guardian'} ${sp.name} appeared!`
+            ? `Wave ${nextWave} — ${BIOMES[nextBiome].name}: ${isFinalBoss ? 'Final Boss' : 'Zone Guardian'} ${sp.name} appeared!`
             : `Wave ${nextWave} — ${BIOMES[nextBiome].name}: ${tamer ? `${tamer.name} challenged you!` : `A wild ${sp.name} appeared!`}`,
         ],
       });
