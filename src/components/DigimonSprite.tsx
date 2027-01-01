@@ -154,6 +154,7 @@ export const DigimonSprite: React.FC<DigimonSpriteProps> = React.memo(({
   const [fallbackIdx, setFallbackIdx] = useState(0);
   const [useCanvas, setUseCanvas] = useState(resolved.kind === 'canvas');
   const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
+  const [imgLoadTick, setImgLoadTick] = useState(0);
   const [frozenReady, setFrozenReady] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
   const freezeCanvasRef = useRef<HTMLCanvasElement>(null);
@@ -173,6 +174,7 @@ export const DigimonSprite: React.FC<DigimonSpriteProps> = React.memo(({
     if (currentSrc && imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
       markSpriteUrlLoaded(currentSrc);
       setLoadedSrc(currentSrc);
+      setImgLoadTick((t) => t + 1);
     }
   }, [currentSrc]);
 
@@ -204,7 +206,7 @@ export const DigimonSprite: React.FC<DigimonSpriteProps> = React.memo(({
     } catch {
       setFrozenReady(false);
     }
-  }, [frozen, useCanvas, currentSrc, isImgReady]);
+  }, [frozen, useCanvas, currentSrc, isImgReady, imgLoadTick]);
 
   const animClass =
     anim === 'idle'
@@ -306,6 +308,7 @@ export const DigimonSprite: React.FC<DigimonSpriteProps> = React.memo(({
               onLoad={() => {
                 if (currentSrc) markSpriteUrlLoaded(currentSrc);
                 setLoadedSrc(currentSrc);
+                setImgLoadTick((t) => t + 1);
               }}
               onError={() => {
                 if (fallbackIdx < resolved.fallbacks.length) {

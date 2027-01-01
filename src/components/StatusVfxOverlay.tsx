@@ -77,9 +77,9 @@ export const StatusVfxOverlay: React.FC<StatusVfxOverlayProps> = ({
             <polygon points="48,14 62,10 38,68 28,64" fill="rgba(255,255,255,0.3)" />
             <polygon points="74,26 84,30 68,72 62,68" fill="rgba(255,255,255,0.18)" />
           </svg>
-          {/* Ground frost ring */}
+          {/* Ground frost glow */}
           <div
-            className="absolute left-1/2 bottom-0 -translate-x-1/2 rounded-full border border-sky-200/75"
+            className="absolute left-1/2 bottom-0 -translate-x-1/2 rounded-full"
             style={{
               width: boxW * 0.92,
               height: Math.max(14, size * 0.14),
