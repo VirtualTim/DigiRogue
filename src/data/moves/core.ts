@@ -574,7 +574,7 @@ export const CORE_MOVES = {
   supreme_cannon: {
     id: 'supreme_cannon',
     name: 'Supreme Cannon',
-    element: 'Steel',
+    element: 'Water',
     category: 'special',
     power: 134,
     accuracy: 94,
