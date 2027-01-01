@@ -46,6 +46,12 @@ export type VfxShape =
   | 'shotgun'
   | 'web'
   | 'note'
+  | 'mist'
+  | 'drill'
+  | 'shuriken'
+  | 'jaw'
+  | 'bug'
+  | 'gear'
   | 'data';
 
 export type VfxShake = 'none' | 'light' | 'medium' | 'heavy';
@@ -67,6 +73,8 @@ export interface MoveVfxSpec {
   shake: VfxShake;
   /** Optional subtle full-stage flash color */
   flashTint?: string;
+  /** Force straight-line flight for projectile_orb shapes that normally arc */
+  linear?: boolean;
 }
 
 type MoveVfxPalette = 'Fire' | 'Water' | 'Plant' | 'Electric' | 'Wind' | 'Earth' | 'Light' | 'Dark' | 'Steel';

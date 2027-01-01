@@ -389,6 +389,106 @@ function VfxMotif({
           </g>
         </svg>
       );
+    case 'mist':
+      return (
+        <svg width={size * 1.45} height={size * 0.95} viewBox="0 0 72 48" className="overflow-visible">
+          <g style={{ filter: `blur(0.6px) drop-shadow(0 0 8px ${secondary})` }}>
+            <circle cx="22" cy="28" r="14" fill={secondary} opacity="0.62" />
+            <circle cx="38" cy="22" r="16" fill={primary} opacity="0.68" />
+            <circle cx="52" cy="29" r="13" fill={secondary} opacity="0.58" />
+            <ellipse cx="36" cy="31" rx="26" ry="11" fill={primary} opacity="0.52" />
+            <path
+              d="M14 27 Q26 16 38 22 T60 26"
+              fill="none"
+              stroke={accent}
+              strokeWidth="3"
+              strokeLinecap="round"
+              opacity="0.72"
+            />
+          </g>
+        </svg>
+      );
+    case 'drill':
+      return (
+        <svg width={size * 1.55} height={size * 0.8} viewBox="0 0 84 42" className="overflow-visible">
+          <g style={{ filter: `drop-shadow(0 0 8px ${primary})` }}>
+            <rect x="4" y="10" width="14" height="22" rx="3" fill={secondary} stroke={accent} strokeWidth="1.6" />
+            <polygon points="18,6 80,21 18,36" fill={primary} stroke={accent} strokeWidth="1.8" />
+            <path d="M24,8 L32,33 M36,11 L44,30 M48,14 L55,27 M60,17 L65,25" stroke={secondary} strokeWidth="4" strokeLinecap="round" />
+            <path d="M26,9 L34,32 M39,12 L46,29 M52,15 L57,26" stroke={accent} strokeWidth="1.6" strokeLinecap="round" opacity="0.85" />
+          </g>
+        </svg>
+      );
+    case 'shuriken':
+      return (
+        <svg width={size * 1.1} height={size * 1.1} viewBox="0 0 56 56" className="overflow-visible">
+          <g style={{ filter: `drop-shadow(0 0 7px ${primary})` }}>
+            <path
+              d="M28 2 L35 21 L54 28 L35 35 L28 54 L21 35 L2 28 L21 21 Z"
+              fill={primary}
+              stroke={accent}
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+            />
+            <polygon points="28,2 35,21 28,28 21,21" fill={secondary} opacity="0.45" />
+            <polygon points="28,54 21,35 28,28 35,35" fill={secondary} opacity="0.45" />
+            <circle cx="28" cy="28" r="5.5" fill="#0f172a" stroke={accent} strokeWidth="2" />
+          </g>
+        </svg>
+      );
+    case 'jaw':
+      return (
+        <svg width={size * 1.35} height={size * 1.2} viewBox="0 0 72 64" className="overflow-visible">
+          <g style={{ filter: `drop-shadow(0 0 9px ${primary})` }}>
+            <ellipse cx="36" cy="32" rx="28" ry="12" fill={secondary} opacity="0.45" />
+            {/* Upper jaw arc + fangs */}
+            <path d="M8 24 Q36 2 64 24 Q36 16 8 24 Z" fill={primary} stroke={accent} strokeWidth="1.6" />
+            <polygon points="15,21 20,33 25,19" fill={accent} stroke={secondary} strokeWidth="1" />
+            <polygon points="27,18 32,30 37,18" fill={accent} stroke={secondary} strokeWidth="1" />
+            <polygon points="35,18 40,30 45,18" fill={accent} stroke={secondary} strokeWidth="1" />
+            <polygon points="47,19 52,33 57,21" fill={accent} stroke={secondary} strokeWidth="1" />
+            {/* Lower jaw arc + fangs */}
+            <path d="M8 40 Q36 62 64 40 Q36 48 8 40 Z" fill={primary} stroke={accent} strokeWidth="1.6" />
+            <polygon points="16,43 21,31 26,45" fill={accent} stroke={secondary} strokeWidth="1" />
+            <polygon points="28,46 33,34 38,46" fill={accent} stroke={secondary} strokeWidth="1" />
+            <polygon points="34,46 39,34 44,46" fill={accent} stroke={secondary} strokeWidth="1" />
+            <polygon points="46,45 51,31 56,43" fill={accent} stroke={secondary} strokeWidth="1" />
+          </g>
+        </svg>
+      );
+    case 'bug':
+      return (
+        <svg width={size * 1.05} height={size * 0.85} viewBox="0 0 56 44" className="overflow-visible">
+          <g style={{ filter: `drop-shadow(0 0 5px ${secondary})` }}>
+            {/* Legs */}
+            <path d="M18 14 L10 8 M26 12 L24 4 M34 14 L40 7 M18 30 L10 36 M26 32 L24 40 M34 30 L40 37" stroke={primary} strokeWidth="2.2" strokeLinecap="round" />
+            {/* Antennae */}
+            <path d="M44 19 Q50 11 54 12 M44 25 Q50 33 54 32" fill="none" stroke={accent} strokeWidth="1.8" strokeLinecap="round" />
+            {/* Body & shell */}
+            <ellipse cx="26" cy="22" rx="16" ry="10" fill={secondary} stroke={primary} strokeWidth="1.8" />
+            <line x1="11" y1="22" x2="36" y2="22" stroke={primary} strokeWidth="1.6" />
+            <circle cx="42" cy="22" r="5" fill={primary} stroke={accent} strokeWidth="1.2" />
+            <circle cx="44" cy="20" r="1.2" fill={accent} />
+            <circle cx="44" cy="24" r="1.2" fill={accent} />
+          </g>
+        </svg>
+      );
+    case 'gear':
+      return (
+        <svg width={size * 1.05} height={size * 1.05} viewBox="0 0 56 56" className="overflow-visible">
+          <g style={{ filter: `drop-shadow(0 0 7px ${primary})` }}>
+            <polygon
+              points="24,3 32,3 33,10 39,12 45,8 50,13 46,19 48,25 54,26 54,34 48,35 46,41 50,47 45,52 39,48 33,50 32,54 24,54 23,50 17,48 11,52 6,47 10,41 8,35 2,34 2,26 8,25 10,19 6,13 11,8 17,12 23,10"
+              fill={primary}
+              stroke={accent}
+              strokeWidth="1.6"
+              strokeLinejoin="round"
+            />
+            <circle cx="28" cy="28" r="12" fill={secondary} stroke={accent} strokeWidth="1.8" />
+            <circle cx="28" cy="28" r="5.5" fill="#0f172a" stroke={accent} strokeWidth="1.5" />
+          </g>
+        </svg>
+      );
     case 'data':
     default:
       return (
@@ -834,7 +934,15 @@ function SingleVfxEffect({
       {spec.archetype === 'projectile_orb' && (
         <>
           {Array.from({ length: spec.count }).map((_, i) => {
-            const linear = spec.shape === 'lance' || spec.shape === 'icicle' || spec.shape === 'missile' || spec.shape === 'bullet';
+            const linear =
+              spec.linear ??
+              (spec.shape === 'lance' ||
+                spec.shape === 'icicle' ||
+                spec.shape === 'missile' ||
+                spec.shape === 'bullet' ||
+                spec.shape === 'shuriken' ||
+                spec.shape === 'gear' ||
+                spec.shape === 'drill');
             const spreadY = (i - (spec.count - 1) / 2) * 18;
             return (
               <div
@@ -1004,7 +1112,7 @@ function SingleVfxEffect({
                   primary={spec.primary}
                   secondary={spec.secondary}
                   accent={spec.accent}
-                  size={52 * spec.scale}
+                  size={(spec.shape === 'cross' ? 88 : 52) * spec.scale}
                 />
               </div>
             </>

@@ -2445,7 +2445,6 @@ export const CHAMPION_SPECIES = {
     baseStats: { hp: 83, atk: 77, def: 80, int: 68, res: 71, spd: 70 },
     learnset: [
       { level: 1, moveId: "blue_blaster" },
-      { level: 16, moveId: "tortomon_signature" },
       { level: 22, moveId: "guard_stance" },
       { level: 28, moveId: "cocytus_breath" },
     ],

@@ -180,7 +180,7 @@ export const CORE_MOVE_VFX = {
   },
   mega_flame: {
     archetype: 'beam_cannon',
-    shape: 'beam',
+    shape: 'fireball',
     primary: '#f97316',
     secondary: '#b91c1c',
     accent: '#fef08a',
@@ -265,7 +265,7 @@ export const CORE_MOVE_VFX = {
   // === WATER / ICE ===
   blue_blaster: {
     archetype: 'beam_cannon',
-    shape: 'beam',
+    shape: 'fireball',
     primary: '#38bdf8',
     secondary: '#1d4ed8',
     accent: '#e0f2fe',
@@ -342,6 +342,7 @@ export const CORE_MOVE_VFX = {
     actorMotion: 'cast',
     shake: 'medium',
     flashTint: 'rgba(196, 181, 253, 0.2)',
+    linear: true,
   },
 
   // === PLANT / NATURE ===
@@ -403,24 +404,25 @@ export const CORE_MOVE_VFX = {
   },
   mega_blaster: {
     archetype: 'projectile_orb',
-    shape: 'bolt',
+    shape: 'spheres',
     primary: '#fde047',
     secondary: '#06b6d4',
     accent: '#ffffff',
     count: 1,
-    scale: 1.22,
+    scale: 1.28,
     durationMs: 600,
     impactMs: 260,
     actorMotion: 'cast',
     shake: 'medium',
+    linear: true,
   },
   giga_blaster: {
-    archetype: 'sky_strike',
+    archetype: 'beam_cannon',
     shape: 'bolt',
     primary: '#facc15',
     secondary: '#2563eb',
     accent: '#fef9c3',
-    count: 3,
+    count: 2,
     scale: 1.38,
     durationMs: 720,
     impactMs: 280,
@@ -485,7 +487,7 @@ export const CORE_MOVE_VFX = {
   },
   gale_slash: {
     archetype: 'rush_impact',
-    shape: 'windring',
+    shape: 'fist',
     primary: '#38bdf8',
     secondary: '#2dd4bf',
     accent: '#f0f9ff',
@@ -542,7 +544,7 @@ export const CORE_MOVE_VFX = {
     flashTint: 'rgba(253, 224, 71, 0.16)',
   },
   heavens_gate: {
-    archetype: 'sky_strike',
+    archetype: 'vortex_nova',
     shape: 'portal',
     primary: '#fef08a',
     secondary: '#f472b6',
@@ -724,7 +726,7 @@ export const CORE_MOVE_VFX = {
   },
   full_moon_blaster: {
     archetype: 'beam_cannon',
-    shape: 'beam',
+    shape: 'crescent',
     primary: '#e0f2fe',
     secondary: '#38bdf8',
     accent: '#facc15',

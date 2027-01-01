@@ -1120,7 +1120,6 @@ export const ROOKIE_SPECIES = {
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: "blue_blaster" },
-      { level: 10, moveId: "kamemon_signature" },
       { level: 15, moveId: "guard_stance" },
     ],
     eggMoves: ["cocytus_breath"],

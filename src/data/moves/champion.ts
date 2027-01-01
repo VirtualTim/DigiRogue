@@ -881,18 +881,6 @@ export const CHAMPION_SIGNATURE_MOVES = {
     statusEffect: "paralyze",
     description: "A signature electric attack used by Thundermon. 18% chance to paralyze.",
   },
-  tortomon_signature: {
-    id: "tortomon_signature",
-    name: "Shell Guard",
-    element: "Water",
-    category: "physical",
-    power: 71,
-    accuracy: 98,
-    spCost: 8,
-    statusChance: 0.12,
-    statusEffect: "freeze",
-    description: "A signature water attack used by Tortomon. 12% chance to freeze.",
-  },
   veggiemon_signature: {
     id: "veggiemon_signature",
     name: "Vine Whip",

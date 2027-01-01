@@ -208,18 +208,6 @@ export const ROOKIE_SIGNATURE_MOVES = {
     spCost: 7,
     description: "A signature wind technique used by Hawkmon.",
   },
-  kamemon_signature: {
-    id: "kamemon_signature",
-    name: "Shell Guard",
-    element: "Water",
-    category: "physical",
-    power: 54,
-    accuracy: 97,
-    spCost: 5,
-    statusChance: 0.1,
-    statusEffect: "freeze",
-    description: "A signature water technique used by Kamemon. 10% chance to freeze.",
-  },
   kokuwamon_signature: {
     id: "kokuwamon_signature",
     name: "Electric Cutter",

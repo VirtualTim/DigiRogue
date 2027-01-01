@@ -181,8 +181,6 @@ const MOVE_SFX_OVERRIDES: Record<string, MoveSfxFamily> = {
   gwappamon_signature: 'water_splash',
   octomon_signature: 'water_splash',
   shakomon_signature: 'water_splash',
-  tortomon_signature: 'water_splash',
-  kamemon_signature: 'water_splash',
   gizamon_signature: 'claw_rip',
   lopmon_signature: 'claw_rip',
   gale_slash: 'punch_impact',
