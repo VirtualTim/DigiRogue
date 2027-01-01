@@ -362,7 +362,7 @@ export function resolveMoveSfxFamily(
       if (archetype === 'beam_cannon') return 'flamethrower';
       return 'fireball';
     case 'Water':
-      if (archetype === 'beam_cannon' || archetype === 'vortex_nova') return 'hydro_beam';
+      if (archetype === 'beam_cannon' || archetype === 'vortex_nova' || archetype === 'tornado') return 'hydro_beam';
       return 'water_splash';
     case 'Plant':
       if (statusEffect === 'poison' && shape === 'curse') return 'poison_sludge';

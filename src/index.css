@@ -620,6 +620,121 @@
   }
 }
 
+@keyframes vfx-swarm-directed {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.55) rotate(var(--angle, 0deg)) scaleY(var(--flip-y, 1));
+  }
+  15% {
+    opacity: 1;
+    transform: translate3d(calc(var(--dx) * 0.14), calc(var(--dy) * 0.14 - var(--arc, 36px) * 0.5), 0) scale(1.05) rotate(var(--angle, 0deg)) scaleY(var(--flip-y, 1));
+  }
+  55% {
+    opacity: 1;
+    transform: translate3d(calc(var(--dx) * 0.56), calc(var(--dy) * 0.56 - var(--arc, 36px)), 0) scale(1.15) rotate(var(--angle, 0deg)) scaleY(var(--flip-y, 1));
+  }
+  92% {
+    opacity: 1;
+    transform: translate3d(var(--dx), var(--dy), 0) scale(1.18) rotate(var(--angle, 0deg)) scaleY(var(--flip-y, 1));
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx), var(--dy), 0) scale(1.55) rotate(var(--angle, 0deg)) scaleY(var(--flip-y, 1));
+  }
+}
+
+@keyframes vfx-tornado-rise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -86%) scaleY(0.18) scaleX(0.45);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -94%) scaleY(1.06) scaleX(1.02);
+  }
+  58% {
+    opacity: 1;
+    transform: translate(-50%, -95%) scaleY(1.02) scaleX(1.08);
+  }
+  82% {
+    opacity: 0.78;
+    transform: translate(-50%, -96%) scaleY(1.05) scaleX(1.14);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -100%) scaleY(1.08) scaleX(1.26);
+  }
+}
+
+@keyframes vfx-tornado-sway {
+  0% {
+    transform: skewX(-6deg) scaleX(0.96);
+  }
+  30% {
+    transform: skewX(7deg) scaleX(1.05);
+  }
+  62% {
+    transform: skewX(-5deg) scaleX(1.02);
+  }
+  100% {
+    transform: skewX(8deg) scaleX(1.08);
+  }
+}
+
+@keyframes vfx-tornado-flow {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 0.92;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+@keyframes vfx-tornado-streak {
+  0% {
+    opacity: 0;
+    transform: translate(0px, 24px) rotate(var(--tilt, -18deg)) scale(0.45);
+  }
+  20% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.9;
+    transform: translate(var(--tx, 46px), var(--ty, -64px)) rotate(calc(var(--tilt, -18deg) + 28deg)) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--tx, 46px) * 1.4), calc(var(--ty, -64px) * 1.25)) rotate(calc(var(--tilt, -18deg) + 46deg)) scale(0.5);
+  }
+}
+
+@keyframes vfx-tornado-base {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.35);
+  }
+  20% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1.02);
+  }
+  68% {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(1.18);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.55);
+  }
+}
+
 @keyframes vfx-beam-fire {
   0% {
     transform: translateY(-50%) scaleX(0) scaleY(0.35);

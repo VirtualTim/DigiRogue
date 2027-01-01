@@ -66,7 +66,7 @@ export const ROSTER_MOVE_VFX = {
   ultimate_slicer: makeMoveVfx('lunge_slash', 'blade', 'Wind', { count: 3, scale: 1.22, durationMs: 620, impactMs: 220, actorMotion: 'lunge', shake: 'heavy' }),
   energy_bomb: makeMoveVfx('projectile_orb', 'spheres', 'Steel', { scale: 1.18, durationMs: 620, impactMs: 250, shake: 'medium' }),
   thunder_javelin: makeMoveVfx('projectile_orb', 'lance', 'Electric', { scale: 1.18, durationMs: 620, impactMs: 250, shake: 'medium' }),
-  maelstrom: makeMoveVfx('vortex_nova', 'vortex', 'Water', { count: 4, scale: 1.32, durationMs: 740, impactMs: 290, shake: 'heavy', flashTint: 'rgba(56, 189, 248, 0.16)' }),
+  maelstrom: makeMoveVfx('tornado', 'vortex', 'Water', { count: 6, scale: 1.26, durationMs: 760, impactMs: 290, shake: 'heavy', flashTint: 'rgba(56, 189, 248, 0.16)' }),
   fire_rocket: makeMoveVfx('rush_impact', 'fist', 'Fire', { scale: 1.08, durationMs: 560, impactMs: 210, actorMotion: 'lunge', shake: 'medium' }),
   deadly_bomb: makeMoveVfx('projectile_orb', 'fireball', 'Steel', { scale: 1.16, durationMs: 620, impactMs: 250, shake: 'medium' }),
   beast_king_fist: makeMoveVfx('rush_impact', 'fist', 'Earth', { scale: 1.22, durationMs: 620, impactMs: 230, actorMotion: 'lunge', shake: 'heavy' }),
@@ -102,10 +102,10 @@ export const ROSTER_MOVE_VFX = {
   metal_star: makeMoveVfx('swarm', 'shuriken', 'Steel', { count: 5, scale: 1.05, durationMs: 660, impactMs: 250, shake: 'medium' }),
   great_wall: makeMoveVfx('buff_shield', 'shield', 'Steel', { scale: 1.18, durationMs: 760, impactMs: 240, actorMotion: 'buff', shake: 'none' }),
   grave_bone: makeMoveVfx('swarm', 'lance', 'Dark', { primary: '#e2e8f0', secondary: '#4c1d95', accent: '#f5d0fe', count: 5, scale: 1.14, durationMs: 700, impactMs: 260, shake: 'medium', flashTint: 'rgba(168, 85, 247, 0.18)' }),
-  dark_maelstrom: makeMoveVfx('vortex_nova', 'vortex', 'Water', { primary: '#38bdf8', secondary: '#312e81', accent: '#c4b5fd', scale: 1.3, durationMs: 720, impactMs: 280, shake: 'heavy', flashTint: 'rgba(56, 189, 248, 0.18)' }),
+  dark_maelstrom: makeMoveVfx('tornado', 'vortex', 'Water', { primary: '#38bdf8', secondary: '#312e81', accent: '#c4b5fd', count: 6, scale: 1.28, durationMs: 760, impactMs: 280, shake: 'heavy', flashTint: 'rgba(56, 189, 248, 0.18)' }),
 
   // === CHAMPION ROSTER SIGNATURE MOVES ===
-  airdramon_signature: makeMoveVfx("vortex_nova", "vortex", "Wind", {"count":1,"scale":1.28,"durationMs":680,"impactMs":260,"actorMotion":"cast","shake":"medium"}),
+  airdramon_signature: makeMoveVfx("tornado", "vortex", "Wind", {"count":6,"scale":1.18,"durationMs":720,"impactMs":260,"actorMotion":"cast","shake":"medium"}),
   akatorimon_signature: makeMoveVfx("swarm", "feather", "Fire", {"primary":"#ef4444","secondary":"#991b1b","accent":"#fef08a","count":4,"scale":1.08,"durationMs":640,"impactMs":240,"actorMotion":"cast","shake":"medium"}),
   ankylomon_signature: makeMoveVfx("rush_impact", "rock", "Earth", {"count":1,"scale":1.08,"durationMs":620,"impactMs":230,"actorMotion":"lunge","shake":"medium"}),
   apemon_signature: makeMoveVfx("rush_impact", "fist", "Earth", {"count":1,"scale":1.16,"durationMs":620,"impactMs":230,"actorMotion":"lunge","shake":"heavy"}),

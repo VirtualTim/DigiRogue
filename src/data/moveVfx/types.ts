@@ -10,7 +10,8 @@ export type VfxArchetype =
   | 'beam_cannon'
   | 'sky_strike'
   | 'swarm'
-  | 'vortex_nova';
+  | 'vortex_nova'
+  | 'tornado';
 
 export type VfxShape =
   | 'aura'

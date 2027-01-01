@@ -887,7 +887,9 @@ function SingleVfxEffect({
       )}
 
       {/* === ATTACK: RUSH IMPACT === */}
-      {spec.archetype === 'rush_impact' && (
+      {spec.archetype === 'rush_impact' && (() => {
+        const aimDir = spec.shape === 'drill' || spec.shape === 'lance' || spec.shape === 'icicle';
+        return (
         <>
           <div
             className="absolute"
@@ -897,13 +899,15 @@ function SingleVfxEffect({
               animation: `vfx-impact-pop ${dur(360)} cubic-bezier(0.16, 1, 0.3, 1) ${dur(spec.impactMs - 20)} both`,
             }}
           >
-            <VfxMotif
-              shape={spec.shape}
-              primary={spec.primary}
-              secondary={spec.secondary}
-              accent={spec.accent}
-              size={52 * spec.scale}
-            />
+            <div style={aimDir ? { rotate: `${angleDeg}deg` } : undefined}>
+              <VfxMotif
+                shape={spec.shape}
+                primary={spec.primary}
+                secondary={spec.secondary}
+                accent={spec.accent}
+                size={52 * spec.scale}
+              />
+            </div>
           </div>
           {spec.count > 1 &&
             Array.from({ length: spec.count }).map((_, i) => {
@@ -920,7 +924,9 @@ function SingleVfxEffect({
                     animation: `vfx-spark-out ${dur(420)} ease-out ${dur(spec.impactMs)} both`,
                   }}
                 >
-                  <VfxMotif shape={spec.shape} primary={spec.primary} secondary={spec.secondary} accent={spec.accent} size={22} />
+                  <div style={aimDir ? { rotate: `${(ang * 180) / Math.PI}deg` } : undefined}>
+                    <VfxMotif shape={spec.shape} primary={spec.primary} secondary={spec.secondary} accent={spec.accent} size={22} />
+                  </div>
                 </div>
               );
             })}
@@ -928,7 +934,8 @@ function SingleVfxEffect({
             <ImpactBurst x={to.x} y={to.y} spec={spec} dur={dur} delay={spec.impactMs} crit={event.crit} />
           )}
         </>
-      )}
+        );
+      })()}
 
       {/* === ATTACK: PROJECTILE ORB / MISSILE / LANCE === */}
       {spec.archetype === 'projectile_orb' && (
@@ -1011,13 +1018,21 @@ function SingleVfxEffect({
                   animation: `vfx-impact-pop ${dur(280)} ease-out ${dur(spec.impactMs - 40 + i * 85)} both`,
                 }}
               >
-                <VfxMotif
-                  shape={spec.shape}
-                  primary={spec.primary}
-                  secondary={spec.secondary}
-                  accent={spec.accent}
-                  size={44 * spec.scale}
-                />
+                <div
+                  style={
+                    spec.shape === 'drill' || spec.shape === 'lance' || spec.shape === 'icicle'
+                      ? { rotate: `${angleDeg}deg` }
+                      : undefined
+                  }
+                >
+                  <VfxMotif
+                    shape={spec.shape}
+                    primary={spec.primary}
+                    secondary={spec.secondary}
+                    accent={spec.accent}
+                    size={44 * spec.scale}
+                  />
+                </div>
               </div>
             );
           })}
@@ -1176,6 +1191,12 @@ function SingleVfxEffect({
               const ox = multi ? (i - (spec.count - 1) / 2) * (spec.shape === 'rock' ? 24 : 28) : 0;
               const oy = multi ? (i % 2) * 14 - 7 : 0;
               const motifSize = (multi ? 46 : 68) * spec.scale;
+              const dropTilt =
+                spec.shape === 'feather'
+                  ? 100 + (multi ? (i % 2 === 0 ? -6 : 6) : 0)
+                  : spec.shape === 'lance'
+                    ? 90 + (multi ? (i % 2 === 0 ? -5 : 5) : 0)
+                    : 0;
               return (
                 <div
                   key={i}
@@ -1186,13 +1207,15 @@ function SingleVfxEffect({
                     animation: `vfx-sky-drop ${dur(multi ? 470 : 540)} cubic-bezier(0.22, 1, 0.36, 1) ${dur(i * 65)} both`,
                   }}
                 >
-                  <VfxMotif
-                    shape={spec.shape}
-                    primary={spec.primary}
-                    secondary={spec.secondary}
-                    accent={spec.accent}
-                    size={motifSize}
-                  />
+                  <div style={dropTilt ? { rotate: `${dropTilt}deg` } : undefined}>
+                    <VfxMotif
+                      shape={spec.shape}
+                      primary={spec.primary}
+                      secondary={spec.secondary}
+                      accent={spec.accent}
+                      size={motifSize}
+                    />
+                  </div>
                 </div>
               );
             })
@@ -1209,6 +1232,14 @@ function SingleVfxEffect({
           {Array.from({ length: spec.count }).map((_, i) => {
             const spreadY = (i - (spec.count - 1) / 2) * 18;
             const arc = 22 + (i % 3) * 18;
+            const directed =
+              spec.shape === 'lance' ||
+              spec.shape === 'icicle' ||
+              spec.shape === 'fish' ||
+              spec.shape === 'bug' ||
+              spec.shape === 'bat';
+            const upright = spec.shape === 'bat';
+            const flipY = (spec.shape === 'fish' || spec.shape === 'bug') && dx < 0 ? -1 : 1;
             return (
               <div
                 key={i}
@@ -1220,7 +1251,9 @@ function SingleVfxEffect({
                   ['--dy' as string]: `${dy - spreadY * 0.4}px`,
                   ['--arc' as string]: `${arc}px`,
                   ['--rot' as string]: `${(i % 2 === 0 ? -12 : 12)}deg`,
-                  animation: `vfx-proj-arc ${dur(spec.impactMs + 140)} ease-in-out ${dur(i * 48)} both`,
+                  ['--angle' as string]: `${upright ? 0 : angleDeg}deg`,
+                  ['--flip-y' as string]: flipY,
+                  animation: `${directed ? 'vfx-swarm-directed' : 'vfx-proj-arc'} ${dur(spec.impactMs + 140)} ease-in-out ${dur(i * 48)} both`,
                 }}
               >
                 <VfxMotif
@@ -1276,6 +1309,294 @@ function SingleVfxEffect({
           )}
         </>
       )}
+
+      {/* === ATTACK: TORNADO (God Tornado, Maelstrom, Dark Maelstrom, Spiral Blow) === */}
+      {spec.archetype === 'tornado' && (() => {
+        const funnelHeight = Math.max(96, to.h * 0.96) * spec.scale;
+        const funnelWidth = funnelHeight * 0.86;
+        const baseY = to.y + to.h * 0.34;
+        const bodyGradId = `vfx-tn-body-${event.id}`;
+        const coreGradId = `vfx-tn-core-${event.id}`;
+        const crownGradId = `vfx-tn-crown-${event.id}`;
+        const frontGradId = `vfx-tn-front-${event.id}`;
+        const backGradId = `vfx-tn-back-${event.id}`;
+        const flowDur = Math.max(380, spec.durationMs - 110);
+
+        const backRibbons = [
+          { d: 'M126 226 C108 214 88 202 104 188', w: 7, delay: 0 },
+          { d: 'M144 190 C112 174 72 158 92 138', w: 9, delay: 35 },
+          { d: 'M162 146 C118 126 56 106 82 82', w: 11, delay: 70 },
+          { d: 'M184 96 C128 74 42 54 68 28', w: 13, delay: 105 },
+        ];
+
+        const frontRibbons = [
+          { d: 'M92 232 C112 222 136 212 122 200', w: 6, aw: 2.2, delay: 0 },
+          { d: 'M78 206 C112 192 150 176 132 158', w: 8.5, aw: 2.8, delay: 32 },
+          { d: 'M60 166 C106 148 164 130 144 108', w: 10.5, aw: 3.4, delay: 64 },
+          { d: 'M42 122 C102 98 182 78 164 52', w: 12.5, aw: 3.8, delay: 96 },
+          { d: 'M20 74 C92 48 194 34 202 16', w: 13.5, aw: 4, delay: 128 },
+        ];
+
+        const shardSpecs = [
+          { tx: -42, ty: -56, tilt: -38, len: 17, delay: 40, xOff: -8, yOff: 0 },
+          { tx: 46, ty: -64, tilt: 32, len: 19, delay: 75, xOff: 10, yOff: -12 },
+          { tx: -54, ty: -82, tilt: -22, len: 20, delay: 110, xOff: -16, yOff: -28 },
+          { tx: 56, ty: -86, tilt: 24, len: 18, delay: 145, xOff: 14, yOff: -38 },
+          { tx: -32, ty: -98, tilt: -52, len: 14, delay: 175, xOff: -6, yOff: -50 },
+          { tx: 36, ty: -102, tilt: 48, len: 15, delay: 205, xOff: 8, yOff: -56 },
+        ];
+
+        return (
+          <>
+            {/* Churning open-arc ground vortex at feet */}
+            <svg
+              className="absolute overflow-visible"
+              width={106 * spec.scale}
+              height={36 * spec.scale}
+              viewBox="0 0 180 64"
+              style={{
+                left: to.x,
+                top: baseY - 2 * spec.scale,
+                filter: `drop-shadow(0 0 10px ${spec.primary})`,
+                animation: `vfx-tornado-base ${dur(Math.max(460, spec.durationMs - 100))} cubic-bezier(0.18, 0.85, 0.25, 1) both`,
+              }}
+            >
+              <ellipse cx="90" cy="36" rx="68" ry="18" fill={spec.secondary} opacity="0.32" />
+              <path
+                d="M22 40 C38 56 108 60 156 42"
+                fill="none"
+                stroke={spec.accent}
+                strokeWidth="4.5"
+                strokeLinecap="round"
+                opacity="0.88"
+              />
+              <path
+                d="M152 24 C122 10 56 12 24 28"
+                fill="none"
+                stroke={spec.primary}
+                strokeWidth="5"
+                strokeLinecap="round"
+                opacity="0.82"
+              />
+              <path
+                d="M10 34 C34 18 76 14 114 20"
+                fill="none"
+                stroke={spec.accent}
+                strokeWidth="2.8"
+                strokeLinecap="round"
+                opacity="0.72"
+              />
+              <path
+                d="M66 48 C108 52 148 44 172 30"
+                fill="none"
+                stroke={spec.primary}
+                strokeWidth="3.2"
+                strokeLinecap="round"
+                opacity="0.76"
+              />
+            </svg>
+
+            {/* Main sinuous cyclone funnel */}
+            <svg
+              className="absolute overflow-visible"
+              width={funnelWidth}
+              height={funnelHeight}
+              viewBox="0 0 220 260"
+              style={{
+                left: to.x,
+                top: baseY,
+                transformOrigin: '50% 94%',
+                filter: `drop-shadow(0 0 18px ${spec.primary})`,
+                animation: `vfx-tornado-rise ${dur(spec.durationMs - 20)} cubic-bezier(0.16, 0.9, 0.22, 1) both`,
+              }}
+            >
+              <defs>
+                <linearGradient id={bodyGradId} x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0%" stopColor={spec.secondary} stopOpacity="0.92" />
+                  <stop offset="46%" stopColor={spec.primary} stopOpacity="0.72" />
+                  <stop offset="86%" stopColor={spec.accent} stopOpacity="0.34" />
+                  <stop offset="100%" stopColor={spec.accent} stopOpacity="0" />
+                </linearGradient>
+                <linearGradient id={coreGradId} x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0%" stopColor={spec.primary} stopOpacity="0.8" />
+                  <stop offset="52%" stopColor={spec.accent} stopOpacity="0.64" />
+                  <stop offset="100%" stopColor={spec.accent} stopOpacity="0" />
+                </linearGradient>
+                <linearGradient id={frontGradId} x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor={spec.secondary} stopOpacity="0.35" />
+                  <stop offset="45%" stopColor={spec.primary} stopOpacity="0.96" />
+                  <stop offset="100%" stopColor={spec.accent} stopOpacity="0.95" />
+                </linearGradient>
+                <linearGradient id={backGradId} x1="1" y1="0" x2="0" y2="0">
+                  <stop offset="0%" stopColor={spec.secondary} stopOpacity="0.2" />
+                  <stop offset="50%" stopColor={spec.secondary} stopOpacity="0.78" />
+                  <stop offset="100%" stopColor={spec.primary} stopOpacity="0.45" />
+                </linearGradient>
+                <radialGradient id={crownGradId} cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stopColor={spec.accent} stopOpacity="0.46" />
+                  <stop offset="55%" stopColor={spec.primary} stopOpacity="0.24" />
+                  <stop offset="100%" stopColor={spec.secondary} stopOpacity="0" />
+                </radialGradient>
+              </defs>
+
+              {/* Soft crown plume */}
+              <ellipse cx="110" cy="40" rx="94" ry="30" fill={`url(#${crownGradId})`} />
+
+              {/* Back helical ribbons wrapping behind the funnel core */}
+              <g style={{ transformOrigin: '110px 238px', animation: `vfx-tornado-sway ${dur(spec.durationMs)} ease-in-out both` }}>
+                {backRibbons.map((r, i) => (
+                  <path
+                    key={`back-${i}`}
+                    d={r.d}
+                    pathLength={100}
+                    fill="none"
+                    stroke={`url(#${backGradId})`}
+                    strokeWidth={r.w}
+                    strokeLinecap="round"
+                    strokeDasharray="62 42"
+                    style={{
+                      animation: `vfx-tornado-flow ${dur(flowDur)} linear ${dur(r.delay)} both`,
+                    }}
+                  />
+                ))}
+
+                {/* Outer sinuous S-curve funnel column */}
+                <path
+                  d="M20 24 C66 56 36 96 72 134 C92 156 84 192 99 240 L121 240 C138 190 132 152 150 128 C178 86 158 50 202 22 Z"
+                  fill={`url(#${bodyGradId})`}
+                />
+
+                {/* Inner churning brighter vortex spine */}
+                <path
+                  d="M52 24 C86 64 62 104 90 142 C104 162 98 194 105 240 L116 240 C125 192 122 158 134 134 C156 92 138 56 172 22 Z"
+                  fill={`url(#${coreGradId})`}
+                  opacity="0.72"
+                />
+
+                {/* Steep upward inner shear filaments for volumetric twist */}
+                <path
+                  d="M104 236 C86 188 124 146 92 94 C78 70 86 44 106 18"
+                  fill="none"
+                  stroke={spec.accent}
+                  strokeWidth="4.5"
+                  strokeLinecap="round"
+                  opacity="0.48"
+                  pathLength={100}
+                  strokeDasharray="36 24"
+                  style={{
+                    animation: `vfx-tornado-flow ${dur(flowDur * 0.9)} linear both`,
+                  }}
+                />
+                <path
+                  d="M118 236 C134 186 104 140 136 90 C150 66 140 42 124 18"
+                  fill="none"
+                  stroke={spec.primary}
+                  strokeWidth="5.5"
+                  strokeLinecap="round"
+                  opacity="0.56"
+                  pathLength={100}
+                  strokeDasharray="42 22"
+                  style={{
+                    animation: `vfx-tornado-flow ${dur(flowDur * 0.85)} linear ${dur(60)} both`,
+                  }}
+                />
+              </g>
+
+              {/* Front diagonal helical ribbons + gleaming accent edges */}
+              {frontRibbons.map((r, i) => (
+                <g key={`front-${i}`}>
+                  <path
+                    d={r.d}
+                    pathLength={100}
+                    fill="none"
+                    stroke={`url(#${frontGradId})`}
+                    strokeWidth={r.w}
+                    strokeLinecap="round"
+                    strokeDasharray="58 34"
+                    style={{
+                      animation: `vfx-tornado-flow ${dur(flowDur)} linear ${dur(r.delay)} both`,
+                    }}
+                  />
+                  <path
+                    d={r.d}
+                    pathLength={100}
+                    fill="none"
+                    stroke={spec.accent}
+                    strokeWidth={r.aw}
+                    strokeLinecap="round"
+                    strokeDasharray="40 46"
+                    opacity="0.92"
+                    style={{
+                      animation: `vfx-tornado-flow ${dur(flowDur * 0.92)} linear ${dur(r.delay + 18)} both`,
+                    }}
+                  />
+                </g>
+              ))}
+
+              {/* Whipping side wind-blade crescents breaking up the silhouette */}
+              <path
+                d="M12 46 C48 22 92 14 134 18"
+                pathLength={100}
+                fill="none"
+                stroke={spec.accent}
+                strokeWidth="4.2"
+                strokeLinecap="round"
+                strokeDasharray="52 58"
+                style={{ animation: `vfx-tornado-flow ${dur(flowDur)} ease-out ${dur(50)} both` }}
+              />
+              <path
+                d="M210 38 C184 58 152 68 124 66"
+                pathLength={100}
+                fill="none"
+                stroke={spec.primary}
+                strokeWidth="5"
+                strokeLinecap="round"
+                strokeDasharray="48 56"
+                style={{ animation: `vfx-tornado-flow ${dur(flowDur)} ease-out ${dur(85)} both` }}
+              />
+              <path
+                d="M32 138 C52 126 76 122 102 124"
+                pathLength={100}
+                fill="none"
+                stroke={spec.accent}
+                strokeWidth="3.2"
+                strokeLinecap="round"
+                strokeDasharray="44 62"
+                style={{ animation: `vfx-tornado-flow ${dur(flowDur * 0.9)} ease-out ${dur(110)} both` }}
+              />
+            </svg>
+
+            {/* Spiraling sharp wind/spray debris shards whipping outward */}
+            {shardSpecs.map((s, i) => (
+              <svg
+                key={`shard-${i}`}
+                className="absolute overflow-visible"
+                width={s.len * spec.scale}
+                height={7.5 * spec.scale}
+                viewBox="0 0 28 10"
+                style={{
+                  left: to.x + s.xOff * spec.scale,
+                  top: to.y + s.yOff * spec.scale,
+                  ['--tx' as string]: `${s.tx * spec.scale}px`,
+                  ['--ty' as string]: `${s.ty * spec.scale}px`,
+                  ['--tilt' as string]: `${s.tilt}deg`,
+                  filter: `drop-shadow(0 0 8px ${spec.primary})`,
+                  animation: `vfx-tornado-streak ${dur(Math.max(400, spec.durationMs - 140))} ease-out ${dur(s.delay)} both`,
+                }}
+              >
+                <path
+                  d="M0 5 L18 1.5 L28 5 L18 8.5 Z"
+                  fill={i % 2 === 0 ? spec.accent : spec.primary}
+                />
+              </svg>
+            ))}
+
+            {event.hit && (
+              <ImpactBurst x={to.x} y={to.y} spec={spec} dur={dur} delay={spec.impactMs} crit={event.crit} />
+            )}
+          </>
+        );
+      })()}
       </div>
       {event.corrupted && (isSelf || event.hit) && (
         <CorruptTearBurst
