@@ -17,7 +17,7 @@ import {
   PadStyle,
 } from '../data/bgmTracks';
 import { RunState } from '../types/game';
-import { getSharedAudioContext } from './audio';
+import { getSharedAudioContext, suspendSharedAudioContext } from './audio';
 
 const LOOKAHEAD_SEC = 0.22;
 const TICK_MS = 35;
@@ -67,6 +67,7 @@ let baseIntensity: BgmIntensity = 1;
 let previewIntensity: BgmIntensity | null = null;
 let lastChordRootMidi = 60;
 let mutedFlag = false;
+let bgmVolume = 1;
 let backgrounded = false;
 let stepIndex = 0; // 0..(totalBars * 16 - 1)
 let nextNoteTime = 0;
@@ -192,7 +193,7 @@ function intensityTempoMult(level: BgmIntensity): number {
 }
 
 function isPaused(): boolean {
-  return mutedFlag || backgrounded;
+  return mutedFlag || backgrounded || bgmVolume <= 0;
 }
 
 function createNoiseBuffer(ac: AudioContext): AudioBuffer {
@@ -1837,7 +1838,7 @@ function startScheduler(trackId: BgmTrackId): void {
   b.master.gain.cancelScheduledValues(now);
   b.master.gain.setValueAtTime(0.0001, now);
   b.master.gain.linearRampToValueAtTime(
-    BGM_BASE_VOLUME * track.masterGain * intensityGainMult(currentIntensity),
+    Math.max(0.0001, BGM_BASE_VOLUME * track.masterGain * intensityGainMult(currentIntensity) * bgmVolume),
     now + 0.36
   );
 
@@ -1883,12 +1884,16 @@ function transitionTo(trackId: BgmTrackId | null): void {
     if (backgrounded) {
       stopScheduler();
       currentTrackId = null;
+      suspendSharedAudioContext();
       return;
     }
     fadeTimerId = window.setTimeout(() => {
       stopScheduler();
       currentTrackId = null;
       fadeTimerId = null;
+      if (mutedFlag || backgrounded) {
+        suspendSharedAudioContext();
+      }
     }, 140);
     return;
   }
@@ -1978,7 +1983,7 @@ function applyIntensity(level: BgmIntensity): void {
     const track = BGM_TRACKS[currentTrackId];
     bus.master.gain.cancelScheduledValues(now);
     bus.master.gain.setTargetAtTime(
-      BGM_BASE_VOLUME * track.masterGain * intensityGainMult(level),
+      Math.max(0.0001, BGM_BASE_VOLUME * track.masterGain * intensityGainMult(level) * bgmVolume),
       now,
       level > prev ? 0.12 : 0.3
     );
@@ -2013,6 +2018,32 @@ export function setBgmMuted(muted: boolean): void {
     transitionTo(null);
   } else if (desiredTrackId && !backgrounded) {
     transitionTo(desiredTrackId);
+  }
+}
+
+export function setBgmVolume(volume: number): void {
+  const prev = bgmVolume;
+  bgmVolume = Math.max(0, Math.min(1, Number.isFinite(volume) ? volume : 1));
+  if (bgmVolume <= 0 && prev > 0) {
+    transitionTo(null);
+    return;
+  }
+  if (prev <= 0 && bgmVolume > 0) {
+    if (!mutedFlag && !backgrounded && desiredTrackId) {
+      transitionTo(desiredTrackId);
+    }
+    return;
+  }
+  if (!bus || isPaused() || bus.ctx.state !== 'running') return;
+  if (currentTrackId && schedulerId !== null) {
+    const now = bus.ctx.currentTime;
+    const track = BGM_TRACKS[currentTrackId];
+    bus.master.gain.cancelScheduledValues(now);
+    bus.master.gain.setTargetAtTime(
+      Math.max(0.0001, BGM_BASE_VOLUME * track.masterGain * intensityGainMult(currentIntensity) * bgmVolume),
+      now,
+      0.03
+    );
   }
 }
 

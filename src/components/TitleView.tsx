@@ -1,9 +1,8 @@
 import React from 'react';
-import { BookOpen, Egg, HelpCircle, Image as ImageIcon, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
+import { BookOpen, Egg, HelpCircle, Play, RotateCcw, Settings, Volume2, VolumeX } from 'lucide-react';
 import { GAME_BACKGROUNDS } from '../data/assets';
 import { VOUCHER_TIER_ORDER } from '../data/items';
 import { SPECIES } from '../data/species';
-import { SPRITE_MANIFEST } from '../engine/spriteResolver';
 import { CustomSpriteOverride } from '../engine/storage';
 import { MetaSave, RunState } from '../types/game';
 import { DigimonSprite } from './DigimonSprite';
@@ -16,7 +15,7 @@ interface TitleViewProps {
   onContinueRun: () => void;
   onOpenGacha: () => void;
   onOpenFieldGuide: () => void;
-  onOpenSprites: () => void;
+  onOpenSettings: () => void;
   onOpenHowToPlay: () => void;
   onToggleMute: () => void;
 }
@@ -29,7 +28,7 @@ export const TitleView: React.FC<TitleViewProps> = ({
   onContinueRun,
   onOpenGacha,
   onOpenFieldGuide,
-  onOpenSprites,
+  onOpenSettings,
   onOpenHowToPlay,
   onToggleMute,
 }) => {
@@ -69,10 +68,10 @@ export const TitleView: React.FC<TitleViewProps> = ({
             Field Guide
           </button>
           <button
-            onClick={onOpenSprites}
+            onClick={onOpenSettings}
             className="hover:text-amber-400 transition-colors whitespace-nowrap shrink-0"
           >
-            Sprite Manager
+            Settings
           </button>
           <button
             onClick={onOpenHowToPlay}
@@ -193,12 +192,11 @@ export const TitleView: React.FC<TitleViewProps> = ({
             <span className="font-mono-nums text-slate-300">({meta.seenSpecies.length})</span>
           </button>
           <button
-            onClick={onOpenSprites}
+            onClick={onOpenSettings}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0D1626]/90 border-2 border-[#228DB8] text-slate-100 text-xs font-medium hover:border-cyan-300 transition-colors whitespace-nowrap shrink-0"
           >
-            <ImageIcon className="w-3.5 h-3.5 text-emerald-400" />
-            Sprite Manager
-            <span className="font-mono-nums text-slate-300">({SPRITE_MANIFEST.totalFiles})</span>
+            <Settings className="w-3.5 h-3.5 text-cyan-400" />
+            Settings
           </button>
           <button
             onClick={onOpenHowToPlay}

@@ -3,6 +3,7 @@ import { BattleView } from './components/BattleView';
 import { FieldGuideView } from './components/FieldGuideView';
 import { GachaView } from './components/GachaView';
 import { SelectedStarterConfig, StarterSelectView } from './components/StarterSelectView';
+import { SettingsView } from './components/SettingsView';
 import { SpriteManagerView } from './components/SpriteManagerView';
 import { TitleView } from './components/TitleView';
 import { AppToast, ToastStack } from './components/ToastStack';
@@ -13,9 +14,9 @@ import { INITIAL_BAG, rollShopOffers, SCAN_DISC_INFO, VOUCHER_LABELS } from './d
 import { MoveId, MOVES } from './data/moves';
 import { MOVE_VFX, MoveVfxId, VfxShake } from './data/moveVfx';
 import { SPECIES, SpeciesId } from './data/species';
-import { playSfx, setAudioMuted } from './engine/audio';
+import { playSfx, setAudioMuted, setSfxVolume } from './engine/audio';
 import { playMoveSfx } from './engine/moveSfx';
-import { resolveBgmIntensity, resolveBgmTrack, setBgmIntensity, setBgmMuted, setBgmTrack, stopBgm, triggerBgmStinger } from './engine/bgm';
+import { resolveBgmIntensity, resolveBgmTrack, setBgmIntensity, setBgmMuted, setBgmTrack, setBgmVolume, stopBgm, triggerBgmStinger } from './engine/bgm';
 import {
   applyDamageWithBossShields,
   applyDegenerate,
@@ -325,7 +326,9 @@ export default function App() {
 
   useEffect(() => {
     setAudioMuted(meta.settings.muted);
+    setSfxVolume(meta.settings.sfxVolume);
     setBgmMuted(meta.settings.muted);
+    setBgmVolume(meta.settings.musicVolume);
     saveMetaSave(meta);
   }, [meta]);
 
@@ -1542,6 +1545,18 @@ export default function App() {
       );
     }
 
+    if (screen === 'SETTINGS') {
+      return (
+        <SettingsView
+          meta={meta}
+          customSprites={customSprites}
+          onUpdateMeta={setMeta}
+          onOpenSpriteManager={() => setScreen('SPRITE_MANAGER')}
+          onBack={() => setScreen('TITLE')}
+        />
+      );
+    }
+
     if (screen === 'SPRITE_MANAGER') {
       return (
         <SpriteManagerView
@@ -1549,7 +1564,7 @@ export default function App() {
           customSprites={customSprites}
           onUpdateMeta={setMeta}
           onRefreshCustomSprites={refreshCustomSprites}
-          onBack={() => setScreen('TITLE')}
+          onBack={() => setScreen('SETTINGS')}
         />
       );
     }
@@ -1642,7 +1657,7 @@ export default function App() {
           setScreen('GACHA');
         }}
         onOpenFieldGuide={() => setScreen('FIELD_GUIDE')}
-        onOpenSprites={() => setScreen('SPRITE_MANAGER')}
+        onOpenSettings={() => setScreen('SETTINGS')}
         onOpenHowToPlay={() => setScreen('HOW_TO_PLAY')}
         onToggleMute={handleToggleMute}
       />

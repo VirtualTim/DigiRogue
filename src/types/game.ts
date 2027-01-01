@@ -256,6 +256,8 @@ export type SpriteSourceMode = 'auto' | 'bundled' | 'mirror' | 'custom' | 'canva
 
 export interface MetaSettings {
   muted: boolean;
+  musicVolume: number;
+  sfxVolume: number;
   battleSpeed: 1 | 2 | 4;
   spriteMode: SpriteSourceMode;
   mirrorBaseUrl: string;
@@ -417,6 +419,7 @@ export type AppScreen =
   | 'BATTLE'
   | 'GACHA'
   | 'FIELD_GUIDE'
+  | 'SETTINGS'
   | 'SPRITE_MANAGER'
   | 'HOW_TO_PLAY';
 

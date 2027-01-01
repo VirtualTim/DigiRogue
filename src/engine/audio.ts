@@ -27,10 +27,18 @@ type SfxType =
 
 let ctx: AudioContext | null = null;
 let mutedFlag = false;
+let sfxVolume = 1;
 let sfxBus: { ctx: AudioContext; gain: GainNode } | null = null;
 
 export function setAudioMuted(muted: boolean): void {
   mutedFlag = muted;
+}
+
+export function setSfxVolume(volume: number): void {
+  sfxVolume = Math.max(0, Math.min(1, Number.isFinite(volume) ? volume : 1));
+  if (sfxBus) {
+    sfxBus.gain.gain.setTargetAtTime(sfxVolume, sfxBus.ctx.currentTime, 0.015);
+  }
 }
 
 export function getSharedAudioContext(): AudioContext | null {
@@ -46,15 +54,21 @@ export function getSharedAudioContext(): AudioContext | null {
   return ctx;
 }
 
+export function suspendSharedAudioContext(): void {
+  if (ctx && ctx.state === 'running') {
+    ctx.suspend().catch(() => {});
+  }
+}
+
 export function getSfxContext(): AudioContext | null {
-  if (mutedFlag) return null;
+  if (mutedFlag || sfxVolume <= 0) return null;
   return getSharedAudioContext();
 }
 
 export function getSfxDestination(ac: AudioContext): AudioNode {
   if (sfxBus && sfxBus.ctx === ac) return sfxBus.gain;
   const gain = ac.createGain();
-  gain.gain.value = 1.0;
+  gain.gain.value = sfxVolume;
   if (typeof ac.createDynamicsCompressor === 'function') {
     const comp = ac.createDynamicsCompressor();
     comp.threshold.value = -4;

@@ -43,6 +43,8 @@ export function createDefaultMetaSave(): MetaSave {
     totalScans: 0,
     settings: {
       muted: false,
+      musicVolume: 1,
+      sfxVolume: 1,
       battleSpeed: 1,
       spriteMode: 'auto',
       mirrorBaseUrl: `https://raw.githubusercontent.com/${SPRITE_REPO}/main`,
@@ -71,11 +73,21 @@ function sanitizeMetaSave(raw: Partial<MetaSave>): MetaSave {
       }
     }
   }
+  const clampVolume = (value: unknown, fallback: number): number =>
+    typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : fallback;
+  const mergedSettings = { ...defaults.settings, ...(raw.settings ?? {}) };
+  const validSpeed: 1 | 2 | 4 =
+    mergedSettings.battleSpeed === 4 ? 4 : mergedSettings.battleSpeed === 2 ? 2 : 1;
   return {
     ...defaults,
     ...raw,
     vouchers: { ...defaults.vouchers, ...(raw.vouchers ?? {}) },
-    settings: { ...defaults.settings, ...(raw.settings ?? {}) },
+    settings: {
+      ...mergedSettings,
+      musicVolume: clampVolume(mergedSettings.musicVolume, defaults.settings.musicVolume),
+      sfxVolume: clampVolume(mergedSettings.sfxVolume, defaults.settings.sfxVolume),
+      battleSpeed: validSpeed,
+    },
     unlockedEggMoves,
     unlockedStarters: Array.from(
       new Set([
