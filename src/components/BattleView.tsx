@@ -866,15 +866,15 @@ export const BattleView: React.FC<BattleViewProps> = ({
           </div>
 
           {/* Interactive Command Grid */}
-          <div className="flex flex-col h-full min-h-0 overflow-y-auto">
+          <div className="flex flex-col h-full min-h-0 overflow-hidden">
             {run.phase === 'FORCE_SWITCH' ? (
               <div className="flex flex-col h-full min-h-0 gap-1">
-                <div className="text-[11px] font-semibold text-rose-300 leading-none shrink-0">
+                <div className="text-[11px] font-semibold text-rose-300 leading-tight shrink-0">
                   {player.hp <= 0
                     ? `${playerSp.name} fainted. Choose the next partner to deploy.`
                     : `${playerSp.name} was forced out! Choose another partner to deploy.`}
                 </div>
-                <div className="grid grid-cols-2 sm:grid-cols-3 sm:grid-rows-2 gap-1 flex-1 min-h-0">
+                <div className="grid grid-cols-2 sm:grid-cols-3 sm:grid-rows-2 gap-1 flex-1 min-h-0 overflow-y-auto">
                   {run.party.map((mon, idx) => {
                     const mSp = SPECIES[mon.speciesId];
                     const mAttr = ATTRIBUTE_STYLE[mSp.attribute];
@@ -909,7 +909,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                 </div>
               </div>
             ) : run.activeMenu === 'main' ? (
-              <div className="grid grid-cols-2 grid-rows-2 gap-1.5 h-full">
+              <div className="grid grid-cols-2 grid-rows-2 gap-1.5 h-full min-h-0">
                 <button
                   disabled={isBusy}
                   onClick={() => onSetMenu('moves')}
@@ -1031,7 +1031,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                 </div>
                 <button
                   onClick={() => onSetMenu('main')}
-                  className="self-start text-[11px] leading-none text-slate-300 hover:text-white underline underline-offset-2 shrink-0"
+                  className="self-start text-[11px] leading-tight pb-0.5 text-slate-300 hover:text-white underline underline-offset-2 shrink-0"
                 >
                   Back to commands (Esc)
                 </button>
@@ -1067,13 +1067,13 @@ export const BattleView: React.FC<BattleViewProps> = ({
                 <div className="flex items-center gap-4 shrink-0">
                   <button
                     onClick={() => onSetMenu('main')}
-                    className="text-[11px] leading-none text-slate-300 hover:text-white underline underline-offset-2"
+                    className="text-[11px] leading-tight pb-0.5 text-slate-300 hover:text-white underline underline-offset-2"
                   >
                     Back to commands (Esc)
                   </button>
                   <button
                     onClick={() => setShowKeyItems(true)}
-                    className="text-[11px] leading-none text-amber-300 hover:text-amber-200 underline underline-offset-2"
+                    className="text-[11px] leading-tight pb-0.5 text-amber-300 hover:text-amber-200 underline underline-offset-2"
                   >
                     View Key Items &amp; Cores
                   </button>
@@ -1081,7 +1081,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
               </div>
             ) : (
               <div className="flex flex-col h-full min-h-0 gap-1">
-                <div className="grid grid-cols-2 sm:grid-cols-3 sm:grid-rows-2 gap-1 flex-1 min-h-0">
+                <div className="grid grid-cols-2 sm:grid-cols-3 sm:grid-rows-2 gap-1 flex-1 min-h-0 overflow-y-auto">
                   {run.party.map((mon, idx) => {
                     const mSp = SPECIES[mon.speciesId];
                     const mAttr = ATTRIBUTE_STYLE[mSp.attribute];
@@ -1136,7 +1136,7 @@ export const BattleView: React.FC<BattleViewProps> = ({
                 </div>
                 <button
                   onClick={() => onSetMenu('main')}
-                  className="self-start text-[11px] leading-none text-slate-300 hover:text-white underline underline-offset-2 shrink-0"
+                  className="self-start text-[11px] leading-tight pb-0.5 text-slate-300 hover:text-white underline underline-offset-2 shrink-0"
                 >
                   Back to commands (Esc)
                 </button>
