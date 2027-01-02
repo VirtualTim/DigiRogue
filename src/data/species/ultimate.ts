@@ -403,7 +403,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Free',
     element: 'Fire',
     starterCost: 8,
-    baseStats: { hp: 98, atk: 137, def: 58, int: 100, res: 55, spd: 152 },
+    baseStats: { hp: 98, atk: 112, def: 93, int: 82, res: 89, spd: 126 },
     learnset: [{ level: 1, moveId: 'fire_rocket' }, { level: 35, moveId: 'corona_flame' }],
     eggMoves: ['mega_flame'],
     evolutions: [],
@@ -639,7 +639,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Virus',
     element: 'Dark',
     starterCost: 8,
-    baseStats: { hp: 101, atk: 140, def: 50, int: 168, res: 61, spd: 128 },
+    baseStats: { hp: 101, atk: 114, def: 91, int: 137, res: 101, spd: 104 },
     learnset: [{ level: 1, moveId: 'darkness_zone' }, { level: 35, moveId: 'seven_heavens' }],
     eggMoves: ['chrono_breaker'],
     evolutions: [
@@ -917,7 +917,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Virus',
     element: 'Steel',
     starterCost: 8,
-    baseStats: { hp: 93, atk: 94, def: 60, int: 181, res: 73, spd: 125 },
+    baseStats: { hp: 93, atk: 74, def: 104, int: 140, res: 117, spd: 98 },
     learnset: [{ level: 1, moveId: 'energy_bomb' }, { level: 35, moveId: 'digital_bomb' }],
     eggMoves: ['full_moon_blaster'],
     evolutions: [
@@ -1490,7 +1490,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Data',
     element: 'Fire',
     starterCost: 8,
-    baseStats: { hp: 111, atk: 159, def: 73, int: 83, res: 66, spd: 130 },
+    baseStats: { hp: 111, atk: 126, def: 111, int: 66, res: 104, spd: 104 },
     learnset: [{ level: 1, moveId: 'volcanic_blow' }, { level: 35, moveId: 'mega_flame' }],
     eggMoves: ['sol_blaster'],
     evolutions: [
@@ -1788,7 +1788,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Free',
     element: 'Light',
     starterCost: 9,
-    baseStats: { hp: 103, atk: 145, def: 93, int: 130, res: 73, spd: 122 },
+    baseStats: { hp: 103, atk: 115, def: 132, int: 104, res: 115, spd: 97 },
     learnset: [{ level: 1, moveId: 'heavens_gate' }, { level: 30, moveId: 'royal_saber' }],
     eggMoves: ['omega_blade'],
     evolutions: [
