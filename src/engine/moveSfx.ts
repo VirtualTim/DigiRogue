@@ -275,6 +275,7 @@ const MOVE_SFX_OVERRIDES: Record<string, MoveSfxFamily> = {
   hagurumon_signature: 'gunshot',
   centarumon_signature: 'gunshot',
   dark_roar: 'gunshot',
+  needle_squall: 'gunshot',
   drimogemon_signature: 'drill',
   nisedrimogemon_signature: 'drill',
   brave_tornado: 'drill',

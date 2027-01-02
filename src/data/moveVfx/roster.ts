@@ -148,6 +148,28 @@ export const ROSTER_MOVE_VFX = {
     shake: 'heavy',
     flashTint: 'rgba(251, 191, 36, 0.26)',
   }),
+  britain_punch: makeMoveVfx('rush_impact', 'fist', 'Water', {
+    primary: '#0ea5e9',
+    secondary: '#0f172a',
+    accent: '#fef08a',
+    scale: 1.24,
+    durationMs: 620,
+    impactMs: 230,
+    actorMotion: 'lunge',
+    shake: 'heavy',
+  }),
+  needle_squall: makeMoveVfx('swarm', 'lance', 'Steel', {
+    primary: '#38bdf8',
+    secondary: '#475569',
+    accent: '#e0f2fe',
+    count: 7,
+    scale: 1.08,
+    durationMs: 680,
+    impactMs: 260,
+    actorMotion: 'cast',
+    shake: 'heavy',
+    flashTint: 'rgba(148, 163, 184, 0.2)',
+  }),
 
   // === ULTIMATE ROSTER SIGNATURE MOVES ===
   love_serenade: makeMoveVfx('buff_aura', 'note', 'Dark', { count: 5, durationMs: 680, impactMs: 250, shake: 'none' }),
