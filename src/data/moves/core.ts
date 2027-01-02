@@ -579,7 +579,7 @@ export const CORE_MOVES = {
     accuracy: 94,
     spCost: 22,
     critBonus: 0.18,
-    description: 'Absolute-zero cannon paired with transcendent blade. +18% crit chance.',
+    description: 'Fires an absolute-zero blast from the Garuru Cannon. +18% crit chance.',
   },
   omega_blade: {
     id: 'omega_blade',
