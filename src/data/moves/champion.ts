@@ -951,4 +951,16 @@ export const CHAMPION_SIGNATURE_MOVES = {
     spCost: 10,
     description: "A signature wind attack used by Yanmamon.",
   },
+  moon_night_bomb: {
+    id: "moon_night_bomb",
+    name: "Moon Night Bomb",
+    element: "Water",
+    category: "special",
+    power: 72,
+    accuracy: 95,
+    spCost: 9,
+    statusChance: 0.3,
+    statusEffect: "sleep",
+    description: "Hurls hypnotic water bubbles from its Moon Gloves. 30% chance to sleep.",
+  },
 } satisfies Record<string, MoveDef<string>>;

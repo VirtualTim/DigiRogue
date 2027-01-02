@@ -256,6 +256,7 @@ const MOVE_SFX_OVERRIDES: Record<string, MoveSfxFamily> = {
   scissor_arm: 'blade_slash',
   kuwagamon_signature: 'blade_slash',
   snimon_signature: 'blade_slash',
+  trump_sword: 'blade_slash',
 
   // Music / Sound / Dream
   love_serenade: 'music_serenade',

@@ -30,7 +30,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Vaccine',
     element: 'Steel',
     starterCost: 8,
-    baseStats: { hp: 112, atk: 106, def: 110, int: 100, res: 98, spd: 84 },
+    baseStats: { hp: 103, atk: 99, def: 108, int: 112, res: 107, spd: 81 },
     learnset: [{ level: 1, moveId: 'atomic_ray' }, { level: 35, moveId: 'full_moon_blaster' }],
     eggMoves: ['energy_bomb'],
     evolutions: [
@@ -51,7 +51,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Data',
     element: 'Light',
     starterCost: 8,
-    baseStats: { hp: 106, atk: 110, def: 94, int: 104, res: 92, spd: 104 },
+    baseStats: { hp: 112, atk: 101, def: 120, int: 83, res: 102, spd: 92 },
     learnset: [{ level: 1, moveId: 'beast_king_fist' }, { level: 35, moveId: 'heavens_gate' }],
     eggMoves: ['seven_heavens'],
     evolutions: [
@@ -72,7 +72,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Virus',
     element: 'Dark',
     starterCost: 8,
-    baseStats: { hp: 104, atk: 92, def: 88, int: 114, res: 96, spd: 108 },
+    baseStats: { hp: 96, atk: 135, def: 79, int: 112, res: 76, spd: 104 },
     learnset: [{ level: 1, moveId: 'spider_thread' }, { level: 35, moveId: 'phantom_pain' }],
     eggMoves: ['poison_ivy'],
     evolutions: [
@@ -235,7 +235,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Virus',
     element: 'Plant',
     starterCost: 8,
-    baseStats: { hp: 114, atk: 104, def: 106, int: 104, res: 110, spd: 68 },
+    baseStats: { hp: 121, atk: 89, def: 105, int: 106, res: 99, spd: 86 },
     learnset: [{ level: 1, moveId: 'spider_thread' }, { level: 35, moveId: 'petal_storm' }],
     eggMoves: ['data_recover'],
     evolutions: [
@@ -256,7 +256,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Virus',
     element: 'Dark',
     starterCost: 8,
-    baseStats: { hp: 118, atk: 124, def: 98, int: 106, res: 90, spd: 92 },
+    baseStats: { hp: 122, atk: 148, def: 122, int: 76, res: 68, spd: 92 },
     learnset: [{ level: 1, moveId: 'darkness_zone' }, { level: 35, moveId: 'grand_death_big_bang' }],
     eggMoves: ['chrono_breaker'],
     evolutions: [
@@ -277,7 +277,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Vaccine',
     element: 'Steel',
     starterCost: 8,
-    baseStats: { hp: 108, atk: 124, def: 92, int: 106, res: 90, spd: 104 },
+    baseStats: { hp: 111, atk: 125, def: 108, int: 81, res: 99, spd: 100 },
     learnset: [{ level: 1, moveId: 'erase_claw' }, { level: 35, moveId: 'double_impact' }],
     eggMoves: ['omega_blade'],
     evolutions: [
@@ -298,7 +298,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Data',
     element: 'Plant',
     starterCost: 8,
-    baseStats: { hp: 108, atk: 90, def: 94, int: 104, res: 106, spd: 98 },
+    baseStats: { hp: 106, atk: 97, def: 97, int: 110, res: 97, spd: 93 },
     learnset: [{ level: 1, moveId: 'bird_of_paradise' }, { level: 35, moveId: 'thorn_spray' }],
     eggMoves: ['data_recover'],
     evolutions: [
@@ -318,7 +318,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Virus',
     element: 'Dark',
     starterCost: 8,
-    baseStats: { hp: 114, atk: 106, def: 108, int: 110, res: 98, spd: 80 },
+    baseStats: { hp: 113, atk: 100, def: 114, int: 102, res: 101, spd: 86 },
     learnset: [{ level: 1, moveId: 'dark_spirits' }, { level: 35, moveId: 'phantom_pain' }],
     eggMoves: ['black_rain'],
     evolutions: [
@@ -340,7 +340,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Data',
     element: 'Water',
     starterCost: 8,
-    baseStats: { hp: 106, atk: 104, def: 98, int: 96, res: 102, spd: 102 },
+    baseStats: { hp: 104, atk: 113, def: 93, int: 106, res: 81, spd: 111 },
     learnset: [{ level: 1, moveId: 'depth_charge' }, { level: 35, moveId: 'marching_fishes' }],
     eggMoves: ['ultimate_stream'],
     evolutions: [
@@ -361,7 +361,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Virus',
     element: 'Water',
     starterCost: 8,
-    baseStats: { hp: 118, atk: 104, def: 100, int: 110, res: 102, spd: 76 },
+    baseStats: { hp: 115, atk: 90, def: 82, int: 132, res: 112, spd: 79 },
     learnset: [{ level: 1, moveId: 'maelstrom' }, { level: 35, moveId: 'dark_spirits' }],
     eggMoves: ['black_rain'],
     evolutions: [
@@ -382,7 +382,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Virus',
     element: 'Dark',
     starterCost: 8,
-    baseStats: { hp: 102, atk: 94, def: 90, int: 116, res: 102, spd: 104 },
+    baseStats: { hp: 96, atk: 86, def: 99, int: 119, res: 102, spd: 106 },
     learnset: [{ level: 1, moveId: 'love_serenade' }, { level: 35, moveId: 'dark_spirits' }],
     eggMoves: ['night_raid'],
     evolutions: [
@@ -421,7 +421,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Virus',
     element: 'Earth',
     starterCost: 8,
-    baseStats: { hp: 116, atk: 110, def: 100, int: 92, res: 98, spd: 82 },
+    baseStats: { hp: 118, atk: 96, def: 96, int: 102, res: 96, spd: 90 },
     learnset: [{ level: 1, moveId: 'trash_heap' }, { level: 35, moveId: 'gaia_smash' }],
     eggMoves: ['poison_ivy'],
     evolutions: [],
@@ -439,7 +439,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Virus',
     element: 'Steel',
     starterCost: 8,
-    baseStats: { hp: 118, atk: 124, def: 104, int: 108, res: 90, spd: 82 },
+    baseStats: { hp: 118, atk: 120, def: 118, int: 102, res: 94, spd: 74 },
     learnset: [{ level: 1, moveId: 'genocide_gear' }, { level: 35, moveId: 'genocide_attack' }],
     eggMoves: ['giga_destroyer'],
     evolutions: [
@@ -481,7 +481,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Vaccine',
     element: 'Steel',
     starterCost: 8,
-    baseStats: { hp: 108, atk: 122, def: 92, int: 90, res: 86, spd: 112 },
+    baseStats: { hp: 114, atk: 122, def: 86, int: 82, res: 96, spd: 110 },
     learnset: [{ level: 1, moveId: 'beast_king_fist' }, { level: 35, moveId: 'double_impact' }],
     eggMoves: ['royal_saber'],
     evolutions: [
@@ -559,7 +559,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Data',
     element: 'Steel',
     starterCost: 8,
-    baseStats: { hp: 114, atk: 120, def: 118, int: 90, res: 104, spd: 80 },
+    baseStats: { hp: 108, atk: 106, def: 113, int: 110, res: 106, spd: 83 },
     learnset: [{ level: 1, moveId: 'berserk_sword' }, { level: 35, moveId: 'royal_saber' }],
     eggMoves: ['omega_blade'],
     evolutions: [
@@ -618,7 +618,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Data',
     element: 'Plant',
     starterCost: 8,
-    baseStats: { hp: 102, atk: 90, def: 86, int: 112, res: 110, spd: 108 },
+    baseStats: { hp: 102, atk: 62, def: 88, int: 140, res: 116, spd: 100 },
     learnset: [{ level: 1, moveId: 'petal_storm' }, { level: 35, moveId: 'thorn_whip' }],
     eggMoves: ['data_recover'],
     evolutions: [
@@ -639,7 +639,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Virus',
     element: 'Dark',
     starterCost: 8,
-    baseStats: { hp: 114, atk: 110, def: 98, int: 116, res: 106, spd: 104 },
+    baseStats: { hp: 110, atk: 100, def: 87, int: 145, res: 106, spd: 100 },
     learnset: [{ level: 1, moveId: 'darkness_zone' }, { level: 35, moveId: 'seven_heavens' }],
     eggMoves: ['chrono_breaker'],
     evolutions: [
@@ -697,7 +697,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Data',
     element: 'Steel',
     starterCost: 8,
-    baseStats: { hp: 100, atk: 92, def: 118, int: 102, res: 122, spd: 86 },
+    baseStats: { hp: 102, atk: 124, def: 116, int: 101, res: 93, spd: 84 },
     learnset: [{ level: 1, moveId: 'smiley_bomb' }, { level: 35, moveId: 'double_backhand' }],
     eggMoves: ['power_charge'],
     evolutions: [
@@ -756,7 +756,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Virus',
     element: 'Dark',
     starterCost: 8,
-    baseStats: { hp: 106, atk: 124, def: 86, int: 108, res: 90, spd: 110 },
+    baseStats: { hp: 106, atk: 113, def: 82, int: 94, res: 113, spd: 116 },
     learnset: [{ level: 1, moveId: 'crimson_dance' }, { level: 35, moveId: 'double_impact' }],
     eggMoves: ['touch_of_evil'],
     evolutions: [{ targetId: 'grandracmon', minLevel: 48, label: 'Dark Sovereign' }],
@@ -774,7 +774,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Data',
     element: 'Electric',
     starterCost: 8,
-    baseStats: { hp: 112, atk: 114, def: 110, int: 94, res: 94, spd: 88 },
+    baseStats: { hp: 112, atk: 76, def: 130, int: 112, res: 110, spd: 72 },
     learnset: [{ level: 1, moveId: 'thunder_javelin' }, { level: 35, moveId: 'mega_blaster' }],
     eggMoves: ['giga_blaster'],
     evolutions: [
@@ -794,7 +794,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Data',
     element: 'Water',
     starterCost: 8,
-    baseStats: { hp: 116, atk: 108, def: 98, int: 102, res: 100, spd: 88 },
+    baseStats: { hp: 117, atk: 77, def: 93, int: 130, res: 109, spd: 86 },
     learnset: [{ level: 1, moveId: 'thunder_javelin' }, { level: 35, moveId: 'maelstrom' }],
     eggMoves: ['cocytus_breath'],
     evolutions: [
@@ -818,7 +818,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Virus',
     element: 'Dark',
     starterCost: 8,
-    baseStats: { hp: 118, atk: 124, def: 102, int: 110, res: 86, spd: 84 },
+    baseStats: { hp: 121, atk: 118, def: 115, int: 70, res: 100, spd: 100 },
     learnset: [{ level: 1, moveId: 'genocide_attack' }, { level: 35, moveId: 'ultimate_slicer' }],
     eggMoves: ['catastrophe_cannon'],
     evolutions: [
@@ -839,7 +839,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Data',
     element: 'Steel',
     starterCost: 8,
-    baseStats: { hp: 102, atk: 102, def: 116, int: 106, res: 114, spd: 90 },
+    baseStats: { hp: 94, atk: 100, def: 115, int: 117, res: 109, spd: 95 },
     learnset: [{ level: 1, moveId: 'energy_bomb' }, { level: 35, moveId: 'infinity_cannon' }],
     eggMoves: ['digitalize_soul'],
     evolutions: [
@@ -859,7 +859,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Data',
     element: 'Earth',
     starterCost: 8,
-    baseStats: { hp: 120, atk: 108, def: 114, int: 98, res: 106, spd: 72 },
+    baseStats: { hp: 111, atk: 94, def: 114, int: 111, res: 110, spd: 78 },
     learnset: [{ level: 1, moveId: 'metal_star' }, { level: 35, moveId: 'gaia_smash' }],
     eggMoves: ['guard_stance'],
     evolutions: [],
@@ -895,7 +895,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Virus',
     element: 'Dark',
     starterCost: 8,
-    baseStats: { hp: 112, atk: 108, def: 98, int: 112, res: 100, spd: 92 },
+    baseStats: { hp: 103, atk: 82, def: 109, int: 127, res: 124, spd: 77 },
     learnset: [{ level: 1, moveId: 'necromagic' }, { level: 35, moveId: 'phantom_pain' }],
     eggMoves: ['black_rain'],
     evolutions: [
@@ -917,7 +917,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Virus',
     element: 'Steel',
     starterCost: 8,
-    baseStats: { hp: 106, atk: 110, def: 88, int: 122, res: 96, spd: 104 },
+    baseStats: { hp: 101, atk: 69, def: 97, int: 149, res: 119, spd: 91 },
     learnset: [{ level: 1, moveId: 'energy_bomb' }, { level: 35, moveId: 'digital_bomb' }],
     eggMoves: ['full_moon_blaster'],
     evolutions: [
@@ -937,7 +937,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Virus',
     element: 'Plant',
     starterCost: 8,
-    baseStats: { hp: 114, atk: 122, def: 100, int: 102, res: 90, spd: 94 },
+    baseStats: { hp: 113, atk: 117, def: 121, int: 76, res: 96, spd: 99 },
     learnset: [{ level: 1, moveId: 'scissor_arm' }, { level: 35, moveId: 'thorn_whip' }],
     eggMoves: ['diamond_storm'],
     evolutions: [
@@ -1000,7 +1000,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Vaccine',
     element: 'Wind',
     starterCost: 8,
-    baseStats: { hp: 108, atk: 110, def: 88, int: 100, res: 88, spd: 114 },
+    baseStats: { hp: 109, atk: 111, def: 99, int: 97, res: 87, spd: 105 },
     learnset: [{ level: 1, moveId: 'bird_of_paradise' }, { level: 35, moveId: 'shadow_wing' }],
     eggMoves: ['royal_saber'],
     evolutions: [
@@ -1020,7 +1020,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Virus',
     element: 'Dark',
     starterCost: 8,
-    baseStats: { hp: 102, atk: 90, def: 86, int: 116, res: 108, spd: 116 },
+    baseStats: { hp: 94, atk: 85, def: 95, int: 129, res: 115, spd: 100 },
     learnset: [{ level: 1, moveId: 'soul_chopper' }, { level: 35, moveId: 'night_raid' }],
     eggMoves: ['phantom_pain'],
     evolutions: [
@@ -1062,7 +1062,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Data',
     element: 'Light',
     starterCost: 8,
-    baseStats: { hp: 102, atk: 84, def: 86, int: 120, res: 112, spd: 114 },
+    baseStats: { hp: 94, atk: 87, def: 87, int: 126, res: 109, spd: 115 },
     learnset: [{ level: 1, moveId: 'magic_trick' }, { level: 35, moveId: 'heavens_gate' }],
     eggMoves: ['data_recover'],
     evolutions: [
@@ -1121,7 +1121,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Vaccine',
     element: 'Light',
     starterCost: 8,
-    baseStats: { hp: 110, atk: 98, def: 100, int: 114, res: 110, spd: 96 },
+    baseStats: { hp: 101, atk: 103, def: 99, int: 117, res: 87, spd: 121 },
     learnset: [{ level: 1, moveId: 'thunder_javelin' }, { level: 35, moveId: 'heavens_gate' }],
     eggMoves: ['seven_heavens'],
     evolutions: [
@@ -1164,7 +1164,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Data',
     element: 'Water',
     starterCost: 8,
-    baseStats: { hp: 116, atk: 118, def: 106, int: 100, res: 100, spd: 82 },
+    baseStats: { hp: 114, atk: 101, def: 112, int: 97, res: 96, spd: 102 },
     learnset: [{ level: 1, moveId: 'scorpion_sting' }, { level: 35, moveId: 'depth_charge' }],
     eggMoves: ['poison_ivy'],
     evolutions: [{ targetId: 'parasimon', minLevel: 46, label: 'Swarm Sovereign' }],
@@ -1218,7 +1218,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Free',
     element: 'Light',
     starterCost: 8,
-    baseStats: { hp: 118, atk: 102, def: 114, int: 114, res: 118, spd: 70 },
+    baseStats: { hp: 122, atk: 74, def: 119, int: 132, res: 119, spd: 70 },
     learnset: [{ level: 1, moveId: 'great_wall' }, { level: 35, moveId: 'justice_beam' }],
     eggMoves: ['seven_heavens'],
     evolutions: [
@@ -1259,7 +1259,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Virus',
     element: 'Water',
     starterCost: 8,
-    baseStats: { hp: 118, atk: 110, def: 106, int: 98, res: 106, spd: 80 },
+    baseStats: { hp: 122, atk: 100, def: 104, int: 108, res: 104, spd: 80 },
     learnset: [{ level: 1, moveId: 'maelstrom' }, { level: 35, moveId: 'marching_fishes' }],
     eggMoves: ['cocytus_breath'],
     evolutions: [
@@ -1298,7 +1298,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Vaccine',
     element: 'Wind',
     starterCost: 8,
-    baseStats: { hp: 106, atk: 102, def: 90, int: 108, res: 102, spd: 116 },
+    baseStats: { hp: 99, atk: 99, def: 99, int: 116, res: 95, spd: 116 },
     learnset: [{ level: 1, moveId: 'top_gun' }, { level: 35, moveId: 'shadow_wing' }],
     eggMoves: ['seven_heavens'],
     evolutions: [
@@ -1337,7 +1337,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Data',
     element: 'Light',
     starterCost: 8,
-    baseStats: { hp: 106, atk: 106, def: 104, int: 114, res: 102, spd: 102 },
+    baseStats: { hp: 101, atk: 104, def: 112, int: 105, res: 113, spd: 99 },
     learnset: [{ level: 1, moveId: 'star_blaster' }, { level: 35, moveId: 'heavens_gate' }],
     eggMoves: ['data_recover'],
     evolutions: [],
@@ -1393,7 +1393,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Data',
     element: 'Earth',
     starterCost: 8,
-    baseStats: { hp: 124, atk: 126, def: 114, int: 90, res: 104, spd: 68 },
+    baseStats: { hp: 116, atk: 107, def: 124, int: 95, res: 105, spd: 79 },
     learnset: [{ level: 1, moveId: 'tri_horn_attack' }, { level: 35, moveId: 'gaia_smash' }],
     eggMoves: ['giga_destroyer'],
     evolutions: [
@@ -1434,7 +1434,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Virus',
     element: 'Dark',
     starterCost: 8,
-    baseStats: { hp: 102, atk: 86, def: 90, int: 122, res: 110, spd: 110 },
+    baseStats: { hp: 96, atk: 59, def: 82, int: 154, res: 139, spd: 90 },
     learnset: [{ level: 1, moveId: 'abduction_beam' }, { level: 35, moveId: 'dark_spirits' }],
     eggMoves: ['phantom_pain'],
     evolutions: [
@@ -1510,7 +1510,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Vaccine',
     element: 'Water',
     starterCost: 8,
-    baseStats: { hp: 128, atk: 108, def: 124, int: 94, res: 114, spd: 60 },
+    baseStats: { hp: 136, atk: 97, def: 97, int: 114, res: 98, spd: 86 },
     learnset: [{ level: 1, moveId: 'whale_wave' }, { level: 35, moveId: 'maelstrom' }],
     eggMoves: ['ocean_love'],
     evolutions: [
@@ -1596,7 +1596,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Vaccine',
     element: 'Steel',
     starterCost: 8,
-    baseStats: { hp: 118, atk: 114, def: 96, int: 92, res: 80, spd: 86 },
+    baseStats: { hp: 121, atk: 124, def: 104, int: 70, res: 80, spd: 87 },
     learnset: [
       { level: 1, moveId: 'giga_destroyer' },
       { level: 34, moveId: 'mega_flame' },
@@ -1640,7 +1640,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Virus',
     element: 'Dark',
     starterCost: 8,
-    baseStats: { hp: 112, atk: 124, def: 86, int: 96, res: 72, spd: 88 },
+    baseStats: { hp: 104, atk: 124, def: 118, int: 60, res: 87, spd: 85 },
     learnset: [{ level: 1, moveId: 'giga_destroyer' }, { level: 34, moveId: 'night_raid' }],
     eggMoves: ['catastrophe_cannon'],
     evolutions: [
@@ -1664,7 +1664,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Virus',
     element: 'Steel',
     starterCost: 8,
-    baseStats: { hp: 120, atk: 116, def: 102, int: 88, res: 78, spd: 80 },
+    baseStats: { hp: 112, atk: 96, def: 117, int: 93, res: 90, spd: 76 },
     learnset: [{ level: 1, moveId: 'giga_destroyer' }, { level: 34, moveId: 'gaia_smash' }],
     eggMoves: ['infinity_cannon'],
     evolutions: [
@@ -1686,7 +1686,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Vaccine',
     element: 'Water',
     starterCost: 8,
-    baseStats: { hp: 110, atk: 108, def: 86, int: 92, res: 86, spd: 112 },
+    baseStats: { hp: 113, atk: 128, def: 75, int: 80, res: 84, spd: 114 },
     learnset: [{ level: 1, moveId: 'ice_arrow' }, { level: 35, moveId: 'gaoga_tornado' }],
     eggMoves: ['cocytus_breath'],
     evolutions: [
@@ -1728,7 +1728,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Vaccine',
     element: 'Light',
     starterCost: 8,
-    baseStats: { hp: 106, atk: 96, def: 82, int: 116, res: 110, spd: 102 },
+    baseStats: { hp: 101, atk: 78, def: 97, int: 135, res: 111, spd: 90 },
     learnset: [{ level: 1, moveId: 'heavens_gate' }, { level: 34, moveId: 'data_recover' }],
     eggMoves: ['seven_heavens'],
     evolutions: [{ targetId: 'seraphimon', minLevel: 44 }, { targetId: 'goldramon', minLevel: 54, label: 'Golden Dragon' }],
@@ -1746,7 +1746,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Free',
     element: 'Steel',
     starterCost: 8,
-    baseStats: { hp: 114, atk: 112, def: 90, int: 92, res: 84, spd: 106 },
+    baseStats: { hp: 113, atk: 107, def: 96, int: 96, res: 90, spd: 96 },
     learnset: [{ level: 1, moveId: 'mega_gatling' }, { level: 34, moveId: 'shadow_wing' }],
     eggMoves: ['royal_saber'],
     evolutions: [
@@ -1767,7 +1767,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Vaccine',
     element: 'Wind',
     starterCost: 8,
-    baseStats: { hp: 114, atk: 114, def: 88, int: 96, res: 84, spd: 112 },
+    baseStats: { hp: 116, atk: 117, def: 83, int: 94, res: 85, spd: 113 },
     learnset: [{ level: 1, moveId: 'shadow_wing' }, { level: 34, moveId: 'mega_flame' }],
     eggMoves: ['omega_blade'],
     evolutions: [
@@ -1788,7 +1788,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Free',
     element: 'Light',
     starterCost: 9,
-    baseStats: { hp: 120, atk: 112, def: 116, int: 108, res: 104, spd: 106 },
+    baseStats: { hp: 112, atk: 114, def: 129, int: 113, res: 102, spd: 96 },
     learnset: [{ level: 1, moveId: 'heavens_gate' }, { level: 30, moveId: 'royal_saber' }],
     eggMoves: ['omega_blade'],
     evolutions: [
@@ -1809,7 +1809,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Virus',
     element: 'Fire',
     starterCost: 8,
-    baseStats: { hp: 118, atk: 118, def: 96, int: 104, res: 82, spd: 88 },
+    baseStats: { hp: 120, atk: 123, def: 100, int: 85, res: 88, spd: 90 },
     learnset: [{ level: 1, moveId: 'atomic_blaster' }, { level: 34, moveId: 'metal_claw' }],
     eggMoves: ['royal_saber'],
     evolutions: [
@@ -1831,7 +1831,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Vaccine',
     element: 'Steel',
     starterCost: 8,
-    baseStats: { hp: 110, atk: 106, def: 90, int: 98, res: 88, spd: 110 },
+    baseStats: { hp: 106, atk: 93, def: 89, int: 110, res: 93, spd: 111 },
     learnset: [{ level: 1, moveId: 'mega_gatling' }, { level: 34, moveId: 'speed_boost' }],
     eggMoves: ['full_moon_blaster'],
     evolutions: [{ targetId: 'saintgalgomon', minLevel: 44 }],
@@ -1849,7 +1849,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Data',
     element: 'Light',
     starterCost: 8,
-    baseStats: { hp: 104, atk: 88, def: 82, int: 118, res: 108, spd: 108 },
+    baseStats: { hp: 97, atk: 61, def: 90, int: 145, res: 109, spd: 106 },
     learnset: [{ level: 1, moveId: 'diamond_storm' }, { level: 34, moveId: 'heavens_gate' }],
     eggMoves: ['seven_heavens'],
     evolutions: [{ targetId: 'sakuyamon', minLevel: 44 }],
@@ -1867,7 +1867,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Vaccine',
     element: 'Fire',
     starterCost: 8,
-    baseStats: { hp: 114, atk: 110, def: 92, int: 108, res: 88, spd: 104 },
+    baseStats: { hp: 114, atk: 120, def: 101, int: 98, res: 92, spd: 91 },
     learnset: [{ level: 1, moveId: 'corona_flame' }, { level: 34, moveId: 'mega_flame' }],
     eggMoves: ['sol_blaster'],
     evolutions: [{ targetId: 'apollomon', minLevel: 44, requiresItem: 'sun_crest' }, { targetId: 'apollomon', minLevel: 48, minAptitude: 65 }],
@@ -1885,8 +1885,8 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Data',
     element: 'Water',
     starterCost: 8,
-    baseStats: { hp: 108, atk: 90, def: 86, int: 116, res: 106, spd: 108 },
-    learnset: [{ level: 1, moveId: 'lunar_claw' }, { level: 34, moveId: 'ice_arrow' }],
+    baseStats: { hp: 106, atk: 76, def: 78, int: 132, res: 108, spd: 114 },
+    learnset: [{ level: 1, moveId: 'ice_archery' }, { level: 34, moveId: 'dark_archery' }],
     eggMoves: ['arrow_of_artemis'],
     evolutions: [{ targetId: 'dianamon', minLevel: 44, requiresItem: 'moon_crest' }, { targetId: 'dianamon', minLevel: 48, minAptitude: 65 }],
     degenerateTo: ['lekismon'],
@@ -1903,7 +1903,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Data',
     element: 'Steel',
     starterCost: 8,
-    baseStats: { hp: 112, atk: 112, def: 90, int: 92, res: 84, spd: 112 },
+    baseStats: { hp: 117, atk: 114, def: 75, int: 90, res: 88, spd: 118 },
     learnset: [{ level: 1, moveId: 'gaoga_tornado' }, { level: 34, moveId: 'double_backhand' }],
     eggMoves: ['full_moon_blaster'],
     evolutions: [{ targetId: 'miragegaogamon', minLevel: 44 }, { targetId: 'dmgaogamon', minLevel: 54, label: 'Dark Mode' }],
@@ -1921,7 +1921,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Data',
     element: 'Steel',
     starterCost: 8,
-    baseStats: { hp: 120, atk: 114, def: 100, int: 100, res: 90, spd: 96 },
+    baseStats: { hp: 123, atk: 115, def: 112, int: 84, res: 94, spd: 92 },
     learnset: [{ level: 1, moveId: 'mega_flame' }, { level: 35, moveId: 'metal_claw' }],
     eggMoves: ['digitalize_soul'],
     evolutions: [
@@ -1942,7 +1942,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Virus',
     element: 'Dark',
     starterCost: 8,
-    baseStats: { hp: 110, atk: 98, def: 86, int: 114, res: 96, spd: 96 },
+    baseStats: { hp: 108, atk: 98, def: 91, int: 115, res: 106, spd: 82 },
     learnset: [{ level: 1, moveId: 'night_raid' }, { level: 34, moveId: 'touch_of_evil' }],
     eggMoves: ['phantom_pain'],
     evolutions: [
@@ -1988,7 +1988,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Vaccine',
     element: 'Light',
     starterCost: 8,
-    baseStats: { hp: 106, atk: 92, def: 84, int: 116, res: 112, spd: 106 },
+    baseStats: { hp: 99, atk: 63, def: 84, int: 152, res: 110, spd: 108 },
     learnset: [{ level: 1, moveId: 'heavens_gate' }, { level: 34, moveId: 'data_recover' }],
     eggMoves: ['edens_javelin'],
     evolutions: [
@@ -2010,7 +2010,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Vaccine',
     element: 'Fire',
     starterCost: 7,
-    baseStats: { hp: 108, atk: 100, def: 82, int: 106, res: 86, spd: 110 },
+    baseStats: { hp: 102, atk: 98, def: 87, int: 114, res: 89, spd: 102 },
     learnset: [{ level: 1, moveId: 'shadow_wing' }, { level: 34, moveId: 'meteor_wing' }],
     eggMoves: ['sol_blaster'],
     evolutions: [
@@ -2032,7 +2032,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Vaccine',
     element: 'Electric',
     starterCost: 7,
-    baseStats: { hp: 114, atk: 98, def: 108, int: 104, res: 90, spd: 86 },
+    baseStats: { hp: 115, atk: 79, def: 116, int: 104, res: 104, spd: 82 },
     learnset: [{ level: 1, moveId: 'mega_blaster' }, { level: 34, moveId: 'gaia_smash' }],
     eggMoves: ['giga_blaster'],
     evolutions: [{ targetId: 'herculeskabuterimon', minLevel: 44 }],
@@ -2050,7 +2050,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Data',
     element: 'Plant',
     starterCost: 7,
-    baseStats: { hp: 104, atk: 86, def: 82, int: 112, res: 104, spd: 108 },
+    baseStats: { hp: 110, atk: 103, def: 80, int: 91, res: 121, spd: 91 },
     learnset: [{ level: 1, moveId: 'thorn_spray' }, { level: 34, moveId: 'data_recover' }],
     eggMoves: ['thorn_whip'],
     evolutions: [
@@ -2071,7 +2071,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Vaccine',
     element: 'Water',
     starterCost: 7,
-    baseStats: { hp: 122, atk: 110, def: 102, int: 92, res: 88, spd: 80 },
+    baseStats: { hp: 129, atk: 109, def: 95, int: 90, res: 89, spd: 82 },
     learnset: [{ level: 1, moveId: 'ice_arrow' }, { level: 34, moveId: 'gaia_smash' }],
     eggMoves: ['cocytus_breath'],
     evolutions: [
@@ -2092,7 +2092,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Free',
     element: 'Plant',
     starterCost: 7,
-    baseStats: { hp: 110, atk: 114, def: 88, int: 90, res: 80, spd: 106 },
+    baseStats: { hp: 108, atk: 130, def: 94, int: 76, res: 85, spd: 95 },
     learnset: [{ level: 1, moveId: 'shadow_wing' }, { level: 34, moveId: 'poison_ivy' }],
     eggMoves: ['thorn_whip'],
     evolutions: [{ targetId: 'grankuwagamon', minLevel: 44 }],
@@ -2110,7 +2110,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Virus',
     element: 'Dark',
     starterCost: 8,
-    baseStats: { hp: 106, atk: 112, def: 86, int: 110, res: 86, spd: 112 },
+    baseStats: { hp: 106, atk: 146, def: 80, int: 78, res: 81, spd: 121 },
     learnset: [{ level: 1, moveId: 'night_raid' }, { level: 34, moveId: 'catastrophe_cannon' }],
     eggMoves: ['chrono_breaker'],
     evolutions: [
@@ -2132,7 +2132,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Virus',
     element: 'Dark',
     starterCost: 8,
-    baseStats: { hp: 118, atk: 120, def: 98, int: 100, res: 86, spd: 86 },
+    baseStats: { hp: 114, atk: 144, def: 136, int: 58, res: 66, spd: 90 },
     learnset: [
       { level: 1, moveId: 'grave_bone' },
       { level: 34, moveId: 'phantom_pain' },

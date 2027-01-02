@@ -10,7 +10,7 @@ export const ROOKIE_SPECIES = {
     attribute: 'Vaccine',
     element: 'Fire',
     starterCost: 4,
-    baseStats: { hp: 62, atk: 54, def: 46, int: 46, res: 40, spd: 46 },
+    baseStats: { hp: 66, atk: 67, def: 48, int: 30, res: 40, spd: 43 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: 'pepper_breath' },
@@ -44,7 +44,7 @@ export const ROOKIE_SPECIES = {
     attribute: 'Virus',
     element: 'Fire',
     starterCost: 4,
-    baseStats: { hp: 60, atk: 58, def: 44, int: 48, res: 38, spd: 48 },
+    baseStats: { hp: 64, atk: 59, def: 54, int: 34, res: 40, spd: 45 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: 'pepper_breath' },
@@ -72,7 +72,7 @@ export const ROOKIE_SPECIES = {
     attribute: 'Data',
     element: 'Water',
     starterCost: 4,
-    baseStats: { hp: 60, atk: 50, def: 48, int: 50, res: 46, spd: 52 },
+    baseStats: { hp: 64, atk: 56, def: 45, int: 49, res: 50, spd: 42 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: 'blue_blaster' },
@@ -103,7 +103,7 @@ export const ROOKIE_SPECIES = {
     attribute: 'Data',
     element: 'Wind',
     starterCost: 3,
-    baseStats: { hp: 56, atk: 44, def: 42, int: 54, res: 54, spd: 56 },
+    baseStats: { hp: 59, atk: 45, def: 41, int: 62, res: 49, spd: 50 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: 'air_shot' },
@@ -137,7 +137,7 @@ export const ROOKIE_SPECIES = {
     attribute: 'Free',
     element: 'Wind',
     starterCost: 4,
-    baseStats: { hp: 62, atk: 54, def: 46, int: 42, res: 42, spd: 56 },
+    baseStats: { hp: 66, atk: 70, def: 44, int: 32, res: 35, spd: 55 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: 'gale_slash' },
@@ -169,7 +169,7 @@ export const ROOKIE_SPECIES = {
     attribute: 'Virus',
     element: 'Fire',
     starterCost: 4,
-    baseStats: { hp: 64, atk: 58, def: 46, int: 50, res: 40, spd: 46 },
+    baseStats: { hp: 68, atk: 70, def: 43, int: 33, res: 37, spd: 53 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: 'pyro_sphere' },
@@ -195,7 +195,7 @@ export const ROOKIE_SPECIES = {
     attribute: 'Vaccine',
     element: 'Wind',
     starterCost: 3,
-    baseStats: { hp: 58, atk: 48, def: 44, int: 48, res: 44, spd: 58 },
+    baseStats: { hp: 60, atk: 47, def: 40, int: 54, res: 43, spd: 56 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: 'bunny_blast' },
@@ -223,7 +223,7 @@ export const ROOKIE_SPECIES = {
     attribute: 'Data',
     element: 'Light',
     starterCost: 4,
-    baseStats: { hp: 56, atk: 52, def: 42, int: 58, res: 48, spd: 62 },
+    baseStats: { hp: 59, atk: 55, def: 42, int: 61, res: 46, spd: 55 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: 'diamond_storm' },
@@ -249,7 +249,7 @@ export const ROOKIE_SPECIES = {
     attribute: 'Vaccine',
     element: 'Fire',
     starterCost: 4,
-    baseStats: { hp: 62, atk: 56, def: 45, int: 54, res: 44, spd: 52 },
+    baseStats: { hp: 66, atk: 60, def: 51, int: 41, res: 51, spd: 44 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: 'corona_flame' },
@@ -275,7 +275,7 @@ export const ROOKIE_SPECIES = {
     attribute: 'Data',
     element: 'Water',
     starterCost: 4,
-    baseStats: { hp: 60, atk: 44, def: 44, int: 58, res: 54, spd: 54 },
+    baseStats: { hp: 61, atk: 41, def: 43, int: 61, res: 58, spd: 50 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: 'lunar_claw' },
@@ -299,7 +299,7 @@ export const ROOKIE_SPECIES = {
     attribute: 'Data',
     element: 'Steel',
     starterCost: 4,
-    baseStats: { hp: 58, atk: 54, def: 44, int: 42, res: 42, spd: 60 },
+    baseStats: { hp: 61, atk: 60, def: 42, int: 46, res: 39, spd: 52 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: 'double_backhand' },
@@ -327,7 +327,7 @@ export const ROOKIE_SPECIES = {
     attribute: 'Data',
     element: 'Steel',
     starterCost: 5,
-    baseStats: { hp: 64, atk: 56, def: 50, int: 50, res: 46, spd: 52 },
+    baseStats: { hp: 68, atk: 70, def: 49, int: 37, res: 55, spd: 39 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: 'metal_claw' },
@@ -365,7 +365,7 @@ export const ROOKIE_SPECIES = {
     attribute: 'Virus',
     element: 'Dark',
     starterCost: 4,
-    baseStats: { hp: 56, atk: 50, def: 40, int: 58, res: 44, spd: 58 },
+    baseStats: { hp: 56, atk: 53, def: 35, int: 64, res: 45, spd: 53 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: 'bada_boom' },
@@ -399,7 +399,7 @@ export const ROOKIE_SPECIES = {
     attribute: 'Vaccine',
     element: 'Light',
     starterCost: 3,
-    baseStats: { hp: 58, atk: 42, def: 46, int: 52, res: 54, spd: 50 },
+    baseStats: { hp: 59, atk: 34, def: 39, int: 71, res: 49, spd: 50 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: 'air_shot' },
@@ -428,7 +428,7 @@ export const ROOKIE_SPECIES = {
     attribute: 'Vaccine',
     element: 'Fire',
     starterCost: 3,
-    baseStats: { hp: 56, atk: 48, def: 42, int: 50, res: 42, spd: 56 },
+    baseStats: { hp: 57, atk: 47, def: 42, int: 54, res: 46, spd: 48 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: 'air_shot' },
@@ -460,7 +460,7 @@ export const ROOKIE_SPECIES = {
     attribute: 'Vaccine',
     element: 'Electric',
     starterCost: 3,
-    baseStats: { hp: 58, atk: 44, def: 52, int: 52, res: 48, spd: 48 },
+    baseStats: { hp: 58, atk: 44, def: 54, int: 55, res: 46, spd: 45 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: 'super_shocker' },
@@ -491,7 +491,7 @@ export const ROOKIE_SPECIES = {
     attribute: 'Data',
     element: 'Plant',
     starterCost: 3,
-    baseStats: { hp: 60, atk: 48, def: 44, int: 50, res: 48, spd: 46 },
+    baseStats: { hp: 64, atk: 54, def: 46, int: 47, res: 41, spd: 44 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: 'poison_ivy' },
@@ -523,7 +523,7 @@ export const ROOKIE_SPECIES = {
     attribute: 'Vaccine',
     element: 'Water',
     starterCost: 3,
-    baseStats: { hp: 64, atk: 50, def: 48, int: 46, res: 46, spd: 48 },
+    baseStats: { hp: 68, atk: 50, def: 48, int: 48, res: 43, spd: 45 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: 'marching_fishes' },
@@ -559,7 +559,7 @@ export const ROOKIE_SPECIES = {
     attribute: 'Free',
     element: 'Plant',
     starterCost: 3,
-    baseStats: { hp: 56, atk: 46, def: 44, int: 44, res: 46, spd: 50 },
+    baseStats: { hp: 56, atk: 45, def: 50, int: 51, res: 44, spd: 40 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: 'poison_ivy' },
@@ -589,7 +589,7 @@ export const ROOKIE_SPECIES = {
     attribute: 'Virus',
     element: 'Dark',
     starterCost: 4,
-    baseStats: { hp: 54, atk: 54, def: 38, int: 58, res: 42, spd: 60 },
+    baseStats: { hp: 57, atk: 68, def: 44, int: 42, res: 38, spd: 57 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: 'bada_boom' },
@@ -616,7 +616,7 @@ export const ROOKIE_SPECIES = {
     attribute: 'Virus',
     element: 'Dark',
     starterCost: 3,
-    baseStats: { hp: 54, atk: 46, def: 40, int: 54, res: 46, spd: 56 },
+    baseStats: { hp: 55, atk: 55, def: 42, int: 49, res: 40, spd: 55 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: 'touch_of_evil' },
@@ -666,7 +666,7 @@ export const ROOKIE_SPECIES = {
     attribute: "Free",
     element: "Earth",
     starterCost: 4,
-    baseStats: { hp: 50, atk: 49, def: 50, int: 49, res: 48, spd: 49 },
+    baseStats: { hp: 53, atk: 39, def: 61, int: 43, res: 51, spd: 48 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: "rock_fist" },
@@ -693,7 +693,7 @@ export const ROOKIE_SPECIES = {
     attribute: "Vaccine",
     element: "Light",
     starterCost: 4,
-    baseStats: { hp: 49, atk: 48, def: 48, int: 54, res: 51, spd: 52 },
+    baseStats: { hp: 52, atk: 45, def: 51, int: 59, res: 50, spd: 45 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: "hand_of_fate" },
@@ -716,7 +716,7 @@ export const ROOKIE_SPECIES = {
     attribute: "Vaccine",
     element: "Earth",
     starterCost: 4,
-    baseStats: { hp: 51, atk: 55, def: 50, int: 51, res: 48, spd: 54 },
+    baseStats: { hp: 54, atk: 68, def: 52, int: 40, res: 45, spd: 50 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: "rock_fist" },
@@ -739,7 +739,7 @@ export const ROOKIE_SPECIES = {
     attribute: "Virus",
     element: "Water",
     starterCost: 4,
-    baseStats: { hp: 53, atk: 51, def: 51, int: 54, res: 54, spd: 53 },
+    baseStats: { hp: 55, atk: 38, def: 44, int: 69, res: 60, spd: 50 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: "blue_blaster" },
@@ -861,7 +861,7 @@ export const ROOKIE_SPECIES = {
     attribute: "Virus",
     element: "Dark",
     starterCost: 4,
-    baseStats: { hp: 47, atk: 49, def: 46, int: 49, res: 46, spd: 52 },
+    baseStats: { hp: 49, atk: 57, def: 43, int: 45, res: 44, spd: 51 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: "touch_of_evil" },
@@ -889,7 +889,7 @@ export const ROOKIE_SPECIES = {
     attribute: "Vaccine",
     element: "Wind",
     starterCost: 4,
-    baseStats: { hp: 48, atk: 49, def: 47, int: 50, res: 48, spd: 54 },
+    baseStats: { hp: 49, atk: 55, def: 44, int: 50, res: 40, spd: 58 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: "air_shot" },
@@ -916,7 +916,7 @@ export const ROOKIE_SPECIES = {
     attribute: "Data",
     element: "Plant",
     starterCost: 4,
-    baseStats: { hp: 50, atk: 48, def: 48, int: 54, res: 51, spd: 52 },
+    baseStats: { hp: 51, atk: 50, def: 43, int: 59, res: 50, spd: 50 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: "poison_ivy" },
@@ -945,7 +945,7 @@ export const ROOKIE_SPECIES = {
     attribute: "Data",
     element: "Water",
     starterCost: 4,
-    baseStats: { hp: 53, atk: 51, def: 53, int: 51, res: 51, spd: 51 },
+    baseStats: { hp: 56, atk: 69, def: 51, int: 48, res: 36, spd: 50 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: "blue_blaster" },
@@ -974,7 +974,7 @@ export const ROOKIE_SPECIES = {
     attribute: "Virus",
     element: "Water",
     starterCost: 4,
-    baseStats: { hp: 53, atk: 51, def: 51, int: 54, res: 54, spd: 54 },
+    baseStats: { hp: 55, atk: 56, def: 50, int: 62, res: 50, spd: 44 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: "blue_blaster" },
@@ -1002,7 +1002,7 @@ export const ROOKIE_SPECIES = {
     attribute: "Virus",
     element: "Earth",
     starterCost: 4,
-    baseStats: { hp: 48, atk: 51, def: 47, int: 49, res: 47, spd: 51 },
+    baseStats: { hp: 51, atk: 59, def: 60, int: 30, res: 44, spd: 49 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: "rock_fist" },
@@ -1029,7 +1029,7 @@ export const ROOKIE_SPECIES = {
     attribute: "Data",
     element: "Earth",
     starterCost: 4,
-    baseStats: { hp: 51, atk: 49, def: 51, int: 50, res: 49, spd: 50 },
+    baseStats: { hp: 51, atk: 48, def: 57, int: 52, res: 49, spd: 43 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: "rock_fist" },
@@ -1058,7 +1058,7 @@ export const ROOKIE_SPECIES = {
     attribute: "Virus",
     element: "Steel",
     starterCost: 4,
-    baseStats: { hp: 50, atk: 51, def: 48, int: 54, res: 50, spd: 54 },
+    baseStats: { hp: 53, atk: 40, def: 62, int: 49, res: 54, spd: 49 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: "metal_claw" },
@@ -1087,7 +1087,7 @@ export const ROOKIE_SPECIES = {
     attribute: "Free",
     element: "Wind",
     starterCost: 4,
-    baseStats: { hp: 50, atk: 51, def: 48, int: 54, res: 50, spd: 61 },
+    baseStats: { hp: 50, atk: 60, def: 56, int: 45, res: 43, spd: 60 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: "air_shot" },
@@ -1116,7 +1116,7 @@ export const ROOKIE_SPECIES = {
     attribute: "Data",
     element: "Water",
     starterCost: 4,
-    baseStats: { hp: 49, atk: 48, def: 48, int: 49, res: 47, spd: 49 },
+    baseStats: { hp: 52, atk: 45, def: 61, int: 40, res: 53, spd: 39 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: "blue_blaster" },
@@ -1144,7 +1144,7 @@ export const ROOKIE_SPECIES = {
     attribute: "Data",
     element: "Electric",
     starterCost: 4,
-    baseStats: { hp: 48, atk: 50, def: 47, int: 50, res: 47, spd: 55 },
+    baseStats: { hp: 50, atk: 53, def: 48, int: 54, res: 44, spd: 48 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: "super_shocker" },
@@ -1167,7 +1167,7 @@ export const ROOKIE_SPECIES = {
     attribute: "Data",
     element: "Steel",
     starterCost: 4,
-    baseStats: { hp: 49, atk: 52, def: 47, int: 51, res: 48, spd: 57 },
+    baseStats: { hp: 51, atk: 54, def: 56, int: 49, res: 50, spd: 44 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: "metal_claw" },
@@ -1194,7 +1194,7 @@ export const ROOKIE_SPECIES = {
     attribute: "Vaccine",
     element: "Light",
     starterCost: 4,
-    baseStats: { hp: 50, atk: 53, def: 48, int: 52, res: 48, spd: 60 },
+    baseStats: { hp: 51, atk: 30, def: 46, int: 71, res: 53, spd: 60 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: "hand_of_fate" },
@@ -1245,7 +1245,7 @@ export const ROOKIE_SPECIES = {
     attribute: "Data",
     element: "Dark",
     starterCost: 4,
-    baseStats: { hp: 48, atk: 50, def: 47, int: 49, res: 47, spd: 53 },
+    baseStats: { hp: 49, atk: 54, def: 38, int: 61, res: 45, spd: 47 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: "touch_of_evil" },
@@ -1301,7 +1301,7 @@ export const ROOKIE_SPECIES = {
     attribute: "Data",
     element: "Fire",
     starterCost: 4,
-    baseStats: { hp: 50, atk: 50, def: 48, int: 52, res: 49, spd: 59 },
+    baseStats: { hp: 53, atk: 56, def: 49, int: 49, res: 45, spd: 56 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: "pepper_breath" },
@@ -1332,7 +1332,7 @@ export const ROOKIE_SPECIES = {
     attribute: "Virus",
     element: "Plant",
     starterCost: 4,
-    baseStats: { hp: 51, atk: 49, def: 49, int: 58, res: 54, spd: 54 },
+    baseStats: { hp: 54, atk: 57, def: 51, int: 53, res: 49, spd: 51 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: "poison_ivy" },
@@ -1358,7 +1358,7 @@ export const ROOKIE_SPECIES = {
     attribute: "Virus",
     element: "Water",
     starterCost: 4,
-    baseStats: { hp: 48, atk: 47, def: 46, int: 51, res: 49, spd: 50 },
+    baseStats: { hp: 51, atk: 27, def: 41, int: 67, res: 58, spd: 47 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: "blue_blaster" },
@@ -1433,7 +1433,7 @@ export const ROOKIE_SPECIES = {
     attribute: "Vaccine",
     element: "Water",
     starterCost: 4,
-    baseStats: { hp: 52, atk: 51, def: 50, int: 53, res: 53, spd: 53 },
+    baseStats: { hp: 55, atk: 55, def: 52, int: 47, res: 49, spd: 54 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: "blue_blaster" },
@@ -1461,7 +1461,7 @@ export const ROOKIE_SPECIES = {
     attribute: "Data",
     element: "Plant",
     starterCost: 4,
-    baseStats: { hp: 48, atk: 47, def: 46, int: 50, res: 48, spd: 49 },
+    baseStats: { hp: 51, atk: 46, def: 46, int: 50, res: 48, spd: 47 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: "poison_ivy" },
@@ -1484,7 +1484,7 @@ export const ROOKIE_SPECIES = {
     attribute: "Virus",
     element: "Water",
     starterCost: 4,
-    baseStats: { hp: 50, atk: 49, def: 50, int: 49, res: 48, spd: 49 },
+    baseStats: { hp: 52, atk: 28, def: 49, int: 63, res: 56, spd: 47 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: "blue_blaster" },
@@ -1569,7 +1569,7 @@ export const ROOKIE_SPECIES = {
     attribute: "Vaccine",
     element: "Fire",
     starterCost: 4,
-    baseStats: { hp: 51, atk: 52, def: 49, int: 56, res: 52, spd: 56 },
+    baseStats: { hp: 54, atk: 44, def: 61, int: 52, res: 50, spd: 55 },
     learnset: [
       { level: 1, moveId: 'tackle' },
       { level: 4, moveId: "pepper_breath" },

@@ -26,7 +26,7 @@ export const ROSTER_MOVE_VFX = {
   ocean_love: makeMoveVfx('heal_bloom', 'bubble', 'Water', { count: 8, scale: 1.08, durationMs: 760, impactMs: 260, actorMotion: 'heal', shake: 'none' }),
   time_unlimited: makeMoveVfx('vortex_nova', 'clock', 'Dark', { count: 3, scale: 1.35, durationMs: 780, impactMs: 300, shake: 'heavy', flashTint: 'rgba(124, 58, 237, 0.2)' }),
   dimension_destroyer: makeMoveVfx('vortex_nova', 'vortex', 'Dark', { count: 4, scale: 1.42, durationMs: 760, impactMs: 290, shake: 'heavy', flashTint: 'rgba(147, 51, 234, 0.22)' }),
-  trump_sword: makeMoveVfx('swarm', 'blade', 'Dark', { count: 5, scale: 1.08, durationMs: 660, impactMs: 250, shake: 'medium' }),
+  trump_sword: makeMoveVfx('swarm', 'lance', 'Dark', { count: 5, scale: 1.08, durationMs: 660, impactMs: 250, shake: 'medium' }),
   puppet_pummel: makeMoveVfx('rush_impact', 'fist', 'Steel', { scale: 1.12, durationMs: 580, impactMs: 220, actorMotion: 'lunge', shake: 'medium' }),
   taizoukai_mandala: makeMoveVfx('buff_shield', 'shield', 'Light', { scale: 1.16, durationMs: 760, impactMs: 240, actorMotion: 'buff', shake: 'none' }),
   megaton_hydro_laser: makeMoveVfx('beam_cannon', 'beam', 'Water', { scale: 1.48, durationMs: 760, impactMs: 280, shake: 'heavy', flashTint: 'rgba(56, 189, 248, 0.2)' }),
@@ -221,6 +221,8 @@ export const ROSTER_MOVE_VFX = {
   great_wall: makeMoveVfx('buff_shield', 'shield', 'Steel', { scale: 1.18, durationMs: 760, impactMs: 240, actorMotion: 'buff', shake: 'none' }),
   grave_bone: makeMoveVfx('swarm', 'lance', 'Dark', { primary: '#e2e8f0', secondary: '#4c1d95', accent: '#f5d0fe', count: 5, scale: 1.14, durationMs: 700, impactMs: 260, shake: 'medium', flashTint: 'rgba(168, 85, 247, 0.18)' }),
   dark_maelstrom: makeMoveVfx('tornado', 'vortex', 'Water', { primary: '#38bdf8', secondary: '#312e81', accent: '#c4b5fd', count: 6, scale: 1.28, durationMs: 760, impactMs: 280, shake: 'heavy', flashTint: 'rgba(56, 189, 248, 0.18)' }),
+  ice_archery: makeMoveVfx('projectile_orb', 'icicle', 'Water', { primary: '#7dd3fc', secondary: '#1d4ed8', accent: '#f0f9ff', scale: 1.22, durationMs: 600, impactMs: 240, linear: true, shake: 'medium' }),
+  dark_archery: makeMoveVfx('projectile_orb', 'lance', 'Dark', { primary: '#c084fc', secondary: '#312e81', accent: '#f5d0fe', scale: 1.24, durationMs: 600, impactMs: 240, linear: true, shake: 'medium', flashTint: 'rgba(76, 29, 149, 0.18)' }),
 
   // === CHAMPION ROSTER SIGNATURE MOVES ===
   airdramon_signature: makeMoveVfx("tornado", "vortex", "Wind", {"count":6,"scale":1.18,"durationMs":720,"impactMs":260,"actorMotion":"cast","shake":"medium"}),
@@ -305,6 +307,7 @@ export const ROSTER_MOVE_VFX = {
   wizarmon_signature: makeMoveVfx("sky_strike", "bolt", "Dark", {"count":3,"scale":1.08,"durationMs":680,"impactMs":260,"actorMotion":"cast","shake":"medium"}),
   woodmon_signature: makeMoveVfx("lunge_slash", "whip", "Plant", {"count":2,"scale":1.08,"durationMs":620,"impactMs":230,"actorMotion":"lunge","shake":"medium"}),
   yanmamon_signature: makeMoveVfx("lunge_slash", "lance", "Wind", {"count":2,"scale":1.1,"durationMs":620,"impactMs":230,"actorMotion":"lunge","shake":"medium"}),
+  moon_night_bomb: makeMoveVfx('swarm', 'bubble', 'Water', { primary: '#93c5fd', secondary: '#6d28d9', accent: '#f5f3ff', count: 5, scale: 1.08, durationMs: 660, impactMs: 250, actorMotion: 'cast', shake: 'light' }),
 
   // === ROOKIE ROSTER SIGNATURE MOVES ===
   alraumon_signature: makeMoveVfx("multi_strike", "whip", "Plant", {"count":2,"scale":1.02,"durationMs":620,"impactMs":220,"actorMotion":"lunge","shake":"light"}),
