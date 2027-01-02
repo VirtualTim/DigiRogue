@@ -2464,7 +2464,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Virus",
     element: "Plant",
     starterCost: 6,
-    baseStats: { hp: 85, atk: 82, def: 76, int: 72, res: 73, spd: 68 },
+    baseStats: { hp: 90, atk: 81, def: 75, int: 71, res: 72, spd: 67 },
     learnset: [
       { level: 1, moveId: "poison_ivy" },
       { level: 16, moveId: "veggiemon_signature" },
