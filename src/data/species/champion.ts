@@ -10,7 +10,7 @@ export const CHAMPION_SPECIES = {
     attribute: 'Vaccine',
     element: 'Fire',
     starterCost: 6,
-    baseStats: { hp: 95, atk: 89, def: 73, int: 51, res: 64, spd: 70 },
+    baseStats: { hp: 101, atk: 87, def: 72, int: 50, res: 63, spd: 69 },
     learnset: [
       { level: 1, moveId: 'pepper_breath' },
       { level: 16, moveId: 'mega_flame' },
@@ -39,7 +39,7 @@ export const CHAMPION_SPECIES = {
     attribute: 'Vaccine',
     element: 'Fire',
     starterCost: 6,
-    baseStats: { hp: 93, atk: 94, def: 64, int: 56, res: 60, spd: 81 },
+    baseStats: { hp: 99, atk: 93, def: 63, int: 55, res: 59, spd: 79 },
     learnset: [
       { level: 1, moveId: 'mega_flame' },
       { level: 18, moveId: 'rock_fist' },
@@ -88,7 +88,7 @@ export const CHAMPION_SPECIES = {
     attribute: 'Data',
     element: 'Fire',
     starterCost: 6,
-    baseStats: { hp: 100, atk: 88, def: 76, int: 44, res: 63, spd: 63 },
+    baseStats: { hp: 106, atk: 86, def: 75, int: 43, res: 62, spd: 62 },
     learnset: [
       { level: 1, moveId: 'mega_flame' },
       { level: 18, moveId: 'rock_fist' },
@@ -114,7 +114,7 @@ export const CHAMPION_SPECIES = {
     attribute: 'Vaccine',
     element: 'Water',
     starterCost: 6,
-    baseStats: { hp: 88, atk: 70, def: 66, int: 75, res: 69, spd: 88 },
+    baseStats: { hp: 90, atk: 70, def: 66, int: 74, res: 69, spd: 87 },
     learnset: [
       { level: 1, moveId: 'blue_blaster' },
       { level: 17, moveId: 'ice_arrow' },
@@ -165,7 +165,7 @@ export const CHAMPION_SPECIES = {
     attribute: 'Vaccine',
     element: 'Wind',
     starterCost: 5,
-    baseStats: { hp: 84, atk: 65, def: 56, int: 90, res: 73, spd: 76 },
+    baseStats: { hp: 86, atk: 64, def: 56, int: 90, res: 72, spd: 76 },
     learnset: [
       { level: 1, moveId: 'air_shot' },
       { level: 18, moveId: 'hand_of_fate' },
@@ -190,7 +190,7 @@ export const CHAMPION_SPECIES = {
     attribute: 'Free',
     element: 'Wind',
     starterCost: 6,
-    baseStats: { hp: 88, atk: 86, def: 68, int: 66, res: 62, spd: 80 },
+    baseStats: { hp: 93, atk: 72, def: 65, int: 73, res: 68, spd: 79 },
     learnset: [
       { level: 1, moveId: 'gale_slash' },
       { level: 18, moveId: 'shadow_wing' },
@@ -216,7 +216,7 @@ export const CHAMPION_SPECIES = {
     attribute: 'Vaccine',
     element: 'Wind',
     starterCost: 6,
-    baseStats: { hp: 95, atk: 90, def: 76, int: 55, res: 67, spd: 83 },
+    baseStats: { hp: 101, atk: 88, def: 75, int: 54, res: 66, spd: 82 },
     learnset: [
       { level: 1, moveId: 'mega_flame' },
       { level: 18, moveId: 'gale_slash' },
@@ -240,7 +240,7 @@ export const CHAMPION_SPECIES = {
     attribute: 'Virus',
     element: 'Fire',
     starterCost: 6,
-    baseStats: { hp: 90, atk: 108, def: 76, int: 54, res: 60, spd: 70 },
+    baseStats: { hp: 95, atk: 90, def: 72, int: 59, res: 66, spd: 76 },
     learnset: [
       { level: 1, moveId: 'pyro_sphere' },
       { level: 18, moveId: 'mega_flame' },
@@ -265,7 +265,7 @@ export const CHAMPION_SPECIES = {
     attribute: 'Vaccine',
     element: 'Steel',
     starterCost: 6,
-    baseStats: { hp: 91, atk: 76, def: 68, int: 68, res: 67, spd: 72 },
+    baseStats: { hp: 96, atk: 75, def: 67, int: 67, res: 66, spd: 71 },
     learnset: [
       { level: 1, moveId: 'bunny_blast' },
       { level: 18, moveId: 'metal_claw' },
@@ -290,7 +290,7 @@ export const CHAMPION_SPECIES = {
     attribute: 'Data',
     element: 'Light',
     starterCost: 6,
-    baseStats: { hp: 77, atk: 44, def: 65, int: 104, res: 83, spd: 89 },
+    baseStats: { hp: 74, atk: 44, def: 65, int: 106, res: 84, spd: 89 },
     learnset: [
       { level: 1, moveId: 'diamond_storm' },
       { level: 18, moveId: 'mega_flame' },
@@ -312,7 +312,7 @@ export const CHAMPION_SPECIES = {
     attribute: 'Vaccine',
     element: 'Fire',
     starterCost: 6,
-    baseStats: { hp: 90, atk: 83, def: 77, int: 71, res: 60, spd: 81 },
+    baseStats: { hp: 92, atk: 82, def: 77, int: 71, res: 59, spd: 81 },
     learnset: [
       { level: 1, moveId: 'corona_flame' },
       { level: 18, moveId: 'meteor_wing' },
@@ -334,7 +334,7 @@ export const CHAMPION_SPECIES = {
     attribute: 'Data',
     element: 'Water',
     starterCost: 6,
-    baseStats: { hp: 82, atk: 58, def: 56, int: 92, res: 76, spd: 98 },
+    baseStats: { hp: 85, atk: 69, def: 60, int: 83, res: 70, spd: 95 },
     learnset: [
       { level: 1, moveId: 'moon_night_bomb' },
       { level: 18, moveId: 'ice_arrow' },
@@ -356,7 +356,7 @@ export const CHAMPION_SPECIES = {
     attribute: 'Data',
     element: 'Steel',
     starterCost: 6,
-    baseStats: { hp: 79, atk: 75, def: 64, int: 78, res: 70, spd: 86 },
+    baseStats: { hp: 73, atk: 77, def: 65, int: 79, res: 72, spd: 86 },
     learnset: [
       { level: 1, moveId: 'double_backhand' },
       { level: 18, moveId: 'gaoga_tornado' },
@@ -377,7 +377,7 @@ export const CHAMPION_SPECIES = {
     attribute: 'Data',
     element: 'Steel',
     starterCost: 6,
-    baseStats: { hp: 98, atk: 91, def: 68, int: 62, res: 65, spd: 84 },
+    baseStats: { hp: 104, atk: 89, def: 67, int: 61, res: 64, spd: 83 },
     learnset: [
       { level: 1, moveId: 'metal_claw' },
       { level: 18, moveId: 'mega_flame' },
@@ -399,7 +399,7 @@ export const CHAMPION_SPECIES = {
     attribute: 'Vaccine',
     element: 'Steel',
     starterCost: 6,
-    baseStats: { hp: 91, atk: 103, def: 76, int: 50, res: 69, spd: 79 },
+    baseStats: { hp: 96, atk: 102, def: 75, int: 49, res: 68, spd: 78 },
     learnset: [
       { level: 1, moveId: 'metal_claw' },
       { level: 18, moveId: 'gaoga_tornado' },
@@ -423,7 +423,7 @@ export const CHAMPION_SPECIES = {
     attribute: 'Virus',
     element: 'Dark',
     starterCost: 6,
-    baseStats: { hp: 86, atk: 84, def: 59, int: 89, res: 73, spd: 65 },
+    baseStats: { hp: 88, atk: 83, def: 59, int: 88, res: 73, spd: 65 },
     learnset: [
       { level: 1, moveId: 'touch_of_evil' },
       { level: 18, moveId: 'night_raid' },
@@ -449,7 +449,7 @@ export const CHAMPION_SPECIES = {
     attribute: 'Virus',
     element: 'Water',
     starterCost: 6,
-    baseStats: { hp: 89, atk: 89, def: 63, int: 84, res: 73, spd: 62 },
+    baseStats: { hp: 92, atk: 88, def: 63, int: 84, res: 72, spd: 61 },
     learnset: [
       { level: 1, moveId: 'ice_arrow' },
       { level: 18, moveId: 'touch_of_evil' },
@@ -470,7 +470,7 @@ export const CHAMPION_SPECIES = {
     attribute: 'Vaccine',
     element: 'Light',
     starterCost: 6,
-    baseStats: { hp: 79, atk: 67, def: 63, int: 94, res: 86, spd: 73 },
+    baseStats: { hp: 80, atk: 54, def: 59, int: 105, res: 81, spd: 83 },
     learnset: [
       { level: 1, moveId: 'metal_claw' },
       { level: 17, moveId: 'hand_of_fate' },
@@ -500,7 +500,7 @@ export const CHAMPION_SPECIES = {
     attribute: 'Vaccine',
     element: 'Fire',
     starterCost: 5,
-    baseStats: { hp: 89, atk: 65, def: 57, int: 88, res: 71, spd: 80 },
+    baseStats: { hp: 94, atk: 65, def: 56, int: 86, res: 70, spd: 79 },
     learnset: [{ level: 1, moveId: 'meteor_wing' }, { level: 18, moveId: 'air_shot' }],
     eggMoves: ['sol_blaster'],
     evolutions: [
@@ -521,7 +521,7 @@ export const CHAMPION_SPECIES = {
     attribute: 'Vaccine',
     element: 'Electric',
     starterCost: 5,
-    baseStats: { hp: 84, atk: 70, def: 77, int: 85, res: 80, spd: 60 },
+    baseStats: { hp: 82, atk: 70, def: 77, int: 86, res: 81, spd: 60 },
     learnset: [{ level: 1, moveId: 'mega_blaster' }, { level: 18, moveId: 'guard_stance' }],
     eggMoves: ['giga_blaster'],
     evolutions: [
@@ -543,7 +543,7 @@ export const CHAMPION_SPECIES = {
     attribute: 'Data',
     element: 'Plant',
     starterCost: 5,
-    baseStats: { hp: 98, atk: 71, def: 74, int: 71, res: 72, spd: 64 },
+    baseStats: { hp: 104, atk: 70, def: 72, int: 70, res: 71, spd: 63 },
     learnset: [{ level: 1, moveId: 'poison_ivy' }, { level: 18, moveId: 'thorn_spray' }],
     eggMoves: ['thorn_whip'],
     evolutions: [{ targetId: 'lilymon', minLevel: 30 }],
@@ -561,7 +561,7 @@ export const CHAMPION_SPECIES = {
     attribute: 'Vaccine',
     element: 'Water',
     starterCost: 5,
-    baseStats: { hp: 100, atk: 79, def: 67, int: 73, res: 70, spd: 65 },
+    baseStats: { hp: 106, atk: 78, def: 66, int: 71, res: 69, spd: 64 },
     learnset: [{ level: 1, moveId: 'ice_arrow' }, { level: 18, moveId: 'guard_stance' }],
     eggMoves: ['cocytus_breath'],
     evolutions: [
@@ -582,7 +582,7 @@ export const CHAMPION_SPECIES = {
     attribute: 'Free',
     element: 'Plant',
     starterCost: 5,
-    baseStats: { hp: 82, atk: 86, def: 66, int: 70, res: 64, spd: 86 },
+    baseStats: { hp: 87, atk: 94, def: 55, int: 68, res: 59, spd: 91 },
     learnset: [{ level: 1, moveId: 'poison_ivy' }, { level: 18, moveId: 'shadow_wing' }],
     eggMoves: ['thorn_whip'],
     evolutions: [
@@ -621,7 +621,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Vaccine",
     element: "Wind",
     starterCost: 6,
-    baseStats: { hp: 77, atk: 78, def: 62, int: 75, res: 68, spd: 82 },
+    baseStats: { hp: 79, atk: 78, def: 62, int: 75, res: 67, spd: 81 },
     learnset: [
       { level: 1, moveId: "air_shot" },
       { level: 16, moveId: "airdramon_signature" },
@@ -670,7 +670,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Vaccine",
     element: "Earth",
     starterCost: 6,
-    baseStats: { hp: 89, atk: 74, def: 74, int: 68, res: 91, spd: 60 },
+    baseStats: { hp: 94, atk: 68, def: 86, int: 67, res: 78, spd: 63 },
     learnset: [
       { level: 1, moveId: "rock_fist" },
       { level: 16, moveId: "ankylomon_signature" },
@@ -716,7 +716,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Vaccine",
     element: "Wind",
     starterCost: 6,
-    baseStats: { hp: 75, atk: 83, def: 73, int: 72, res: 64, spd: 78 },
+    baseStats: { hp: 75, atk: 78, def: 63, int: 71, res: 66, spd: 92 },
     learnset: [
       { level: 1, moveId: "air_shot" },
       { level: 16, moveId: "aquilamon_signature" },
@@ -788,7 +788,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Data",
     element: "Steel",
     starterCost: 6,
-    baseStats: { hp: 83, atk: 81, def: 78, int: 68, res: 77, spd: 79 },
+    baseStats: { hp: 86, atk: 81, def: 77, int: 67, res: 76, spd: 79 },
     learnset: [
       { level: 1, moveId: "metal_claw" },
       { level: 16, moveId: "centarumon_signature" },
@@ -811,7 +811,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Data",
     element: "Electric",
     starterCost: 6,
-    baseStats: { hp: 80, atk: 46, def: 70, int: 95, res: 90, spd: 67 },
+    baseStats: { hp: 83, atk: 46, def: 69, int: 94, res: 90, spd: 66 },
     learnset: [
       { level: 1, moveId: "super_shocker" },
       { level: 16, moveId: "clockmon_signature" },
@@ -834,7 +834,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Data",
     element: "Water",
     starterCost: 6,
-    baseStats: { hp: 86, atk: 77, def: 82, int: 65, res: 74, spd: 71 },
+    baseStats: { hp: 91, atk: 76, def: 81, int: 64, res: 73, spd: 70 },
     learnset: [
       { level: 1, moveId: "blue_blaster" },
       { level: 16, moveId: "coelamon_signature" },
@@ -884,7 +884,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Vaccine",
     element: "Steel",
     starterCost: 6,
-    baseStats: { hp: 80, atk: 82, def: 73, int: 77, res: 60, spd: 72 },
+    baseStats: { hp: 83, atk: 79, def: 73, int: 77, res: 60, spd: 72 },
     learnset: [
       { level: 1, moveId: "metal_claw" },
       { level: 16, moveId: "deputymon_signature" },
@@ -956,7 +956,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Data",
     element: "Earth",
     starterCost: 6,
-    baseStats: { hp: 86, atk: 87, def: 83, int: 61, res: 82, spd: 66 },
+    baseStats: { hp: 91, atk: 86, def: 82, int: 60, res: 81, spd: 65 },
     learnset: [
       { level: 1, moveId: "rock_fist" },
       { level: 16, moveId: "dinohumon_signature" },
@@ -982,7 +982,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Virus",
     element: "Plant",
     starterCost: 6,
-    baseStats: { hp: 78, atk: 80, def: 69, int: 79, res: 59, spd: 82 },
+    baseStats: { hp: 80, atk: 80, def: 69, int: 78, res: 59, spd: 81 },
     learnset: [
       { level: 1, moveId: "poison_ivy" },
       { level: 16, moveId: "dokugumon_signature" },
@@ -1031,7 +1031,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Data",
     element: "Earth",
     starterCost: 6,
-    baseStats: { hp: 84, atk: 68, def: 81, int: 77, res: 75, spd: 76 },
+    baseStats: { hp: 87, atk: 68, def: 81, int: 76, res: 74, spd: 75 },
     learnset: [
       { level: 1, moveId: "rock_fist" },
       { level: 16, moveId: "drimogemon_signature" },
@@ -1126,7 +1126,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Virus",
     element: "Plant",
     starterCost: 6,
-    baseStats: { hp: 75, atk: 96, def: 69, int: 74, res: 62, spd: 88 },
+    baseStats: { hp: 72, atk: 97, def: 70, int: 75, res: 62, spd: 88 },
     learnset: [
       { level: 1, moveId: "poison_ivy" },
       { level: 16, moveId: "flymon_signature" },
@@ -1149,7 +1149,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Vaccine",
     element: "Water",
     starterCost: 6,
-    baseStats: { hp: 87, atk: 70, def: 66, int: 81, res: 75, spd: 67 },
+    baseStats: { hp: 92, atk: 69, def: 65, int: 80, res: 74, spd: 66 },
     learnset: [
       { level: 1, moveId: "blue_blaster" },
       { level: 16, moveId: "frigimon_signature" },
@@ -1172,7 +1172,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Virus",
     element: "Fire",
     starterCost: 6,
-    baseStats: { hp: 85, atk: 93, def: 67, int: 70, res: 72, spd: 66 },
+    baseStats: { hp: 90, atk: 92, def: 66, int: 69, res: 71, spd: 65 },
     learnset: [
       { level: 1, moveId: "pepper_breath" },
       { level: 16, moveId: "fugamon_signature" },
@@ -1195,7 +1195,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Virus",
     element: "Water",
     starterCost: 6,
-    baseStats: { hp: 83, atk: 54, def: 65, int: 95, res: 93, spd: 70 },
+    baseStats: { hp: 88, atk: 53, def: 64, int: 94, res: 92, spd: 69 },
     learnset: [
       { level: 1, moveId: "blue_blaster" },
       { level: 16, moveId: "gekomon_signature" },
@@ -1221,7 +1221,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Virus",
     element: "Earth",
     starterCost: 6,
-    baseStats: { hp: 82, atk: 83, def: 87, int: 51, res: 73, spd: 66 },
+    baseStats: { hp: 87, atk: 82, def: 86, int: 50, res: 72, spd: 65 },
     learnset: [
       { level: 1, moveId: "rock_fist" },
       { level: 16, moveId: "geremon_signature" },
@@ -1270,7 +1270,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Virus",
     element: "Earth",
     starterCost: 6,
-    baseStats: { hp: 89, atk: 83, def: 96, int: 57, res: 79, spd: 52 },
+    baseStats: { hp: 94, atk: 82, def: 95, int: 56, res: 78, spd: 51 },
     learnset: [
       { level: 1, moveId: "rock_fist" },
       { level: 16, moveId: "golemon_signature" },
@@ -1293,7 +1293,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Vaccine",
     element: "Earth",
     starterCost: 6,
-    baseStats: { hp: 86, atk: 74, def: 80, int: 77, res: 73, spd: 73 },
+    baseStats: { hp: 91, atk: 73, def: 79, int: 76, res: 72, spd: 72 },
     learnset: [
       { level: 1, moveId: "rock_fist" },
       { level: 16, moveId: "grizzmon_signature" },
@@ -1345,7 +1345,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Data",
     element: "Water",
     starterCost: 6,
-    baseStats: { hp: 82, atk: 75, def: 72, int: 77, res: 72, spd: 74 },
+    baseStats: { hp: 85, atk: 74, def: 71, int: 78, res: 71, spd: 73 },
     learnset: [
       { level: 1, moveId: "blue_blaster" },
       { level: 16, moveId: "gwappamon_signature" },
@@ -1394,7 +1394,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Virus",
     element: "Water",
     starterCost: 6,
-    baseStats: { hp: 87, atk: 95, def: 77, int: 67, res: 71, spd: 69 },
+    baseStats: { hp: 92, atk: 93, def: 76, int: 67, res: 70, spd: 68 },
     learnset: [
       { level: 1, moveId: "blue_blaster" },
       { level: 16, moveId: "hyogamon_signature" },
@@ -1417,7 +1417,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Data",
     element: "Water",
     starterCost: 6,
-    baseStats: { hp: 83, atk: 69, def: 79, int: 77, res: 78, spd: 62 },
+    baseStats: { hp: 84, atk: 69, def: 79, int: 77, res: 77, spd: 62 },
     learnset: [
       { level: 1, moveId: "blue_blaster" },
       { level: 16, moveId: "icemon_signature" },
@@ -1509,7 +1509,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Data",
     element: "Wind",
     starterCost: 6,
-    baseStats: { hp: 80, atk: 78, def: 57, int: 89, res: 68, spd: 79 },
+    baseStats: { hp: 84, atk: 77, def: 56, int: 89, res: 67, spd: 78 },
     learnset: [
       { level: 1, moveId: "air_shot" },
       { level: 16, moveId: "kiwimon_signature" },
@@ -1627,7 +1627,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Virus",
     element: "Plant",
     starterCost: 6,
-    baseStats: { hp: 86, atk: 103, def: 79, int: 51, res: 67, spd: 75 },
+    baseStats: { hp: 91, atk: 102, def: 78, int: 50, res: 66, spd: 74 },
     learnset: [
       { level: 1, moveId: "poison_ivy" },
       { level: 16, moveId: "kuwagamon_signature" },
@@ -1653,7 +1653,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Vaccine",
     element: "Light",
     starterCost: 6,
-    baseStats: { hp: 83, atk: 88, def: 78, int: 59, res: 69, spd: 66 },
+    baseStats: { hp: 88, atk: 85, def: 77, int: 59, res: 69, spd: 65 },
     learnset: [
       { level: 1, moveId: "hand_of_fate" },
       { level: 16, moveId: "leomon_signature" },
@@ -1702,7 +1702,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Virus",
     element: "Steel",
     starterCost: 6,
-    baseStats: { hp: 90, atk: 77, def: 92, int: 71, res: 78, spd: 49 },
+    baseStats: { hp: 95, atk: 76, def: 91, int: 70, res: 77, spd: 48 },
     learnset: [
       { level: 1, moveId: "metal_claw" },
       { level: 16, moveId: "mechanorimon_signature" },
@@ -1725,7 +1725,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Virus",
     element: "Earth",
     starterCost: 6,
-    baseStats: { hp: 86, atk: 97, def: 85, int: 61, res: 65, spd: 70 },
+    baseStats: { hp: 91, atk: 96, def: 84, int: 60, res: 64, spd: 69 },
     learnset: [
       { level: 1, moveId: "rock_fist" },
       { level: 16, moveId: "minotarumon_signature" },
@@ -1748,7 +1748,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Vaccine",
     element: "Water",
     starterCost: 6,
-    baseStats: { hp: 83, atk: 79, def: 71, int: 75, res: 64, spd: 74 },
+    baseStats: { hp: 88, atk: 78, def: 70, int: 74, res: 63, spd: 73 },
     learnset: [
       { level: 1, moveId: "blue_blaster" },
       { level: 16, moveId: "mojyamon_signature" },
@@ -1774,7 +1774,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Data",
     element: "Fire",
     starterCost: 6,
-    baseStats: { hp: 85, atk: 84, def: 82, int: 66, res: 74, spd: 62 },
+    baseStats: { hp: 86, atk: 83, def: 82, int: 66, res: 74, spd: 62 },
     learnset: [
       { level: 1, moveId: "pepper_breath" },
       { level: 16, moveId: "monochromon_signature" },
@@ -1823,7 +1823,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Data",
     element: "Earth",
     starterCost: 6,
-    baseStats: { hp: 86, atk: 70, def: 68, int: 75, res: 78, spd: 65 },
+    baseStats: { hp: 91, atk: 69, def: 67, int: 74, res: 77, spd: 64 },
     learnset: [
       { level: 1, moveId: "rock_fist" },
       { level: 16, moveId: "mudfrigimon_signature" },
@@ -1846,7 +1846,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Virus",
     element: "Dark",
     starterCost: 6,
-    baseStats: { hp: 82, atk: 85, def: 76, int: 71, res: 68, spd: 67 },
+    baseStats: { hp: 87, atk: 84, def: 75, int: 70, res: 67, spd: 66 },
     learnset: [
       { level: 1, moveId: "touch_of_evil" },
       { level: 16, moveId: "musyamon_signature" },
@@ -1869,7 +1869,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Free",
     element: "Earth",
     starterCost: 6,
-    baseStats: { hp: 83, atk: 73, def: 84, int: 74, res: 79, spd: 63 },
+    baseStats: { hp: 88, atk: 72, def: 83, int: 73, res: 78, spd: 62 },
     learnset: [
       { level: 1, moveId: "rock_fist" },
       { level: 16, moveId: "nanimon_signature" },
@@ -1918,7 +1918,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Virus",
     element: "Earth",
     starterCost: 6,
-    baseStats: { hp: 87, atk: 65, def: 92, int: 56, res: 77, spd: 68 },
+    baseStats: { hp: 92, atk: 64, def: 91, int: 55, res: 76, spd: 67 },
     learnset: [
       { level: 1, moveId: "rock_fist" },
       { level: 16, moveId: "numemon_signature" },
@@ -1941,7 +1941,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Virus",
     element: "Water",
     starterCost: 6,
-    baseStats: { hp: 82, atk: 63, def: 76, int: 85, res: 77, spd: 69 },
+    baseStats: { hp: 84, atk: 63, def: 76, int: 83, res: 77, spd: 69 },
     learnset: [
       { level: 1, moveId: "blue_blaster" },
       { level: 16, moveId: "octomon_signature" },
@@ -1964,7 +1964,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Virus",
     element: "Dark",
     starterCost: 6,
-    baseStats: { hp: 85, atk: 101, def: 79, int: 55, res: 69, spd: 70 },
+    baseStats: { hp: 90, atk: 100, def: 78, int: 54, res: 68, spd: 69 },
     learnset: [
       { level: 1, moveId: "touch_of_evil" },
       { level: 16, moveId: "ogremon_signature" },
@@ -2013,7 +2013,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Vaccine",
     element: "Wind",
     starterCost: 6,
-    baseStats: { hp: 79, atk: 75, def: 58, int: 75, res: 66, spd: 95 },
+    baseStats: { hp: 82, atk: 74, def: 57, int: 75, res: 65, spd: 95 },
     learnset: [
       { level: 1, moveId: "air_shot" },
       { level: 16, moveId: "peckmon_signature" },
@@ -2036,7 +2036,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Virus",
     element: "Steel",
     starterCost: 6,
-    baseStats: { hp: 77, atk: 63, def: 208, int: 9, res: 40, spd: 58 },
+    baseStats: { hp: 71, atk: 64, def: 212, int: 9, res: 41, spd: 58 },
     learnset: [
       { level: 1, moveId: "metal_claw" },
       { level: 16, moveId: "platinumsukamon_signature" },
@@ -2059,7 +2059,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Virus",
     element: "Dark",
     starterCost: 6,
-    baseStats: { hp: 83, atk: 75, def: 84, int: 70, res: 88, spd: 62 },
+    baseStats: { hp: 88, atk: 74, def: 83, int: 69, res: 87, spd: 61 },
     learnset: [
       { level: 1, moveId: "touch_of_evil" },
       { level: 16, moveId: "raremon_signature" },
@@ -2177,7 +2177,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Virus",
     element: "Dark",
     starterCost: 6,
-    baseStats: { hp: 82, atk: 84, def: 60, int: 71, res: 72, spd: 78 },
+    baseStats: { hp: 87, atk: 83, def: 59, int: 70, res: 71, spd: 77 },
     learnset: [
       { level: 1, moveId: "touch_of_evil" },
       { level: 16, moveId: "sangloupmon_signature" },
@@ -2200,7 +2200,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Data",
     element: "Water",
     starterCost: 6,
-    baseStats: { hp: 85, atk: 48, def: 71, int: 97, res: 87, spd: 66 },
+    baseStats: { hp: 90, atk: 47, def: 70, int: 96, res: 86, spd: 65 },
     learnset: [
       { level: 1, moveId: "blue_blaster" },
       { level: 16, moveId: "seadramon_signature" },
@@ -2252,7 +2252,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Data",
     element: "Water",
     starterCost: 6,
-    baseStats: { hp: 86, atk: 57, def: 90, int: 70, res: 77, spd: 63 },
+    baseStats: { hp: 91, atk: 56, def: 90, int: 69, res: 75, spd: 62 },
     learnset: [
       { level: 1, moveId: "blue_blaster" },
       { level: 16, moveId: "shellmon_signature" },
@@ -2301,7 +2301,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Vaccine",
     element: "Light",
     starterCost: 6,
-    baseStats: { hp: 80, atk: 47, def: 65, int: 106, res: 93, spd: 66 },
+    baseStats: { hp: 82, atk: 47, def: 64, int: 106, res: 92, spd: 66 },
     learnset: [
       { level: 1, moveId: "hand_of_fate" },
       { level: 16, moveId: "sorcerymon_signature" },
@@ -2324,7 +2324,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Data",
     element: "Light",
     starterCost: 6,
-    baseStats: { hp: 84, atk: 77, def: 80, int: 75, res: 77, spd: 71 },
+    baseStats: { hp: 89, atk: 76, def: 79, int: 74, res: 76, spd: 70 },
     learnset: [
       { level: 1, moveId: "hand_of_fate" },
       { level: 16, moveId: "starmon_signature" },
@@ -2347,7 +2347,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Virus",
     element: "Earth",
     starterCost: 6,
-    baseStats: { hp: 83, atk: 71, def: 91, int: 58, res: 77, spd: 66 },
+    baseStats: { hp: 88, atk: 70, def: 89, int: 57, res: 76, spd: 66 },
     learnset: [
       { level: 1, moveId: "rock_fist" },
       { level: 16, moveId: "sukamon_signature" },
@@ -2370,7 +2370,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Data",
     element: "Plant",
     starterCost: 6,
-    baseStats: { hp: 82, atk: 48, def: 62, int: 103, res: 94, spd: 64 },
+    baseStats: { hp: 87, atk: 47, def: 61, int: 102, res: 93, spd: 63 },
     learnset: [
       { level: 1, moveId: "poison_ivy" },
       { level: 16, moveId: "sunflowmon_signature" },
@@ -2393,7 +2393,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Data",
     element: "Steel",
     starterCost: 6,
-    baseStats: { hp: 86, atk: 75, def: 88, int: 72, res: 78, spd: 61 },
+    baseStats: { hp: 87, atk: 75, def: 87, int: 72, res: 78, spd: 61 },
     learnset: [
       { level: 1, moveId: "metal_claw" },
       { level: 16, moveId: "tankmon_signature" },
@@ -2510,7 +2510,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Virus",
     element: "Dark",
     starterCost: 6,
-    baseStats: { hp: 83, atk: 101, def: 81, int: 61, res: 41, spd: 78 },
+    baseStats: { hp: 88, atk: 99, def: 80, int: 60, res: 41, spd: 77 },
     learnset: [
       { level: 1, moveId: "touch_of_evil" },
       { level: 16, moveId: "wendimon_signature" },
@@ -2556,7 +2556,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Virus",
     element: "Plant",
     starterCost: 6,
-    baseStats: { hp: 90, atk: 79, def: 74, int: 74, res: 73, spd: 69 },
+    baseStats: { hp: 95, atk: 78, def: 73, int: 73, res: 72, spd: 68 },
     learnset: [
       { level: 1, moveId: "poison_ivy" },
       { level: 16, moveId: "woodmon_signature" },
