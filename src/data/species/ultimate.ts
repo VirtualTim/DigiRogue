@@ -1988,7 +1988,7 @@ export const ULTIMATE_SPECIES = {
     attribute: 'Vaccine',
     element: 'Light',
     starterCost: 8,
-    baseStats: { hp: 99, atk: 63, def: 84, int: 152, res: 110, spd: 108 },
+    baseStats: { hp: 93, atk: 64, def: 85, int: 153, res: 111, spd: 110 },
     learnset: [{ level: 1, moveId: 'heavens_gate' }, { level: 34, moveId: 'data_recover' }],
     eggMoves: ['edens_javelin'],
     evolutions: [
