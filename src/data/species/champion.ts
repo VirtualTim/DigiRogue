@@ -603,7 +603,7 @@ export const CHAMPION_SPECIES = {
     attribute: 'Virus',
     element: 'Dark',
     starterCost: 5,
-    baseStats: { hp: 89, atk: 107, def: 64, int: 60, res: 62, spd: 82 },
+    baseStats: { hp: 82, atk: 135, def: 40, int: 66, res: 39, spd: 102 },
     learnset: [{ level: 1, moveId: 'touch_of_evil' }, { level: 18, moveId: 'guard_stance' }],
     eggMoves: ['catastrophe_cannon'],
     evolutions: [{ targetId: 'infermon', minLevel: 30 }],
@@ -1319,7 +1319,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Virus",
     element: "Steel",
     starterCost: 6,
-    baseStats: { hp: 85, atk: 69, def: 82, int: 74, res: 78, spd: 57 },
+    baseStats: { hp: 78, atk: 92, def: 56, int: 88, res: 54, spd: 77 },
     learnset: [
       { level: 1, moveId: "metal_claw" },
       { level: 16, moveId: "guadromon_signature" },
@@ -2533,7 +2533,7 @@ export const CHAMPION_SPECIES = {
     attribute: "Data",
     element: "Dark",
     starterCost: 6,
-    baseStats: { hp: 78, atk: 57, def: 57, int: 104, res: 79, spd: 77 },
+    baseStats: { hp: 72, atk: 77, def: 32, int: 122, res: 45, spd: 104 },
     learnset: [
       { level: 1, moveId: "touch_of_evil" },
       { level: 16, moveId: "wizarmon_signature" },
