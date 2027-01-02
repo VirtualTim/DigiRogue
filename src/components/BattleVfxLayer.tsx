@@ -8,6 +8,7 @@ import { TornadoVfx } from './battleVfx/TornadoVfx';
 import { MistCloudVfx } from './battleVfx/MistCloudVfx';
 import { BreathStreamVfx } from './battleVfx/BreathStreamVfx';
 import { DigitalizeSoulVfx } from './battleVfx/DigitalizeSoulVfx';
+import { DarknessClawVfx } from './battleVfx/DarknessClawVfx';
 import { BossSignatureVfx, isBossSignatureVfx } from './battleVfx/BossSignatureVfx';
 
 export type { ArenaAnchor };
@@ -68,6 +69,13 @@ function SingleVfxEffect({
       {event.moveId === 'digitalize_soul' ? (
         <>
           <DigitalizeSoulVfx to={to} spec={spec} dur={dur} />
+          {event.hit && (
+            <ImpactBurst x={to.x} y={to.y} spec={spec} dur={dur} delay={spec.impactMs} crit={event.crit} />
+          )}
+        </>
+      ) : event.moveId === 'darkness_claw' ? (
+        <>
+          <DarknessClawVfx eventId={event.id} to={to} spec={spec} dur={dur} />
           {event.hit && (
             <ImpactBurst x={to.x} y={to.y} spec={spec} dur={dur} delay={spec.impactMs} crit={event.crit} />
           )}
@@ -756,7 +764,7 @@ function SingleVfxEffect({
           </>
         ))}
 
-      {/* === ATTACK: TORNADO (God Tornado, Maelstrom, Dark Maelstrom, Spiral Blow) === */}
+      {/* === ATTACK: TORNADO (God Tornado, Brave Tornado, Black Tornado, Maelstrom, Dark Maelstrom, Spiral Blow) === */}
       {spec.archetype === 'tornado' && (
         <>
           <TornadoVfx eventId={event.id} to={to} spec={spec} dur={dur} />

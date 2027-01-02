@@ -1050,6 +1050,92 @@
   }
 }
 
+/* === Darkness Claw (Beelzemon signature shadow talon rend) === */
+@keyframes vfx-dc-halo {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.28);
+  }
+  24% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+  62% {
+    opacity: 0.88;
+    transform: translate(-50%, -50%) scale(1.14);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.28);
+  }
+}
+
+@keyframes vfx-dc-ember-pull {
+  0% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--px, 50px)), calc(-50% + var(--py, -40px))) rotate(var(--pa, 0deg)) scale(1.1);
+  }
+  22% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(calc(var(--pa, 0deg) + 36deg)) scale(0.18);
+  }
+}
+
+@keyframes vfx-dc-slash {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scaleX(var(--dc-scale-x, 1)) rotate(var(--dc-rot, 0deg)) scale(0.32, 0.78) skewX(-16deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scaleX(var(--dc-scale-x, 1)) rotate(var(--dc-rot, 0deg)) scale(1.12, 1.06) skewX(0deg);
+  }
+  58% {
+    opacity: 0.96;
+    transform: translate(-50%, -50%) scaleX(var(--dc-scale-x, 1)) rotate(var(--dc-rot, 0deg)) scale(1.18, 0.96) skewX(6deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scaleX(var(--dc-scale-x, 1)) rotate(var(--dc-rot, 0deg)) scale(1.3, 0.34) skewX(12deg);
+  }
+}
+
+@keyframes vfx-dc-seam {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--dc-seam-rot, -34deg)) scaleX(0.06) scaleY(1);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--dc-seam-rot, -34deg)) scaleX(1.06) scaleY(1.9);
+  }
+  52% {
+    opacity: 0.94;
+    transform: translate(-50%, -50%) rotate(var(--dc-seam-rot, -34deg)) scaleX(1.12) scaleY(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--dc-seam-rot, -34deg)) scaleX(1.22) scaleY(0.08);
+  }
+}
+
+@keyframes vfx-dc-shard {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--sr, 0deg)) scale(0.45);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--sx, 40px)), calc(-50% + var(--sy, -40px))) rotate(calc(var(--sr, 0deg) + 120deg)) scale(0.2);
+  }
+}
+
 @keyframes vfx-beam-fire {
   0% {
     transform: translateY(-50%) scaleX(0) scaleY(0.35);

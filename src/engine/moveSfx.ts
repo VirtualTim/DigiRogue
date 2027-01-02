@@ -23,6 +23,7 @@ export type MoveSfxFamily =
   | 'drill'
   | 'blade_slash'
   | 'claw_rip'
+  | 'darkness_claw'
   | 'punch_impact'
   | 'gunshot'
   | 'missile_boom'
@@ -193,10 +194,12 @@ const MOVE_SFX_OVERRIDES: Record<string, MoveSfxFamily> = {
   sandyanmamon_signature: 'wind_gust',
   yanmamon_signature: 'wind_gust',
   digitalize_soul: 'soul_beam',
+  darkness_claw: 'darkness_claw',
   sangloupmon_signature: 'dark_void',
 
   // Fire / Solar / Explosives
   terra_force: 'solar_boom',
+  terra_destroyer: 'solar_boom',
   grand_death_big_bang: 'solar_boom',
   god_flame: 'solar_boom',
   sol_blaster: 'solar_boom',
@@ -273,6 +276,8 @@ const MOVE_SFX_OVERRIDES: Record<string, MoveSfxFamily> = {
   dark_roar: 'gunshot',
   drimogemon_signature: 'drill',
   nisedrimogemon_signature: 'drill',
+  brave_tornado: 'drill',
+  black_tornado: 'drill',
   infinity_cannon: 'rail_beam',
   atomic_ray: 'rail_beam',
   full_moon_blaster: 'rail_beam',
@@ -719,6 +724,30 @@ function playFamily(family: MoveSfxFamily, v: VoiceOut, count: number): number {
         makeOsc(v, 'sawtooth', 195, 62, imp, 0.11 * s, 0.085);
       }
       return imp + 0.22 * s;
+    }
+
+    case 'darkness_claw': {
+      // Demonic void inhale & tritone swell while dark claws gather
+      const swellDur = Math.max(0.1, imp);
+      makeNoise(v, v.buf.pink, 'bandpass', 260, 880, 2.0, 0, swellDur, 0.13, 0.03);
+      makeOsc(v, 'sawtooth', 138.6, 98, 0, swellDur + 0.1 * s, 0.055);
+      // Triple razor-sharp metallic shadow talon rends
+      const slashStart = Math.max(0, imp - 0.085 * s);
+      for (let i = 0; i < 3; i++) {
+        const dt = i * 0.048 * s;
+        makeNoise(v, v.buf.white, 'bandpass', 3800 - i * 420, 620, 1.4, slashStart + dt, 0.12 * s, 0.16 * hitGain, 0.004);
+        makeNoise(v, v.buf.metal, 'highpass', 2600 - i * 280, 1200, 1.3, slashStart + dt + 0.006, 0.14 * s, 0.085 * hitGain, 0.003);
+      }
+      if (v.hit) {
+        // Reverse follow-up rend + brutal sub-slam + void crackle tail
+        const follow = imp + 0.095 * s;
+        makeNoise(v, v.buf.white, 'bandpass', 3100, 520, 1.5, follow, 0.13 * s, 0.14, 0.004);
+        makeOsc(v, 'triangle', 165, 40, imp, 0.28 * s, 0.18);
+        makeOsc(v, 'sine', 233.1, 74, imp + 0.02 * s, 0.34 * s, 0.075); // eerie tritone decay
+        makeNoise(v, v.buf.crackle, 'bandpass', 2200, 640, 1.1, imp, 0.32 * s, 0.13, 0.006);
+        makeNoise(v, v.buf.pink, 'lowpass', 580, 110, 0.9, imp, 0.38 * s, 0.17, 0.012);
+      }
+      return imp + 0.42 * s;
     }
 
     case 'punch_impact': {
