@@ -215,6 +215,11 @@ function makePanner(ac: AudioContext, pan: number): StereoPannerNode | null {
   return p;
 }
 
+function fixChannels(node: AudioNode, channels: 1 | 2): void {
+  node.channelCount = channels;
+  node.channelCountMode = 'explicit';
+}
+
 function ensureBus(): BgmBus | null {
   const ac = getSharedAudioContext();
   if (!ac) return null;
@@ -223,11 +228,13 @@ function ensureBus(): BgmBus | null {
   // Master studio chain: dry + stereo chorus + dark room reverb + subtle tape echo -> warmth -> gentle bus comp -> out
   const master = ac.createGain();
   master.gain.setValueAtTime(0.0001, ac.currentTime);
+  fixChannels(master, 2);
 
   const warmth = ac.createBiquadFilter();
   warmth.type = 'lowpass';
   warmth.frequency.setValueAtTime(6800, ac.currentTime);
   warmth.Q.setValueAtTime(0.4, ac.currentTime);
+  fixChannels(warmth, 2);
 
   const comp = ac.createDynamicsCompressor();
   comp.threshold.setValueAtTime(-12, ac.currentTime);
@@ -262,11 +269,13 @@ function ensureBus(): BgmBus | null {
   // Dark post-punk room/plate stereo convolution reverb
   const reverbSend = ac.createGain();
   reverbSend.gain.setValueAtTime(1, ac.currentTime);
+  fixChannels(reverbSend, 2);
   const reverbConv = ac.createConvolver();
   reverbConv.buffer = createRoomIR(ac);
   const reverbHp = ac.createBiquadFilter();
   reverbHp.type = 'highpass';
   reverbHp.frequency.setValueAtTime(190, ac.currentTime);
+  fixChannels(reverbHp, 2);
   const reverbWet = ac.createGain();
   reverbWet.gain.setValueAtTime(0.32, ac.currentTime);
   reverbSend.connect(reverbHp);
@@ -279,14 +288,17 @@ function ensureBus(): BgmBus | null {
   const makeGtrChannel = (pan: number): GainNode => {
     const input = ac.createGain();
     input.gain.setValueAtTime(0.48, ac.currentTime);
+    fixChannels(input, 1);
     const hp = ac.createBiquadFilter();
     hp.type = 'highpass';
     hp.frequency.setValueAtTime(105, ac.currentTime);
+    fixChannels(hp, 1);
     const bite = ac.createBiquadFilter();
     bite.type = 'peaking';
     bite.frequency.setValueAtTime(980, ac.currentTime);
     bite.Q.setValueAtTime(1.3, ac.currentTime);
     bite.gain.setValueAtTime(6.0, ac.currentTime);
+    fixChannels(bite, 1);
     const shaper = ac.createWaveShaper();
     shaper.curve = driveCurve;
     shaper.oversample = '2x';
@@ -355,11 +367,13 @@ function ensureBus(): BgmBus | null {
   // Persistent shared picked-bass saturation bus (1 waveshaper TOTAL instead of 1 per bass note!)
   const bassDriveIn = ac.createGain();
   bassDriveIn.gain.setValueAtTime(1, ac.currentTime);
+  fixChannels(bassDriveIn, 1);
   const bassPick = ac.createBiquadFilter();
   bassPick.type = 'peaking';
   bassPick.frequency.setValueAtTime(1180, ac.currentTime);
   bassPick.Q.setValueAtTime(1.6, ac.currentTime);
   bassPick.gain.setValueAtTime(6.5, ac.currentTime);
+  fixChannels(bassPick, 1);
   const bassShaper = ac.createWaveShaper();
   bassShaper.curve = makeDriveCurve(16, 0.08);
   const bassChorusSend = ac.createGain();
@@ -377,13 +391,17 @@ function ensureBus(): BgmBus | null {
   // Subtle dark tape slap/echo (tucked back so it adds space without sounding SNES-washy)
   const echoSend = ac.createGain();
   echoSend.gain.setValueAtTime(1, ac.currentTime);
+  fixChannels(echoSend, 2);
   const delayL = ac.createDelay(0.6);
   delayL.delayTime.setValueAtTime(0.19, ac.currentTime);
+  fixChannels(delayL, 2);
   const delayR = ac.createDelay(0.6);
   delayR.delayTime.setValueAtTime(0.265, ac.currentTime);
+  fixChannels(delayR, 2);
   const echoFilter = ac.createBiquadFilter();
   echoFilter.type = 'lowpass';
   echoFilter.frequency.setValueAtTime(1950, ac.currentTime);
+  fixChannels(echoFilter, 2);
   const fbL = ac.createGain();
   fbL.gain.setValueAtTime(0.22, ac.currentTime);
   const fbR = ac.createGain();
