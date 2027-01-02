@@ -9,6 +9,7 @@ import { MistCloudVfx } from './battleVfx/MistCloudVfx';
 import { BreathStreamVfx } from './battleVfx/BreathStreamVfx';
 import { DigitalizeSoulVfx } from './battleVfx/DigitalizeSoulVfx';
 import { DarknessClawVfx } from './battleVfx/DarknessClawVfx';
+import { SignatureVfx, isSignatureVfx } from './battleVfx/SignatureVfx';
 import { BossSignatureVfx, isBossSignatureVfx } from './battleVfx/BossSignatureVfx';
 
 export type { ArenaAnchor };
@@ -76,6 +77,23 @@ function SingleVfxEffect({
       ) : event.moveId === 'darkness_claw' ? (
         <>
           <DarknessClawVfx eventId={event.id} to={to} spec={spec} dur={dur} />
+          {event.hit && (
+            <ImpactBurst x={to.x} y={to.y} spec={spec} dur={dur} delay={spec.impactMs} crit={event.crit} />
+          )}
+        </>
+      ) : isSignatureVfx(event.moveId) ? (
+        <>
+          <SignatureVfx
+            event={event}
+            from={from}
+            to={to}
+            spec={spec}
+            dur={dur}
+            angleDeg={angleDeg}
+            dx={dx}
+            dy={dy}
+            dist={dist}
+          />
           {event.hit && (
             <ImpactBurst x={to.x} y={to.y} spec={spec} dur={dur} delay={spec.impactMs} crit={event.crit} />
           )}

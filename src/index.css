@@ -1136,6 +1136,159 @@
   }
 }
 
+/* === Signature VFX (Double Impact, Big Bang/Giga Death, Supreme Cannon, Transcendent Sword) === */
+@keyframes vfx-sig-muzzle {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--sig-rot, 0deg)) scale(0.35);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--sig-rot, 0deg)) scale(1.22);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--sig-rot, 0deg)) scale(0.55);
+  }
+}
+
+@keyframes vfx-sig-cone {
+  0% {
+    opacity: 0;
+    transform: translateY(-50%) rotate(var(--sig-rot, 0deg)) scaleX(0.12) scaleY(0.5);
+  }
+  22% {
+    opacity: 0.92;
+    transform: translateY(-50%) rotate(var(--sig-rot, 0deg)) scaleX(1.02) scaleY(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-50%) rotate(var(--sig-rot, 0deg)) scaleX(1.06) scaleY(0.32);
+  }
+}
+
+@keyframes vfx-sig-pellet {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--sig-rot, 0deg)) scaleX(0.7);
+  }
+  16% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--sig-tx, 200px)), calc(-50% + var(--sig-ty, 0px))) rotate(var(--sig-rot, 0deg)) scaleX(1.25);
+  }
+}
+
+@keyframes vfx-sig-casing {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  42% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--sig-cx, -40px) * 0.65), calc(-50% + var(--sig-cy, -38px))) rotate(calc(var(--sig-cr, 260deg) * 0.5));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--sig-cx, -40px)), calc(-50% + var(--sig-cy, -38px) * -0.45)) rotate(var(--sig-cr, 260deg));
+  }
+}
+
+@keyframes vfx-sig-implode {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.25);
+  }
+  26% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.08);
+  }
+}
+
+@keyframes vfx-sig-nova {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.14);
+  }
+  22% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+  58% {
+    opacity: 0.94;
+    transform: translate(-50%, -50%) scale(1.28);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.56);
+  }
+}
+
+@keyframes vfx-sig-ray {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--sig-rot, 0deg)) scaleX(0.18) scaleY(0.8);
+  }
+  24% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--sig-rot, 0deg)) scaleX(1.08) scaleY(1.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--sig-rot, 0deg)) scaleX(1.38) scaleY(0.2);
+  }
+}
+
+@keyframes vfx-sig-frost-seal {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--sig-rot, 0deg)) scale(0.25);
+  }
+  22% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(calc(var(--sig-rot, 0deg) + 30deg)) scale(1.08);
+  }
+  72% {
+    opacity: 0.92;
+    transform: translate(-50%, -50%) rotate(calc(var(--sig-rot, 0deg) + 60deg)) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(calc(var(--sig-rot, 0deg) + 90deg)) scale(0.75);
+  }
+}
+
+@keyframes vfx-sig-beam {
+  0% {
+    opacity: 0;
+    transform: translateY(-50%) rotate(var(--sig-rot, 0deg)) scaleX(0) scaleY(0.35);
+  }
+  18% {
+    opacity: 1;
+    transform: translateY(-50%) rotate(var(--sig-rot, 0deg)) scaleX(1) scaleY(1.22);
+  }
+  58% {
+    opacity: 1;
+    transform: translateY(-50%) rotate(var(--sig-rot, 0deg)) scaleX(1) scaleY(0.95);
+  }
+  78% {
+    opacity: 0.92;
+    transform: translateY(-50%) rotate(var(--sig-rot, 0deg)) scaleX(1) scaleY(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-50%) rotate(var(--sig-rot, 0deg)) scaleX(1) scaleY(0.1);
+  }
+}
+
 @keyframes vfx-beam-fire {
   0% {
     transform: translateY(-50%) scaleX(0) scaleY(0.35);
